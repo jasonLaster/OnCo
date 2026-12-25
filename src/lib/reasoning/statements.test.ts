@@ -44,21 +44,55 @@ function shaOf(text: string) {
   return sha;
 }
 
-/** What goes stale when the statement with this hash changes, by brute force over the raw data. */
+/** Independent raw-data lookup built once from `argumentData` + `DECISION_TOOLS` without touching `registry`. */
+const rawQuotesBySha = new Map<string, ReturnType<typeof rawQuotes>>();
+for (const q of rawQuotes()) {
+  const sha = shaOf(q.text);
+  const list = rawQuotesBySha.get(sha);
+  if (list) list.push(q);
+  else rawQuotesBySha.set(sha, [q]);
+}
+const rawDefeaterTarget = new Map<string, string>();
+for (const d of argumentData.defeaters) if ("claim" in d.target) rawDefeaterTarget.set(d.id, d.target.claim);
+const rawClaimsWithPremises = argumentData.claims.filter(c => c.premises.length > 0);
+const rawCardsByClaim = new Map<string, string[]>();
+for (const k of argumentData.consumers) {
+  const card = `${k.tool}#${k.card}`;
+  for (const c of k.claims) {
+    const list = rawCardsByClaim.get(c);
+    if (list) list.push(card);
+    else rawCardsByClaim.set(c, [card]);
+  }
+}
+const rawInputsByClaim = new Map<string, string[]>();
+for (const i of argumentData.inputs) {
+  if (!i.claim) continue;
+  const list = rawInputsByClaim.get(i.claim);
+  if (list) list.push(i.id);
+  else rawInputsByClaim.set(i.claim, [i.id]);
+}
+
+/** What goes stale when the statement with this hash changes, computed independently of the registry's indexes. */
 function bruteForceStale(sha: string) {
-  const quotes = rawQuotes().filter(q => shaOf(q.text) === sha);
+  const quotes = rawQuotesBySha.get(sha) ?? [];
   const claims = new Set(quotes.flatMap(q => (q.claim ? [q.claim] : [])));
   const defeaters = new Set(quotes.flatMap(q => (q.defeater ? [q.defeater] : [])));
   const cards = new Set(quotes.flatMap(q => (q.card ? [q.card] : [])));
-  for (const d of argumentData.defeaters) if (defeaters.has(d.id) && "claim" in d.target) claims.add(d.target.claim);
+  for (const id of defeaters) {
+    const target = rawDefeaterTarget.get(id);
+    if (target) claims.add(target);
+  }
   for (let grew = true; grew;) {
     grew = false;
-    for (const c of argumentData.claims) if (!claims.has(c.id) && c.premises.some(p => claims.has(p))) { claims.add(c.id); grew = true; }
+    for (const c of rawClaimsWithPremises) if (!claims.has(c.id) && c.premises.some(p => claims.has(p))) { claims.add(c.id); grew = true; }
   }
-  for (const k of argumentData.consumers) if (k.claims.some(c => claims.has(c))) cards.add(`${k.tool}#${k.card}`);
-  const inputs = argumentData.inputs.filter(i => i.claim && claims.has(i.claim)).map(i => i.id);
+  const inputSet = new Set<string>();
+  for (const c of claims) {
+    for (const card of rawCardsByClaim.get(c) ?? []) cards.add(card);
+    for (const inp of rawInputsByClaim.get(c) ?? []) inputSet.add(inp);
+  }
   const sort = (xs: Iterable<string>) => [...xs].sort();
-  return { claims: sort(claims), defeaters: sort(defeaters), cards: sort(cards), inputs: sort(inputs) };
+  return { claims: sort(claims), defeaters: sort(defeaters), cards: sort(cards), inputs: sort(inputSet) };
 }
 
 /** One character of a snapshot changed: the last character is replaced, so the text can never normalise back. */

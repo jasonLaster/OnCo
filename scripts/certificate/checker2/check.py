@@ -1109,15 +1109,17 @@ def check_derivation(doc, ext, facts):
     for o in doc["options"]:
         case = ext["cases"][o["id"]]
         roots = o["argumentsFor"]
-        benefit_against = [k for k in case["against"] if not is_checked_safety(grades[k])]
         def best(ids):
             return min((rank(claims[k]["tier"]) for k in ids), default=4)
-        veto = any(facts[k]["contradicted"] for k in compute_premise_closure(roots, claims))
         for branch, b in zip(o["branches"], case["branches"]):
+            b_roots = b.get("argumentsFor", roots)
+            b_against = b.get("against", case["against"])
+            benefit_against = [k for k in b_against if not is_checked_safety(grades[k])]
+            veto = any(facts[k]["contradicted"] for k in compute_premise_closure(b_roots, claims))
             sg = bool(b.get("survivalGuardTriggered", False))
             supported = (b["eligibility"] == "applies" and not b["open"] and not veto and not sg
-                         and best(k for k in roots if grades[k]["effect"]) <= 1
-                         and best(roots) < best(benefit_against))
+                         and best(k for k in b_roots if grades[k]["effect"]) <= 1
+                         and best(b_roots) < best(benefit_against))
             if supported != (branch["verdict"] == "supported"):
                 yield Violation(rule="R9", reason=f"{o['id']} branch {branch['index']}")
             if b["eligibility"] == "applies" and sg and branch["verdict"] != "not-supported":

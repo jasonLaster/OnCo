@@ -108,19 +108,27 @@ export function exportModel(g: ArgumentGraph, model: DecisionModel, stripped: Ar
       safetyProfile: sp ? { trust: sp.trust, lostCount: sp.lost.length } : null,
     }];
   }));
-  const cases = Object.fromEntries(model.options.map(o => [o.id, {
-    against: sorted(o.argumentsAgainst.map(a => a.claim)),
-    branches: optionSituations(o).map(s => {
-      const { options, pairs } = at(s);
-      const current = options.find(x => x.id === o.id)!;
-      return {
-        eligibility: current.eligibility, open: current.openDefeaters.length,
-        survivalGuardTriggered: Boolean(current.survivalGuard?.triggered),
-        dominance: options.flatMap(x => x.dominatedBy.map(by => [by, x.id])),
-        comparisons: pairs.filter(p => p.relation === "head-to-head").map(p => [p.a, p.b, sorted(p.claims)]),
-      };
-    }),
-  }]));
+  const cases = Object.fromEntries(model.options.map(o => {
+    const optionFor = sorted(o.argumentsFor.map(a => a.claim));
+    const optionAgainst = sorted(o.argumentsAgainst.map(a => a.claim));
+    return [o.id, {
+      against: optionAgainst,
+      branches: optionSituations(o).map(s => {
+        const { options, pairs } = at(s);
+        const current = options.find(x => x.id === o.id)!;
+        const branchFor = sorted(current.for.map(a => a.claim));
+        const branchAgainst = sorted(current.against.map(a => a.claim));
+        return {
+          eligibility: current.eligibility, open: current.openDefeaters.length,
+          survivalGuardTriggered: Boolean(current.survivalGuard?.triggered),
+          ...(branchFor.length !== optionFor.length || branchFor.some((c, i) => c !== optionFor[i]) ? { argumentsFor: branchFor } : {}),
+          ...(branchAgainst.length !== optionAgainst.length || branchAgainst.some((c, i) => c !== optionAgainst[i]) ? { against: branchAgainst } : {}),
+          dominance: options.flatMap(x => x.dominatedBy.map(by => [by, x.id])),
+          comparisons: pairs.filter(p => p.relation === "head-to-head").map(p => [p.a, p.b, sorted(p.claims)]),
+        };
+      }),
+    }];
+  }));
   return { format: "onco-cert-input-v2", edition: { seq: lock.seq, manifestSha256: lock.manifestSha256 },
     model: model.id, claims, supports, options, derivation: { grades, cases, cuts: model === decisionModels[0] ? cuts : null } };
 }

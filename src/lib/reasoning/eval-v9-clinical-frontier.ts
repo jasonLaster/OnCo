@@ -105,7 +105,9 @@ function closureChecks(g: ArgumentGraph) {
     for (const c of claims.filter(c => surrogate.has(c.outcome!.endpoint))) {
       if (missing.some(x => x.model === model.id && x.option === option.id && x.claim === c.id)) continue;
       const qualified = g.defeatersOn(c.id).some(d =>
-        /\b(?:surrogate|overall survival|OS|survival (?:benefit|advantage|difference|data|results?))\b/i.test(d.id + " " + d.statement)
+        // Include plain-English survival phrasing ("lengthens life", "live longer") alongside clinical terms
+        // so house-style surrogate/single-arm defeaters (e.g. all-blast-mrd-response-no-control) are recognized.
+        /\b(?:surrogate|overall survival|OS|survival (?:benefit|advantage|difference|data|results?)|lengthens? life|live(?:d)? longer|longer life)\b/i.test(d.id + " " + d.statement)
         // Residual defeaters remain active doubts on a surrogate claim alongside open and resolved-with-resolution ones.
         && (d.status === "open" || d.status === "residual" || (d.status === "resolved" && !!d.resolution)));
       const measured = c.evidence.flatMap(l => l.result ? trialsOfResult(g, l.result) : []);

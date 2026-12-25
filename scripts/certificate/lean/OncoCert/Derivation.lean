@@ -32,6 +32,8 @@ structure Context where
   applies : Bool
   openCount : Nat
   survivalGuardTriggered : Bool := false
+  argumentsFor : Option (List Nat) := none
+  against : Option (List Nat) := none
   dominance : List (Nat × Nat)
   comparisons : List (Nat × Nat × List Nat)
 
@@ -67,14 +69,16 @@ def checkSupport (m : Model) (d : Derivation) : Bool :=
   let checkedSafety := (m.claims.zip d.grades).filterMap fun (c,g) => if isCheckedSafety g then some c.id else none
   m.options.length == d.cases.length &&
   (m.options.zip d.cases).all fun (o,k) =>
-    let strength := bestRank m o.argumentsFor
-    let comparative := bestRank m (o.argumentsFor.filter effects.contains)
-    let benefitAgainst := k.against.filter fun id => !checkedSafety.contains id
-    let cited := m.closure o.argumentsFor
-    let clean := m.claims.all fun c => !cited.contains c.id || !contradictedB m c
-    let wins := decide (strength ≥ 3 ∧ comparative ≥ 3 ∧ strength > bestRank m benefitAgainst)
     o.branches.length == k.contexts.length &&
     (o.branches.zip k.contexts).all fun (b,x) =>
+      let roots := x.argumentsFor.getD o.argumentsFor
+      let againstIds := x.against.getD k.against
+      let strength := bestRank m roots
+      let comparative := bestRank m (roots.filter effects.contains)
+      let benefitAgainst := againstIds.filter fun id => !checkedSafety.contains id
+      let cited := m.closure roots
+      let clean := m.claims.all fun c => !cited.contains c.id || !contradictedB m c
+      let wins := decide (strength ≥ 3 ∧ comparative ≥ 3 ∧ strength > bestRank m benefitAgainst)
       (decide (b.verdict = .supported) == (x.applies && x.openCount == 0 && !x.survivalGuardTriggered && wins && clean)) &&
       (!x.applies || !x.survivalGuardTriggered || decide (b.verdict = .notSupported))
 

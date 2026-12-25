@@ -595,6 +595,27 @@ class TestCheckerRules(unittest.TestCase):
         self.assertFalse(res_shape.certified)
         self.assertEqual([v.rule for v in res_shape.violations], ["SHAPE"])
 
+    def test_r9_branch_scoped_arguments(self) -> None:
+        fixture = Path(__file__).resolve().parent.parent / "lean" / "fixture-v2.json"
+        base = json.loads(fixture.read_text(encoding="utf-8"))
+        # Add a high-certainty opposing benefit claim to the option, but filter it out on branch 0
+        # (matching requireClaimMatch: true on a non-matching branch).
+        scoped = copy.deepcopy(base)
+        scoped["derivation"]["cases"]["fx-opt-surgery"]["against"].append("fx-chemo-os")
+        # Without branch scoping, the high-certainty opposing benefit claim breaks R9.
+        res_unscoped = check.check_document(copy.deepcopy(scoped))
+        self.assertFalse(res_unscoped.certified)
+        self.assertEqual([v.rule for v in res_unscoped.violations], ["R9"])
+        # With branch-scoped against excluding fx-chemo-os on branch 0, R9 certifies.
+        scoped["derivation"]["cases"]["fx-opt-surgery"]["branches"][0]["against"] = ["fx-surgery-tox"]
+        self.assertTrue(check.check_document(scoped).certified)
+        # Branch-scoped against/argumentsFor must be subsets of the option's declared claims.
+        bad_branch = copy.deepcopy(base)
+        bad_branch["derivation"]["cases"]["fx-opt-surgery"]["branches"][0]["against"] = ["fx-chemo-os"]
+        res_bad = check.check_document(bad_branch)
+        self.assertFalse(res_bad.certified)
+        self.assertEqual([v.rule for v in res_bad.violations], ["SHAPE"])
+
 
 if __name__ == "__main__":
     unittest.main()

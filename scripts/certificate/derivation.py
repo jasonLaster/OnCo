@@ -56,11 +56,35 @@ def validate_extension(base, ext):
             b_keys = set(b)
             need(
                 {"eligibility", "open", "dominance", "comparisons"}.issubset(b_keys)
-                and b_keys.issubset({"eligibility", "open", "dominance", "comparisons", "survivalGuardTriggered"}),
+                and b_keys.issubset(
+                    {
+                        "eligibility",
+                        "open",
+                        "dominance",
+                        "comparisons",
+                        "survivalGuardTriggered",
+                        "argumentsFor",
+                        "against",
+                    }
+                ),
                 o["id"],
             )
             if "survivalGuardTriggered" in b:
                 need(type(b["survivalGuardTriggered"]) is bool, o["id"])
+            if "argumentsFor" in b:
+                b_for = array(b["argumentsFor"])
+                need(
+                    all(isinstance(k, str) and k in o["argumentsFor"] for k in b_for)
+                    and len(set(b_for)) == len(b_for),
+                    o["id"],
+                )
+            if "against" in b:
+                b_against = array(b["against"])
+                need(
+                    all(isinstance(k, str) and k in case["against"] for k in b_against)
+                    and len(set(b_against)) == len(b_against),
+                    o["id"],
+                )
             need(b["eligibility"] in ("applies", "ineligible", "undetermined") and natural(b["open"]), o["id"])
             for key, size in (("dominance", 2), ("comparisons", 3)):
                 for pair in array(b[key]):

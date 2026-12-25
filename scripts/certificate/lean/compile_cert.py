@@ -270,8 +270,11 @@ def emit(d, sha, ext=None):
             edges = llist("(%d, %d)" % (idx[x], idx[y]) for x, y in b["dominance"])
             pairs = llist("(%d, %d, %s)" % (idx[x], idx[y], ids(cs)) for x, y, cs in b["comparisons"])
             sg = str(bool(b.get("survivalGuardTriggered", False))).lower()
-            return "{ applies := %s, openCount := %d, survivalGuardTriggered := %s, dominance := %s, comparisons := %s }" % (
-                str(b["eligibility"] == "applies").lower(), b["open"], sg, edges, pairs)
+            b_for = "some %s" % ids(b["argumentsFor"]) if "argumentsFor" in b else "none"
+            b_against = "some %s" % ids(b["against"]) if "against" in b else "none"
+            return ("{ applies := %s, openCount := %d, survivalGuardTriggered := %s, "
+                    "argumentsFor := %s, against := %s, dominance := %s, comparisons := %s }") % (
+                str(b["eligibility"] == "applies").lower(), b["open"], sg, b_for, b_against, edges, pairs)
 
         def case(o):
             k = ext["cases"][o["id"]]

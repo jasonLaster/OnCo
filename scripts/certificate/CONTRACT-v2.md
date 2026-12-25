@@ -31,7 +31,8 @@ included in an edition summary.
 `cases` maps each option id to its full `against` claim ids (including safety claims) and a
 `branches` array aligned by index with the original verdicts. Each branch supplies eligibility,
 the open defeater count (`open`), dominance edges and head-to-head comparisons for that
-situation.
+situation, plus optional branch-scoped `argumentsFor` and `against` subsets when conditional
+arguments (`requireClaimMatch: true`) filter the option's arguments for that branch.
 
 - **R9** checks both directions of supported (plus the survival guard). Eligibility must be
   applies, the strongest argument for and strongest effect argument for must each be at least

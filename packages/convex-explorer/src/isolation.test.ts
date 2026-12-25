@@ -86,13 +86,9 @@ describe("Convex isolation", () => {
             checkImport(node.arguments[0]!);
           if (!name.includes(".test.")) {
             if (fn === "useAction") {
-              expect(["ArticlePane.tsx", "evidence/ArticleView.tsx", "evidence/EvalTraceDock.tsx", "SmartClaimSearch.tsx", "EvalRunPage.tsx", "review/main.tsx"]).toContain(name);
+              expect(["evidence/ArticleView.tsx", "evidence/EvalTraceDock.tsx", "EvalRunPage.tsx", "review/main.tsx"]).toContain(name);
               expect(node.arguments[0]?.getText(file)).toBe(
-                name === "ArticlePane.tsx" || name === "evidence/ArticleView.tsx"
-                  ? "api.getArticle"
-                  : name === "SmartClaimSearch.tsx"
-                    ? "parseClaimQueryRef"
-                    : "evalInspectRunResultsRef",
+                name === "evidence/ArticleView.tsx" ? "api.getArticle" : "evalInspectRunResultsRef",
               );
             } else if (fn === "useMutation") {
               // Only the private, write-only reader feedback modal may invoke a Convex mutation.

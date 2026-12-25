@@ -8,8 +8,6 @@ vi.mock("convex/react", () => ({
   useAction: () => async () => null,
 }));
 
-import { EvidenceCard } from "../Evidence";
-import { ClaimCard } from "../Claims";
 import { ArticleContent } from "./ArticleView";
 import { DecisionReport } from "./DecisionReport";
 import { EntityPaperResultsSection } from "./EntityResults";
@@ -42,6 +40,17 @@ describe("shared trust vocabulary", () => {
     expect(isDisplayOnlyTrust("rejected")).toBe(true);
     expect(isDisplayOnlyTrust(null)).toBe(false);
     expect(TRUST_META.inferred.badge).toBe("Inferred · display-only");
+  });
+
+  it("parses all 5 canonical trust labels and never invents a label when absent", () => {
+    for (const label of TRUST_LEGEND_ORDER) {
+      expect(parseTrustLabel(label)).toBe(label);
+    }
+    expect(parseTrustLabel(undefined)).toBeNull();
+    expect(parseTrustLabel(null)).toBeNull();
+    expect(parseTrustLabel("verified")).toBeNull();
+    expect(isDisplayOnlyTrust("withheld")).toBe(true);
+    expect(isDisplayOnlyTrust("checked")).toBe(false);
   });
 });
 
@@ -185,7 +194,7 @@ describe("Inspector and ArticleView trust propagation", () => {
   });
 });
 
-describe("EntityResults & EvidenceCard non-checked trust tiers", () => {
+describe("EntityResults non-checked trust tiers", () => {
   const inferredRow: HeadRow = {
     kind: "paper-result",
     key: "paper-result:99999999:inf-1",
@@ -203,7 +212,7 @@ describe("EntityResults & EvidenceCard non-checked trust tiers", () => {
     },
   };
 
-  it("badges inferred paper results on both EntityResults and EvidenceCard", () => {
+  it("badges inferred paper results on EntityResults", () => {
     const detail: EntityDetail = {
       entity: {
         entityId: "trial-demo",
@@ -228,10 +237,6 @@ describe("EntityResults & EvidenceCard non-checked trust tiers", () => {
     expect(entityHtml).toContain('data-trust="inferred"');
     expect(entityHtml).toContain('data-testid="result-trust-badge"');
     expect(entityHtml).toContain("Inferred · display-only");
-
-    const cardHtml = renderToStaticMarkup(<EvidenceCard row={inferredRow} />);
-    expect(cardHtml).toContain('data-testid="result-trust-disclaimer"');
-    expect(cardHtml).toContain("Inferred · display-only");
   });
 });
 
@@ -391,169 +396,6 @@ describe("ProtocolSummarySection provenance badge", () => {
       />,
     );
     expect(withoutSources).not.toContain('data-testid="protocol-summary-provenance"');
-  });
-});
-
-describe("Legacy EvidenceCard & Claims.tsx trust pills (EXP-TRUST-LEGACY)", () => {
-  it("parses all 5 canonical trust labels and never invents a label when absent", () => {
-    for (const label of TRUST_LEGEND_ORDER) {
-      expect(parseTrustLabel(label)).toBe(label);
-    }
-    expect(parseTrustLabel(undefined)).toBeNull();
-    expect(parseTrustLabel(null)).toBeNull();
-    expect(parseTrustLabel("verified")).toBeNull();
-    expect(isDisplayOnlyTrust("withheld")).toBe(true);
-    expect(isDisplayOnlyTrust("checked")).toBe(false);
-  });
-
-  it("renders canonical trust pills on EvidenceCard for explicit trust tiers and omits pills when trust is absent", () => {
-    for (const tier of TRUST_LEGEND_ORDER) {
-      const row: HeadRow = {
-        kind: "paper-result",
-        key: `paper-result:12345:${tier}`,
-        rev: "r1",
-        seq: 1,
-        group: "12345",
-        body: {
-          id: `res-${tier}`,
-          kind: "observed-proportion",
-          trust: tier,
-          endpoint: "Response rate",
-          population: "Demo cohort",
-          groups: [{ group: "Arm A", numerator: 4, denominator: 10 }],
-          source: { text: "4 of 10 patients responded.", location: "Results" },
-        },
-      };
-      const html = renderToStaticMarkup(<EvidenceCard row={row} />);
-      expect(html).toContain(`data-trust="${tier}"`);
-      expect(html).toContain(TRUST_LABEL_META[tier].badge);
-      expect(html).toContain('aria-haspopup="dialog"');
-    }
-
-    const noTrustRow: HeadRow = {
-      kind: "paper-result",
-      key: "paper-result:12345:none",
-      rev: "r1",
-      seq: 2,
-      group: "12345",
-      body: {
-        id: "res-none",
-        kind: "observed-proportion",
-        endpoint: "Response rate",
-        population: "Demo cohort",
-        groups: [{ group: "Arm A", numerator: 4, denominator: 10 }],
-        source: { text: "4 of 10 patients responded.", location: "Results" },
-      },
-    };
-    const noTrustHtml = renderToStaticMarkup(<EvidenceCard row={noTrustRow} />);
-    expect(noTrustHtml).not.toContain('data-testid="result-trust-badge"');
-    expect(noTrustHtml).not.toContain('data-testid="quoted-result-badge"');
-    expect(noTrustHtml).not.toContain('data-trust="checked"');
-  });
-
-  it("renders scope trust pill on defeater EvidenceCard rows carrying appliesWhen.trust", () => {
-    const defeaterRow: HeadRow = {
-      kind: "defeater",
-      key: "defeater:demo/d1",
-      rev: "r1",
-      seq: 3,
-      group: "demo",
-      body: {
-        id: "d1",
-        kind: "undercutting",
-        statement: "Applies only to prior-IO patients.",
-        appliesWhen: { trust: "quoted" },
-      },
-    };
-    const html = renderToStaticMarkup(<EvidenceCard row={defeaterRow} />);
-    expect(html).toContain('data-testid="evidence-scope-trust-badge"');
-    expect(html).toContain('data-trust="quoted"');
-    expect(html).toContain("Scope: quoted");
-  });
-
-  it("renders canonical trust pills on legacy ClaimCard evidence rows and defeaters without inventing missing tiers", () => {
-    const legacyClaim: ClaimRow = {
-      kind: "claim",
-      key: "claim:legacy/c1",
-      rev: "r1",
-      body: { id: "c1" },
-      sliceId: "legacy",
-      claimId: "c1",
-      statement: "Legacy claim card trust check.",
-      claimKind: "effect",
-      cancer: "breast-cancer",
-      subtypes: [],
-      settings: [],
-      stages: [],
-      rcb: [],
-      drugs: [],
-      strategies: [],
-      targets: [],
-      payloads: [],
-      endpoint: "pfs",
-      signal: "efficacy",
-      isZeroCount: false,
-      hasConflict: false,
-      inDecision: false,
-      decisions: [],
-      premises: [],
-      evidenceKey: null,
-      pmid: "28106903",
-      paperId: "paper-28106903",
-      paperTitle: "Legacy Trial",
-      paperYear: 2017,
-      openDefeatersCount: 1,
-      defeaters: [
-        {
-          id: "def-legacy",
-          kind: "undercutting",
-          status: "open",
-          statement: "Applies only to prior-IO subgroup.",
-          appliesWhen: {
-            id: "rule-legacy",
-            subject: { kind: "doubt", id: "def-legacy" },
-            statedAs: "required",
-            criterion: { atom: "dimension", dimension: "priorIo", values: ["yes"] },
-            reach: { kind: "all" },
-            source: { kind: "authored-judgement", note: "Protocol review" },
-            trust: "inferred",
-            lost: [],
-          },
-        },
-      ],
-      evidenceItems: [
-        {
-          resultId: "r-rejected",
-          key: "paper-result:28106903:r-rejected",
-          rev: "rev1",
-          pmid: "28106903",
-          paperId: "paper-28106903",
-          paperTitle: "Legacy Trial",
-          paperYear: 2017,
-          hasConflict: false,
-          direction: "supports",
-          body: {
-            id: "r-rejected",
-            kind: "observed-proportion",
-            trust: "rejected",
-            endpoint: "ORR",
-            population: "Subgroup",
-            groups: [{ group: "Arm A", numerator: 3, denominator: 15 }],
-            source: { text: "3 of 15 responded.", location: "Results" },
-          },
-        },
-      ],
-    };
-
-    const html = renderToStaticMarkup(<ClaimCard row={legacyClaim} onFilter={() => {}} />);
-    expect(html).toContain('data-testid="claim-evidence-trust-badge"');
-    expect(html).toContain('data-trust="rejected"');
-    expect(html).toContain("Rejected · excluded");
-    expect(html).toContain('data-testid="claim-evidence-trust-note"');
-    expect(html).toContain('data-testid="claim-defeater-scope-trust"');
-    expect(html).toContain("Scope: inferred");
-    // Claim body itself carries no `trust` field, so no claim-level badge is invented.
-    expect(html).not.toContain('data-testid="claim-trust-badge"');
   });
 });
 

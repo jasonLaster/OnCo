@@ -8,7 +8,6 @@ vi.mock("convex/react", () => ({
 }));
 
 import { EntityPaperResultsSection } from "./EntityResults";
-import { EvidenceCard } from "../Evidence";
 
 const QUOTED_ROW: HeadRow = {
   kind: "paper-result",
@@ -126,16 +125,5 @@ describe("Quoted (display-only) paper results UI", () => {
 
     expect(html).not.toContain('data-testid="quoted-results-disclaimer"');
     expect(html).not.toContain('data-testid="quoted-result-badge"');
-  });
-
-  it("renders inline disclaimer and badge on EvidenceCard for quoted paper-result rows", () => {
-    const quotedHtml = renderToStaticMarkup(<EvidenceCard row={QUOTED_ROW} />);
-    expect(quotedHtml).toContain('data-testid="quoted-result-disclaimer"');
-    expect(quotedHtml).toContain('data-testid="quoted-result-badge"');
-    expect(quotedHtml).toContain("Quoted result (display-only)");
-
-    const checkedHtml = renderToStaticMarkup(<EvidenceCard row={CHECKED_ROW} />);
-    expect(checkedHtml).not.toContain('data-testid="quoted-result-disclaimer"');
-    expect(checkedHtml).not.toContain('data-testid="quoted-result-badge"');
   });
 });

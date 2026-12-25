@@ -3,16 +3,11 @@ import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useConvexConnectionState, useQuery } from "convex/react";
 import {
   Activity,
-  BookOpen,
   ChartNoAxesCombined,
-  CircleAlert,
   Compass,
-  GitFork,
   Layers3,
-  LayoutGrid,
   Moon,
   Network,
-  Quote,
   Search,
   Sun,
   WifiOff,
@@ -22,12 +17,6 @@ import "./style.css";
 import { api } from "./api";
 import { buildUrl, isAppPath, migrateLegacyHash, navigate, useRoute, type Page, type Route } from "./router";
 import { Empty, Skeleton } from "./ui";
-import { Overview } from "./Overview";
-import { Catalog } from "./Catalog";
-import { EntityPage } from "./Entity";
-import { Claims } from "./Claims";
-import { Slices } from "./Slices";
-import { Conflicts } from "./Evidence";
 import { Ingest } from "./Ingest";
 import { Evals } from "./Evals";
 import { Editions, RevisionDrawer } from "./Editions";
@@ -39,12 +28,7 @@ const evalUrl = import.meta.env.VITE_EVAL_CONVEX_URL || url;
 const Ops = lazy(() => import("./Ops"));
 const Research = lazy(() => import("./Research"));
 const tabs = [
-  ["", "Overview", LayoutGrid],
-  ["catalog", "Catalog", BookOpen],
-  ["claims", "Claims", Quote],
-  ["slices", "Slices", GitFork],
   ["research", "Research", Compass],
-  ["conflicts", "Conflicts", CircleAlert],
   ["ingest", "Ingest", Workflow],
   ["editions", "Editions", Layers3],
   ["ops", "Ops", Activity],
@@ -101,7 +85,7 @@ function Header({ page }: { page: Page }) {
             <a
               key={path}
               href={buildUrl(path)}
-              aria-current={(page === "entity" ? "catalog" : page === "admin" ? "ops" : page) === path ? "page" : undefined}
+              aria-current={(page === "admin" ? "ops" : page) === path ? "page" : undefined}
             >
               <Icon size={16} />
               {title}
@@ -109,7 +93,7 @@ function Header({ page }: { page: Page }) {
           ))}
         </nav>
         <div className="actions">
-          <a aria-label="Search catalog" href="/catalog" onClick={() => requestAnimationFrame(focusSearch)}>
+          <a aria-label="Search entities" href="/entities">
             <Search size={18} />
           </a>
           <button aria-label={dark ? "Use light mode" : "Use dark mode"} onClick={() => setDark(!dark)}>
@@ -193,17 +177,18 @@ function DataView({ route }: { route: Route }) {
           {page === "editions" ? (
             <Editions data={data} />
           ) : (
-            stats && (
-              <>
-                {page === "" && <Overview stats={stats} data={data} connection={pill} />}
-                {page === "catalog" && <Catalog stats={stats} params={params} />}
-                {page === "entity" && <EntityPage key={id} id={id} />}
-                {page === "claims" && <Claims stats={stats} params={params} />}
-                {page === "slices" && <Slices stats={stats} id={id} params={params} />}
-                {page === "conflicts" && <Conflicts params={params} />}
-                {page === "ingest" && <Ingest params={params} />}
-              </>
-            )
+            stats &&
+            (page === "ingest" ? (
+              <Ingest params={params} />
+            ) : (
+              <Empty>
+                <h2>This view has moved</h2>
+                <p>
+                  Use the unified <a href="/claims">Claims</a>, <a href="/entities">Entities</a>, and{" "}
+                  <a href="/graph">Graph</a> reader.
+                </p>
+              </Empty>
+            ))
           )}
           {inspect && key && <RevisionDrawer kind={inspect} rowKey={key} />}
         </>
@@ -253,7 +238,6 @@ function App({ client, evalClient }: { client: ConvexReactClient; evalClient: Co
   }, []);
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (route.page === "catalog") focusSearch();
     function shortcut(e: KeyboardEvent) {
       if (
         e.key !== "/" ||
@@ -266,7 +250,7 @@ function App({ client, evalClient }: { client: ConvexReactClient; evalClient: Co
         return;
       e.preventDefault();
       if (document.querySelector('input[type="search"]')) focusSearch();
-      else navigate(buildUrl("catalog"));
+      else window.location.assign("/entities");
     }
     window.addEventListener("keydown", shortcut);
     return () => window.removeEventListener("keydown", shortcut);

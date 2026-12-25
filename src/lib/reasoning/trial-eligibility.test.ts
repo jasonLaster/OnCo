@@ -1,8 +1,9 @@
 import { expect, test } from "vitest";
-import { type Rule } from "./criterion";
+import { hasNegatedUnless, type Rule } from "./criterion";
 import { CANCER_PARENTS } from "./situation";
 import {
   DCIS_WBI_MARGIN_RULE,
+  describeTrialCaveatReason,
   evaluateDoubtAppliesWhen,
   evaluateTrialRules,
   normalizeTrialRule,
@@ -486,4 +487,106 @@ test("chart-skin: DCIS 1 mm anterior margin clearance projects marginClearanceMm
   }, parents);
   expect(fiveThenOne.facts[JSON.stringify(["marginClearanceMm", "mm"])]).toEqual({ min: 1, max: 1 });
   expect(fiveThenOne.factQuotes?.[JSON.stringify(["marginClearanceMm", "mm"])]).toBe("Anterior margin 1 mm.");
+});
+
+test("Audit 01 S1 / Audit 09 S1: normalizeTrialRule re-encodes not{unless{X, except Y}} as unless{not X, except Y}", () => {
+  const prevMalig = { atom: "finding" as const, finding: "previous malignancy", values: ["present"] };
+  const skinCancer = { atom: "finding" as const, finding: "previous malignancy type", values: ["non-melanoma skin cancer"] };
+  const invertedRule: Rule = {
+    id: "pmid-21236730-previous-malignancy",
+    subject: { kind: "trial", id: "trial-pmid-21236730" },
+    statedAs: "excluded",
+    criterion: { not: { unless: { rule: prevMalig, except: skinCancer } } },
+    reach: { kind: "all" },
+    source: { kind: "authored-judgement", note: "previous malignancy except non-melanoma skin cancer" },
+    trust: "checked",
+    lost: [],
+  };
+
+  const normalized = normalizeTrialRule(invertedRule);
+  expect(normalized).toHaveLength(1);
+  expect(hasNegatedUnless(normalized[0]!.criterion)).toBe(false);
+  expect(normalized[0]!.criterion).toEqual({ unless: { rule: { not: prevMalig }, except: skinCancer } });
+
+  // Patient holding only the excepted fact (non-melanoma skin cancer) must NOT get an exclusion caveat
+  const onlyException = evaluateTrialRules("trial-pmid-21236730", normalized, {
+    facts: { "finding:previous malignancy type": { values: ["non-melanoma skin cancer"] } },
+  });
+  expect(onlyException.caveats).toEqual([]);
+
+  // Patient with previous malignancy that is NOT non-melanoma skin cancer DOES get the caveat
+  const notExcepted = evaluateTrialRules("trial-pmid-21236730", normalized, {
+    facts: {
+      "finding:previous malignancy": { values: ["present"] },
+      "finding:previous malignancy type": { values: ["melanoma"] },
+    },
+  });
+  expect(notExcepted.caveats).toHaveLength(1);
+  expect(notExcepted.caveats[0]!.reason).toContain("Trial excluded patients when previous malignancy is present");
+  expect(notExcepted.caveats[0]!.reason).toContain("Trial made an exception when previous malignancy type is non melanoma skin cancer");
+});
+
+test("Audit 01 S4: two-sided numeric ranges preserve strict bounds (< / >)", () => {
+  const ecogBelow3: Rule = {
+    id: "ielsg20-reg-7",
+    subject: { kind: "trial", id: "ielsg20" },
+    statedAs: "required",
+    criterion: { atom: "number", quantity: "ecogScore", unit: "score", min: 0, max: 3, maxExclusive: true },
+    reach: { kind: "all" },
+    source: { kind: "authored-judgement", note: "ECOG performance status < 3" },
+    trust: "checked",
+    lost: [],
+  };
+  const ecog34 = evaluateTrialRules("ielsg20", [ecogBelow3], {
+    facts: { [JSON.stringify(["ecogScore", "score"])]: { min: 3, max: 4 } },
+  });
+  expect(ecog34.caveats).toHaveLength(1);
+  expect(ecog34.caveats[0]!.reason).toBe(
+    "Trial required ECOG performance status 0 to below 3; the stated situation is 3 to 4.",
+  );
+  expect(ecog34.caveats[0]!.reason).not.toContain("0 to 3");
+
+  const minExclAtom = { atom: "number" as const, quantity: "age", unit: "years", min: 10, max: 20, minExclusive: true };
+  const minExclReason = describeTrialCaveatReason(
+    { ...ecogBelow3, id: "min-excl", criterion: minExclAtom },
+    { ruleIds: ["min-excl"], atoms: [minExclAtom] },
+    { facts: { [JSON.stringify(["age", "years"])]: { min: 10, max: 10 } } },
+  );
+  expect(minExclReason).toBe("Trial required age above 10 up to 20 years; the stated situation is 10 years.");
+
+  const bothExclAtom = {
+    atom: "number" as const,
+    quantity: "age",
+    unit: "years",
+    min: 10,
+    max: 20,
+    minExclusive: true,
+    maxExclusive: true,
+  };
+  const bothExclReason = describeTrialCaveatReason(
+    { ...ecogBelow3, id: "both-excl", criterion: bothExclAtom },
+    { ruleIds: ["both-excl"], atoms: [bothExclAtom] },
+    { facts: { [JSON.stringify(["age", "years"])]: { min: 20, max: 20 } } },
+  );
+  expect(bothExclReason).toBe("Trial required age above 10 to below 20 years; the stated situation is 20 years.");
+});
+
+test("Audit 09 S2: normalizeTrialRule scopes KEYNOTE-024-only rules (reg-7, reg-8, reg-14) to keynote-024", () => {
+  const mkRule = (id: string): Rule => ({
+    id,
+    subject: { kind: "trial", id: "keynote-024-189" },
+    statedAs: "required",
+    criterion: { atom: "dimension", dimension: "pdl1TumourCells", values: ["50-or-more"] },
+    reach: { kind: "all" },
+    source: { kind: "authored-judgement", note: id },
+    trust: "checked",
+    lost: [],
+  });
+  for (const id of ["keynote-024-189-reg-7", "keynote-024-189-reg-8", "keynote-024-189-reg-14"]) {
+    const out = normalizeTrialRule(mkRule(id));
+    expect(out).toHaveLength(1);
+    expect(out[0]!.subject).toEqual({ kind: "trial", id: "keynote-024" });
+  }
+  // Shared rules (e.g. ECOG reg-4) remain on keynote-024-189
+  expect(normalizeTrialRule(mkRule("keynote-024-189-reg-4"))[0]!.subject).toEqual({ kind: "trial", id: "keynote-024-189" });
 });

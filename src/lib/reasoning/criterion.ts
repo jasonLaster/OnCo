@@ -56,6 +56,23 @@ export type Source = z.infer<typeof SourceSchema>;
 export type Reach = z.infer<typeof ReachSchema>;
 export const trusted = (rule: Rule) => rule.trust === "checked" && !rule.lost.length;
 export const loadRules = (rules: Rule[]) => rules.filter(r => r.trust !== "rejected");
+
+/**
+ * Returns true if any `unless` node sits under an odd number of `not` wrappers.
+ * Because `evaluateRule` evaluates `unless{rule, except}` as `any[rule, except]`,
+ * `not{unless{X, except Y}}` evaluates as `(not X) and (not Y)`, turning the
+ * permitted exception `Y` into an exclusion. Exclusions with an exception must
+ * be encoded as `unless{rule: {not: X}, except: Y}`.
+ */
+export function hasNegatedUnless(c: Criterion, negated = false): boolean {
+  if ("atom" in c) return false;
+  if ("not" in c) return hasNegatedUnless(c.not, !negated);
+  if ("unless" in c) {
+    return negated || hasNegatedUnless(c.unless.rule, false) || hasNegatedUnless(c.unless.except, false);
+  }
+  const parts = "all" in c ? c.all : c.any;
+  return parts.some(p => hasNegatedUnless(p, negated));
+}
 export type Fact = { values: string[] } | { min?: number; max?: number };
 export type Patient = {
   facts: Record<string, Fact | undefined>;

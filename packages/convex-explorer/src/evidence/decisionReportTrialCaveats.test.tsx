@@ -316,4 +316,34 @@ describe("Explorer Q2 trial entry-rule caveats", () => {
     expect(html).toContain("Tremelimumab + durvalumab (STRIDE)");
     expect(html).toContain("GI bleeding history");
   });
+
+  it("preserves strict exclusive bounds in two-sided numeric caveat ranges", () => {
+    const strictEcogRule: DoubtScopeRule = {
+      ...KEYNOTE_ECOG_RULE,
+      id: "strict-ecog-max-exclusive",
+      criterion: {
+        atom: "number",
+        quantity: "ecogScore",
+        unit: "score",
+        min: 0,
+        max: 3,
+        maxExclusive: true,
+      },
+    };
+    const card = makeHer2Card([strictEcogRule]);
+    const questions: DecisionReportRow["questions"] = [
+      {
+        id: "performanceStatus",
+        label: "Performance status",
+        options: [
+          { value: "3-4", label: "ECOG 3 to 4", set: { performanceStatus: ["3-4"] } },
+        ],
+      },
+    ];
+
+    const caveats = evaluateCardTrialCaveats(card, questions, { performanceStatus: "3-4" }, {});
+    expect(caveats).toHaveLength(1);
+    expect(caveats[0]!.reason).toContain("0 to below 3");
+    expect(caveats[0]!.reason).not.toContain("0 to 3");
+  });
 });

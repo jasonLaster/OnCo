@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { safetyRegimensLite } from "@/lib/reasoning/workbench-safety";
-import { decisionModels } from "@/data/reasoning";
+import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { interventionKey } from "./intervention";
 import { LABEL_SPECIFIC_SAFETY_RULES, labelSpecificSafetyAlerts, type LabelSpecificSafetyRule } from "./label-specific-safety";
 import { safetyRegimens } from "./patient-safety";
-import type { AtomicValues } from "./situation";
+import type { AtomicValues, Situation } from "./situation";
+import { compareOptionsForBoard } from "./tumor-board";
 
 const cmt = { charcotMarieTooth: "demyelinating" };
 const obstruction = { urinaryOutflowObstruction: "present" };
@@ -132,7 +133,7 @@ describe("label-specific safety on expanded regimens", () => {
 
   it.each(["ovarian-combination", "hcc-atezo-bev"])("holds %s for each independent Avastin risk", id => {
     expect(evaluate(id, allRisks).map(a => [a.gate, a.severity])).toEqual([
-      ["bevacizumab-surgery", "hold"], ["bevacizumab-haemoptysis", "hold"],
+      ["bevacizumab-surgery", "hold"], ["bevacizumab-haemoptysis", "hold"], ["bevacizumab-arterial-event", "warning"],
     ]);
   });
 
@@ -259,7 +260,7 @@ describe("label rule contract", () => {
       charcotMarieTooth: "axonal", urinaryOutflowObstruction: "unknown", thirdSpaceFluid: "small-pleural-effusion", woundHealing: "unknown",
     })).toEqual([]);
     expect(labelSpecificSafetyAlerts("none", [], allRisks)).toEqual([]);
-    expect(labelSpecificSafetyAlerts("other", ["vinblastine", "daunorubicin", "imatinib", "palbociclib", "ramucirumab", "aflibercept",
+    expect(labelSpecificSafetyAlerts("other", ["vinblastine", "daunorubicin", "imatinib", "palbociclib", "aflibercept",
       "intrathecal-methotrexate", "topical-methotrexate", "optional-bevacizumab"], allRisks)).toEqual([]);
     expect(labelSpecificSafetyAlerts("glioma", ["bevacizumab-glioma"], surgery)).toMatchObject([{ drugs: ["bevacizumab-glioma"] }]);
   });
@@ -272,7 +273,7 @@ describe("label rule contract", () => {
   it.each(allDrugs)("distinguishes mandatory, duplicated and optional %s without flattening regimens", drug => {
     const direct = labelSpecificSafetyAlerts("option", [drug], allRisks);
     expect(direct.length).toBeGreaterThan(0);
-    expect(direct.every(a => a.severity !== "warning")).toBe(true);
+    expect(direct.some(a => a.severity !== "warning")).toBe(true);
     expect(labelSpecificSafetyAlerts("option", [[drug], ["cisplatin", drug, drug]], allRisks)).toEqual(direct);
     const optional = labelSpecificSafetyAlerts("option", [[drug], []], allRisks);
     expect(optional.map(a => a.gate)).toEqual(direct.map(a => a.gate));
@@ -282,10 +283,133 @@ describe("label rule contract", () => {
     const json = JSON.stringify(LABEL_SPECIFIC_SAFETY_RULES);
     const rules: LabelSpecificSafetyRule[] = JSON.parse(json);
     expect(rules).toEqual(LABEL_SPECIFIC_SAFETY_RULES);
-    expect(rules).toHaveLength(25);
+    expect(rules).toHaveLength(51);
     expect(new Set(rules.map(r => r.gate)).size).toBe(rules.length);
     const slice = rules.filter(r => r.drugs.some(d => d === "bevacizumab"));
     expect(labelSpecificSafetyAlerts("mcrc-doublet-bev", allDrugs, allRisks, {}, slice)).toEqual(bev(allRisks));
     expect(labelSpecificSafetyAlerts("empty", allDrugs, allRisks, {}, [])).toEqual([]);
+  });
+});
+
+describe("arterial occlusive and thromboembolic safety rules (FDA DailyMed labels)", () => {
+  it.each([
+    { id: "cml-ponatinib-t315i", drug: "ponatinib", gate: "ponatinib-arterial-occlusive-event", severity: "hold", atom: "daysSinceStroke", source: "16d804b6-4957-43ee-b18c-3b36ec37c5ac" },
+    { id: "all-ponatinib-chemo", drug: "ponatinib", gate: "ponatinib-arterial-occlusive-event", severity: "hold", atom: "daysSinceStroke", source: "16d804b6-4957-43ee-b18c-3b36ec37c5ac" },
+    { id: "mpn-danazol", drug: "danazol", gate: "danazol-thromboembolic-history", severity: "contraindicated", atom: "daysSinceStroke", source: "55ad6325-16f6-4f0c-a1dc-734847052d0b" },
+    { id: "cml-nilotinib", drug: "nilotinib", gate: "nilotinib-arterial-occlusive-event", severity: "warning", atom: "daysSinceStroke", source: "6093952a-5248-45cb-ad17-33716a411146" },
+    { id: "mcrc-doublet-bev", drug: "bevacizumab", gate: "bevacizumab-arterial-event", severity: "warning", atom: "daysSinceStroke", source: "939b5d1f-9fb2-4499-80ef-0607aa6b114e" },
+    { id: "mm-d-vrd-transplant", drug: "lenalidomide", gate: "lenalidomide-arterial-thromboembolism", severity: "warning", atom: "daysSinceStroke", source: "5fa97bf5-28a2-48f1-8955-f56012d296be" },
+    { id: "mm-belantamab-pd", drug: "pomalidomide", gate: "pomalidomide-arterial-thromboembolism", severity: "warning", atom: "daysSinceStroke", source: "2b25ef01-5c9e-11e1-b86c-0800200c9a66" },
+    { id: "bsurv-tamoxifen", drug: "tamoxifen", gate: "tamoxifen-thromboembolic-event", severity: "warning", atom: "daysSinceStroke", source: "1e6ff055-590c-41e6-9530-1fdf04cdbd02" },
+    { id: "cml-asciminib-t315i-option", drug: "asciminib", gate: "asciminib-cardiovascular-risk", severity: "warning", atom: "daysSinceStroke", source: "e33001e7-3650-42b1-ae56-cddb5c43aa2b" },
+    { id: "cml-bosutinib", drug: "bosutinib", gate: "bosutinib-cardiovascular-risk", severity: "warning", atom: "daysSinceStroke", source: "d5929f91-6496-4c0e-97e8-0bd524e15763" },
+    { id: "cml-dasatinib", drug: "dasatinib", gate: "dasatinib-cardiovascular-risk", severity: "warning", atom: "daysSinceStroke", source: "4764f37b-c9e6-4ede-bcc2-8a03b7c521df" },
+  ])("enforces any-history $gate ($severity) on $id at 120, 180, 200, and 400 days", ({ id, drug, gate, severity, atom, source }) => {
+    expect(evaluate(id, {}).filter(a => a.gate === gate)).toEqual([]);
+    for (const days of [120, 180, 200, 400]) {
+      const alerts = evaluate(id, { [atom]: days }).filter(a => a.gate === gate);
+      expect(alerts).toHaveLength(1);
+      expect(alerts[0]).toMatchObject({
+        option: id, gate, drugs: [drug], severity, dimension: atom, values: [String(days)],
+        basis: expect.stringContaining("DailyMed setid " + source),
+      });
+    }
+  });
+
+  it.each([
+    { id: "mpn-ropeginterferon", drug: "ropeginterferon-alfa-2b", gate: "ropeginterferon-recent-arterial-event", severity: "hold", days: 180, atom: "daysSinceStroke", source: "9583405d-53a0-49dc-88eb-5e6384ebabcb" },
+    { id: "opt-hrpos-ribociclib", drug: "ribociclib", gate: "ribociclib-recent-mi", severity: "hold", days: 180, atom: "daysSinceMyocardialInfarction", source: "aaeaef94-f3f5-4367-8ea2-b181d7be2da8" },
+    { id: "aml-quizartinib-chemotherapy", drug: "quizartinib", gate: "quizartinib-recent-mi", severity: "hold", days: 180, atom: "daysSinceMyocardialInfarction", source: "29cdbcfe-497d-4e78-bb7b-2d4acafe8e86" },
+    { id: "thy-selpercatinib", drug: "selpercatinib", gate: "selpercatinib-recent-mi", severity: "hold", days: 180, atom: "daysSinceMyocardialInfarction", source: "7fa848ba-a59c-4144-9f52-64d090f4d828" },
+    { id: "opt-rcc-1l-lenvatinib-pembrolizumab", drug: "lenvatinib", gate: "lenvatinib-recent-arterial-event", severity: "hold", days: 180, atom: "daysSinceArterialEvent", source: "f4bedd21-efde-44c6-9d9c-b48b78d7ed1e" },
+    { id: "opt-rcc-1l-pembrolizumab-axitinib", drug: "axitinib", gate: "axitinib-recent-arterial-event", severity: "hold", days: 365, atom: "daysSinceArterialEvent", source: "84137882-e000-47da-bd5b-fa76ab3c76f9" },
+    { id: "sts-pazopanib", drug: "pazopanib", gate: "pazopanib-recent-arterial-event", severity: "hold", days: 180, atom: "daysSinceStroke", source: "eeaaaf38-fb86-4d9f-a19d-0f61daac2fd7" },
+    { id: "mcrc-fruquintinib", drug: "fruquintinib", gate: "fruquintinib-recent-arterial-event", severity: "hold", days: 180, atom: "daysSinceArterialEvent", source: "186d786e-dc8a-45f2-b5e1-01ac0201879f" },
+    { id: "gist-sunitinib", drug: "sunitinib", gate: "sunitinib-recent-arterial-event", severity: "hold", days: 365, atom: "daysSinceStroke", source: "43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c" },
+    { id: "mprost-adt-apalutamide", drug: "apalutamide", gate: "apalutamide-recent-arterial-event", severity: "hold", days: 180, atom: "daysSinceStroke", source: "d1cda4f7-cb33-46ea-b9ac-431f6452b1a5" },
+    { id: "mcrc-raise", drug: "ramucirumab", gate: "ramucirumab-recent-arterial-event", severity: "warning", days: 180, atom: "daysSinceArterialEvent", source: "c6080942-dee6-423e-b688-1272c2ae90d4" },
+    { id: "opt-rcc-1l-nivolumab-cabozantinib", drug: "cabozantinib", gate: "cabozantinib-recent-arterial-event", severity: "warning", days: 180, atom: "daysSinceStroke", source: "3850cce2-6137-42e5-a792-d318c4a4b3b5" },
+    { id: "thy-cabozantinib-or-vandetanib", drug: "vandetanib", gate: "vandetanib-cerebrovascular-event", severity: "hold", days: 180, atom: "daysSinceStroke", source: "e5721cb8-4185-47b9-bbb3-1c587e558a03" },
+    { id: "thy-sorafenib", drug: "sorafenib", gate: "sorafenib-recent-mi", severity: "hold", days: 180, atom: "daysSinceMyocardialInfarction", source: "b50667e4-5ebc-4968-a646-d605058dbef0" },
+    { id: "gist-regorafenib", drug: "regorafenib", gate: "regorafenib-cardiac-ischemia", severity: "warning", days: 180, atom: "daysSinceMyocardialInfarction", source: "824f19c9-0546-4a8a-8d8f-c4055c04f7c7" },
+  ])("enforces windowed $gate ($severity) on $id with strict $days-day boundary", ({ id, drug, gate, severity, days, atom, source }) => {
+    expect(evaluate(id, { [atom]: days }).filter(a => a.gate === gate)).toEqual([]);
+    const alerts = evaluate(id, { [atom]: days - 1 }).filter(a => a.gate === gate);
+    expect(alerts).toHaveLength(1);
+    expect(alerts[0]).toMatchObject({
+      option: id, gate, drugs: [drug], severity, dimension: atom, values: [String(days - 1)],
+      basis: expect.stringContaining("DailyMed setid " + source),
+    });
+  });
+
+  it("enforces ropeginterferon remote-history warning without double-firing on recent events", () => {
+    expect(evaluate("mpn-ropeginterferon", { daysSinceStroke: 120 }).map(a => [a.gate, a.severity])).toEqual([
+      ["ropeginterferon-recent-arterial-event", "hold"],
+    ]);
+    expect(evaluate("mpn-ropeginterferon", { daysSinceStroke: 200 }).map(a => [a.gate, a.severity])).toEqual([
+      ["ropeginterferon-arterial-history", "warning"],
+    ]);
+  });
+
+  it("respects event-type specificity and combined typed/untyped facts without false positives", () => {
+    // Vandetanib (5.4 ischemic cerebrovascular) does not fire on isolated MI even with arterialEventHistory: "recent".
+    expect(labelSpecificSafetyAlerts("thyroid-vandetanib", ["vandetanib"], { daysSinceMyocardialInfarction: 30, arterialEventHistory: "recent" })).toEqual([]);
+    // Sorafenib, regorafenib, ribociclib, quizartinib, selpercatinib (MI-only) do not fire on stroke even with arterialEventHistory: "recent".
+    for (const drug of ["sorafenib", "regorafenib", "ribociclib", "quizartinib", "selpercatinib"]) {
+      expect(labelSpecificSafetyAlerts(`opt-${drug}`, [drug], { daysSinceStroke: 30, arterialEventHistory: "recent" })).toEqual([]);
+    }
+    // Non-arterial drugs stay silent on recent stroke.
+    expect(labelSpecificSafetyAlerts("cml-imatinib", ["imatinib"], { daysSinceStroke: 120, arterialEventHistory: "recent" })).toEqual([]);
+    expect(labelSpecificSafetyAlerts("cll-ibrutinib", ["ibrutinib"], { daysSinceStroke: 120, arterialEventHistory: "recent" })).toEqual([]);
+    // Remote history-of-arterial-event triggers boxed-warning / any-history drugs, not 6m-only exclusion rules.
+    expect(labelSpecificSafetyAlerts("cml-ponatinib", ["ponatinib"], { arterialEventHistory: "history-of-arterial-event" }))
+      .toMatchObject([{ gate: "ponatinib-arterial-occlusive-event", severity: "hold" }]);
+    expect(labelSpecificSafetyAlerts("rcc-lenvatinib", ["lenvatinib"], { arterialEventHistory: "history-of-arterial-event" })).toEqual([]);
+  });
+
+  it("unseen-cml-stroke: compareOptionsForBoard holds ponatinib 4 months and 400 days post-stroke while keeping asciminib top with warning", () => {
+    const g = argumentGraph();
+    const cml = decisionModels.find(m => m.id === "cml-treatment-decision")!;
+    const t315iPatient: Situation = {
+      cancer: "cml-chronic-phase",
+      cmlSetting: ["resistant-or-intolerant-after-multiple"],
+      cmlMutation: ["t315i"],
+    };
+    for (const days of [120, 200, 400]) {
+      const board = compareOptionsForBoard(g, cml, t315iPatient, { atoms: { daysSinceStroke: days } });
+      expect(board.strata.flat()).toEqual(["cml-asciminib-t315i-option"]);
+      expect(board.contraindicated.map(c => ({ option: c.option, severity: c.severity }))).toContainEqual({
+        option: "cml-ponatinib-t315i", severity: "hold",
+      });
+      expect(board.options.find(o => o.id === "cml-ponatinib-t315i")?.safety).toMatchObject([
+        { gate: "ponatinib-arterial-occlusive-event", severity: "hold", drugs: ["ponatinib"] },
+      ]);
+      expect(board.options.find(o => o.id === "cml-asciminib-t315i-option")?.safety).toMatchObject([
+        { gate: "asciminib-cardiovascular-risk", severity: "warning", drugs: ["asciminib"] },
+      ]);
+    }
+
+    // Newly diagnosed CML post-stroke warns on nilotinib, asciminib, bosutinib, and dasatinib while keeping imatinib alert-free.
+    const newlyDx: Situation = { cancer: "cml-chronic-phase", cmlSetting: ["newly-diagnosed"] };
+    const newlyBoard = compareOptionsForBoard(g, cml, newlyDx, { atoms: { daysSinceStroke: 120 } });
+    expect(newlyBoard.options.find(o => o.id === "cml-nilotinib")?.safety).toMatchObject([
+      { gate: "nilotinib-arterial-occlusive-event", severity: "warning", drugs: ["nilotinib"] },
+    ]);
+    expect(newlyBoard.options.find(o => o.id === "cml-imatinib")?.safety).toEqual([]);
+  });
+
+  it("patient-view safety path: compareOptionsForBoard rules out cisplatin at CrCl < 30 after confirming it is open at baseline", () => {
+    const g = argumentGraph();
+    const uro = decisionModels.find(m => m.id === "urothelial-treatment-decision")!;
+    const base: Situation = { cancer: "urothelial", phase: ["metastatic-first-line"], platinumFitness: ["cisplatin"] };
+    const baseline = compareOptionsForBoard(g, uro, base);
+    expect(baseline.strata.flat()).toContain("uro-nivolumab-gc");
+
+    const byDim = compareOptionsForBoard(g, uro, { ...base, renalFunction: ["crcl-under-30"] });
+    const byAtom = compareOptionsForBoard(g, uro, base, { atoms: { creatinineClearanceMlMin: 25 } });
+    expect(byDim.strata.flat()).not.toContain("uro-nivolumab-gc");
+    expect(byDim.contraindicated.map(c => c.option)).toContain("uro-nivolumab-gc");
+    expect(byAtom.strata.flat()).not.toContain("uro-nivolumab-gc");
+    expect(byAtom.options.find(o => o.id === "uro-nivolumab-gc")?.verdict).toBe("ineligible");
   });
 });

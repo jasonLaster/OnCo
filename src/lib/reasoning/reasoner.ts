@@ -46,8 +46,10 @@ export {
  * and the value of resolving a doubt is the count of options, claims and model inputs it would move.
  *
  *   gradeClaim                GRADE-style certainty tier for one claim, with an itemized ledger of every downgrade.
- *   compareOptions            a decision model's options side by side for one patient: eligibility, certainty, doubts,
- *                             and which pairs a head-to-head claim compares at all.
+ *   compareOptions            a decision model's options side by side for evidence comparison (eligibility, certainty,
+ *                             doubts, and head-to-head pairs). Does NOT run the full patient-safety gate layer
+ *                             (`SAFETY_GATES`, `labelSpecificSafetyAlerts`); patient-specific callers MUST use
+ *                             `compareOptionsForBoard` / `tumorBoard` (tumor-board.ts).
  *   validatePlan              a chosen sequence of options checked against eligibility, prerequisites, exclusions and
  *                             what the graph says about combining them.
  *   covariateOverlaps         estimates that cannot be combined because one model already adjusts for the other's factor.

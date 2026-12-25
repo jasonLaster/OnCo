@@ -17,6 +17,7 @@ import {
 } from "./explorerSchema.js";
 import { activeSurfacedTargets, buildBackfillProvenance, MAX_PROVENANCE_ROWS } from "./lib/backfillProvenance.js";
 import { pick } from "./lib/canonical.js";
+import { classifyTrialMatch, isExactEntityNameMatch, mergeEntitySearchResults, TRIAL_MATCH_TIER } from "./lib/entitySearch.js";
 import { candidateWindow, describesLiveHead, joinFacets } from "./lib/facets.js";
 import { FIELD_LIMITS, handleSubmitFeedback } from "./lib/readerFeedback.js";
 
@@ -443,19 +444,14 @@ export const searchEntities = query({
         }
       }
 
-      // Then records whose whole name is the query, ignoring case and punctuation (e.g. "keynote 522" -> "KEYNOTE-522").
-      // The full-text ranking buries them under records that repeat the words. The name index finds the name as typed or
-      // with a leading capital however many names share its words; only fall back to the broader name search when neither
-      // direct ID lookup nor by_name already found an exact match, so exact lookups do not read 64 extra entity documents.
-      const compactName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
-      const wanted = text.toLowerCase();
-      const wantedCompact = compactName(text);
-      const isExactNameHit = hit => {
-        const nameLower = hit.name.trim().toLowerCase();
-        const matchesName =
-          nameLower === wanted || (wantedCompact.length >= 3 && compactName(hit.name) === wantedCompact);
-        return matchesName && (!kind || hit.kind === kind) && matchesExtra(hit);
-      };
+      // Then records whose whole name is the query, ignoring case and letter/digit punctuation variants
+      // (e.g. "keynote 522" -> "KEYNOTE-522", "cll 13" -> "CLL13") without collapsing spaces between letters
+      // ("CHOP in" must not match "CHOPIN"). The full-text ranking buries them under records that repeat the
+      // words. Only fall back to the broader name search when neither direct ID lookup nor by_name already
+      // found an exact match, so exact lookups do not read 64 extra entity documents.
+      const isExactNameHit = hit =>
+        isExactEntityNameMatch(hit.name, text) && (!kind || hit.kind === kind) && matchesExtra(hit);
+      const wordTrialHits = [];
       const directIdentifierHit = Boolean((pmidMatch || nctMatch) && exactHits.length > 0);
       if (!directIdentifierHit) {
         const named = [];
@@ -475,8 +471,18 @@ export const searchEntities = query({
         }
         // Most connected record first when several share the name.
         for (const hit of named.sort((a, b) => b.edgeCount - a.edgeCount)) {
-          if (!isExactNameHit(hit)) continue;
-          if (!exactHits.some(x => x.entityId === hit.entityId)) exactHits.push(hit);
+          if (isExactNameHit(hit)) {
+            if (!exactHits.some(x => x.entityId === hit.entityId)) exactHits.push(hit);
+          } else if (
+            hit.kind === "trial" &&
+            (!kind || hit.kind === kind) &&
+            matchesExtra(hit) &&
+            classifyTrialMatch(hit, text) >= TRIAL_MATCH_TIER.WORD &&
+            !exactHits.some(x => x.entityId === hit.entityId) &&
+            !wordTrialHits.some(x => x.entityId === hit.entityId)
+          ) {
+            wordTrialHits.push(hit);
+          }
         }
       }
 
@@ -491,8 +497,12 @@ export const searchEntities = query({
         })
         .take(hasPostFilter ? Math.min(take * 4, 240) : take);
 
-      const seen = new Set(exactHits.map(x => x.entityId));
-      const merged = [...exactHits, ...docs.filter(d => !seen.has(d.entityId) && matchesExtra(d))].slice(0, take);
+      const merged = mergeEntitySearchResults({
+        exactHits,
+        searchDocs: [...wordTrialHits, ...docs.filter(matchesExtra)],
+        query: text,
+        take,
+      });
       return { items: merged.map(summaryOf), mode: "search", continueCursor: null, isDone: true };
     }
 

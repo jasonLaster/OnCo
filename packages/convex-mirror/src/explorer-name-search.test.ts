@@ -98,4 +98,59 @@ describe("catalogue search puts an exact record name first", () => {
     expect(pmidRes.items[0]?.entityId).toBe("paper-create-x-2017");
     expect(pmidRun.reads).toEqual([["by_pmid", 3], ["search_entities", 100]]);
   });
+
+  test("blocks trial substring, space-collapse, and secondary-mention leaks while preserving prefix and topic searches", async () => {
+    const laura = doc("laura", "trial", "LAURA", 20, { searchText: "laura LAURA osimertinib stage III EGFR NSCLC" });
+    const flaura = doc("flaura", "trial", "FLAURA", 25, { searchText: "flaura FLAURA osimertinib compared with LAURA" });
+    const adaura = doc("adaura", "trial", "ADAURA", 24, { searchText: "adaura ADAURA osimertinib see LAURA" });
+    const aurelia = doc("aurelia", "trial", "AURELIA", 15, { searchText: "aurelia AURELIA bevacizumab ovarian cancer" });
+    const cll13 = doc("gaia-cll13", "trial", "GAIA/CLL13", 18, { searchText: "gaia-cll13 GAIA CLL13 venetoclax" });
+    const cll14 = doc("cll14", "trial", "CLL14", 22, { searchText: "cll14 CLL14 venetoclax distinct from CLL13" });
+    const chopin = doc("chopin", "trial", "CHOPIN", 12, { searchText: "chopin CHOPIN melphalan PHP uveal melanoma" });
+    const polarix = doc("polarix", "trial", "POLARIX", 20, { searchText: "polarix POLARIX pola-R-CHP vs R-CHOP in DLBCL" });
+    const chopIn = doc("chop-in", "trial", "CHOP in", 5, { searchText: "chop-in CHOP in DLBCL" });
+    const checkmate = doc("checkmate-274", "trial", "CheckMate 274", 16, { searchText: "checkmate-274 CheckMate 274 nivolumab" });
+    const corpus = [laura, flaura, adaura, aurelia, cll13, cll14, chopin, polarix, chopIn, checkmate];
+
+    const runWith = (items: typeof corpus, q: string, kind = "trial") => {
+      const query = () => ({
+        withIndex: (index: string, apply: (q: unknown) => void) => {
+          let value = "";
+          apply({ eq: (_field: string, v: string) => (value = v) });
+          const rows = items.filter(r =>
+            index === "by_name" ? r.name === value : index === "by_entity_id" && r.entityId === value,
+          );
+          return { unique: async () => rows[0] ?? null, take: async (n: number) => rows.slice(0, n) };
+        },
+        withSearchIndex: (_index: string, apply: (q: unknown) => void) => {
+          let filterKind: string | undefined;
+          const builder = { search: () => builder, eq: (_field: string, v: string) => ((filterKind = v), builder) };
+          apply(builder);
+          const rows = items.filter(r => !filterKind || r.kind === filterKind);
+          return { take: async (n: number) => rows.slice(0, n) };
+        },
+      });
+      return searchEntities._handler({ db: { query } }, { q, kind, limit: 20 });
+    };
+
+    expect((await runWith(corpus, "LAURA")).items.map((i: { entityId: string }) => i.entityId)).toEqual(["laura"]);
+    expect((await runWith(corpus, "CLL13")).items.map((i: { entityId: string }) => i.entityId)).toEqual(["gaia-cll13"]);
+    expect((await runWith(corpus, "CLL-13")).items.map((i: { entityId: string }) => i.entityId)).toEqual(["gaia-cll13"]);
+    expect((await runWith(corpus, "CHOPIN")).items.map((i: { entityId: string }) => i.entityId)).toEqual(["chopin"]);
+    // Even when CHOPIN is absent, "CHOP in" and POLARIX ("R-CHOP in") must not match CHOPIN.
+    expect(
+      (await runWith([polarix, chopIn], "CHOPIN")).items.map((i: { entityId: string }) => i.entityId),
+    ).toEqual([]);
+    // Even when LAURA is absent, FLAURA/ADAURA/AURELIA without whole-word LAURA must not match.
+    expect(
+      (await runWith([aurelia, doc("flaura-clean", "trial", "FLAURA", 25, { searchText: "flaura FLAURA osimertinib" })], "LAURA")).items,
+    ).toEqual([]);
+    // Legitimate prefix search and descriptive drug search remain intact.
+    expect((await runWith(corpus, "CHECKM")).items.map((i: { entityId: string }) => i.entityId)).toEqual(["checkmate-274"]);
+    expect((await runWith(corpus, "osimertinib")).items.map((i: { entityId: string }) => i.entityId)).toEqual([
+      "laura",
+      "flaura",
+      "adaura",
+    ]);
+  });
 });

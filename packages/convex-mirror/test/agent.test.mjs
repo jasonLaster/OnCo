@@ -494,3 +494,79 @@ test("backfill provenance drops an entry no returned row could be showing", asyn
   const rows = [{ facets: { timeOrigin: "randomization", timeOriginInferred: true } }];
   assert.deepEqual(provenance.buildBackfillProvenance({ rows, sidecarRow }).entries, []);
 });
+
+test("MCP search_entities prevents trial substring and secondary-link leaks (LAURA, CLL13, CHOPIN)", async () => {
+  const entities = [
+    { entityId: "laura", kind: "trial", name: "LAURA", tldr: "Osimertinib after chemoradiotherapy in stage III EGFR NSCLC", searchText: "laura LAURA osimertinib stage III EGFR NSCLC", hasFullText: false, resultCount: 4, conflictCount: 0, edgeCount: 20, tags: [] },
+    { entityId: "flaura", kind: "trial", name: "FLAURA", tldr: "First-line osimertinib in EGFR NSCLC; compared with LAURA", searchText: "flaura FLAURA osimertinib EGFR NSCLC compared with LAURA", hasFullText: false, resultCount: 5, conflictCount: 0, edgeCount: 25, tags: [] },
+    { entityId: "adaura", kind: "trial", name: "ADAURA", tldr: "Adjuvant osimertinib in resected EGFR NSCLC; see LAURA", searchText: "adaura ADAURA osimertinib EGFR NSCLC see LAURA", hasFullText: false, resultCount: 5, conflictCount: 0, edgeCount: 24, tags: [] },
+    { entityId: "aurelia", kind: "trial", name: "AURELIA", tldr: "Bevacizumab plus chemotherapy in platinum-resistant ovarian cancer", searchText: "aurelia AURELIA bevacizumab ovarian cancer", hasFullText: false, resultCount: 3, conflictCount: 0, edgeCount: 15, tags: [] },
+    { entityId: "paper-laura-2024", kind: "paper", name: "Osimertinib after Chemoradiotherapy in Stage III EGFR-Mutated NSCLC (LAURA)", tldr: "LAURA primary report", searchText: "paper-laura-2024 LAURA osimertinib", pmid: "38828946", hasFullText: true, resultCount: 4, conflictCount: 0, edgeCount: 10, tags: [] },
+    { entityId: "gaia-cll13", kind: "trial", name: "GAIA/CLL13", tldr: "Time-limited venetoclax combinations in fit treatment-naive CLL", searchText: "gaia-cll13 GAIA CLL13 venetoclax CLL", hasFullText: false, resultCount: 3, conflictCount: 0, edgeCount: 18, tags: [] },
+    { entityId: "cll14", kind: "trial", name: "CLL14", tldr: "Venetoclax-obinutuzumab in unfit CLL; distinct from CLL13", searchText: "cll14 CLL14 venetoclax obinutuzumab CLL distinct from CLL13", hasFullText: false, resultCount: 6, conflictCount: 0, edgeCount: 22, tags: [] },
+    { entityId: "chopin", kind: "trial", name: "CHOPIN", tldr: "Melphalan PHP plus ipilimumab and nivolumab in uveal melanoma", searchText: "chopin CHOPIN melphalan PHP ipilimumab nivolumab uveal melanoma", hasFullText: false, resultCount: 3, conflictCount: 0, edgeCount: 12, tags: [] },
+    { entityId: "polarix", kind: "trial", name: "POLARIX", tldr: "Pola-R-CHP vs R-CHOP in previously untreated DLBCL", searchText: "polarix POLARIX pola-R-CHP vs R-CHOP in previously untreated DLBCL", hasFullText: false, resultCount: 4, conflictCount: 2, edgeCount: 20, tags: [] },
+    { entityId: "chop-in-dlbcl", kind: "trial", name: "CHOP in DLBCL", tldr: "Historical CHOP in DLBCL regimen", searchText: "chop-in-dlbcl CHOP in DLBCL", hasFullText: false, resultCount: 1, conflictCount: 0, edgeCount: 4, tags: [] },
+    { entityId: "checkmate-274", kind: "trial", name: "CheckMate 274", tldr: "Adjuvant nivolumab in urothelial carcinoma", searchText: "checkmate-274 CheckMate 274 adjuvant nivolumab urothelial carcinoma", hasFullText: false, resultCount: 4, conflictCount: 0, edgeCount: 16, tags: [] },
+  ];
+
+  // Simulate an overly permissive search index that returns substring and secondary-mention candidates.
+  const db = {
+    query(table) {
+      assert.equal(table, "explorerEntities");
+      return {
+        withIndex(index, build) {
+          let value = "";
+          build({ eq: (_field, v) => (value = v) });
+          const rows = entities.filter(r =>
+            index === "by_entity_id"
+              ? r.entityId === value
+              : index === "by_name"
+                ? r.name === value
+                : index === "by_nct"
+                  ? r.nctId === value
+                  : index === "by_pmid" && r.pmid === value,
+          );
+          return { unique: async () => rows[0] ?? null, take: async n => rows.slice(0, n) };
+        },
+        withSearchIndex(_index, build) {
+          let kind;
+          const sq = { search: () => sq, eq: (field, v) => { if (field === "kind") kind = v; return sq; } };
+          build(sq);
+          const rows = entities.filter(r => !kind || r.kind === kind);
+          return { take: async n => rows.slice(0, n) };
+        },
+      };
+    },
+  };
+  const h = fn => fn._handler ?? fn.handler ?? fn;
+  const mcpCtx = {
+    runQuery: (_ref, args) => h(explorer.searchEntities)({ db }, args),
+  };
+
+  // LAURA must not leak FLAURA, ADAURA, or AURELIA.
+  const lauraTrials = JSON.parse((await call(mcpCtx, "search_entities", { query: "LAURA", kind: "trial" })).text);
+  assert.deepEqual(lauraTrials.map(r => r.entityId), ["laura"]);
+
+  // Without kind filter, LAURA trial leads and LAURA paper stays, while unrelated trials are excluded.
+  const lauraAll = JSON.parse((await call(mcpCtx, "search_entities", { query: "LAURA" })).text);
+  assert.equal(lauraAll[0].entityId, "laura");
+  assert.equal(lauraAll.some(r => r.entityId === "paper-laura-2024"), true);
+  assert.equal(lauraAll.some(r => ["flaura", "adaura", "aurelia"].includes(r.entityId)), false);
+
+  // CLL13 resolves GAIA/CLL13 by word boundary and must not leak CLL14.
+  const cll13Trials = JSON.parse((await call(mcpCtx, "search_entities", { query: "CLL13", kind: "trial" })).text);
+  assert.deepEqual(cll13Trials.map(r => r.entityId), ["gaia-cll13"]);
+
+  // CHOPIN must not leak POLARIX or space-collapsed "CHOP in DLBCL".
+  const chopinTrials = JSON.parse((await call(mcpCtx, "search_entities", { query: "CHOPIN", kind: "trial" })).text);
+  assert.deepEqual(chopinTrials.map(r => r.entityId), ["chopin"]);
+
+  // Legitimate prefix search still works when no exact/word-boundary trial matches.
+  const prefixTrials = JSON.parse((await call(mcpCtx, "search_entities", { query: "CHECKM", kind: "trial" })).text);
+  assert.deepEqual(prefixTrials.map(r => r.entityId), ["checkmate-274"]);
+
+  // Legitimate drug/topic search still returns matching trials via searchText word boundaries.
+  const drugTrials = JSON.parse((await call(mcpCtx, "search_entities", { query: "osimertinib", kind: "trial" })).text);
+  assert.deepEqual(drugTrials.map(r => r.entityId), ["laura", "flaura", "adaura"]);
+});

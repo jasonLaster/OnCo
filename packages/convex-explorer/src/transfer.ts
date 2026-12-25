@@ -10,9 +10,8 @@ import type { ClaimCompositionSummary, ClaimRow } from "./api";
 export type TransferFilter = "typed" | "contested";
 
 export const TRANSFER_CLAIM_KIND = "translation";
-/** Rows per request (the server's maximum) and the number of requests the filter may make. */
+/** Rows per request (the server's maximum). */
 export const TRANSFER_PAGE = 80;
-export const TRANSFER_SCAN = 2 * TRANSFER_PAGE;
 
 export const TRANSFER_OPTIONS: ReadonlyArray<{ value: TransferFilter; label: string; short: string }> = [
   { value: "typed", label: "Typed transfer assumptions", short: "Typed assumptions" },

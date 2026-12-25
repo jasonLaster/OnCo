@@ -106,7 +106,7 @@ not work anyone can pick up without something the owner holds:
   plus a new batch script; the shape and the length limit are enforced by `src/lib/simple.test.ts`.
 
 Also held, not owner-blocked: `backlinks` sits at 94.5% because the 1,365-edit fill from
-`scripts/backlink-fill.ts` costs 0.002 of Ask extractive recall and the floor in `src/lib/ask.test.ts` may not be
+`scripts/backlink-fill.ts` (removed 24 December 2026; last at `55491784e5`) costs 0.002 of Ask extractive recall and the floor in `src/lib/ask.test.ts` may not be
 lowered (see commit "Take the backlink fill back out"). `logos` sits at 80% because 411 organisations have no logo
 any source can find; each needs a Wikidata QID by hand.
 

@@ -71,23 +71,6 @@ export function classifyNumeric(name: string, value: number): string | undefined
 /** Measured atoms of a patient: a number (PSA), an ordinal grade (grade group), or a category (T stage). */
 export type AtomicValues = { readonly [quantity: string]: number | string | undefined };
 
-/** The atoms a composite can be decomposed into, with their scales. */
-export const ATOMIC_QUANTITIES = {
-  psa: { unit: "microgram/litre" },
-  gleasonGradeGroup: { values: [1, 2, 3, 4, 5] },
-  tStage: { values: ["T1", "T2", "T3", "T4"] },
-  // Measured organ function and fitness, read by the safety gates and by trial enrolment envelopes
-  // (enrolment-envelope.ts). Each is more specific than the band of the dimension it refines.
-  /** Age in completed years; refines `ageBand`. */
-  ageYears: { unit: "years" },
-  /** ECOG/WHO performance status; refines `performanceStatus`. */
-  ecogScore: { values: [0, 1, 2, 3, 4] },
-  /** Creatinine clearance; refines `renalFunction`. */
-  creatinineClearanceMlMin: { unit: "mL/min" },
-  /** Left ventricular ejection fraction; refines `cardiacFunction`. */
-  lvefPercent: { unit: "%" },
-} as const;
-
 /** One atom's condition: one of `values`, or within `min`/`max` (inclusive unless said otherwise). */
 export type AtomicCriterion = { quantity: string; values?: readonly (string | number)[]; min?: number; max?: number; minInclusive?: boolean; maxInclusive?: boolean };
 export type Requirement = { criterion: AtomicCriterion } | { allOf: Requirement[] } | { anyOf: Requirement[] } | { atLeast: number; of: Requirement[] };

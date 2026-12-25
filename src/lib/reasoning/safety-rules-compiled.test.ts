@@ -1,101 +1,38 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { LABEL_SPECIFIC_SAFETY_RULES } from "./label-specific-safety";
-import { buildReleaseManifestV2 } from "./proof-v2";
-import { agents } from "@/data/interactions";
+import { boardSafetySource, buildReleaseManifestV2 } from "./proof-v2";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { optionSituations, type DecisionModel, type DecisionOption } from "./decision";
 import { canonicalJson, sha256Hex } from "./proof";
-import { LABEL_ANC_FLOORS, LABEL_RENAL_RULES } from "@/lib/reasoning/workbench-safety-organ";
-import {
-  ANTHRACYCLINE_CUMULATIVE_ATOMS, ANTHRACYCLINE_CUMULATIVE_BASIS, MEDIASTINAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS,
-  measuredSafetyFacts,
-} from "@/lib/reasoning/workbench-safety";
+import { measuredSafetyFacts } from "@/lib/reasoning/workbench-safety";
 import { interventionKey, strategyAlternatives } from "./intervention";
 import {
-  ASSAY_NEGATIVE_VALUES, CYTOTOXIC, PDL1_DIMENSIONS, PLATINUMS, SAFETY_DIMENSIONS,
-  ANTHRACYCLINES, ANTI_CD20, ANTI_VEGF, BLEEDING_HIGH_RISK_LABELLED, BLEEDING_LABELLED, BTK_INHIBITORS, CARDIAC_LVEF_LABELLED_DRUGS,
-  CHECKPOINT_INHIBITORS, CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED,
-  HEPATIC_DELIVERY_PROCEDURES, HER2_DIRECTED, HORMONAL, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC, QTC_PLAUSIBLE_MS, QT_MONITORED,
-  QT_PROLONGING, QT_START_LIMIT_MS, SAFETY_GATES, SN38_DRUGS, contraindicationAlertsFor, optionDrugs, optionProcedures, optionReads,
-  qtcBarsStart, readDimensions, safetyRegimens,
+  ASSAY_NEGATIVE_VALUES, PDL1_DIMENSIONS, SAFETY_DIMENSIONS, QT_MONITORED, QT_PROLONGING, contraindicationAlertsFor, optionDrugs,
+  optionProcedures, optionReads, readDimensions, safetyRegimens,
 } from "./patient-safety";
-import { organRules } from "./patient-safety-organ";
-import { ddiIndex } from "./patient-safety-ddi";
-import { REGIMEN_COMPONENTS, TOPICAL_OPTIONS, systemic, topicalDrugs } from "./safety-fitness";
-import {
-  COMBINATION_IDS, EMBRYO_FETAL_TOXIC, LABEL_NO_FETAL_HARM_STATEMENT, NON_DRUG_IDS, PELVIC_RADIOTHERAPY_CANCERS, PELVIC_RADIOTHERAPY_IDS,
-  PREGNANCY_CONTRAINDICATED, ROUTE_LABELS, radiotherapyItems,
-} from "./reproductive-safety";
+import { systemic, topicalDrugs } from "./safety-fitness";
+import { radiotherapyItems } from "./reproductive-safety";
 import { DIMENSIONS, normalizeSituation, type AtomicValues, type Situation } from "./situation";
 import {
-  SAFETY_RULE_FAMILIES, auditSafetyMirrorCoverage, compileSafetyRulePack, decodeSafetyPack, digestRules, encodeSafetyPack, evaluateCompiledRules, evaluateCompiledSafetyPack,
-  mirrorCases, packGates, sliceSafetyPack, sortFindings, validateCompiledSafetyPack,
-  type CompiledOption, type CompiledPatient, type CompiledSafetyPack, type MirrorAlert, type MirrorAudit, type MirrorCase, type SafetyFinding,
-  type SafetyRuleSource,
+  SAFETY_RULE_FAMILIES, auditSafetyMirrorCoverage, compileSafetyRulePack, decodeSafetyPack, digestRules, encodeSafetyPack,
+  evaluateCompiledRules, evaluateCompiledSafetyPack, mirrorCases, packGates, sliceSafetyPack, sortFindings,
+  validateCompiledSafetyPack, type CompiledOption, type CompiledPatient, type CompiledSafetyPack, type MirrorAlert,
+  type MirrorAudit, type MirrorCase, type SafetyFinding,
 } from "./safety-rules-compiled";
 
 /**
  * The compiled safety rules (safety-rules-compiled.ts) against the board's own gates (patient-safety.ts). The source
- * the compiler reads is assembled here from the live tables, so a drug added to a list, a threshold moved in a label
- * row or a gate added to the board shows up in the audit below as a divergence by (model, option, gate family).
+ * the compiler reads is assembled from the live tables (proof-v2.ts `boardSafetySource`), so a drug added to a list, a
+ * threshold moved in a label row or a gate added to the board shows up in the audit below as a divergence by (model,
+ * option, gate family).
  */
 
 const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 600_000);
 const g = argumentGraph();
 const parents = g.cancerParents;
 
-function liveSource(withBoard = true): SafetyRuleSource {
-  const universe = new Set<string>(Object.values(REGIMEN_COMPONENTS).flat());
-  for (const m of decisionModels) for (const o of m.options) for (const r of safetyRegimens(o)) r.forEach(d => universe.add(d));
-  const bases: Record<string, string[]> = {};
-  for (const gate of SAFETY_GATES) (bases[gate.id] ??= []).push(gate.basis);
-  if (withBoard) Object.assign(bases, {
-    "preoperative-unresectable": [PREOPERATIVE_BASIS], "plasma-ctdna-negative": [PLASMA_BASIS], "pdl1-assay": [PDL1_BASIS],
-    "anthracycline-cumulative": [ANTHRACYCLINE_CUMULATIVE_BASIS], "anthracycline-after-mediastinal-radiotherapy": [MEDIASTINAL_BASIS],
-  });
-  const labelSources: Record<string, string> = {};
-  for (const { id, dosing } of graph().kind("drug")) if (dosing?.source) labelSources[id] = dosing.source;
-  for (const { id, source } of agents) if (source) labelSources[id] = source;
-  const ddi = ddiIndex(g, CYP3A4_SUBSTRATES);
-  return {
-    ...(withBoard ? { board: {
-      cytotoxic: CYTOTOXIC, platinums: PLATINUMS, anthracyclineLimits: ANTHRACYCLINE_CUMULATIVE_ATOMS, renal: LABEL_RENAL_RULES,
-      anc: LABEL_ANC_FLOORS, labels: LABEL_SPECIFIC_SAFETY_RULES,
-    } } : {}),
-    lists: {
-      checkpoint: CHECKPOINT_INHIBITORS, anthracyclines: ANTHRACYCLINES, her2Directed: HER2_DIRECTED, lvefLabelled: CARDIAC_LVEF_LABELLED_DRUGS,
-      neurotoxic: NEUROTOXIC, ildAdcs: ILD_HIGH_RISK_ADCS, ildLabelled: ILD_LABELLED, antiVegf: ANTI_VEGF, fluoropyrimidines: FLUOROPYRIMIDINES,
-      sn38: SN38_DRUGS, qtMonitored: QT_MONITORED, qtProlonging: QT_PROLONGING, antiCd20: ANTI_CD20, hbvLabelled: HBV_LABELLED, hormonal: HORMONAL,
-      // safety-fitness.ts `systemic`: leucovorin and the regimen ids are not anticancer drugs of their own.
-      nonSystemic: [...Object.keys(REGIMEN_COMPONENTS), ...[...universe].filter(d => !systemic([d]).length)],
-      btk: BTK_INHIBITORS, bleeding: BLEEDING_LABELLED, bleedingHighRisk: BLEEDING_HIGH_RISK_LABELLED,
-      hepaticDeliveryProcedures: HEPATIC_DELIVERY_PROCEDURES, cyp3a4InducerTargets: CYP3A4_INDUCER_TARGETS, cyp3a4InhibitorTargets: CYP3A4_INHIBITOR_TARGETS,
-    },
-    qt: {
-      startLimitMs: QT_START_LIMIT_MS,
-      // Kisqali starts only below its limit, so its limit itself bars it (patient-safety.ts `qtcBarsStart`).
-      barredAtLimit: Object.keys(QT_START_LIMIT_MS).filter(d => qtcBarsStart(d, QT_START_LIMIT_MS[d])),
-      plausibleMs: [QTC_PLAUSIBLE_MS.min, QTC_PLAUSIBLE_MS.max],
-    },
-    // patient-safety.ts `measuredDrugFindings`: the cumulative cisplatin dose that prompts a review.
-    cisplatinCumulativeReviewMgM2: 300,
-    organ: { renal: organRules.renal, liver: organRules.liver, counts: organRules.counts },
-    // patient-safety-ddi via ReasoningWorkbenchSafetyDdi.ts `ddiWarnings`: the prostate switch gives one drug at a time.
-    ddi: { ...ddi, inPlanExceptions: [{ option: "mprost-arpi-switch", perpetrator: "enzalutamide", substrate: "abiraterone" }] },
-    pregnancy: {
-      contraindicated: PREGNANCY_CONTRAINDICATED, fetalHarm: EMBRYO_FETAL_TOXIC, noStatement: Object.keys(LABEL_NO_FETAL_HARM_STATEMENT),
-      notDrugs: [...COMBINATION_IDS, ...NON_DRUG_IDS], routeLabels: ROUTE_LABELS,
-    },
-    // reproductive-safety.ts `pelvicRadiotherapy` and `abdominalRadiotherapy`, whose word and id lists are not exported.
-    radiotherapy: {
-      pelvicWords: ["pelvic", "pelvis"], pelvicIds: PELVIC_RADIOTHERAPY_IDS, pelvicCancers: PELVIC_RADIOTHERAPY_CANCERS,
-      abdominalIds: ["pancreatic-radiotherapy", "retroperitoneal-radiotherapy"],
-    },
-    regimens: REGIMEN_COMPONENTS, topical: TOPICAL_OPTIONS, bases, labelSources,
-  };
-}
+const liveSource = (withBoard = true) => boardSafetySource(g, decisionModels, { withBoard });
 
 const source = liveSource();
 const pack = compileSafetyRulePack(source, { includeBasisText: true });

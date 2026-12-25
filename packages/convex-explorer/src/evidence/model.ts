@@ -8,7 +8,7 @@ import type {
   FacetOption,
   Fields,
 } from "../api";
-import { bridgeSummary, drugRoles, humanize, mergeSettings, openDefeaters } from "../claimView";
+import { bridgeSummary, humanize, mergeSettings, openDefeaters } from "../claimView";
 import { estimateParts, label, object, percentOf, printedNumber, text } from "../format";
 import { kindFromSlug } from "./entityModel";
 
@@ -223,10 +223,6 @@ export function hasSecondaryFilters(state: EvidenceQueryState): boolean {
   return Boolean(
     state.drug || state.target || state.endpoint || state.subtype || state.stage || state.sliceId || state.sort,
   );
-}
-
-export function activeExtraFilterCount(state: EvidenceQueryState): number {
-  return [state.drug, state.target, state.endpoint, state.subtype, state.stage, state.sliceId].filter(Boolean).length;
 }
 
 export function countDistinctStudies(items: ClaimEvidenceItem[]): number {
@@ -511,16 +507,6 @@ export function hasReasoningDepth(row: ClaimRow): boolean {
       rawSearches.length ||
       text(row.body?.assumption),
   );
-}
-
-export function claimDrugComparison(row: ClaimRow, facets?: ClaimFacets | null) {
-  const name = (d: string) => optionLabel(facets?.drugs, d);
-  const roles = drugRoles(row, name);
-  return {
-    intervention: roles.intervention.map(name),
-    comparator: roles.comparator.map(name),
-    other: roles.other.map(name),
-  };
 }
 
 export function availableTabs(row: ClaimRow, hasArticle: boolean): { id: InspectorTab; label: string }[] {

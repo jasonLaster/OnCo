@@ -246,13 +246,18 @@ export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, 
 }
 
 /** Assemble the same live tables as the safety compiler's mirror audit. Hash the
- * complete compiled pack including its basis text, not its short rule checksum. */
-export function boardSafetySource(g: ArgumentGraph, models: LineageContext["models"] = decisionModels): SafetyRuleSource {
+ * complete compiled pack including its basis text, not its short rule checksum.
+ *
+ * `withBoard: false` leaves out the board-only tables and bases, for audits against `contraindicationAlertsFor`,
+ * which does not run them. */
+export function boardSafetySource(
+  g: ArgumentGraph, models: LineageContext["models"] = decisionModels, { withBoard = true }: { withBoard?: boolean } = {},
+): SafetyRuleSource {
   const universe = new Set<string>(Object.values(REGIMEN_COMPONENTS).flat());
   for (const m of models) for (const o of m.options) for (const r of safetyRegimens(o)) r.forEach(d => universe.add(d));
   const bases: Record<string, string[]> = {};
   for (const gate of SAFETY_GATES) (bases[gate.id] ??= []).push(gate.basis);
-  Object.assign(bases, {
+  if (withBoard) Object.assign(bases, {
     "preoperative-unresectable": [PREOPERATIVE_BASIS], "plasma-ctdna-negative": [PLASMA_BASIS], "pdl1-assay": [PDL1_BASIS],
     "anthracycline-cumulative": [ANTHRACYCLINE_CUMULATIVE_BASIS], "anthracycline-after-mediastinal-radiotherapy": [MEDIASTINAL_BASIS],
   });
@@ -261,10 +266,10 @@ export function boardSafetySource(g: ArgumentGraph, models: LineageContext["mode
   for (const { id, source } of agents) if (source) labelSources[id] = source;
   const ddi = ddiIndex(g, CYP3A4_SUBSTRATES);
   return {
-    board: {
+    ...(withBoard ? { board: {
       cytotoxic: CYTOTOXIC, platinums: PLATINUMS, anthracyclineLimits: ANTHRACYCLINE_CUMULATIVE_ATOMS,
       renal: LABEL_RENAL_RULES, anc: LABEL_ANC_FLOORS, labels: LABEL_SPECIFIC_SAFETY_RULES,
-    },
+    } } : {}),
     lists: {
       checkpoint: CHECKPOINT_INHIBITORS, anthracyclines: ANTHRACYCLINES, her2Directed: HER2_DIRECTED, lvefLabelled: CARDIAC_LVEF_LABELLED_DRUGS,
       neurotoxic: NEUROTOXIC, ildAdcs: ILD_HIGH_RISK_ADCS, ildLabelled: ILD_LABELLED, antiVegf: ANTI_VEGF, fluoropyrimidines: FLUOROPYRIMIDINES,

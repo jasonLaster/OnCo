@@ -713,12 +713,6 @@ export const SAFETY_TOGGLES: readonly SafetyToggle[] = [
   },
 ];
 
-export const SAFETY_SEVERITY_LABEL: Record<SafetySeverityLite, string> = {
-  contraindicated: "Ruled out by a stated fact",
-  hold: "On hold until reviewed",
-  warning: "Caution",
-};
-
 /**
  * `coAdministered`: decision.ts `DecisionOption.coAdministered`, the backbones the option's trials allowed beside the
  * drugs its intervention names, one list per backbone.

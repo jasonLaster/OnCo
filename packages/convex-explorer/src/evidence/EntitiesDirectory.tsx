@@ -821,21 +821,6 @@ export function EntityKindNav({
   );
 }
 
-export function EntityKindSidebar(props: {
-  stats: Stats | null;
-  activeKind: string;
-  mobileOpen: boolean;
-  onToggleMobile: () => void;
-  onSelectKind: () => void;
-}) {
-  return (
-    <>
-      <EntityKindMobileNav {...props} />
-      <EntityKindNav stats={props.stats} activeKind={props.activeKind} />
-    </>
-  );
-}
-
 export interface EntitiesDirectoryProps {
   stats: Stats | null;
   activeKind: string;

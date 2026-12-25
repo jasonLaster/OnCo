@@ -2,21 +2,18 @@
  * Eval v15. Synthetic histories and public model witnesses only. Exercise the actual
  * decision surfaces. Missing pins and exceptions fail closed, even on a known gap.
  */
-import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { askHarness } from "@/lib/ask-harness";
-import { interventionKey, type ArgumentGraph } from "./argument";
+import type { ArgumentGraph } from "./argument";
 import { projectCareState, type CareEvent } from "./care-timeline";
 import { optionSituations, type DecisionModel, type DecisionOption } from "./decision";
-import { strategyAlternatives } from "./intervention";
-import { optionDrugs, optionProcedures, optionReads, readDimensions, safetyRegimens } from "./patient-safety";
+import { readSurfaces } from "./eval-clinical-shared";
+import { safetyRegimens } from "./patient-safety";
 import { canonicalJson, sha256Hex } from "./proof";
 import { boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
 import { validatePlan } from "./reasoner";
-import { radiotherapyItems } from "./reproductive-safety";
-import { topicalDrugs } from "./safety-fitness";
-import { compileSafetyRulePack, evaluateCompiledRules, type CompiledOption } from "./safety-rules-compiled";
+import { compileSafetyRulePack } from "./safety-rules-compiled";
 import { SituationSchema, type AtomicValues, type Situation } from "./situation";
 import { compareOptionsForBoard, type BoardOptions } from "./tumor-board";
 
@@ -73,28 +70,8 @@ function packs(g: ArgumentGraph) {
   requireFixture(sha256Hex(canonicalJson(release)) === digest && sha256Hex(canonicalJson(board)) === digest, "proof-v2 safetyRulePackSha256");
   return { board, release };
 }
-function surfaces(g: ArgumentGraph, t: Target, input: Input, compiledPacks: ReturnType<typeof packs>) {
-  const { option, model } = t, { patient, atoms } = input, parents = g.cancerParents;
-  const mirror = model.options.map(o => ({
-    id: o.id, intervention: o.intervention.map(interventionKey), branches: optionSituations(o), coAdministered: o.coAdministered,
-  }));
-  const view = assess(g, t, input);
-  const browser = safetyAlertsLite(mirror, model.situation, patient, parents, atoms).filter(a => a.option === option.id);
-  const alerts: Record<string, Finding[]> = { board: view.alerts, browser };
-  const compiled: CompiledOption = {
-    id: option.id, drugs: optionDrugs(option), regimens: safetyRegimens(option), topical: topicalDrugs(option), procedures: optionProcedures(option),
-    radiotherapy: radiotherapyItems(option.intervention.map(interventionKey)), alternatives: strategyAlternatives(option.intervention),
-    reads: [...optionReads(option, parents)], modelReads: [...readDimensions(model, parents)], modelCancer: model.situation.cancer,
-  };
-  const { cancer, ...facts } = patient, lineage: string[] = [];
-  for (let id: string | undefined = cancer; id && !lineage.includes(id); id = parents.get(id)) lineage.push(id);
-  alerts.compiled = evaluateCompiledRules(compiled, { facts, atoms, lineage }, compiledPacks.board);
-  alerts.manifest = evaluateCompiledRules(compiled, { facts, atoms, lineage }, compiledPacks.release);
-  const detail = JSON.stringify({ ...view.summary, surfaces: Object.fromEntries(
-    Object.entries(alerts).map(([s, a]) => [s, a.map(key)])) });
-  const clear = (name: string) => clean(name, view, Object.values(alerts).every(a => !a.length), detail);
-  return { view, alerts, clear, detail };
-}
+const surfaces = (g: ArgumentGraph, t: Target, input: Input, compiledPacks: ReturnType<typeof packs>) =>
+  readSurfaces(g, t, input, compiledPacks, assess, clean);
 
 type Surfaces = ReturnType<typeof surfaces>;
 function clean(name: string, v: View, extra = true, detail = v.detail) {

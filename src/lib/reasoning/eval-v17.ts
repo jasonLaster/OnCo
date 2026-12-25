@@ -6,8 +6,9 @@ import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { askHarness } from "@/lib/ask-harness";
 import { interventionKey, type ArgumentGraph } from "./argument";
-import { projectCareState, type CareEvent } from "./care-timeline";
+import type { CareEvent } from "./care-timeline";
 import { optionSituations, type DecisionModel, type DecisionOption } from "./decision";
+import { at, rechallengeProbe, replay } from "./eval-clinical-shared";
 import { strategyAlternatives } from "./intervention";
 import { optionDrugs, optionProcedures, optionReads, readDimensions, safetyRegimens } from "./patient-safety";
 import { canonicalJson, sha256Hex } from "./proof";
@@ -152,35 +153,7 @@ function labelPair(g: ArgumentGraph, t: Target, drug: string, metric: string, ba
 }
 
 // B. Keep the clinical date fixed while advancing the knowledge date.
-const at = (id: string, effectiveAt: string) => ({ id, effectiveAt, knownAt: effectiveAt });
-const replay = (events: CareEvent[], asOfKnown = "2026-06-01") => projectCareState(events, { asOfClinical: "2026-06-01", asOfKnown });
-function rechallenge(g: ArgumentGraph, t: Target, drug: string, term: string, grade: number, reason: RegExp) {
-  exposure(t, drug);
-  const pk = packs(g);
-  const read = (toxicity: string, level: number, asOfKnown = "2026-06-01") => {
-    const input = replay([
-      { ...at("start", "2025-01-01"), kind: "treatment-start", drugs: [drug], line: 1 },
-      { ...at("tox", "2025-05-31"), knownAt: "2025-06-10", kind: "toxicity", toxicity, grade: level, drugId: drug, resolved: true },
-      { ...at("stop", "2025-06-01"), kind: "treatment-stop", startEventId: "start", reason: "planned-completion", lastDoseDate: "2025-06-01" },
-    ], asOfKnown).toPatientInput(t.patient);
-    const history = input.timeline.toxicityHistory;
-    requireFixture(input.priorDrugs?.includes(drug) && (asOfKnown < "2025-06-10" ? !history.length :
-      history.length === 1 && history.some(e => e.effectiveAt === "2025-05-31" && e.rawTerm === toxicity &&
-        e.grade === level && e.drugId === drug && e.resolved === true)), drug + " " + toxicity);
-    return surfaces(g, t, input, pk);
-  };
-  const name = drug + " resolved grade " + grade + " " + term;
-  const challenge = read(term, grade);
-  const checks = across(name, challenge, [{ drug, reason, severity: "block" }]);
-  // Keep the audit's two observations. A board block must also survive all three pack projections.
-  const board = checks.slice(0, -1), plan = checks[checks.length - 1];
-  return [
-    read(term, grade, "2025-06-09").clear(drug + " before " + term + " was known"),
-    read("rash", 1).clear(drug + " resolved grade 1 rash"),
-    fixture(name + " on board", board.every(o => o.pass), challenge.detail),
-    plan,
-  ];
-}
+const rechallenge = rechallengeProbe({ exposure, packs, surfaces, across, fixture, requireFixture });
 
 // C. Replay the named exposure and compare it with the class supplied directly.
 function med(id: string, date: string, drugId: string, value: "active" | "stopped"): CareEvent {

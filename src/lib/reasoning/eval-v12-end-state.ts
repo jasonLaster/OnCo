@@ -12,7 +12,6 @@
  */
 import { verifyProofBundleLite } from "@/lib/reasoning/proof-verifier-lite";
 import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
-import { agents } from "@/data/interactions";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
@@ -30,29 +29,27 @@ import { corpusYieldReport } from "./ingestion-corpus";
 import type { YieldReport } from "./ingestion-yield";
 import { strategyAlternatives } from "./intervention";
 import {
-  ANTHRACYCLINES, ANTI_CD20, ANTI_VEGF, BLEEDING_HIGH_RISK_LABELLED, BLEEDING_LABELLED, BTK_INHIBITORS, CARDIAC_LVEF_LABELLED_DRUGS,
-  CHECKPOINT_INHIBITORS, CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED,
-  HEPATIC_DELIVERY_PROCEDURES, HER2_DIRECTED, HORMONAL, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC, QTC_PLAUSIBLE_MS, QT_MONITORED,
-  QT_PROLONGING, QT_START_LIMIT_MS, SAFETY_DIMENSIONS, SAFETY_GATES, SN38_DRUGS, contextSafetyFindings, contraindicationAlertsFor,
-  optionDrugs, optionProcedures, optionReads, qtcBarsStart, readDimensions, safetyRegimens,
+  SAFETY_DIMENSIONS, contextSafetyFindings, contraindicationAlertsFor, optionDrugs, optionProcedures, optionReads, readDimensions,
+  safetyRegimens,
 } from "./patient-safety";
-import { ddiIndex } from "./patient-safety-ddi";
-import { organRules } from "./patient-safety-organ";
 import { requiredScreensFor } from "./pretreatment-screens";
 import { canonicalJson, sha256Hex } from "./proof";
 import {
-  buildProofBundleV2ForToolCard, buildReleaseManifestV2, contentRootV2, proofContextV2, verifyProofBundleV2,
+  boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, contentRootV2, proofContextV2, verifyProofBundleV2,
   type ProofBundleV2, type ReleaseManifestV2,
 } from "./proof-v2";
 import { replayRendering } from "./proof-v2-format";
+import { radiotherapyItems } from "./reproductive-safety";
+import { topicalDrugs } from "./safety-fitness";
 import {
-  COMBINATION_IDS, EMBRYO_FETAL_TOXIC, LABEL_NO_FETAL_HARM_STATEMENT, NON_DRUG_IDS, PELVIC_RADIOTHERAPY_CANCERS, PELVIC_RADIOTHERAPY_IDS,
-  PREGNANCY_CONTRAINDICATED, ROUTE_LABELS, radiotherapyItems,
-} from "./reproductive-safety";
-import { REGIMEN_COMPONENTS, TOPICAL_OPTIONS, systemic, topicalDrugs } from "./safety-fitness";
-import {
-  auditSafetyMirrorCoverage, compileSafetyRulePack, evaluateCompiledRules, mirrorCases, packGates,
-  type CompiledOption, type CompiledPatient, type MirrorCase, type SafetyRuleSource,
+  auditSafetyMirrorCoverage,
+  compileSafetyRulePack,
+  evaluateCompiledRules,
+  mirrorCases,
+  packGates,
+  type CompiledOption,
+  type CompiledPatient,
+  type MirrorCase,
 } from "./safety-rules-compiled";
 import { DIMENSIONS, type AtomicValues, type Dimension, type Situation } from "./situation";
 import type { OutcomeCorpus } from "./trial-outcomes";
@@ -672,51 +669,12 @@ function coveringPatients(model: DecisionModel, parents: ReadonlyMap<string, str
   return { patients, facts };
 }
 
-// safety-rules-compiled.test.ts assembles the same source from the same live tables.
-function liveRuleSource(g: ArgumentGraph): SafetyRuleSource {
-  const universe = new Set<string>(Object.values(REGIMEN_COMPONENTS).flat());
-  for (const m of decisionModels) for (const o of m.options) for (const r of safetyRegimens(o)) r.forEach(d => universe.add(d));
-  const bases: Record<string, string[]> = {};
-  for (const gate of SAFETY_GATES) (bases[gate.id] ??= []).push(gate.basis);
-  const labelSources: Record<string, string> = {};
-  for (const { id, dosing } of graph().kind("drug")) if (dosing?.source) labelSources[id] = dosing.source;
-  for (const { id, source } of agents) if (source) labelSources[id] = source;
-  const ddi = ddiIndex(g, CYP3A4_SUBSTRATES);
-  return {
-    lists: {
-      checkpoint: CHECKPOINT_INHIBITORS, anthracyclines: ANTHRACYCLINES, her2Directed: HER2_DIRECTED, lvefLabelled: CARDIAC_LVEF_LABELLED_DRUGS,
-      neurotoxic: NEUROTOXIC, ildAdcs: ILD_HIGH_RISK_ADCS, ildLabelled: ILD_LABELLED, antiVegf: ANTI_VEGF, fluoropyrimidines: FLUOROPYRIMIDINES,
-      sn38: SN38_DRUGS, qtMonitored: QT_MONITORED, qtProlonging: QT_PROLONGING, antiCd20: ANTI_CD20, hbvLabelled: HBV_LABELLED, hormonal: HORMONAL,
-      nonSystemic: [...Object.keys(REGIMEN_COMPONENTS), ...[...universe].filter(d => !systemic([d]).length)],
-      btk: BTK_INHIBITORS, bleeding: BLEEDING_LABELLED, bleedingHighRisk: BLEEDING_HIGH_RISK_LABELLED,
-      hepaticDeliveryProcedures: HEPATIC_DELIVERY_PROCEDURES, cyp3a4InducerTargets: CYP3A4_INDUCER_TARGETS, cyp3a4InhibitorTargets: CYP3A4_INHIBITOR_TARGETS,
-    },
-    qt: {
-      startLimitMs: QT_START_LIMIT_MS,
-      barredAtLimit: Object.keys(QT_START_LIMIT_MS).filter(d => qtcBarsStart(d, QT_START_LIMIT_MS[d])),
-      plausibleMs: [QTC_PLAUSIBLE_MS.min, QTC_PLAUSIBLE_MS.max],
-    },
-    cisplatinCumulativeReviewMgM2: 300,
-    organ: { renal: organRules.renal, liver: organRules.liver, counts: organRules.counts },
-    ddi: { ...ddi, inPlanExceptions: [{ option: "mprost-arpi-switch", perpetrator: "enzalutamide", substrate: "abiraterone" }] },
-    pregnancy: {
-      contraindicated: PREGNANCY_CONTRAINDICATED, fetalHarm: EMBRYO_FETAL_TOXIC, noStatement: Object.keys(LABEL_NO_FETAL_HARM_STATEMENT),
-      notDrugs: [...COMBINATION_IDS, ...NON_DRUG_IDS], routeLabels: ROUTE_LABELS,
-    },
-    radiotherapy: {
-      pelvicWords: ["pelvic", "pelvis"], pelvicIds: PELVIC_RADIOTHERAPY_IDS, pelvicCancers: PELVIC_RADIOTHERAPY_CANCERS,
-      abdominalIds: ["pancreatic-radiotherapy", "retroperitoneal-radiotherapy"],
-    },
-    regimens: REGIMEN_COMPONENTS, topical: TOPICAL_OPTIONS, bases, labelSources,
-  };
-}
-
 /** How many (model, case) pairs of the compiled-pack audit one run visits. Every case still reaches some model. */
 const COMPILED_PAIRS = 1500;
 
 function compiledPackAudit(g: ArgumentGraph) {
   const parents = g.cancerParents;
-  const pack = compileSafetyRulePack(liveRuleSource(g));
+  const pack = compileSafetyRulePack(boardSafetySource(g, decisionModels, { withBoard: false }));
   const gates = packGates(pack), cases = mirrorCases(pack, DIMENSIONS as unknown as Record<string, readonly string[]>);
   const lineageOf = (cancer?: string) => {
     const out: string[] = [];

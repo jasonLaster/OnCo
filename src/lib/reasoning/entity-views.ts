@@ -355,6 +355,3 @@ export function modeledEntities(): { trials: string[]; drugs: string[]; cancers:
   const cancers = [...cancerIds].filter(known("cancer")).filter(c => cancerReasoningView(c)).sort();
   return { trials, drugs, cancers };
 }
-
-/** The record kinds the section renders on. */
-export const REASONING_KINDS = ["trial", "drug", "cancer"] as const;

@@ -110,11 +110,6 @@ export function compactSearchId(raw: string): string {
   return normalizeSearchText(raw).replace(/[^a-z0-9]+/g, "");
 }
 
-export function tokenizeSearch(raw: string): string[] {
-  const norm = normalizeSearchText(raw);
-  return norm ? norm.split(" ").filter(Boolean) : [];
-}
-
 /**
  * Bidirectional oncology synonym & acronym groups so typing either shorthand ("tnbc", "enhertu", "adc")
  * or full phrasing ("triple negative", "trastuzumab deruxtecan", "antibody drug conjugate") finds the

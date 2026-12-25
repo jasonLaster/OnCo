@@ -21,7 +21,7 @@ The backfill that follows from it is [paper-result-schema-v2-backfill.md](paper-
 | Proof that nothing is lost | `scripts/migrate-paper-results-v2.test.ts` |
 | Review decisions, one file per paper | `src/data/paper-result-reviews/<pmid>.json` |
 | Review checker | `scripts/check-paper-result-reviews.ts` |
-| Carrying review files to a changed corpus | `scripts/carry-paper-result-reviews.ts` |
+| Carrying review files to a changed corpus | `scripts/carry-paper-result-reviews.ts` (removed 24 December 2026; last at `55491784e5`) |
 | Review files bundled for code that cannot read files | `src/data/paper-result-reviews/index.ts`, from `scripts/build-paper-result-review-index.ts` |
 | The layer as the site reads it | `src/data/paper-results-v2.ts` (`paperResultsV2()`) |
 | Its result ids, without converting | `src/data/paper-result-ids-v2.ts` (`paperResultIdsV2()`) |

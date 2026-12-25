@@ -77,7 +77,7 @@ Wave 5 (products, targets, sponsors) ran on 22 September 2026 by hand from the `
 
 The orphan floor was lowered from 205 to 201. The drugs and technologies without a trial (the ClinicalTrials.gov half of wave 5) ran later the same day through `scripts/fetch-entity-trials.ts`; see the wave 5 row in section 5.
 
-Wave 3 (the trials behind standard of care) started on 22 September 2026 in `src/data/trials-soc-wave.ts` and `src/data/papers-soc-wave.ts`, with `scripts/soc-trial-refs.ts` turning each row's prose citation into a `refs` link. Registry records from ClinicalTrials.gov v2 (acronym field, study id or official title must match), outcomes from the registry results section or the primary publication on Europe PMC by NCT id; acronyms that are not trials or already have a record are listed in the wave file's SKIP comment.
+Wave 3 (the trials behind standard of care) started on 22 September 2026 in `src/data/trials-soc-wave.ts` and `src/data/papers-soc-wave.ts`, with `scripts/soc-trial-refs.ts` (removed 24 December 2026; last at `55491784e5`) turning each row's prose citation into a `refs` link. Registry records from ClinicalTrials.gov v2 (acronym field, study id or official title must match), outcomes from the registry results section or the primary publication on Europe PMC by NCT id; acronyms that are not trials or already have a record are listed in the wave file's SKIP comment.
 
 | Family | Trials written | With structured outcomes | Papers added | Standard-of-care rows linked | Skipped |
 |---|---:|---:|---:|---:|---|

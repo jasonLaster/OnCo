@@ -3,7 +3,7 @@
  *
  * EMA publishes its whole human-medicines register as a spreadsheet, regenerated daily
  * (https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx). The file is a
- * plain zip of XML, so it is read here with node:zlib and no dependencies. Every row whose INN, active substance
+ * plain zip of XML, so it is read with scripts/lib/xlsx.ts (node:zlib, no dependencies). Every row whose INN, active substance
  * or name matches a corpus product is compared with src/data/regional-approvals.ts:
  *
  *   - matching status and a live EPAR URL -> the EU row is "verified" (public/regional/verified.json, and the
@@ -20,10 +20,10 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { inflateRawSync } from "node:zlib";
 import { graph } from "../src/lib/graph";
 import { REGION_META, regionalApprovals, type RegionalStatus } from "../src/data/regional-approvals";
 import { NameMatcher, decodeEntities, getBuffer, matchableFromGraph, publicPath, today, writeJson } from "./feed-utils";
+import { cellText, zipEntries } from "./lib/xlsx";
 import { isSupportiveIndication } from "../src/lib/supportive-care";
 
 const EMA_XLSX = "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx";
@@ -47,29 +47,7 @@ export type RegionalSnapshot = {
   verified: RegionalVerified[]; candidates: RegionalCandidate[]; errors: string[];
 };
 
-// ---------- minimal xlsx reader ----------
-
-function zipEntries(buf: Buffer): Map<string, Buffer> {
-  const out = new Map<string, Buffer>();
-  let eocd = buf.length - 22;
-  while (eocd >= 0 && buf.readUInt32LE(eocd) !== 0x06054b50) eocd--;
-  if (eocd < 0) throw new Error("not a zip file");
-  const count = buf.readUInt16LE(eocd + 10);
-  let p = buf.readUInt32LE(eocd + 16);
-  for (let i = 0; i < count; i++) {
-    if (buf.readUInt32LE(p) !== 0x02014b50) break;
-    const method = buf.readUInt16LE(p + 10), csize = buf.readUInt32LE(p + 20), nlen = buf.readUInt16LE(p + 28), elen = buf.readUInt16LE(p + 30), clen = buf.readUInt16LE(p + 32), off = buf.readUInt32LE(p + 42);
-    const name = buf.toString("utf8", p + 46, p + 46 + nlen);
-    const lnlen = buf.readUInt16LE(off + 26), lelen = buf.readUInt16LE(off + 28);
-    const start = off + 30 + lnlen + lelen;
-    const data = buf.subarray(start, start + csize);
-    out.set(name, method === 8 ? inflateRawSync(data) : Buffer.from(data));
-    p += 46 + nlen + elen + clen;
-  }
-  return out;
-}
-
-const cellText = (xml: string) => decodeEntities((xml.match(/<t[^>]*>([\s\S]*?)<\/t>/g) ?? []).map((t) => t.replace(/<[^>]+>/g, "")).join(""));
+// ---------- sheet rows ----------
 
 /** Rows as arrays of strings keyed by column letter. Dates arrive as Excel serials when not stored as text. */
 export function parseSheet(sheetXml: string, sharedXml: string): Array<Record<string, string>> {

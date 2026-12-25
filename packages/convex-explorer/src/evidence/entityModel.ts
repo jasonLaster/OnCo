@@ -40,9 +40,6 @@ export const ENTITY_KINDS: readonly EntityKindMeta[] = [
   { kind: "year", slug: "years", singular: "Year", plural: "Years", blurb: "Dated oncology milestones grouped year by year." },
 ];
 
-export const CORE_ENTITY_KINDS = ENTITY_KINDS.filter(k => k.core);
-export const SECONDARY_ENTITY_KINDS = ENTITY_KINDS.filter(k => !k.core);
-
 export interface EntitySidebarGroup {
   id: "clinical" | "biology" | "literature" | "ecosystem";
   label: string;

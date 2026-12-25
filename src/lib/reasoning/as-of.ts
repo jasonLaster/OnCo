@@ -109,17 +109,6 @@ function dateResultsIndex(g: ArgumentGraph, yearOf?: (pmid: string) => number | 
 }
 const dateResults = (g: ArgumentGraph, yearOf?: (pmid: string) => number | undefined) => dateResultsIndex(g, yearOf).dated;
 
-/** When each result of a graph was published, and whether it is visible by a year. */
-export function datingAsOf(g: ArgumentGraph, asOf: AsOf, opts: AsOfOptions = {}): Map<string, ResultDating> {
-  const year = asOfYear(asOf);
-  const out = new Map<string, ResultDating>();
-  for (const [rid, { own, earliest, from }] of dateResults(g, opts.yearOf)) {
-    const visible = from <= year;
-    out.set(rid, own !== undefined ? { year: own, visible } : earliest !== undefined ? { earliest, visible } : { visible });
-  }
-  return out;
-}
-
 export type AsOfReport = {
   asOfYear: number;
   /** Result ids hidden as of the year. */

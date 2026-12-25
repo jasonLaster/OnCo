@@ -1,6 +1,6 @@
 /**
- * A minimal reader for .xlsx files: a zip of XML, read with node:zlib and no dependency. Same approach as the reader
- * inside scripts/fetch-ema.ts, which cannot be imported because that script runs its fetch on load.
+ * A minimal reader for .xlsx files: a zip of XML, read with node:zlib and no dependency. The zip and
+ * cell-text parts are shared with scripts/fetch-ema.ts, which reads the EMA register's dates in its own way.
  */
 import { inflateRawSync } from "node:zlib";
 import { decodeEntities } from "../feed-utils";
@@ -25,7 +25,7 @@ export function zipEntries(buf: Buffer): Map<string, Buffer> {
   return out;
 }
 
-const cellText = (xml: string) => decodeEntities((xml.match(/<t[^>]*>([\s\S]*?)<\/t>/g) ?? []).map((t) => t.replace(/<[^>]+>/g, "")).join(""));
+export const cellText = (xml: string) => decodeEntities((xml.match(/<t[^>]*>([\s\S]*?)<\/t>/g) ?? []).map((t) => t.replace(/<[^>]+>/g, "")).join(""));
 
 /** Rows of the first sheet as records keyed by column letter ("A", "B", ...). Numbers stay as written. */
 export function readFirstSheet(buf: Buffer): Array<Record<string, string>> {

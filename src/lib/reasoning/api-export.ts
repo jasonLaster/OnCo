@@ -679,6 +679,3 @@ export function reasoningApiFiles(api: ReasoningApi = buildReasoningApi()): { pa
     ...api.decisions.map(d => ({ path: `decisions/${d.id}.json`, data: d })),
   ];
 }
-
-/** Tier order for sorting, most certain first. */
-export const compareTiers = (a: ApiTier, b: ApiTier) => tierRank(a) - tierRank(b);

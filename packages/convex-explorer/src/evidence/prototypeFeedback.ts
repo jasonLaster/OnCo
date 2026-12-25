@@ -86,10 +86,6 @@ export type RefutationPreviewPayload = {
 
 let refutationPromise: Promise<RefutationPreviewPayload | null> | null = null;
 
-export function resetRefutationPreviewCache(): void {
-  refutationPromise = null;
-}
-
 export function loadRefutationPreview(): Promise<RefutationPreviewPayload | null> {
   if (typeof window === "undefined") return Promise.resolve(null);
   if (!refutationPromise) {
@@ -148,11 +144,6 @@ export function pmidBucket(pmid: string): string {
 
 let backfillIndexPromise: Promise<PaperBackfillIndexPayload | null> | null = null;
 const backfillShardCache = new Map<string, Promise<Record<string, PaperBackfillRecord> | null>>();
-
-export function resetPaperBackfillCache(): void {
-  backfillIndexPromise = null;
-  backfillShardCache.clear();
-}
 
 export function loadPaperBackfillIndex(): Promise<PaperBackfillIndexPayload | null> {
   if (typeof window === "undefined") return Promise.resolve(null);

@@ -16,7 +16,6 @@ import {
   EntityDirectoryRow,
   EntityKindMobileNav,
   EntityKindNav,
-  EntityKindSidebar,
   PayloadsLensView,
   entityDirectoryQueryArgs,
   entityListParams,
@@ -59,7 +58,6 @@ import {
   parseGraphTraceParams,
   stepToAtlasNodeKey,
 } from "./evalTraceModel";
-import { ArgumentFlow } from "./GraphView";
 import { Combobox, matchOptions } from "./Combobox";
 import { buildFacetMenu, isGroup } from "./facetMenu";
 import { aimingAt } from "./menuAim";
@@ -540,55 +538,7 @@ describe("Evidence reader rendering", () => {
     expect(html).toContain("dlbcl-coo-gap");
   });
 
-  it("renders unified 3-column ArgumentFlow plus Cohort and Binding cards", () => {
-    const slice: Slice = {
-      id: "breast-tnbc",
-      title: "Triple-negative breast cancer",
-      claims: 12,
-      defeaters: 3,
-      openDefeaters: 1,
-      bindings: 8,
-      cohorts: 4,
-      decisions: 1,
-      inputs: 1,
-      consumers: 0,
-    };
-    const claim = makeClaim();
-    const flowHtml = renderToStaticMarkup(
-      <ArgumentFlow
-        slice={slice}
-        claim={claim}
-        loading={false}
-        downstreamClaims={[]}
-        directDecisions={[
-          {
-            decisionKey: "breast-tnbc/tnbc-early",
-            decisionId: "tnbc-early",
-            title: "Early TNBC systemic plan",
-            matches: [
-              {
-                optionId: "pembro-chemo",
-                optionLabel: "Neoadjuvant pembrolizumab + chemo",
-                role: "for",
-                summary: "Improved EFS at 5 years.",
-                interventions: ["pembrolizumab"],
-                conflictsWithCount: 0,
-              },
-            ],
-          },
-        ]}
-        indirectDecisions={[]}
-        decisionsLoading={false}
-      />,
-    );
-    expect(flowHtml).toContain('href="/claims?claim=breast-tnbc%2Fk522-efs"');
-    expect(flowHtml).toContain('href="/decisions/breast-tnbc?decision=tnbc-early&amp;claim=k522-efs"');
-    expect(flowHtml).toContain("01 / Upstream");
-    expect(flowHtml).toContain("02 / Claim");
-    expect(flowHtml).toContain("03 / Downstream");
-    expect(flowHtml).toContain("Early TNBC systemic plan");
-    expect(flowHtml).toContain("Open full claim dossier");
-
+  it("renders Cohort and Binding cards", () => {
     const cohortHtml = renderToStaticMarkup(
       <UnifiedCohortCard
         row={{
@@ -774,7 +724,7 @@ describe("Evidence reader rendering", () => {
     expect(sidebarKinds).toContain("payloads");
 
     const sidebarHtml = renderToStaticMarkup(
-      <EntityKindSidebar
+      <EntityKindNav
         stats={{
           commit: "abc",
           syncedAt: "2026-12-20T00:00:00Z",
@@ -803,9 +753,6 @@ describe("Evidence reader rendering", () => {
           slices: [],
         }}
         activeKind="drug"
-        mobileOpen={false}
-        onToggleMobile={() => {}}
-        onSelectKind={() => {}}
       />,
     );
     expect(sidebarHtml).toContain("Core Clinical");

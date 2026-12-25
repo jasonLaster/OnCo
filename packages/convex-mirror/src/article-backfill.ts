@@ -200,10 +200,6 @@ export async function loadPapers(
   return selectPapers(scope, { paperResults, ids: baseIds, entities: graph().entities });
 }
 
-export async function extractedPapers(): Promise<Paper[]> {
-  return loadPapers("extracted");
-}
-
 export function shouldBackfill(row: Status | undefined, mode: Mode = {}) {
   if (mode.retryPdf) return !row?.pdfStorageId && (row?.pdfStatus === "unavailable" || row?.pdfStatus === "error");
   if (mode.retryFulltext) return !!row && (!row.xmlStorageId || row.sourceKind !== "pmc-fulltext");

@@ -50,7 +50,6 @@ export const RuleSchema = z.strictObject({
   reach: ReachSchema, source: SourceSchema, trust: TrustSchema, lost: z.array(exact),
 }).refine(r => r.trust !== "checked" || !r.lost.length);
 export type Rule = z.infer<typeof RuleSchema>;
-export const RuleRecordSchema = RuleSchema;
 export type RuleRecord = Rule;
 export type Trust = z.infer<typeof TrustSchema>;
 export type Source = z.infer<typeof SourceSchema>;

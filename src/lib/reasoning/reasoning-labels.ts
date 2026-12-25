@@ -47,9 +47,6 @@ export const DOMAIN_PLAIN: Record<GradeDomainName, string> = {
 /** A domain the engine names that this file does not: printed as written rather than dropped. */
 export const domainLabel = (d: string, plain = false): string => (plain ? DOMAIN_PLAIN : DOMAIN_LABEL)[d as GradeDomainName] ?? d;
 
-/** The status of a ledger entry that rests on a doubt: still open, or stated and accepted by the authors. */
-export const DOUBT_STATUS_LABEL: Record<"open" | "residual", string> = { open: "unanswered", residual: "accepted" };
-
 // ---------------------------------------------------------------------------------------------------------------------
 // CLAIMS AND DEFEATERS
 // ---------------------------------------------------------------------------------------------------------------------
@@ -62,7 +59,6 @@ export const CLAIM_KIND_LABEL: Record<ClaimKindName, string> = {
   effect: "Effect", prognosis: "Outlook", rate: "Rate", safety: "Safety", absence: "Not yet tested", practice: "Practice",
   translation: "Borrowed from another setting",
 };
-export const claimKindLabel = (k: string): string => CLAIM_KIND_LABEL[k as ClaimKindName] ?? k;
 
 /** argument.ts `DefeaterSchema.kind`, with the meaning argument.ts gives each. */
 export const DEFEATER_KINDS = ["rebutting", "undermining", "undercutting"] as const;
@@ -73,7 +69,6 @@ export const DEFEATER_KIND_LABEL: Record<DefeaterKindName, string> = {
   undermining: "The evidence may be unsound",
   undercutting: "The inference may not carry",
 };
-export const defeaterKindLabel = (k: string): string => DEFEATER_KIND_LABEL[k as DefeaterKindName] ?? k;
 
 // ---------------------------------------------------------------------------------------------------------------------
 // OPTIONS AND ELIGIBILITY
@@ -238,12 +233,6 @@ export const REGULATORY_STATUS_LABEL: Record<string, string> = {
   "active-label": "Approval or label in force",
   guidance: "Guideline in force",
   "not-recorded": "No version we hold was in force yet",
-};
-export const regulatoryStatusLabel = (s: string): string => REGULATORY_STATUS_LABEL[s] ?? s;
-
-/** statements.ts `RegulatoryTransition["kind"]`. */
-export const REGULATORY_CHANGE_LABEL: Record<"published" | "supersession" | "terminated" | "withdrawn", string> = {
-  published: "Took effect", supersession: "Replaced an earlier version", terminated: "Terminated", withdrawn: "Withdrawn",
 };
 
 /** How exact a partial date is: a year, a month or a day, as the source gave it. Nothing is rounded to a day. */

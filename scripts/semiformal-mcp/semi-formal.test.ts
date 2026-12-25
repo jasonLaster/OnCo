@@ -165,6 +165,12 @@ describe("boxed warnings", () => {
     for (const b of Object.values(BOXED_WARNINGS)) for (const w of b.warnings) expect(BOXED_TOPICS).toHaveProperty(w.topic);
     expect(boxedNotRead(["cytarabine", "asciminib", "ponatinib"])).toEqual(["cytarabine"]);
   });
+  it("asks for the same harm figure for each option once a death is mentioned", async () => {
+    const steps = async (draft_answer: string) => (await verify({ regimen: ["ponatinib", "asciminib"], draft_answer })).toResolve.join(" ");
+    expect(await steps("Ponatinib: 18% had artery events, 4% fatal. Asciminib: 12%. I found no results for people with a past heart attack.")).toMatch(/harmsCompared.*ponatinib, asciminib/);
+    expect(await steps("I found no results for people with a past heart attack.")).toContain("single patients who were harmed or died");
+    expect(await steps("Ponatinib can be fatal.")).not.toContain("harmsCompared");
+  });
   it("counts each everyday medicine as a chart fact", () => {
     expect(chartFactCoverage(["aspirin, atorvastatin 40 mg, BP 148/90"], "Control your blood pressure and keep taking aspirin.").uncovered[0].notMentioned).toEqual(["atorvastatin"]);
     expect(chartFactCoverage(["atorvastatin 40 mg"], "Ask a pharmacist about your statin.").uncovered).toEqual([]);
@@ -197,6 +203,7 @@ describe("chart fact coverage", () => {
   });
   it("does not read ordinary words as gene names, and says when it cannot check", () => {
     expect(chartFactCoverage(["bone mets, three spots"], "Three bone spots.").uncovered).toEqual([]);
+    expect(chartFactCoverage(["failed imatinib then dasatinib"], "Imatinib and dasatinib stopped working.").uncovered).toEqual([]);
     expect(chartFactCoverage(["61 M"], "Hello.").notCheckable).toEqual(["61 M"]);
   });
   it("uses the length the person asked for, not a fixed one", async () => {

@@ -419,6 +419,9 @@ export async function verifyArgument(db, args, today) {
   const categorical = lines.filter(s => CATEGORICAL.test(s)).slice(0, 4).map(s => clip(s, 240));
   const wordCount = draft.trim().split(/\s+/).length;
   const stale = fresh.filter(f => f.checkWebForUpdates);
+  // A death rate given for one option and not the other makes the second look safer than its evidence says.
+  const compared = uniq([...drugs, ...drugsInText(draft)]).filter(d => drugsInText(draft).includes(d));
+  const deaths = /\b(fatal|died|deaths?)\b/i.test(draft);
   const maxWords = args.max_words ?? 550;
   const toResolve = [
     ...(coverage.uncovered.length ? [coverage.uncovered.length + " uncoveredChartFacts: say what each means for this person's choice, with the matching result if there is one, or say plainly that it was not studied or you could not find it."] : []),
@@ -426,7 +429,8 @@ export async function verifyArgument(db, args, today) {
     ...(omitted.length ? [omitted.length + " omittedSafetyGates: add each to the answer in a few plain words, or drop the drug."] : []),
     ...(unverifiedIds.length ? ["unverifiedIds: open each source now and confirm the exact number, or delete it and cite the trial, journal and year."] : []),
     ...(omittedTrialRules.length ? ["omittedTrialRules: say whether this person would have been in the trial."] : []),
-    ...(negative.length ? ["negativeClaims: confirm each against the paper's abstract or the registry, not OnCo's silence."] : []),
+    ...(negative.length ? ["negativeClaims: confirm each against the paper or the registry, not OnCo's silence. For any line like \"I found no results for people like you\", open the full text of each paper you cite and search it for that chart fact, including single patients who were harmed or died. If you could not open it, say so."] : []),
+    ...(deaths && compared.length > 1 ? ["harmsCompared: the draft mentions deaths and names " + compared.slice(0, 6).join(", ") + ". For each option it weighs, give the same kind of harm figure, including treatment deaths in its cited paper, or say it was not reported."] : []),
     ...(figureChecks.some(f => f.status !== "printed_in_source_extract") ? ["figureChecks: confirm or drop figures not found."] : []),
     ...(stale.length ? ["checkWebForUpdates: search for a newer report of " + stale.map(f => f.trial).join(", ") + "."] : []),
     ...(categorical.length ? ["categoricalWording: soften unless a label contraindication or trial rule says exactly this."] : []),

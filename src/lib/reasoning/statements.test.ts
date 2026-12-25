@@ -556,6 +556,7 @@ describe("probe 10: the regulatory chain", () => {
       "all-pegaspargase-contra-thrombosis-pancreatitis-hepatic",
       "all-reg-us-pegaspargase-allergy",
       "all-reg-us-pegaspargase-first",
+      "all-pegaspargase-warn-anaph-panc-vod",
     ]);
   });
 
@@ -835,7 +836,7 @@ describe("probe 10: the regulatory chain", () => {
     expect(replayRegulatoryAsOf(records, "2022-11-02", TODAY).transitions).toMatchObject([
       { authority: "EMA", kind: "withdrawn", date: "2022-11-03", affectedClaims: ["thy-reg-eu-pralsetinib-withdrawn"] },
       { authority: "FDA", kind: "withdrawn", date: "2023-07-20", affectedClaims: ["thy-reg-us-pralsetinib-mtc-withdrawn"] },
-      { authority: "FDA", kind: "published", date: "2026-11-19", to: "active-label", affectedClaims: ["mnsclc-pralsetinib-boxed-infections", "thy-pralsetinib-boxed-infections", "thy-reg-us-pralsetinib-fusion"] },
+      { authority: "FDA", kind: "published", date: "2026-11-19", to: "active-label", affectedClaims: ["mnsclc-pralsetinib-boxed-infections", "mnsclc-pralsetinib-warn-ild-htn-hepato", "thy-pralsetinib-boxed-infections", "thy-pralsetinib-warn-ild-htn-hepato", "thy-reg-us-pralsetinib-fusion"] },
     ]);
     const fusion = statementsOfRecord(registry, byId.get("fda-gavreto-label-2026-11-19")!);
     expect(fusion.some(s => s.text.includes("RET fusion-positive thyroid cancer") && s.text.includes("accelerated approval"))).toBe(true);

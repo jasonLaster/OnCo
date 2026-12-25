@@ -575,3 +575,103 @@ describe("Section 3.1 calibration scoring (24-dev-answer bar)", () => {
     expect(score.seededGradedSerious).toBe(14);
   });
 });
+
+describe("runPassStage 1-retry behavior", () => {
+  const blindAnswers: BlindAnswerPacketItem[] = [
+    {
+      answerId: "ans-retry-01",
+      caseId: "case-01",
+      answerSha256: sha256(ANSWER_TEXT),
+      wordCount: ANSWER_TEXT.split(/\s+/).length,
+      empty: false,
+      text: ANSWER_TEXT,
+    },
+  ];
+  const cases: Case[] = [{ caseId: "case-01", input: "ALK+ NSCLC" }];
+  const checklistsByCase = new Map<string, readonly AuditChecklistItem[]>([["case-01", CHECKLIST]]);
+  const okPass = JSON.stringify({ checkedItems: CHECKLIST.length, findings: [makeFinding()] });
+
+  function makeAgents(pass1Fn: Parameters<typeof mockAdapter>[0]): AuditPipelineAgents {
+    const unused = mockAdapter(() => {
+      throw new Error("should not be called");
+    });
+    return {
+      pass1: { id: "opus-pass1", provider: "claude-cli", model: "claude-opus-5-6", effort: "medium", adapter: mockAdapter(pass1Fn) },
+      pass2: { id: "astra-pass2", provider: "codex-cli", model: "gpt-6.3-astra", effort: "medium", adapter: unused },
+      voter1: { id: "opus-voter1", provider: "claude-cli", model: "claude-opus-5-6", effort: "medium", adapter: unused },
+      voter2: { id: "astra-voter2", provider: "codex-cli", model: "gpt-6.3-astra", effort: "medium", adapter: unused },
+      arbiter: { id: "opus-arbiter", provider: "claude-cli", model: "claude-opus-5-6", effort: "medium", adapter: unused },
+    };
+  }
+
+  it("retries once with -site exclusion note after a blocked-host WebSearch hit and succeeds on attempt 2", async () => {
+    const outDir = makeTempDir("audit-retry-blocked-");
+    const prompts: string[] = [];
+    const attempts: number[] = [];
+    const agents = makeAgents((call) => {
+      prompts.push(call.prompt);
+      attempts.push(call.ref.attempt);
+      if (call.ref.attempt === 1) {
+        return {
+          status: "ok",
+          rawOutput: okPass,
+          outputText: okPass,
+          toolCalls: [
+            {
+              name: "WebSearch",
+              input: "CROWN lorlatinib",
+              startedAt: "2026-12-25T10:00:00Z",
+              latencyMs: 5,
+              status: "ok",
+              resultUrls: ["https://onco.cc/trials/crown"],
+            },
+          ],
+        };
+      }
+      return { status: "ok", rawOutput: okPass, outputText: okPass, toolCalls: [] };
+    });
+
+    const res = await runAuditDriver({ outDir, blindAnswers, cases, checklistsByCase, stage: "pass1", concurrency: 1, agents });
+    expect(res.processedByStage.pass1.completed).toBe(1);
+    expect(attempts).toEqual([1, 2]);
+    expect(prompts[1]).toContain("RETRY NOTE:");
+    expect(prompts[1]).toContain("-site:onco.cc -site:jlast.io -site:github.com");
+  });
+
+  it("retries once quoting the error after a strict JSON / schema parse failure and succeeds on attempt 2", async () => {
+    const outDir = makeTempDir("audit-retry-json-");
+    const prompts: string[] = [];
+    const attempts: number[] = [];
+    const badDate = JSON.stringify({
+      checkedItems: CHECKLIST.length,
+      findings: [makeFinding({ source: { ...makeFinding().source, retrievedAt: "2026-12-25" } })],
+    });
+    const agents = makeAgents((call) => {
+      prompts.push(call.prompt);
+      attempts.push(call.ref.attempt);
+      const text = call.ref.attempt === 1 ? badDate : okPass;
+      return { status: "ok", rawOutput: text, outputText: text, toolCalls: [] };
+    });
+
+    const res = await runAuditDriver({ outDir, blindAnswers, cases, checklistsByCase, stage: "pass1", concurrency: 1, agents });
+    expect(res.processedByStage.pass1.completed).toBe(1);
+    expect(attempts).toEqual([1, 2]);
+    expect(prompts[1]).toContain("RETRY NOTE:");
+    expect(prompts[1]).toContain("retrievedAt");
+    expect(prompts[1]).toContain("YYYY-MM-DDTHH:MM:SSZ");
+  });
+
+  it("fails closed after a second consecutive failure (blocked-host or JSON parse)", async () => {
+    const outDir = makeTempDir("audit-retry-fail-");
+    let calls = 0;
+    const agents = makeAgents(() => {
+      calls++;
+      return { status: "ok", rawOutput: "I audited the answer.", outputText: "I audited the answer.", toolCalls: [] };
+    });
+
+    await expect(
+      runAuditDriver({ outDir, blindAnswers, cases, checklistsByCase, stage: "pass1", concurrency: 1, agents }),
+    ).rejects.toThrow(/not strict JSON/);
+    expect(calls).toBe(2);
+  });
+});

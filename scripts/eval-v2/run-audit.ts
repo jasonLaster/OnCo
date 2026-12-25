@@ -781,16 +781,39 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
         parsed = { checkedItems: checklist.length, findings: [] };
       } else {
         const caseItem = casesById.get(answer.caseId)!;
-        const prompt = buildAuditorPassPrompt({
+        const basePrompt = buildAuditorPassPrompt({
           answerId: answer.answerId,
           caseInput: caseItem.input,
           answerText: answer.text,
           checklist,
         });
-        const raw = await callAuditJsonAgent(agent, prompt, answer.caseId, answer.answerId);
-        parsed = parseAuditorPassOutput(raw);
-        validateAuditorPassAgainstChecklist(agent.id, parsed, checklist);
-        assertFindingsUsable(agent.id, parsed, answer.text);
+        let attemptPrompt = basePrompt;
+        let lastError: unknown;
+        let result: AuditorPassOutput | null = null;
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            const raw = await callAuditJsonAgent(agent, attemptPrompt, answer.caseId, answer.answerId, attempt);
+            const candidate = parseAuditorPassOutput(raw);
+            validateAuditorPassAgainstChecklist(agent.id, candidate, checklist);
+            assertFindingsUsable(agent.id, candidate, answer.text);
+            result = candidate;
+            break;
+          } catch (error) {
+            lastError = error;
+            const msg = error instanceof Error ? error.message : String(error);
+            const isBlockedHost = /reached a blocked host/i.test(msg);
+            const isJsonOrSchema = /auditor output (?:is not strict JSON|failed schema validation)/i.test(msg);
+            if (attempt >= 2 || (!isBlockedHost && !isJsonOrSchema)) {
+              throw error;
+            }
+            const retryNote = isBlockedHost
+              ? 'RETRY NOTE: Your previous attempt reached a blocked host in WebSearch results. Append "-site:onco.cc -site:jlast.io -site:github.com" to EVERY WebSearch query and use primary clinical sources only.'
+              : `RETRY NOTE: Your previous output failed strict JSON/schema validation (${msg}). Return ONLY one raw JSON object (no leading/trailing prose or markdown fences) and use full ISO-8601 UTC timestamps (YYYY-MM-DDTHH:MM:SSZ) for source.retrievedAt.`;
+            attemptPrompt = `${basePrompt}\n\n${retryNote}`;
+          }
+        }
+        if (!result) throw lastError;
+        parsed = result;
       }
 
       const checkpoint: PassCheckpoint = {

@@ -537,6 +537,9 @@ describe("audit-pipeline end-to-end execution", () => {
     });
     expect(prompt).toContain("blind-999");
     expect(prompt).toContain("wrong_claim");
+    expect(prompt).toContain("-site:onco.cc -site:jlast.io -site:github.com");
+    expect(prompt).toContain("YYYY-MM-DDTHH:MM:SSZ");
+    expect(prompt).toContain("Return ONLY the raw JSON object");
     for (const arm of FORMAL_ABLATION_ARM_IDS) {
       expect(prompt).not.toContain(arm);
     }

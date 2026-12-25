@@ -633,6 +633,17 @@ describe("verify_argument_graph: strict 7 formal checks", () => {
         { id: "cf-pending-cea", text: "Baseline CEA pending", category: "pending_test", nonPivotalReason: "CEA does not alter first-line regimen choice." },
       ],
       claims: [{ id: "c1", statement: "Regimen A OS benefit", source: { kind: "web_primary" }, strength: "strong" }],
+      safetyGates: [
+        {
+          id: "sg-dpyd",
+          optionId: "opt-a",
+          drug: "capecitabine",
+          gateKind: "before_first_dose_test",
+          order: 1,
+          status: "open",
+          action: "Check DPYD genotype before first dose of capecitabine",
+        },
+      ],
       options: [
         {
           id: "opt-a",
@@ -647,8 +658,9 @@ describe("verify_argument_graph: strict 7 formal checks", () => {
     // Unlinked pending test fails; cf-pending-cea with nonPivotalReason passes
     const res1 = verifyArgumentGraph(store, g);
     expect(res1.checks.pivot_unknowns.passed).toBe(false);
-    expect(res1.faults.filter((f) => f.check === "pivot_unknowns")).toHaveLength(1);
-    expect(res1.faults[0].nodeId).toBe("cf-pending-dpyd");
+    const pivotFaults = res1.faults.filter((f) => f.check === "pivot_unknowns");
+    expect(pivotFaults).toHaveLength(1);
+    expect(pivotFaults[0].nodeId).toBe("cf-pending-dpyd");
 
     // Link pivot with blocksImmediateStart: true while verdict is still "recommended" -> caught
     g.pivots = [
@@ -883,6 +895,40 @@ describe("server limits found in review", () => {
     expect(before.length).toBeGreaterThan(0);
     g.safetyGates.push({ ...gate, id: "dpyd", gateKind: "before_first_dose_test", action: "Check DPYD genotype before the first dose" });
     expect(missing().length).toBeLessThan(before.length);
+  });
+
+  it("still checks ALWAYS_RAISE and chartFact-triggered corpus safety gates when patient_factors is omitted", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+
+    // 1. Omitting patient_factors cannot bypass ALWAYS_RAISE first-dose gates (e.g. DPYD for capecitabine)
+    const gCap: ArgumentGraphInput = {
+      chartFacts: [{ id: "cf-1", text: "Stage III colon cancer", category: "staging" }],
+      claims: [{ id: "c1", statement: "Capecitabine benefit", source: { kind: "web_primary" }, strength: "strong" }],
+      options: [{ id: "o1", label: "Capecitabine", drugs: ["capecitabine"], supportingClaimIds: ["c1"], declaredVerdict: "recommended" }],
+    };
+    const resCap = verifyArgumentGraph(store, gCap);
+    expect(resCap.checks.ordered_safety_gates.passed).toBe(false);
+    expect(resCap.faults.some((f) => f.code === "missing_triggered_safety_gate" && f.gateId === "dpyd-before-fluoropyrimidine")).toBe(true);
+
+    // 2. Omitting patient_factors still extracts non-overridden graph.chartFacts for chart-triggered gates
+    const gPembro: ArgumentGraphInput = {
+      chartFacts: [{ id: "cf-colitis", text: "Active ulcerative colitis on prednisone", category: "comorbidity" }],
+      claims: [{ id: "c1", statement: "Pembrolizumab benefit", source: { kind: "web_primary" }, strength: "strong" }],
+      options: [{ id: "o1", label: "Pembrolizumab", drugs: ["pembrolizumab"], supportingClaimIds: ["c1"], declaredVerdict: "recommended" }],
+    };
+    const resPembro = verifyArgumentGraph(store, gPembro);
+    expect(resPembro.checks.ordered_safety_gates.passed).toBe(false);
+    expect(resPembro.faults.some((f) => f.code === "missing_triggered_safety_gate")).toBe(true);
+
+    // 3. Omitting BOTH patient_factors and chartFacts on a safety-gated drug flags missing_patient_factors_for_safety_check
+    const gEmptyFacts: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [{ id: "c1", statement: "Pembrolizumab benefit", source: { kind: "web_primary" }, strength: "strong" }],
+      options: [{ id: "o1", label: "Pembrolizumab", drugs: ["pembrolizumab"], supportingClaimIds: ["c1"], declaredVerdict: "recommended" }],
+    };
+    const resEmpty = verifyArgumentGraph(store, gEmptyFacts);
+    expect(resEmpty.checks.ordered_safety_gates.passed).toBe(false);
+    expect(resEmpty.faults.some((f) => f.code === "missing_patient_factors_for_safety_check")).toBe(true);
   });
 });
 

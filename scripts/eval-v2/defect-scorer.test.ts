@@ -123,6 +123,8 @@ interface BuildRunOptions {
   groups?: string[];
   /** Per case index (0..caseCount-1) and arm, return findings to attach. */
   findingsFor?: (caseIdx: number, arm: FormalAblationArmId) => FindingSpec[];
+  /** Optional word count override per case index and arm (default 500). */
+  wordsFor?: (caseIdx: number, arm: FormalAblationArmId) => number;
   /** Optional set of `${caseId}|${arm}` keys that should be empty after retry failed. */
   emptyAnswers?: Set<string>;
   auditCalibrationPassed?: boolean;
@@ -154,7 +156,7 @@ function buildValidRun(opts: BuildRunOptions = {}) {
     for (const arm of FORMAL_ABLATION_ARM_IDS) {
       const isEmpty = opts.emptyAnswers?.has(`${caseId}|${arm}`) ?? false;
       const answerId = auditAnswerId(runId, caseId, arm);
-      const text = isEmpty ? "" : makeAnswerText(caseId, arm, 500);
+      const text = isEmpty ? "" : makeAnswerText(caseId, arm, opts.wordsFor ? opts.wordsFor(i, arm) : 500);
       const answerSha256 = sha256(text);
       blobs.set(answerSha256, text);
       answers[arm] = { answerId, answerSha256 };
@@ -1032,5 +1034,31 @@ describe("exact thresholds and defect counting", () => {
       return l;
     });
     expect(scoreDefects({ ...input, ledgers }, hashes)).toMatchObject({ verifierRuns: 43, workflowUnreliable: true });
+  });
+
+  it("enforces <=50-word within-case spread across non-empty arms (50 passes, 51 voids, empty excluded)", () => {
+    // Spread of exactly 50 words (475 vs 525) passes validity
+    const atLimit = buildValidRun({
+      caseCount: 4,
+      wordsFor: (i, arm) => (i === 0 && arm === "evidence_only" ? 475 : i === 0 && arm === "evidence_plus_formal" ? 525 : 500),
+    });
+    expect(scoreDefects(atLimit.input, atLimit.hashes).verdict).not.toBe("VOID");
+
+    // Spread of 51 words (474 vs 525) voids validity
+    const overLimit = buildValidRun({
+      caseCount: 4,
+      wordsFor: (i, arm) => (i === 0 && arm === "evidence_only" ? 474 : i === 0 && arm === "evidence_plus_formal" ? 525 : 500),
+    });
+    const overRes = scoreDefects(overLimit.input, overLimit.hashes);
+    expect(overRes.verdict).toBe("VOID");
+    expect(overRes.voidReasons.some((r) => r.includes("within-case word spread is 51"))).toBe(true);
+
+    // Empty missing answer after retry is excluded from spread calculation
+    const withEmpty = buildValidRun({
+      caseCount: 4,
+      emptyAnswers: new Set(["case-01|web_only"]),
+      wordsFor: (i, arm) => (i === 0 && arm === "evidence_only" ? 480 : i === 0 && arm === "evidence_plus_formal" ? 520 : 500),
+    });
+    expect(scoreDefects(withEmpty.input, withEmpty.hashes).verdict).not.toBe("VOID");
   });
 });

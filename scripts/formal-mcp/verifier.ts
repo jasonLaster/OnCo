@@ -12,6 +12,8 @@
 // - NO prose/text linter checks (no emergency wording, death wording, word count, local number, secondary domains).
 // - Returns structured faults ONLY, never suggested prose.
 import { expandRegimen } from "../../packages/convex-mirror/convex/lib/regimens.js";
+import { SAFETY_GATES } from "../../packages/convex-mirror/convex/lib/safetyGates.js";
+import { LABEL_RULE_GATES } from "../../packages/convex-mirror/convex/lib/labelRuleGates.js";
 import { safetyFor } from "../../packages/convex-mirror/convex/lib/semiFormal.js";
 import type { CorpusDefeaterRecord, EditionRow, EditionStore } from "./edition-store";
 import { evaluateArgumentGraph, premiseClosure, STRENGTH_RANK, type GraphEvaluation } from "./evaluator";
@@ -812,12 +814,20 @@ export function verifyArgumentGraph(
     }
   }
 
-  // Optional corpus safety gate cross-check when patient_factors are supplied
-  if (input.patient_factors?.length) {
-    const regimenDrugs = input.regimen?.length
-      ? expandRegimen(input.regimen).drugs
-      : expandRegimen(graph.options.filter((o) => o.declaredVerdict !== "not_recommended").flatMap((o) => o.drugs)).drugs;
-    const { checks } = safetyFor(regimenDrugs, input.patient_factors);
+  // Corpus safety gate cross-check: runs unconditionally (never bypassed by omitting patient_factors).
+  // Merges explicit patient_factors with non-overridden graph.chartFacts so both ALWAYS_RAISE first-dose/boxed-warning
+  // gates and chart-triggered label gates are always checked against the argument graph.
+  const overriddenFactIds = new Set(evaluation.overriddenChartFactIds);
+  const graphChartTexts = graph.chartFacts
+    .filter((f) => !overriddenFactIds.has(f.id))
+    .map((f) => f.text);
+  const effectiveFactors = [...new Set([...(input.patient_factors ?? []), ...graphChartTexts])];
+  const regimenDrugs = input.regimen?.length
+    ? expandRegimen(input.regimen).drugs
+    : expandRegimen(graph.options.filter((o) => o.declaredVerdict !== "not_recommended").flatMap((o) => o.drugs)).drugs;
+
+  if (regimenDrugs.length > 0) {
+    const { checks } = safetyFor(regimenDrugs, effectiveFactors);
     const graphGates = graph.safetyGates ?? [];
     for (const c of checks) {
       const gateId = String(c.row.gate);
@@ -835,6 +845,24 @@ export function verifyArgumentGraph(
           severity: "error",
           gateId,
           details: { drugs: gateDrugs, phase: c.row.phase },
+        });
+      }
+    }
+
+    // If neither patient_factors nor chartFacts were provided, chart-triggered safety gates on safety-gated drugs
+    // cannot be evaluated; flag this so omitting patient_factors cannot silently bypass chart-dependent checks.
+    if (effectiveFactors.length === 0) {
+      const gatedDrugs = regimenDrugs.filter(
+        (d) =>
+          SAFETY_GATES.some((g: { drugs: Record<string, unknown> }) => Boolean(g.drugs[d])) ||
+          LABEL_RULE_GATES.some((r: { drugs: string[] }) => r.drugs.includes(d)),
+      );
+      if (gatedDrugs.length > 0) {
+        faults.push({
+          check: "ordered_safety_gates",
+          code: "missing_patient_factors_for_safety_check",
+          severity: "error",
+          details: { drugs: gatedDrugs },
         });
       }
     }

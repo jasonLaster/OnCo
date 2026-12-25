@@ -16,7 +16,9 @@ import { z } from "zod";
 import { extractFinalAnswer, normalizeFormat } from "./blinding";
 import {
   checkFormalRuns,
+  checkFormalWordFormat,
   FORMAL_ABLATION_ARM_IDS,
+  FORMAL_ABLATION_FORMAT,
   formalConfigSha,
   type FormalAblationArmId,
   type FormalArmConfig,
@@ -581,6 +583,7 @@ export function scoreDefects(
     if (!ledgersByKey.has(key)) ledgersByKey.set(key, l);
   }
   for (const c of manifest.cases) {
+    const nonEmptyAnswersByArm: Record<string, string> = {};
     for (const arm of FORMAL_ABLATION_ARM_IDS) {
       const ref = c.answers[arm];
       const text = input.blobs.get(ref.answerSha256);
@@ -595,6 +598,7 @@ export function scoreDefects(
       if (ledger) {
         const last = ledger.attempts.at(-1);
         if (last && last.status === "ok") {
+          nonEmptyAnswersByArm[arm] = text;
           const extracted = extractFinalAnswer(last.outputText ?? "");
           if (!extracted.ok) {
             voidReasons.push(`${c.caseId}/${arm}: ledger output failed extraction: ${extracted.reason}`);
@@ -622,6 +626,10 @@ export function scoreDefects(
           }
         }
       }
+    }
+    // Section 1.4: enforce 450-550 words and <=50-word within-case spread across non-empty arms.
+    if (Object.keys(nonEmptyAnswersByArm).length > 0) {
+      voidReasons.push(...checkFormalWordFormat(c.caseId, nonEmptyAnswersByArm, FORMAL_ABLATION_FORMAT));
     }
   }
 

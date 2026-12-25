@@ -359,7 +359,9 @@ export function runV4BiasProbes(ctx: BiasProbeContext): void {
       const conc = judged.filter(r => ds.some(d => d.on.result === r));
       if (!conc.length) continue;
       const clean = judged.filter(r => !conc.includes(r));
-      const ok = clean.some(y => !A.isModelBased(R(g, y) as unknown as PaperResult) && conc.every(x => !g.shareCohort(x, y) || later(g, y, x)));
+      const onlyImmature = (rid: string) => ds.filter(d => d.on.result === rid).every(d => name(d) === "immature");
+      const ok = clean.some(y => !A.isModelBased(R(g, y) as unknown as PaperResult)
+        && conc.every(x => !g.shareCohort(x, y) || later(g, y, x) || (onlyImmature(x) && Rz.replacesReport(g, y, x))));
       if (!ok) { escapes++; ex.push(c.id); }
     }
     L.check(escapes === 0, `${escapes} claims escape imprecision through same-cohort or other-outcome lines: ${ex.slice(0, 4).join(", ")}`);

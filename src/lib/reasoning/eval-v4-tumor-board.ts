@@ -39,7 +39,7 @@ export type TumorBoardProbeContext = Pick<ProbeContext, "g" | "decisionModels" |
 };
 
 type Patient = Situation;
-const OPEN = ["supported", "uncertain", "contested"];
+const OPEN = ["supported", "uncertain", "contested", "not-supported"];
 const flat = (xs: string[][]) => xs.flat();
 const key = (s: unknown) => JSON.stringify(s);
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && [...a].sort().join() === [...b].sort().join();

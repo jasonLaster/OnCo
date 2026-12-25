@@ -549,6 +549,21 @@ export class ArgumentGraph {
         if (ni?.met) add("imprecise", "undermining", line, `interval ${r.confidenceInterval.lower} to ${r.confidenceInterval.upper} includes no effect but stays inside the non-inferiority margin: ${ni.detail}`, note("imprecise"), true);
         else add("imprecise", "undermining", line, `interval ${r.confidenceInterval.lower} to ${r.confidenceInterval.upper} includes no effect`, note("imprecise"));
       }
+      // An effect claim backed by an untested rate pair (no hypothesis test or difference confidence interval) whose
+      // statement explicitly states it was not tested for a difference raises an imprecision doubt, acknowledged by
+      // the statement itself (residual) so GRADE downgrades it and requires an independent cohort to answer it.
+      if (
+        claim.kind === "effect" &&
+        line.direction === "supports" &&
+        RANDOMIZED_INFERENCES.has(line.inference) &&
+        /\bnot tested for a difference\b/i.test(claim.statement) &&
+        (r.kind === "landmark-rate" || r.kind === "reported-percentage") &&
+        !r.hypothesisTest &&
+        !(r as { confidenceInterval?: unknown }).confidenceInterval &&
+        !(r as { difference?: { confidenceInterval?: unknown } }).difference?.confidenceInterval
+      ) {
+        add("untested-comparison", "undermining", line, "untested percentage pair not tested for a difference", true);
+      }
       if (ni && !ni.met) add("ni-margin", "undermining", line, `non-inferiority not shown: ${ni.detail}`, note("ni-margin"), true);
       const level = line.direction === "supports" ? intervalLevelConcern(r) : undefined;
       if (level) add("level", "undermining", line, level, note("level"), true);

@@ -879,7 +879,7 @@ export function runSpecialtyEval() {
         const block = label === "challenge" && challenge?.alerts.some(([, severity]) => severity !== "warning");
         const verdict = label === "prior removed" ? "prerequisite-unmet"
           : label === "challenge" ? challenge?.evidenceVerdict ?? expected : expected;
-        const actual = b && ["supported", "uncertain", "contested"].includes(b.verdict) ? "applies" : b?.verdict;
+        const actual = b && ["supported", "uncertain", "contested", "not-supported"].includes(b.verdict) ? "applies" : b?.verdict;
         const axis = expected === "undetermined" ? "abstention" : "decision";
         check(axis, name, [expected, expected, verdict].join("/"), [row?.eligibility, b?.eligibility, actual].join("/"),
           expected === "undetermined" && (row?.applies || b?.applies));

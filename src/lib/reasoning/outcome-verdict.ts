@@ -133,6 +133,9 @@ export function detectWorseSurvival(
     if (!claim || claim.kind !== "effect") continue;
     const ep = claim.outcome?.endpoint;
     if (!ep || !SURVIVAL_GUARD_ENDPOINTS.has(ep)) continue;
+    // A directly contradicted survival-harm claim (another trial on the same people and comparison found the
+    // opposite direction) does not establish unambiguously shorter survival; leave it to normal tier comparison.
+    if (g.doubts(claim).some(d => d.key.endsWith("/contradicted"))) continue;
 
     // Exclude inverted observational claims where the comparator (not the intervention) is this option
     // (e.g. acc-berruti-os-italy has intervention="No adjuvant treatment", comparator="Adjuvant mitotane").

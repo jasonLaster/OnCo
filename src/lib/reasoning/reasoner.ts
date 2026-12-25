@@ -130,7 +130,7 @@ function lineStart(g: ArgumentGraph, claim: Claim, line: EvidenceLine): number {
 
 const doubtSuffix = (d: Doubt) => d.key.split("/").slice(2).join("/");
 const RISK_OF_BIAS = new Set(["subgroup", "post-randomization", "analysis", "model-based"]);
-const IMPRECISION = new Set(["imprecise", "immature"]);
+const IMPRECISION = new Set(["imprecise", "immature", "untested-comparison"]);
 const DEFEATER_DOMAIN: Record<Defeater["kind"], GradeDomain> = { undermining: "risk-of-bias", rebutting: "inconsistency", undercutting: "indirectness" };
 
 const gradeCache = new WeakMap<ArgumentGraph, Map<string, ClaimGrade>>();
@@ -222,12 +222,10 @@ function isAgreeingSameTrialSubgroup(
   const sameEndpoint = sameTrialWhole.filter(x => x.r!.endpoint === sub.endpoint);
   const candidates = sameEndpoint.length ? sameEndpoint : sameTrialWhole;
 
-  return candidates.some(x => {
+  const allSameDirection = candidates.every(x => (sub.estimate! < 1) === (x.r!.estimate! < 1));
+  return allSameDirection && candidates.some(x => {
     const wholeEst = x.r!.estimate!;
-    const sameDirection = (sub.estimate! < 1) === (wholeEst < 1);
-    const ciIncludesWhole =
-      sub.confidenceInterval!.lower! <= wholeEst && sub.confidenceInterval!.upper! >= wholeEst;
-    return sameDirection && ciIncludesWhole;
+    return sub.confidenceInterval!.lower! <= wholeEst && sub.confidenceInterval!.upper! >= wholeEst;
   });
 }
 
@@ -239,7 +237,7 @@ function isAgreeingSameTrialSubgroup(
  * (a later median alone tests nothing), the same cohort and endpoint, and a recorded link between the two reports.
  * It answers immaturity only, never an interval that crosses no effect, and never moves a disputing line.
  */
-function replacesReport(g: ArgumentGraph, later: string, earlier: string): boolean {
+export function replacesReport(g: ArgumentGraph, later: string, earlier: string): boolean {
   type Cut = { kind?: string; cohort?: string; confidenceInterval?: unknown };
   const cut = (id: string) => g.results.get(id)?.result as Cut | undefined;
   const a = cut(earlier), b = cut(later), endpoint = g.endpointOf(earlier);
@@ -465,38 +463,6 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
       status: "open",
     });
     taken.add("inconsistency");
-  }
-
-  // An effect claim backed solely by untested rate pairs (landmark-rate / reported-percentage with no
-  // hypothesis test or difference confidence interval) whose own statement states it was not tested
-  // for a difference cannot escape an imprecision downgrade.
-  if (
-    claim.kind === "effect" &&
-    basis === "randomized" &&
-    !taken.has("imprecision") &&
-    /\bnot tested for a difference\b/i.test(claim.statement) &&
-    judged.length > 0 &&
-    judged.every(l => {
-      const r = g.results.get(l.result!)?.result as
-        | { kind?: string; hypothesisTest?: unknown; confidenceInterval?: unknown; difference?: { confidenceInterval?: unknown } }
-        | undefined;
-      return (
-        (r?.kind === "landmark-rate" || r?.kind === "reported-percentage") &&
-        !r.hypothesisTest &&
-        !r.confidenceInterval &&
-        !r.difference?.confidenceInterval
-      );
-    })
-  ) {
-    ledger.push({
-      domain: "imprecision",
-      steps: 1,
-      basis: judged.map(l => l.result!),
-      keys: judged.map(l => `${claim.id}/${l.result}/untested-comparison`),
-      reason: "every primary line is an untested percentage pair not tested for a difference",
-      status: "residual",
-    });
-    taken.add("imprecision");
   }
 
   addDefeaterEntries(g, claim, ledger, taken);

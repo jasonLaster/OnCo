@@ -82,9 +82,14 @@ describe("Unresectable stage III NSCLC", () => {
   it("argues against starting durvalumab early and escalating radiation without equating the two trials", () => {
     const p: Situation = { ...staging, resectability: ["locally-advanced"], nsclcCrt: ["planning-concurrent"] };
     const comparison = compareOptions(g, model, p);
-    for (const id of ["siii-early", "siii-high"]) {
-      expect(comparison.options.find(o => o.id === id)).toMatchObject({ verdict: "contested", for: [] });
-    }
+    // PACIFIC-2 (siii-early) has no worse-survival guard trigger -> contested; RTOG 0617 74 Gy (siii-high, OS HR 1.38)
+    // triggers the Release 1 survival guard -> not-supported.
+    expect(comparison.options.find(o => o.id === "siii-early")).toMatchObject({ verdict: "contested", for: [] });
+    expect(comparison.options.find(o => o.id === "siii-high")).toMatchObject({
+      verdict: "not-supported",
+      for: [],
+      survivalGuard: expect.objectContaining({ triggered: true }),
+    });
     expect(g.results.get("siii-dose-os")?.result).toMatchObject({ group: "74 Gy", referenceGroup: "60 Gy", estimate: 1.38 });
     expect(validatePlan(g, model, p, ["siii-high", "siii-standard"], []).issues.some(i => i.kind === "conflict")).toBe(true);
     expect(g.bindings.get("siii-early-pfs")?.comparatorKind).toBe("placebo");

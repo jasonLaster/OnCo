@@ -798,7 +798,7 @@ describe("probe 10: the regulatory chain", () => {
     expect(replayRegulatoryAsOf(records, "2022-11-02", TODAY).transitions).toMatchObject([
       { authority: "EMA", kind: "withdrawn", date: "2022-11-03", affectedClaims: ["thy-reg-eu-pralsetinib-withdrawn"] },
       { authority: "FDA", kind: "withdrawn", date: "2023-07-20", affectedClaims: ["thy-reg-us-pralsetinib-mtc-withdrawn"] },
-      { authority: "FDA", kind: "published", date: "2026-11-19", to: "active-label", affectedClaims: ["thy-reg-us-pralsetinib-fusion"] },
+      { authority: "FDA", kind: "published", date: "2026-11-19", to: "active-label", affectedClaims: ["mnsclc-pralsetinib-boxed-infections", "thy-pralsetinib-boxed-infections", "thy-reg-us-pralsetinib-fusion"] },
     ]);
     const fusion = statementsOfRecord(registry, byId.get("fda-gavreto-label-2026-11-19")!);
     expect(fusion.some(s => s.text.includes("RET fusion-positive thyroid cancer") && s.text.includes("accelerated approval"))).toBe(true);
@@ -819,7 +819,23 @@ describe("probe 10: the regulatory chain", () => {
     expect(us.status).toBe("active-label");
     expect(derivedImpact(registry, paxene)).toMatchObject({ claims: ["ks-reg-eu-paxene-withdrawn"], cards: [] });
     expect(derivedImpact(registry, us)).toMatchObject({
-      claims: ["ks-paclitaxel-neutrophil", "ks-reg-us-paclitaxel", "pscc-reg-us-paclitaxel", "tet-reg-us-paclitaxel", "tgct-reg-us-paclitaxel", "vul-reg-us-paclitaxel"],
+      claims: [
+        "gastric-paclitaxel-boxed-anaph-neutro",
+        "gyn-paclitaxel-boxed-anaph-neutro",
+        "her2-paclitaxel-boxed-anaph-neutro",
+        "ks-paclitaxel-neutrophil",
+        "ks-reg-us-paclitaxel",
+        "mher2-paclitaxel-boxed-anaph-neutro",
+        "mnsclc-paclitaxel-boxed-anaph-neutro",
+        "oesoph-paclitaxel-boxed-anaph-neutro",
+        "ovmaint-paclitaxel-boxed-anaph-neutro",
+        "ovrec-paclitaxel-boxed-anaph-neutro",
+        "pscc-reg-us-paclitaxel",
+        "tet-reg-us-paclitaxel",
+        "tgct-reg-us-paclitaxel",
+        "tnbc-paclitaxel-boxed-anaph-neutro",
+        "vul-reg-us-paclitaxel",
+      ],
       cards: ["kaposi-sarcoma-decision#ks-art-paclitaxel"],
     });
   });
@@ -959,7 +975,7 @@ describe("probe 10: the regulatory chain", () => {
     const records = [byId.get("ema-turalio-refused-2020-10-28")!, byId.get("fda-turalio-label-2026-12-04")!];
     expect(replayRegulatoryAsOf(records, "2020-06-25", TODAY).transitions).toMatchObject([
       { date: "2020-10-28", to: "not-recommended", affectedClaims: ["sts-reg-eu-pexidartinib-refusal"] },
-      { date: "2026-12-04", to: "active-label", affectedClaims: ["sts-reg-us-pexidartinib"] },
+      { date: "2026-12-04", to: "active-label", affectedClaims: ["sts-pexidartinib-boxed-hepato-rems", "sts-reg-us-pexidartinib"] },
     ]);
   });
 

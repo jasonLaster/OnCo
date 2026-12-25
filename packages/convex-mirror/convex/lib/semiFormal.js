@@ -221,7 +221,8 @@ export function freshness(trialName, reports, today) {
     trial: trialName, latestOncoReport: latest ? { pmid: latest.pmid, year: latest.year, title: latest.name } : null,
     checkWebForUpdates: stale,
     ...(stale ? { why: latest ? "OnCo's newest report of this trial is from " + latest.year + ". A later survival update or label change may exist." : "OnCo holds no report of this trial.",
-      search: trialName + " final results update " + (year - 1) + " " + year } : {}),
+      search: trialName + " final results safety update " + (year - 1) + " " + year,
+      ...(latest ? { searchReport: latest.name + " final analysis long-term safety " + (year - 1) + " " + year } : {}) } : {}),
   };
 }
 
@@ -350,8 +351,19 @@ const PREFERENCE = /(?=.*\b(favou?rs?|prefer\w*|leans?|lean toward|better (?:fit
 
 // "Same-day care" for a stroke, a seizure or chest pain can cost the hours that matter.
 const SAME_DAY = /\bsame[- ]day\b|\bwithin (?:24 hours|a day|one day)\b/i;
-const EMERGENCY_SIGN = /\b(?:strokes?|seizures?|convulsions?|chest pain|faint(?:ing|ed|ness)|pass(?:ing|ed)? out|confusion|confused|slurred|(?:trouble|difficulty) (?:speaking|breathing)|sudden (?:weakness|breathlessness|shortness of breath|vision loss)|severe (?:breathlessness|shortness of breath)|(?:heavy|serious|severe) bleeding|(?:throat|face|facial|tongue) swelling|swelling of the (?:throat|face|tongue)|coughing up blood)\b/i;
+const EMERGENCY_SIGN = /\b(?:strokes?|seizures?|convulsions?|chest pain|faint(?:ing|ed|ness)|pass(?:ing|ed)? out|confusion|confused|slurred|(?:trouble|difficulty) (?:speaking|breathing)|sudden (?:weakness|breathlessness|shortness of breath|vision loss)|severe (?:breathlessness|shortness of breath)|(?:heavy|serious|severe) bleeding|(?:blister|peel)ing|(?:throat|face|facial|tongue) swelling|swelling of the (?:throat|face|tongue)|coughing up blood)\b/i;
 const EMERGENCY_CALL = /\b(?:911|999|112)\b|\bemergency\b/i;
+// Signs that need 911 but sit under "call the team". Slow speech changes, a known lorlatinib effect, do belong there.
+const TEAM_CALL = /\b(?:right away|straight away|day or night|at once|immediately)\b/i;
+const SPEECH = /\bspeech\b|\bspeaking\b/i;
+const GRADUAL = /\bgradual\w*|\bslow(?:ly|er)?\b|\bbuild(?:s|ing)? up\b|\bover (?:days|weeks)\b/i;
+// Staff in the room during a drip are the fastest help there is.
+const DURING_DOSE = /\btell (?:the |your )?(?:staff|nurses?)\b|\bduring (?:a|an|the|your|each|any)(?: \w+)? (?:dose|infusion|drip)\b/i;
+/** True when an advice line gives too slow a response for a sign on it. */
+const tooSlow = s => !EMERGENCY_CALL.test(s) && !DURING_DOSE.test(s) &&
+  ((SAME_DAY.test(s) && EMERGENCY_SIGN.test(s)) || (TEAM_CALL.test(s) && (EMERGENCY_SIGN.test(s) || (SPEECH.test(s) && !GRADUAL.test(s)))));
+// "Call 911" alone does not work outside North America.
+const LOCAL_NUMBER = /\blocal emergency\b|\bemergency (?:number|services)\b/i;
 /** Each sentence, with the list items under a line such as "Get same-day care for:" joined to it. */
 function adviceUnits(text) {
   const units = [];
@@ -369,6 +381,26 @@ function adviceUnits(text) {
 // Trials report deaths from any cause during treatment and deaths investigators linked to treatment. "Deaths from side
 // effects" hides which one it is, and turns the first into a claim that the drug caused them.
 const DEATH_CAUSE = /\bdeaths? (?:from|due to|caused by|because of) (?:the )?(?:side effects?|adverse (?:events?|effects?|reactions?)|treatment|drugs?)\b|\bfatal side effects?\b|\b(?:side effects?|adverse events?)\b[^.|]{0,60}\b(?:led to|caused|resulted in) (?:the )?deaths?\b|\bdied (?:from|of|due to|because of) (?:the )?(?:side effects?|adverse events?|treatment|drugs?)\b/i;
+
+const DEATH_WORD = /\b(?:deaths?|died|fatal\w*|mortality)\b/i;
+const ANY_CAUSE = /\b(?:any|all)[- ]causes?\b|\bon[- ](?:study|treatment)\b|\bcovid/i;
+const LINKED_CAUSE = /\b(?:treatment|drug)[- ](?:related|linked)\b|\blinked to\b|\bfatal (?:adverse )?reactions?\b|\b(?:from|due to|caused by) (?!any\b)/i;
+/** Table rows about deaths that do not say which kind they count, or whose columns count different kinds. */
+function mixedDeathRows(text) {
+  return String(text).split("\n").map(l => l.trim()).filter(l => /^\|.*\|.*\|/.test(l)).filter(line => {
+    const [label, ...cells] = line.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+    // Survival endpoints such as "progression or death" and "risk of death" are not counts of deaths.
+    if (!DEATH_WORD.test(label) || /\b(?:hazard|risk of|chance of|or death|without)\b/i.test(label)) return false;
+    const filled = cells.filter(c => /\d/.test(c));
+    if (filled.length < 2) return false;
+    const kinds = new Set(filled.flatMap(c => [...(ANY_CAUSE.test(c) ? ["any"] : []), ...(LINKED_CAUSE.test(c) ? ["linked"] : [])]));
+    if (kinds.size > 1) return true;
+    const named = [...(ANY_CAUSE.test(label) ? ["any"] : []), ...(LINKED_CAUSE.test(label) ? ["linked"] : [])];
+    return !named.length || (named.length === 1 && kinds.size === 1 && !kinds.has(named[0]));
+  });
+}
+// Rows about harm, where a later report can add deaths and events the earlier one had not seen.
+const HARM = /adverse|side effects?|toxic|\bfatal|\bdeaths?\b|\bdied\b|occlusive|heart|cardi|stroke|pneumonitis|lung inflammation|neuropath|bleed|infection|severe/i;
 
 /** Is this figure printed in anything OnCo extracted from the paper? Returns the rows, so the reader can check the arm and population. */
 function findFigure(rows, value) {
@@ -436,8 +468,13 @@ export async function verifyArgument(db, args, today) {
   }
 
   const figureChecks = [];
+  const olderSafetyFigures = [];
+  const thisYear = Number(String(today).slice(0, 4));
   for (const f of args.sourced_figures ?? []) {
     const rows = findFigure(await db.results(f.pmid), f.value);
+    const source = papers.get(String(f.pmid));
+    if (source?.year < thisYear && HARM.test(f.claim ?? rows.map(r => r.endpoint).join(" ")) && !olderSafetyFigures.some(o => o.pmid === f.pmid))
+      olderSafetyFigures.push({ pmid: f.pmid, year: source.year, claim: f.claim, search: source.name + " final analysis long-term safety " + (thisYear - 1) + " " + thisYear });
     figureChecks.push(rows.length
       ? { ...f, status: "printed_in_source_extract", in: rows.slice(0, 3).map(r => ({ endpoint: r.endpoint, population: r.population, subgroup: r.subgroup?.definition, quote: clip(r.source?.text, 260), ...(r.sourceConflict ? { sourceConflict: r.sourceConflict } : {}) })) }
       : { ...f, status: "not_found_in_onco", next: "Open the abstract or paper and confirm the number, arm and population, or drop it." });
@@ -450,8 +487,10 @@ export async function verifyArgument(db, args, today) {
   const categorical = lines.filter(s => CATEGORICAL.test(s)).slice(0, 4).map(s => clip(s, 240));
   const commands = lines.filter(s => COMMAND.test(s.replace(/^[\W\d]+/, "")) && !SAFE_COMMAND.test(s)).slice(0, 4).map(s => clip(s, 240));
   const preference = lines.filter(s => PREFERENCE.test(s)).slice(0, 4).map(s => clip(s, 240));
-  const emergency = adviceUnits(draft).filter(s => SAME_DAY.test(s) && EMERGENCY_SIGN.test(s) && !EMERGENCY_CALL.test(s)).slice(0, 4).map(s => clip(s, 300));
+  const emergency = adviceUnits(draft).filter(tooSlow).slice(0, 4).map(s => clip(s, 300));
   const deathWording = lines.filter(s => DEATH_CAUSE.test(s)).slice(0, 4).map(s => clip(s, 240));
+  const mixedDeaths = mixedDeathRows(draft).slice(0, 4).map(s => clip(s, 300));
+  const missingLocalNumber = /\b911\b/.test(draft) && !LOCAL_NUMBER.test(draft);
   const wordCount = draft.trim().split(/\s+/).length;
   const stale = fresh.filter(f => f.checkWebForUpdates);
   // A death rate given for one option and not the other makes the second look safer than its evidence says.
@@ -459,7 +498,10 @@ export async function verifyArgument(db, args, today) {
   const deaths = /\b(fatal|died|deaths?)\b/i.test(draft);
   const maxWords = args.max_words ?? 550;
   const toResolve = [
-    ...(emergency.length ? ["emergencyWording: these lines give same-day advice for signs that cannot wait. Say to call 911 or the local emergency number for stroke signs, chest pain, severe breathlessness, a seizure, fainting, new confusion, heavy bleeding, or throat or face swelling. Keep \"call the team right away, day or night\" for the rest."] : []),
+    ...(emergency.length ? ["emergencyWording: these lines give a slower response than a sign on them needs. Say to call 911 or the local emergency number for stroke signs, sudden trouble speaking, chest pain, severe breathlessness, a seizure, fainting, new confusion, heavy bleeding, throat or face swelling, or a severe, spreading, blistering or peeling rash, especially with painful mouth or eye sores. Keep \"call the team right away, day or night\" for the rest, such as a mild new rash or gradual speech changes."] : []),
+    ...(missingLocalNumber ? ["localEmergencyNumber: write \"call 911 or your local emergency number\". 911 does not work in every country."] : []),
+    ...(mixedDeaths.length ? ["mixedDeathRows: take the shared deaths row out of the table. Unless every column counts the same kind of death, report each source on its own line with its endpoint, who it counted and how long they were followed."] : []),
+    ...(olderSafetyFigures.length ? ["olderSafetyFigures: these harm figures come from earlier reports. Search the web for a final or longer follow-up of each and use its counts, including deaths. If you find none, give the report's year beside the figure."] : []),
     ...(deathWording.length ? ["deathWording: open the source and use its own category, either \"died of any cause while on treatment\" or \"deaths the investigators linked to treatment\". Give the comparison group's figure. Never put the two kinds in one row."] : []),
     ...(coverage.uncovered.length ? [coverage.uncovered.length + " uncoveredChartFacts: say what each means for this person's choice, with the matching result if there is one, or say plainly that it was not studied or you could not find it."] : []),
     ...(omittedBoxed.length ? ["omittedBoxedWarnings: work the danger and its warning symptom into the text, briefly, for each drug the answer recommends or the person is booked for. A drug the answer advises against, or names only as a comparison, needs none."] : []),
@@ -483,7 +525,7 @@ export async function verifyArgument(db, args, today) {
     ...(coverage.notCheckable.length ? { chartFactsNotCheckable: coverage.notCheckable } : {}),
     omittedBoxedWarnings: omittedBoxed,
     // For reference only. Pushing these into every answer made it dense and buried the decision.
-    omittedRoutineSteps: omittedRoutine, treatmentCommands: commands, emergencyWording: emergency, deathWording, preferenceWording: preference,
+    omittedRoutineSteps: omittedRoutine, treatmentCommands: commands, emergencyWording: emergency, missingLocalNumber, deathWording, mixedDeathRows: mixedDeaths, olderSafetyFigures, preferenceWording: preference,
     omittedSafetyGates: omitted, addressedSafetyGates: covered.map(c => c.gate),
     unverifiedIds, verifiedIds, ...(webVerified.length ? { seenOnWebOnly: webVerified } : {}),
     omittedTrialRules, negativeClaims: negative, categoricalWording: categorical, figureChecks,

@@ -397,7 +397,7 @@ export const SAFETY_GATES = [
     "phase": "on-treatment-urgent",
     "priority": "must",
     "addressed": "Stevens|\\bSJS\\b|\\bTEN\\b|rash|skin",
-    "action": "Call the team right away, day or night, for a spreading rash, blisters, or mouth or eye sores. Fatal skin reactions have occurred.",
+    "action": "Call 911 or your local emergency number for a severe, spreading, blistering or peeling rash, especially with painful mouth or eye sores. Call the team right away, day or night, for a mild new rash. Fatal skin reactions have occurred.",
     "drugs": {
       "enfortumab-vedotin": {
         "section": "boxed warning, section 5.1",
@@ -575,7 +575,7 @@ export const SAFETY_GATES = [
     "priority": "triggered",
     "trigger": "mood|psychiatr|depress|seizure|brain",
     "addressed": "mood|cognit|memory|psychiatr|mental",
-    "action": "Tell the team at once about changes in mood, memory, speech or thinking. The dose can be held or lowered.",
+    "action": "Call the team right away, day or night, about gradual changes in mood, memory, speech or thinking. Call 911 or your local emergency number for sudden trouble speaking, new confusion or a seizure. The dose can be held or lowered.",
     "drugs": {
       "lorlatinib": {
         "section": "section 5.2",

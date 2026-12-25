@@ -74,9 +74,16 @@ The server also has decision models (`search_decisions`, `get_decision`) and ses
      treatment", and "deaths the investigators linked to treatment". Say which one it is. Never call the first
      kind "deaths from side effects".
    - Always give the comparison group's figure too, and never mix the two kinds in one row or sentence.
+   - **Never give two trials a shared "Deaths" row when they count deaths differently**, such as every death on
+     study in one and fatal adverse reactions in the other. Report each source on its own line, with what it
+     counted, in whom, and how long they were followed.
 3. **Search the web for what changed and what is standard now.** Look for the newest survival report, the
    current label and the current guideline. Always do this when a reply says `checkWebForUpdates: true`. If
    two sources disagree, open both.
+   - **Safety needs its own search.** Follow-up adds deaths, heart attacks and strokes that an earlier report had
+     not seen. When OnCo's report is from an earlier year, search for the final or longest follow-up of the same
+     patients (drug, population, "final analysis", "long-term safety", this year and last). Lead with the newest
+     counts. Do not stop at a pooled figure from the label, which may answer a different question.
 4. **Check safety and fit.** Call `check_trial_fit_and_safety` once with the full regimen, all relevant
    `patient_factors` and `prior_drugs`, and list every medicine the person already takes. Raise what it
    lists under `safetyChecks`. Give each drug you recommend, or that is already booked, one short line for its
@@ -98,7 +105,10 @@ The server also has decision models (`search_decisions`, `get_decision`) and ses
    - `omittedBoxedWarnings`: add one short line for each drug you recommend or that is booked.
    - `omittedSafetyGates`: add each one that applies. Leave out one only if the chart shows it is done.
    - `emergencyWording`: move those signs to the 911 line.
+   - `missingLocalNumber`: write "911 or your local emergency number".
    - `deathWording`: open the source and use its category, with the comparison group.
+   - `mixedDeathRows`: take the row out and report each source separately.
+   - `olderSafetyFigures`: finish the search for a final or longer follow-up.
    - `unverifiedIds`: confirm the ID on the web, or remove it.
    - `coverageWarning` and any trial marked `checkWebForUpdates`: finish that web search.
    - Unmatched figures and negative claims: recheck the source, then correct or remove them.
@@ -128,13 +138,15 @@ are done" or "Here is the answer to take with you". Do not mention drafts, tools
 5. **Safety steps.** The steps this chart triggers, each tied to the chart fact behind it, including any
    medicine they already take that matters. Then one line per drug for its boxed warning, with its
    main symptom. End with who to call, on two lines. Keep only the signs that fit these drugs and this cancer,
-   but never move a sign from the first line to the second:
-   - **Call 911 or your local emergency number:** stroke signs (face drooping, arm weakness, trouble
-     speaking), chest pain, severe breathlessness, a seizure, fainting, new confusion, heavy bleeding, or
-     throat or face swelling.
+   but never move a sign from the first line to the second. Always write "or your local emergency number",
+   because 911 does not work in every country:
+   - **Call 911 or your local emergency number:** stroke signs (face drooping, arm weakness, sudden trouble
+     speaking), chest pain, severe breathlessness, a seizure, fainting, new confusion, heavy bleeding,
+     throat or face swelling, or a severe, spreading, blistering or peeling rash, especially with painful mouth
+     or eye sores.
    - **Call the team right away, day or night:** fever on treatment, signs of tumor lysis (vomiting, dark
-     urine, muscle pain, unusual tiredness), a spreading or blistering rash, yellow skin or dark urine, a new
-     cough or milder breathlessness.
+     urine, muscle pain, unusual tiredness), a mild new rash, yellow skin or dark urine, a new cough or
+     milder breathlessness, or gradual changes in speech, mood or memory.
 
    Do not write "same day" for any of these.
 6. **What could change this.** Each pivot as "if the result is X, ask about Y", and how long it is

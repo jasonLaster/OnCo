@@ -7,18 +7,20 @@ import { BOXED_WARNINGS, NO_BOXED_WARNING } from "./boxedWarnings.js";
 // away, day or night, for the rest.
 // Cisplatin: US labels differ. The newer format boxes kidney damage, nerve damage, vomiting and low blood counts. Some
 // older-format labels still on sale box allergic reactions too, which the newer format lists under other warnings.
+// Severe rash: labels say to contact the team at once. A blistering or peeling rash that spreads can be Stevens-Johnson
+// syndrome, which the NHS treats as an emergency (nhs.uk/conditions/stevens-johnson-syndrome), so it goes to the first level.
 const E911 = "call 911 or your local emergency number for ";
 const TEAM = "call the team right away, day or night, for ";
 // topic: [plain name, what to do, words that show an answer covers it, chart fact it waits for, chart fact that rules it
 // out]. Ivosidenib's boxed warning is for people with AML or MDS, so a bile duct cancer in the chart drops it.
 const TOPICS = {
-  skin: ["severe skin reactions", TEAM + "a spreading or blistering rash, peeling, or mouth or eye sores", /stevens|\bsjs\b|\bten\b|rash|blister|peeling|skin (reaction|toxic|damage|problem)/i],
+  skin: ["severe skin reactions", E911 + "a severe, spreading, blistering or peeling rash, especially with painful mouth or eye sores, and " + TEAM + "a mild new rash", /stevens|\bsjs\b|\bten\b|rash|blister|peeling|skin (reaction|toxic|damage|problem)/i],
   lung: ["lung inflammation or damage", TEAM + "a new cough or mild breathlessness, and " + E911 + "severe breathlessness", /pneumonitis|\bild\b|interstitial|lung (inflam|scar|damage|toxic|problem)|breathless|short(ness)? of breath|new cough/i],
   cytokine: ["cytokine release syndrome", TEAM + "a fever after a dose, and " + E911 + "fainting or trouble breathing", /cytokine|\bcrs\b/i],
-  "nerve-brain": ["serious nerve or brain effects", E911 + "new confusion, trouble speaking or a seizure", /neurotox|\bicans\b|confus|seizure|trouble speaking|brain (effect|toxic)/i],
+  "nerve-brain": ["serious nerve or brain effects", E911 + "new confusion, sudden trouble speaking or a seizure", /neurotox|\bicans\b|confus|seizure|trouble speaking|brain (effect|toxic)/i],
   liver: ["severe liver damage", "have liver blood tests, and " + TEAM + "yellow skin or dark urine", /hepato|liver (damage|failure|injury|toxic|problem|test|blood|function|enzyme)|yellow(ing)? (skin|eyes)|jaundice/i],
   perfusion: ["bleeding, liver injury and clots around the liver procedure", "ask about the center's experience and which medicines to stop first", /(perfusion|procedure|php)[^.]{0,120}(bleed|clot|injur|risk)|(bleed|clot)[^.]{0,80}(perfusion|procedure|php)/i],
-  artery: ["blocked arteries, heart attack and stroke", E911 + "chest pain, sudden weakness or trouble speaking", /arter(y|ies|ial)|heart attack|stroke|infarct/i],
+  artery: ["blocked arteries, heart attack and stroke", E911 + "chest pain, sudden weakness or sudden trouble speaking", /arter(y|ies|ial)|heart attack|stroke|infarct/i],
   clots: ["blood clots", E911 + "chest pain or sudden breathlessness, and " + TEAM + "leg swelling", /clot|thrombo|embol|\bvte\b|\bdvt\b/i],
   heart: ["heart damage or heart failure", "have heart checks, " + TEAM + "swelling or milder breathlessness, and " + E911 + "chest pain or severe breathlessness", /heart (failure|damage|function|scan|muscle|check|problem|ultrasound)|cardiomyopathy|cardiotox|\blvef\b|ejection|echo(cardio)?\b/i],
   rhythm: ["dangerous heart rhythm", "have an ECG and blood salts checked before starting, and " + E911 + "fainting", /\bqt|\becg\b|\bekg\b|heart rhythm|arrhythm/i],

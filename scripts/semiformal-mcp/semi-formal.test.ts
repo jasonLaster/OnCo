@@ -196,6 +196,44 @@ describe("urgent advice and deaths", () => {
       "Get same-day care for:\n- a rash\n\n**Call 911 for:**\n- chest pain",
     ]) expect((await check(draft)).emergencyWording, draft).toEqual([]);
   });
+  it("flags a severe rash or sudden speech trouble that only goes to the team", async () => {
+    for (const draft of [
+      "**Call the team right away, day or night:** fever, blistering rash, yellow skin or new cough.",
+      "Call the team right away, day or night: changes in mood, memory or speech, hallucinations.",
+      "Tell your team at once about:\n- fever\n- a peeling rash",
+    ]) expect((await check(draft)).emergencyWording, draft).toHaveLength(1);
+    for (const draft of [
+      "Call 911 or your local emergency number for a spreading, blistering rash or sudden trouble speaking. Call the team right away, day or night, for a mild new rash or gradual changes in speech.",
+      "Tell the nurse at once about trouble breathing during a dose.",
+      "Oxaliplatin can cause severe allergic reactions; tell staff at once about trouble breathing, swelling or faintness.",
+    ]) expect((await check(draft)).emergencyWording, draft).toEqual([]);
+  });
+  it("asks for a local number beside 911", async () => {
+    const out = await check("**Call 911:** chest pain or fainting.");
+    expect(out.missingLocalNumber).toBe(true);
+    expect(out.toResolve.join(" ")).toContain("911 or your local emergency number");
+    for (const draft of ["Call 911 or your local emergency number for chest pain. Do not wait to call 911.", "Ask about fever."]) expect((await check(draft)).missingLocalNumber, draft).toBe(false);
+  });
+  it("flags a shared deaths row that hides or mixes what each trial counted", async () => {
+    for (const row of [
+      "| Deaths | 2 of 48 on study, both COVID-related | 4 of 94, from artery events or sudden death |",
+      "| Deaths | 3 of 48 | 4 of 94 |", "| Deaths on treatment, any cause | 2 of 48 | 4 of 94 fatal adverse reactions |",
+    ]) {
+      const out = await check("| | A | B |\n|---|---|---|\n" + row);
+      expect(out.mixedDeathRows, row).toHaveLength(1);
+      expect(out.toResolve.join(" ")).toContain("how long they were followed");
+    }
+    for (const row of [
+      "| Fatal events on treatment, any cause | 9% vs 5% | 6.6% vs 4.6% |", "| Deaths linked to treatment | 1.1% | 0.9% |", "| Deaths from it | 1.1% (4 people) | 0 |",
+      "| Risk of death | 0.87 | 0.49 |", "| Alive at 7 years | 77.8% | 74.4% |",
+    ]) expect((await check(row)).mixedDeathRows, row).toEqual([]);
+  });
+  it("asks for a later follow-up when a harm figure comes from an earlier report", async () => {
+    const older = async (pmid: string, claim: string) => (await verify({ draft_answer: "Draft.", sourced_figures: [{ pmid, value: "39.1", claim }] })).olderSafetyFigures;
+    expect(await older("1000001", "arterial occlusive events")).toEqual([expect.objectContaining({ year: 2024, search: "Osimertinib after chemoradiotherapy final analysis long-term safety 2025 2026" })]);
+    expect(await older("1000001", "median PFS")).toEqual([]);
+    expect(await older("1000005", "fatal events")).toEqual([]);
+  });
   it("asks which kind of death a figure counts", async () => {
     for (const draft of [
       "| Deaths from side effects | 7% vs 3% | 7% vs 7% |", "In VIALE-A, 23% had fatal side effects.",
@@ -215,11 +253,16 @@ describe("urgent advice and deaths", () => {
     for (const [id, text] of advice) expect(text, id).not.toMatch(/same[- ]day/i);
     expect(advice.find(([id]) => id === "tls-prophylaxis")![1]).toMatch(/right away, day or night, for fever.*Call 911 or your local emergency number for a seizure, fainting, new confusion/);
     expect(advice.find(([id]) => id === "artery")![1]).toContain("911");
+    for (const id of ["severe-skin-boxed", "skin"]) expect(advice.find(([x]) => x === id)![1], id).toMatch(/call 911 or your local emergency number for a severe, spreading, blistering or peeling rash.*right away, day or night, for a mild new rash/i);
+    expect(advice.find(([id]) => id === "cns-effects")![1]).toMatch(/gradual changes.*911 or your local emergency number for sudden trouble speaking/);
+    for (const [id, text] of advice) if (/911/.test(text)) expect(text, id).toMatch(/local emergency number/);
   });
   it("the skill gives two levels and the two kinds of death", () => {
     const skill = readFileSync(new URL("../../packages/convex-explorer/public/skill.md", import.meta.url), "utf8").replace(/\s+/g, " ");
-    expect(skill).toMatch(/\*\*Call 911 or your local emergency number:\*\* stroke signs .*chest pain, severe breathlessness, a seizure, fainting, new confusion, heavy bleeding, or throat or face swelling/);
+    expect(skill).toMatch(/\*\*Call 911 or your local emergency number:\*\* stroke signs .*chest pain, severe breathlessness, a seizure, fainting, new confusion, heavy bleeding, throat or face swelling, or a severe, spreading, blistering or peeling rash, especially with painful mouth or eye sores/);
     expect(skill).toMatch(/\*\*Call the team right away, day or night:\*\* fever on treatment, signs of tumor lysis/);
+    expect(skill).toContain('Never give two trials a shared "Deaths" row');
+    expect(skill).toContain("final or longest follow-up of the same patients");
     expect(skill).not.toContain("same-day care");
     expect(skill).toContain("died of any cause while on treatment");
     expect(skill).toContain("deaths the investigators linked to treatment");

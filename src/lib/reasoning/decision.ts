@@ -200,7 +200,7 @@ export function minimalMissingDimensions(appliesTo: Situation | readonly Situati
     missing,
     candidates,
     decide: fill => branchEligibility({ ...patient, ...Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, [v]])) } as Situation, appliesTo, cancerParents).eligibility,
-    necessaryByStructure: d => openSets.every(o => o.includes(d as Dimension)),
+    necessaryByStructure: d => !IMPLICATION_DIMENSIONS.has(d as Dimension) && openSets.every(o => o.includes(d as Dimension)),
   });
   return inDimensionOrder(kept);
 }
@@ -235,11 +235,6 @@ function branchEligibility(patient: Situation, appliesTo: Situation | readonly S
     const implied = normalizeSituation(b, cancerParents);
     for (const d of situationDimensions(b, implied)) {
       if (!b[d] && !implied[d]) continue;
-      // A specialist's low-risk GTN classification already includes stages I–III.
-      // Ask for the classification once. A separately supplied stage must still agree.
-      if (d === "clinicalStage" && !patient.clinicalStage && b.cancer === "gestational-trophoblastic"
-        && b.gtnSetting?.every(v => v === "low" || v === "upper-low" || v === "adverse")
-        && b.clinicalStage?.length === 3 && !b.clinicalStage.includes("IV")) continue;
       const rel = dimensionRelation(implied, patient, d, cancerParents);
       if (rel === "match" || rel === "narrower") continue;
       if (rel === "differs") { contradicted = true; break; }

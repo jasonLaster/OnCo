@@ -115,11 +115,6 @@ const ALL = <D extends Dimension>(d: D): readonly string[] => DIMENSIONS[d];
  */
 export const SITUATION_EXCLUSIONS: readonly ExclusionRule[] = [
   {
-    id: "gtn-stage-iv-is-high-risk", cancers: ["gestational-trophoblastic"],
-    when: { dimension: "clinicalStage", values: ["IV"] }, forbids: { dimension: "gtnSetting", values: ["low", "upper-low", "adverse"] },
-    basis: "In conventional gestational trophoblastic neoplasia, FIGO stage IV is high risk even with a score below 7. Check the stage and risk group together (FIGO 2025 update, PMC12411817).",
-  },
-  {
     id: "pcr-is-node-negative", cancers: ["breast-cancer"],
     when: { dimension: "pathologicResponse", values: ["pcr"] }, forbids: { dimension: "residualNodes", values: ["ypn-positive"] },
     basis: "A pathologic complete response is no residual invasive cancer in the breast or the nodes (ypT0/Tis ypN0); positive nodes at surgery are residual disease.",

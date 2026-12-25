@@ -47,6 +47,15 @@ describe("conventional gestational trophoblastic neoplasia", () => {
       expect(rules({ cancer, clinicalStage, gtnSetting: ["low"] })).toEqual([]);
     expect(rules({ cancer: "breast-cancer", clinicalStage: ["IV"], gtnSetting: ["low"] })).toEqual([]);
   });
+  it("keeps low-risk GTN options monotone when clinicalStage is narrowed to a mixed set containing IV", () => {
+    const base = { cancer, gtnSetting: ["low", "upper-low", "adverse"] as const, gtnCourse: ["switch-from-act"] as const };
+    const outer = compareOptionsForBoard(g, model, base);
+    const narrowed = compareOptionsForBoard(g, model, { ...base, clinicalStage: ["I", "II", "IV"] });
+    expect(outer.options.find(o => o.id === "gtn-switch-mtx")?.verdict).not.toBe("undetermined");
+    expect(narrowed.options.find(o => o.id === "gtn-switch-mtx")?.verdict).toBe(
+      outer.options.find(o => o.id === "gtn-switch-mtx")?.verdict,
+    );
+  });
 });
 
 describe("neuroendocrine grade and Ki-67 (WHO 2019)", () => {

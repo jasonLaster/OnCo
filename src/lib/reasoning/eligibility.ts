@@ -262,14 +262,8 @@ function normalizeLite(s: SituationLite, parents?: ReadonlyMap<string, string>):
     if (EXHAUSTIVE_DOMAIN_SIZE[d] && v.length >= EXHAUSTIVE_DOMAIN_SIZE[d]) continue;
     out[d] = v;
   }
-  // Pancreatic metastatic resectability <-> AJCC stage IV (mirrors situation.ts DIMENSION_IMPLICATIONS + contrapositives).
-  if (s.cancer === "pancreatic" || hasAncestor(s.cancer, "pancreatic", parents)) {
-    const steps: { from: "resectability" | "clinicalStage"; within: readonly string[]; to: "resectability" | "clinicalStage"; values: readonly string[] }[] = [
-      { from: "resectability", within: ["metastatic"], to: "clinicalStage", values: ["IV"] },
-      { from: "clinicalStage", within: ["I", "II", "III"], to: "resectability", values: ["resectable", "borderline", "locally-advanced"] },
-      { from: "clinicalStage", within: ["IV"], to: "resectability", values: ["metastatic"] },
-      { from: "resectability", within: ["resectable", "borderline", "locally-advanced"], to: "clinicalStage", values: ["I", "II", "III"] },
-    ];
+  // Declared implications + contrapositives (mirrors situation/comparison.ts DIMENSION_IMPLICATIONS).
+  const applySteps = (steps: { from: "resectability" | "clinicalStage" | "gtnSetting"; within: readonly string[]; to: "resectability" | "clinicalStage" | "gtnSetting"; values: readonly string[] }[]) => {
     for (let changed = true; changed;) {
       changed = false;
       for (const step of steps) {
@@ -282,6 +276,20 @@ function normalizeLite(s: SituationLite, parents?: ReadonlyMap<string, string>):
         changed = true;
       }
     }
+  };
+  if (s.cancer === "pancreatic" || hasAncestor(s.cancer, "pancreatic", parents)) {
+    applySteps([
+      { from: "resectability", within: ["metastatic"], to: "clinicalStage", values: ["IV"] },
+      { from: "clinicalStage", within: ["I", "II", "III"], to: "resectability", values: ["resectable", "borderline", "locally-advanced"] },
+      { from: "clinicalStage", within: ["IV"], to: "resectability", values: ["metastatic"] },
+      { from: "resectability", within: ["resectable", "borderline", "locally-advanced"], to: "clinicalStage", values: ["I", "II", "III"] },
+    ]);
+  }
+  if (s.cancer === "gestational-trophoblastic" || hasAncestor(s.cancer, "gestational-trophoblastic", parents)) {
+    applySteps([
+      { from: "clinicalStage", within: ["IV"], to: "gtnSetting", values: ["high", "induction", "pstt-local", "pstt-spread", "other"] },
+      { from: "gtnSetting", within: ["low", "upper-low", "adverse"], to: "clinicalStage", values: ["I", "II", "III"] },
+    ]);
   }
   return out;
 }
@@ -484,7 +492,7 @@ function sameCancerEligibilityLite(
     missing: raw.missingDimensions,
     candidates,
     decide: fill => branchEligibilityLite(optionBranches, { ...patient, ...Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, [v]])) }, cancerParents).eligibility,
-    necessaryByStructure: d => openSets.every(o => o.includes(d)),
+    necessaryByStructure: d => !IMPLICATION_DOMAINS[d] && openSets.every(o => o.includes(d)),
   });
   return { eligibility: raw.eligibility, missingDimensions: dimensions.filter(d => kept.includes(d)) };
 }
@@ -493,6 +501,7 @@ function sameCancerEligibilityLite(
 const IMPLICATION_DOMAINS: Record<string, readonly string[]> = {
   resectability: ["resectable", "borderline", "locally-advanced", "metastatic"],
   clinicalStage: ["I", "II", "III", "IV"],
+  gtnSetting: ["low", "upper-low", "adverse", "high", "induction", "pstt-local", "pstt-spread", "other"],
 };
 
 function branchEligibilityLite(
@@ -517,11 +526,6 @@ function branchEligibilityLite(
       if (!allowed) continue;
       const known = normPatient[d];
       if (!known) {
-        // Mirror decision.ts: low-risk conventional GTN already implies stages I–III.
-        // A supplied stage still goes through the usual contradiction check below.
-        if (d === "clinicalStage" && rule.cancer === "gestational-trophoblastic"
-          && implied.gtnSetting?.every(v => v === "low" || v === "upper-low" || v === "adverse")
-          && allowed.length === 3 && !allowed.includes("IV")) continue;
         open.push(d);
         continue;
       }

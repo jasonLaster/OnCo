@@ -59,6 +59,12 @@ export const DIMENSION_IMPLICATIONS: readonly Implication[] = [
     if: { dimension: "clinicalStage", values: ["IV"] }, then: { dimension: "resectability", values: ["metastatic"] },
     basis: "AJCC 8th edition, exocrine pancreas: only M1 disease is stage IV; T4 disease without distant metastasis is stage III, the locally advanced class.",
   },
+  {
+    id: "gtn-stage-iv-is-high-risk", cancers: ["gestational-trophoblastic"],
+    if: { dimension: "clinicalStage", values: ["IV"] },
+    then: { dimension: "gtnSetting", values: ["high", "induction", "pstt-local", "pstt-spread", "other"] },
+    basis: "In conventional gestational trophoblastic neoplasia, FIGO stage IV is high risk even with a score below 7. Check the stage and risk group together (FIGO 2025 update, PMC12411817).",
+  },
 ];
 
 /** Each declared implication with its contrapositive, so that a restriction on either side narrows the other. */

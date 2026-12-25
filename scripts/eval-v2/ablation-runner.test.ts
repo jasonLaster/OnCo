@@ -8,11 +8,19 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { mockAdapter, type Call, type ToolCall } from "./adapters";
 import {
+  ABLATION_FORMAT_INSTRUCTION,
   ARM3_SELF_REVIEW_PROMPT,
+  buildFormatRepairPrompt,
+  checkMechanicalFormat,
   checkReadinessGate,
   DEFAULT_ABLATION_EFFORT,
   DEFAULT_ABLATION_MODEL,
+  FORMAT_REPAIR_RESERVE_TOKENS,
+  FORMAT_REPAIR_RESERVE_TURNS,
   interleaveArmsForCase,
+  MIN_REVIEW_OUTPUT_TOKENS,
+  MIN_REVIEW_TOOL_CALLS,
+  MIN_REVIEW_TURNS,
   runFormalAblation,
 } from "./ablation-runner";
 import { FORMAL_ABLATION_ARM_IDS, FORMAL_ABLATION_BUDGET, VERIFIER_TOOL, type FormalAblationArmId } from "./parity";
@@ -845,5 +853,227 @@ describe("bounded concurrency, crash-safe resume, and dev-12 readiness gate", ()
     expect(failGate.checks.arm3ReviewPerformed.failingCaseIds).toEqual(["dev-04"]);
     expect(failGate.checks.wordSpreadCompliance.passed).toBe(false);
     expect(failGate.failures.length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe("shared remaining budget, Arm-3 reserve guards, and word-count aim parity", () => {
+  const makeToolCalls = (caseId: string, n: number): ToolCall[] =>
+    Array.from({ length: n }, (_, i) =>
+      i === 0
+        ? okWebSearch(caseId)
+        : {
+            name: "mcp__onco__get_clinical_dossier",
+            input: JSON.stringify({ query: `${caseId}-${i}` }),
+            startedAt: "2026-12-25T10:00:00.000Z",
+            latencyMs: 5,
+            status: "ok" as const,
+            resultUrls: [],
+          },
+    );
+
+  it("subtracts turns, tool calls, output tokens, and latency in remaining() across Arm-3 review and format repair", async () => {
+    const dir = makeTempDir("ablation-rem-");
+    const arm3Calls: Call[] = [];
+
+    const adapter = mockAdapter((call: Call) => {
+      const arm = call.ref.arm as FormalAblationArmId;
+      if (arm === "evidence_plus_review") {
+        arm3Calls.push(call);
+        if (call.prompt.startsWith("Mechanical format fault only")) {
+          const fixed = wrap(makeProse(500, "Repaired Arm-3 answer."));
+          return {
+            status: "ok",
+            turns: 1,
+            tokens: { input: 200, cacheRead: 0, cacheWrite: 0, output: 800 },
+            toolCalls: [],
+            latencyMs: 10_000,
+            rawOutput: fixed,
+            outputText: fixed,
+          };
+        }
+        if (call.prompt.startsWith(ARM3_SELF_REVIEW_PROMPT)) {
+          // Round 1 uses 30 turns, 25 tool calls, 10k output tokens, 200s -> leaves 10 turns (< 10 + 2), so Round 2 must not start.
+          const oversized = wrap(makeProse(560, "Oversized reviewed draft."));
+          return {
+            status: "ok",
+            turns: 30,
+            tokens: { input: 500, cacheRead: 0, cacheWrite: 0, output: 10_000 },
+            toolCalls: makeToolCalls(call.ref.caseId, 25),
+            latencyMs: 200_000,
+            rawOutput: oversized,
+            outputText: oversized,
+          };
+        }
+        // Initial draft uses 20 turns, 18 tool calls, 8k output tokens, 100s
+        const draft = wrap(makeProse(500, "Initial Arm-3 draft."));
+        return {
+          status: "ok",
+          turns: 20,
+          tokens: { input: 400, cacheRead: 0, cacheWrite: 0, output: 8_000 },
+          toolCalls: makeToolCalls(call.ref.caseId, 18),
+          latencyMs: 100_000,
+          rawOutput: draft,
+          outputText: draft,
+        };
+      }
+
+      const clean = wrap(makeProse(500, `Clean ${arm} answer.`));
+      return {
+        status: "ok",
+        turns: 2,
+        tokens: { input: 200, cacheRead: 0, cacheWrite: 0, output: 700 },
+        toolCalls: [
+          okWebSearch(call.ref.caseId),
+          ...(arm === "evidence_plus_formal"
+            ? [{ name: VERIFIER_TOOL, input: "{}", startedAt: "2026-12-25T10:00:01.000Z", latencyMs: 5, status: "ok" as const, resultUrls: [] }]
+            : []),
+        ],
+        latencyMs: 1_000,
+        rawOutput: clean,
+        outputText: clean,
+      };
+    });
+
+    const res = await runFormalAblation({
+      runId: "remaining-budget-test",
+      outDir: path.join(dir, "run"),
+      cases: makeCases(1),
+      basePrompt: "Base prompt.",
+      formalProtocolText: "Formal protocol.",
+      reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+      adapter,
+    });
+
+    expect(res.parityProblems).toEqual([]);
+    expect(res.formatProblems).toEqual([]);
+    expect(res.arm3ReviewCounts["dev-01"]).toBe(1);
+
+    const arm3Ledger = res.ledgers.find((l) => l.arm === "evidence_plus_review")!;
+    expect(arm3Ledger.attempts).toHaveLength(1);
+    expect(arm3Ledger.attempts[0].status).toBe("ok");
+
+    // 3 calls total: initial draft, review round 1 (round 2 skipped cleanly), format repair
+    expect(arm3Calls).toHaveLength(3);
+
+    const reviewCall = arm3Calls[1];
+    expect(reviewCall.prompt.startsWith(ARM3_SELF_REVIEW_PROMPT)).toBe(true);
+    expect(reviewCall.prompt).toContain("42 tool calls");
+    expect(reviewCall.prompt).toContain("38 turns");
+    expect(reviewCall.budget).toEqual({
+      ...FORMAL_ABLATION_BUDGET,
+      maxTurns: FORMAL_ABLATION_BUDGET.maxTurns - 20 - FORMAT_REPAIR_RESERVE_TURNS,
+      maxToolCalls: FORMAL_ABLATION_BUDGET.maxToolCalls - 18,
+      maxOutputTokens: FORMAL_ABLATION_BUDGET.maxOutputTokens - 8_000 - FORMAT_REPAIR_RESERVE_TOKENS,
+      timeoutMs: FORMAL_ABLATION_BUDGET.timeoutMs - 100_000,
+    });
+
+    const repairCall = arm3Calls[2];
+    expect(repairCall.prompt).toContain("aim for 490 to 510 words");
+    expect(repairCall.budget).toEqual({
+      ...FORMAL_ABLATION_BUDGET,
+      maxTurns: FORMAL_ABLATION_BUDGET.maxTurns - 50,
+      maxToolCalls: FORMAL_ABLATION_BUDGET.maxToolCalls - 43,
+      maxOutputTokens: FORMAL_ABLATION_BUDGET.maxOutputTokens - 18_000,
+      timeoutMs: FORMAL_ABLATION_BUDGET.timeoutMs - 300_000,
+    });
+  });
+
+  it.each([
+    {
+      name: "remaining turns below reserve threshold",
+      round1: { turns: FORMAL_ABLATION_BUDGET.maxTurns - 2 - (MIN_REVIEW_TURNS + FORMAT_REPAIR_RESERVE_TURNS - 1), toolCalls: 2, outputTokens: 1_000 },
+    },
+    {
+      name: "remaining tool calls below reserve threshold",
+      round1: { turns: 5, toolCalls: FORMAL_ABLATION_BUDGET.maxToolCalls - 1 - (MIN_REVIEW_TOOL_CALLS - 1), outputTokens: 1_000 },
+    },
+    {
+      name: "remaining output tokens below reserve threshold",
+      round1: { turns: 5, toolCalls: 2, outputTokens: FORMAL_ABLATION_BUDGET.maxOutputTokens - 1_000 - (MIN_REVIEW_OUTPUT_TOKENS + FORMAT_REPAIR_RESERVE_TOKENS - 1) },
+    },
+  ])("stops Arm-3 review loop cleanly before round 2 when $name", async ({ round1 }) => {
+    const dir = makeTempDir("ablation-stop-");
+    let reviewCalls = 0;
+
+    const adapter = mockAdapter((call: Call) => {
+      const arm = call.ref.arm as FormalAblationArmId;
+      if (arm === "evidence_plus_review" && call.prompt.startsWith(ARM3_SELF_REVIEW_PROMPT)) {
+        reviewCalls++;
+        const revised = wrap(makeProse(500, `Reviewed round ${reviewCalls}.`));
+        return {
+          status: "ok",
+          turns: round1.turns,
+          tokens: { input: 300, cacheRead: 0, cacheWrite: 0, output: round1.outputTokens },
+          toolCalls: makeToolCalls(call.ref.caseId, round1.toolCalls),
+          latencyMs: 5_000,
+          rawOutput: revised,
+          outputText: revised,
+        };
+      }
+      const clean = wrap(makeProse(500, `Initial ${arm} draft.`));
+      return {
+        status: "ok",
+        turns: 2,
+        tokens: { input: 200, cacheRead: 0, cacheWrite: 0, output: 1_000 },
+        toolCalls: [
+          okWebSearch(call.ref.caseId),
+          ...(arm === "evidence_plus_formal"
+            ? [{ name: VERIFIER_TOOL, input: "{}", startedAt: "2026-12-25T10:00:01.000Z", latencyMs: 5, status: "ok" as const, resultUrls: [] }]
+            : []),
+        ],
+        latencyMs: 1_000,
+        rawOutput: clean,
+        outputText: clean,
+      };
+    });
+
+    const res = await runFormalAblation({
+      runId: "stop-threshold-test",
+      outDir: path.join(dir, "run"),
+      cases: makeCases(1),
+      basePrompt: "Base prompt.",
+      formalProtocolText: "Formal protocol.",
+      reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+      adapter,
+    });
+
+    expect(reviewCalls).toBe(1);
+    expect(res.arm3ReviewCounts["dev-01"]).toBe(1);
+    const arm3Ledger = res.ledgers.find((l) => l.arm === "evidence_plus_review")!;
+    expect(arm3Ledger.attempts).toHaveLength(1);
+    expect(arm3Ledger.attempts[0].status).toBe("ok");
+    expect(res.parityProblems).toEqual([]);
+    expect(res.formatProblems).toEqual([]);
+  });
+
+  it("keeps 450-550 acceptance bounds unchanged and applies tightened word-count aim identically across all 4 arms", async () => {
+    expect(ABLATION_FORMAT_INSTRUCTION).toContain("between 450 and 550 words");
+    expect(ABLATION_FORMAT_INSTRUCTION).toContain("aim for 485 to 515 words so you stay comfortably inside the 450-550 range");
+
+    const repairPrompt = buildFormatRepairPrompt("word count is 551, outside required 450-550 words", "<final_answer>x</final_answer>");
+    expect(repairPrompt).toContain("between 450 and 550 words");
+    expect(repairPrompt).toContain("aim for 490 to 510 words so it does not overshoot 550 or fall under 450");
+
+    // 450-550 acceptance bounds remain exact
+    expect(checkMechanicalFormat(wrap(makeProse(449))).ok).toBe(false);
+    expect(checkMechanicalFormat(wrap(makeProse(450))).ok).toBe(true);
+    expect(checkMechanicalFormat(wrap(makeProse(550))).ok).toBe(true);
+    expect(checkMechanicalFormat(wrap(makeProse(551))).ok).toBe(false);
+
+    // Identical basePrompt across all 4 arms
+    const dir = makeTempDir("ablation-aim-parity-");
+    const res = await runFormalAblation({
+      runId: "aim-parity-test",
+      outDir: path.join(dir, "run"),
+      cases: makeCases(1),
+      basePrompt: "Shared clinical prompt.",
+      formalProtocolText: "Formal protocol.",
+      reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+      dryRun: true,
+    });
+    expect(res.parityProblems).toEqual([]);
+    const basePrompts = new Set(res.configs.map((c) => c.basePrompt));
+    expect(basePrompts.size).toBe(1);
+    expect([...basePrompts][0]).toContain(ABLATION_FORMAT_INSTRUCTION);
   });
 });

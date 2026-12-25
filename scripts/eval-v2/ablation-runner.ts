@@ -76,6 +76,13 @@ export const MAX_ABLATION_CONCURRENCY = 3;
 export const ARM3_MAX_REVIEW_ROUNDS = 3;
 /** No further step starts with less than this left of the attempt: it would only time out and lose a finished draft. */
 const MIN_STEP_MS = 120_000;
+/** Reserve headroom so a review round does not starve a subsequent mechanical format-repair turn. */
+export const FORMAT_REPAIR_RESERVE_TURNS = 2;
+export const FORMAT_REPAIR_RESERVE_TOKENS = 2_000;
+/** Minimum remaining budget required to start an Arm-3 self-review round without predictably exceeding the shared ceiling. */
+export const MIN_REVIEW_TURNS = 10;
+export const MIN_REVIEW_TOOL_CALLS = 8;
+export const MIN_REVIEW_OUTPUT_TOKENS = 4_000;
 
 const GRAPH_RETRIEVAL_TOOLS = new Set<string>(["mcp__onco__get_graph_claims", "mcp__onco__get_supersession"]);
 
@@ -84,7 +91,7 @@ export const ARM3_SELF_REVIEW_PROMPT =
   "Reread the chart, the sources and your draft. Try to prove the draft wrong. Check the numbers, the fit to this person, safety, newer results and what is missing. Fix what you find.";
 
 export const ABLATION_FORMAT_INSTRUCTION =
-  `Write between ${FORMAL_ABLATION_FORMAT.minWords} and ${FORMAL_ABLATION_FORMAT.maxWords} words. ` +
+  `Write between ${FORMAL_ABLATION_FORMAT.minWords} and ${FORMAL_ABLATION_FORMAT.maxWords} words (aim for 485 to 515 words so you stay comfortably inside the 450-550 range). ` +
   "Use plain paragraphs or lists: no tables and no links. Cite a source by its PMID, NCT number or DOI. " +
   "Do not mention tools, arguments, graphs, checks, products, or websites you used.";
 
@@ -176,7 +183,7 @@ export function checkMechanicalFormat(
 export function buildFormatRepairPrompt(fault: string, previousOutput: string): string {
   return [
     `Mechanical format fault only (do not change clinical content): ${fault}.`,
-    `Fix only this mechanical fault and return your complete final answer between <final_answer> and </final_answer>, between ${FORMAL_ABLATION_FORMAT.minWords} and ${FORMAL_ABLATION_FORMAT.maxWords} words, with no pipe tables, no URLs, and no mention of tools, arguments, graphs, or checks.`,
+    `Fix only this mechanical fault and return your complete final answer between <final_answer> and </final_answer>, between ${FORMAL_ABLATION_FORMAT.minWords} and ${FORMAL_ABLATION_FORMAT.maxWords} words (aim for 490 to 510 words so it does not overshoot 550 or fall under 450), with no pipe tables, no URLs, and no mention of tools, arguments, graphs, or checks.`,
     "",
     "Previous output:",
     previousOutput,
@@ -308,8 +315,14 @@ export async function runSingleArmForCase(opts: RunSingleArmOptions): Promise<Ar
       scanLeakedGraphFields(config.arm, r, leakedGraphFields);
     };
 
-    /** What is left of this attempt's time. Every step draws on it, so review rounds buy no extra time. */
-    const remaining = () => ({ ...config.budget, timeoutMs: Math.max(1, config.budget.timeoutMs - totalLatencyMs) });
+    /** What is left of this attempt's shared budget. Every step draws on it, so review rounds and repairs buy no extra headroom. */
+    const remaining = () => ({
+      ...config.budget,
+      maxTurns: Math.max(1, config.budget.maxTurns - totalTurns),
+      maxToolCalls: Math.max(0, config.budget.maxToolCalls - allToolCalls.length),
+      maxOutputTokens: Math.max(1, config.budget.maxOutputTokens - totalTokens.output),
+      timeoutMs: Math.max(1, config.budget.timeoutMs - totalLatencyMs),
+    });
 
     // 1. Initial draft. Arm 3 drafts exactly like the control: its one instruction comes afterwards.
     const initialReply = await safeAdapterCall(adapter, {
@@ -343,17 +356,22 @@ export async function runSingleArmForCase(opts: RunSingleArmOptions): Promise<Ar
     if (status === "ok" && config.arm === "evidence_plus_review" && currentOutputText) {
       let prevDraft = currentOutputText;
       for (let round = 1; round <= maxReviewRounds; round++) {
-        // Respect shared turn / tool-call / token ceilings
+        // Respect shared turn / tool-call / token / time ceilings and reserve room for format repair
+        const rem = remaining();
         if (
-          totalTurns >= config.budget.maxTurns ||
-          allToolCalls.length >= config.budget.maxToolCalls ||
-          totalTokens.output >= config.budget.maxOutputTokens ||
-          remaining().timeoutMs < MIN_STEP_MS
+          rem.timeoutMs < MIN_STEP_MS ||
+          rem.maxTurns < MIN_REVIEW_TURNS + FORMAT_REPAIR_RESERVE_TURNS ||
+          rem.maxToolCalls < MIN_REVIEW_TOOL_CALLS ||
+          rem.maxOutputTokens < MIN_REVIEW_OUTPUT_TOKENS + FORMAT_REPAIR_RESERVE_TOKENS
         ) {
           break;
         }
+        const allowedReviewTurns = Math.max(1, rem.maxTurns - FORMAT_REPAIR_RESERVE_TURNS);
+        const allowedReviewTools = rem.maxToolCalls;
         const reviewPrompt = [
           ARM3_SELF_REVIEW_PROMPT,
+          "",
+          `Shared-budget limit for this review round: at most ${allowedReviewTools} tool calls and ${allowedReviewTurns} turns remain. Do not repeat lookups already verified in the draft; target only checks that could prove the draft wrong, and stop well before ${allowedReviewTools} tool calls / ${allowedReviewTurns} turns to output <final_answer>.`,
           "",
           // Each round is a fresh session. Without the shared writing rules it would revise to rules no other arm lost.
           config.basePrompt,
@@ -372,7 +390,11 @@ export async function runSingleArmForCase(opts: RunSingleArmOptions): Promise<Ar
           skill: null,
           mcpMode: config.mcpMode,
           mcpServer: config.mcpServer,
-          budget: remaining(),
+          budget: {
+            ...rem,
+            maxTurns: allowedReviewTurns,
+            maxOutputTokens: Math.max(1, rem.maxOutputTokens - FORMAT_REPAIR_RESERVE_TOKENS),
+          },
           ref: { caseId: caseItem.caseId, arm: config.arm, attempt: attemptNum },
         });
         recordReply(reviewReply);

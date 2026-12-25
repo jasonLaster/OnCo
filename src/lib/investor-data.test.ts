@@ -7,8 +7,6 @@ import { manufacturingSites } from "@/data/manufacturing";
 import { settingShares } from "@/data/setting-shares";
 import { companyFinancials } from "@/data/company-financials";
 import { SPONSOR_PATTERNS, resolveSponsor } from "@/data/sponsor-aliases";
-import { estimate, parsePct, incidence } from "./market";
-import { foldLine, periodStart, quarterOf, sortKey, toIcs } from "./ics";
 import { calendar } from "@/data/calendar";
 
 /** Every id a side file points at must resolve in the graph, so the pages never render a dead chip. */
@@ -81,46 +79,5 @@ describe("investor side data resolves against the graph", () => {
     expect(resolveSponsor("Kite, A Gilead Company").id).toBe("gilead");
     expect(resolveSponsor("Children's Oncology Group").id).toBe("childrens-oncology-group");
     expect(resolveSponsor("Some Unknown Biotech Ltd").matched).toBe(false);
-  });
-});
-
-describe("market arithmetic", () => {
-  it("parses prevalence strings into ranges", () => {
-    expect(parsePct("15-20")).toEqual([15, 20]);
-    expect(parsePct(">95")).toEqual([95, 100]);
-    expect(parsePct("<1")).toEqual([0, 1]);
-    expect(parsePct("~25 adults; ~3 children")).toEqual([20, 30]);
-    expect(parsePct(100)).toEqual([100, 100]);
-    expect(parsePct("n/a")).toBeNull();
-  });
-  it("multiplies the factors and keeps low below high", () => {
-    const e = estimate(100_000, [10, 20], [0.5, 0.7], [0.1, 0.15]);
-    expect(e.low).toBe(500);
-    expect(e.high).toBe(2100);
-  });
-  it("finds world incidence for mapped cancers and none for unmapped ones", () => {
-    expect(incidence("tnbc", "WORLD")).toBeGreaterThan(1_000_000);
-    expect(incidence("sarcoma", "WORLD")).toBeNull();
-    expect(incidence("prostate", "USA")).toBeGreaterThan(100_000);
-  });
-});
-
-describe("ics", () => {
-  it("handles fuzzy dates", () => {
-    expect(periodStart("2026-Q4")).toBe("2026-10-01");
-    expect(periodStart("2027")).toBe("2027-01-01");
-    expect(quarterOf("2026-11-03")).toBe("2026-Q4");
-    expect(sortKey("2026-Q4") > sortKey("2026-11-30")).toBe(true);
-  });
-  it("folds long lines and writes a valid skeleton", () => {
-    const long = "SUMMARY:" + "x".repeat(200);
-    const folded = foldLine(long).split("\r\n");
-    expect(folded.length).toBeGreaterThan(1);
-    for (const l of folded) expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(75);
-    const ics = toIcs([{ uid: "t", date: "2026-Q4", summary: "Test, with; punctuation", description: "line1\nline2" }], { name: "Test", stamp: new Date("2026-09-09T00:00:00Z") });
-    expect(ics.startsWith("BEGIN:VCALENDAR\r\n")).toBe(true);
-    expect(ics).toContain("DTSTART;VALUE=DATE:20261001");
-    expect(ics).toContain("SUMMARY:Expected Q4 2026: Test\\, with\\; punctuation");
-    expect(ics.trimEnd().endsWith("END:VCALENDAR")).toBe(true);
   });
 });

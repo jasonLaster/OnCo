@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { buildBrowser } from "./kind-browser";
-import { PRODUCT_RANKING_SLUGS, rankings, SUPPORTIVE_NOTE } from "./rankings";
 import { isSupportive, isSupportiveIndication, splitSupportive, SUPPORTIVE_FACET, SUPPORTIVE_LABEL, treatments, TREATMENT_LABEL } from "./supportive-care";
 import { SUPPORTIVE_DRUGS, SUPPORTIVE_NOT_FLAGGED } from "@/data/supportive-drugs";
 
@@ -43,16 +42,6 @@ describe("supportive care medicines", () => {
       if (!d.approvals.length || d.id in SUPPORTIVE_NOT_FLAGGED) continue;
       if (d.approvals.every((a) => isSupportiveIndication(a.indication))) expect(isSupportive(d), `${d.id} reads supportive on every approval: ${d.approvals.map((a) => a.indication).join(" | ")}`).toBe(true);
     }
-  });
-
-  it("no supportive medicine appears in a ranking that counts products, and each such table says so", () => {
-    const supportive = new Set(Object.keys(SUPPORTIVE_DRUGS));
-    for (const r of rankings()) {
-      if (r.kind === "drug") for (const row of r.rows) expect(supportive.has(row.id), `${r.slug}: ${row.id}`).toBe(false);
-      if (PRODUCT_RANKING_SLUGS.has(r.slug)) expect(r.how.endsWith(SUPPORTIVE_NOTE), r.slug).toBe(true);
-      else expect(r.how.includes(SUPPORTIVE_NOTE), r.slug).toBe(false);
-    }
-    for (const slug of PRODUCT_RANKING_SLUGS) expect(rankings().some((r) => r.slug === slug), slug).toBe(true);
   });
 
   it("treatments() is the drug kind minus the flagged records", () => {

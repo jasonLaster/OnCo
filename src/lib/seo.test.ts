@@ -1,6 +1,5 @@
 import { describe as suite, it, expect } from "vitest";
 import { describe, pageMeta, shortTitle, TITLE_MAX } from "./seo";
-import { sitemapUrls, chunkUrls, SITEMAP_CHUNK } from "./sitemap-urls";
 
 suite("describe", () => {
   it("returns short text unchanged", () => {
@@ -39,27 +38,5 @@ suite("pageMeta", () => {
     expect(m.robots).toEqual({ index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 });
     expect((m.openGraph as { url?: string }).url).toBe("https://onco.cc/cancers/");
     expect((m.twitter as { title?: string }).title).toBe("Cancers · OnCo");
-  });
-});
-
-suite("sitemapUrls", () => {
-  const urls = sitemapUrls();
-  it("lists the home page, every kind index, every nav route and every entity, once each, excluding embeds", () => {
-    const set = new Set(urls.map((u) => u.url));
-    expect(set.size).toBe(urls.length);
-    expect(set.has("https://onco.cc/")).toBe(true);
-    expect(set.has("https://onco.cc/cancers/")).toBe(true);
-    expect(set.has("https://onco.cc/explore/")).toBe(true);
-    expect(set.has("https://onco.cc/regulatory/regions/")).toBe(true);
-    expect(urls.length).toBeGreaterThan(1000);
-    for (const u of urls) {
-      expect(u.url.startsWith("https://onco.cc/")).toBe(true);
-      expect(u.url.endsWith("/")).toBe(true);
-      expect(u.url).not.toContain("/embed/");
-    }
-  });
-  it("chunks at the sitemap size limit", () => {
-    expect(chunkUrls(urls).length).toBe(Math.ceil(urls.length / SITEMAP_CHUNK));
-    expect(chunkUrls(urls, 10).length).toBe(Math.ceil(urls.length / 10));
   });
 });

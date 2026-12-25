@@ -1,13 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { agents } from "@/data/interactions";
+import { agents, type Agent } from "@/data/interactions";
 import { checkPairs, singleFlags, worst } from "./interactions";
-import { validateInteractions } from "./interactions-validate";
+import { interactionFindings } from "../../scripts/interaction-findings";
+import { graph } from "./graph";
 
 describe("interaction data", () => {
   it("validates against the graph", () => {
-    expect(() => validateInteractions()).not.toThrow();
+    expect(interactionFindings(agents, (id) => graph().get(id)?.kind)).toEqual([]);
     expect(agents.filter((a) => !a.external).length).toBeGreaterThanOrEqual(60);
     expect(agents.filter((a) => a.external).length).toBeGreaterThanOrEqual(30);
+  });
+
+  it("reports an unknown product, a wrong external mark, a repeated id, a bad source and an unknown pair target", () => {
+    const agent = (id: string, more: Partial<Agent> = {}): Agent => ({ ...agents[0], id, external: false, pairs: undefined, source: "https://example.org/label", ...more });
+    const pair = { ...agents.flatMap((a) => a.pairs ?? [])[0], with: "nobody" };
+    const kindOf = (id: string) => (id === "known" ? "drug" : id === "a-term" ? "term" : undefined);
+    expect(interactionFindings([agent("known")], kindOf)).toEqual([]);
+    expect(interactionFindings([agent("typo"), agent("a-term"), agent("known", { external: true }), agent("known", { source: "label", pairs: [pair] })], kindOf)).toEqual([
+      "typo: not a product in the corpus (mark external or fix the id)",
+      "a-term: not a product in the corpus (mark external or fix the id)",
+      "known: marked external but exists in the corpus as a drug",
+      "known: duplicate agent id",
+      "known: source is not a URL",
+      'known: pair target "nobody" is not an agent',
+    ]);
   });
 });
 

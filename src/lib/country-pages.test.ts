@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { GLOBOCAN } from "./globocan";
-import { sitemapUrls } from "./sitemap-urls";
 import { autoCountry, autoCountryCodes, autoCountryParams, COUNTRY_PAGES, countryIndex, countryPageFor, countryRoute, deepDiveCodes, deepDiveQueue, namesCountry, NO_AUTOMATIC_PAGES, partAnchor } from "./country-pages";
 import { NAV_GROUPS } from "./nav";
 import { siteSearchDocs } from "./search-index";
@@ -61,10 +60,9 @@ describe("country pages", () => {
     expect(generated).toEqual(autoCountryParams().map((p) => p.iso));
     expect(generated.includes(NO_AUTOMATIC_PAGES)).toBe(autoCountryCodes().length === 0);
     if (autoCountryCodes().length === 0) expect(generated).toEqual([NO_AUTOMATIC_PAGES]);
-    // The placeholder can never be a country: not two letters, no data behind it, no folder, not in the sitemap or search.
+    // The placeholder can never be a country: not two letters, no data behind it, no folder, not in search.
     expect(NO_AUTOMATIC_PAGES).not.toMatch(/^[a-z]{2}$/i);
     expect(autoCountry(NO_AUTOMATIC_PAGES)).toBeNull();
-    expect(sitemapUrls().filter((u) => u.url.includes(NO_AUTOMATIC_PAGES))).toEqual([]);
     expect(siteSearchDocs().map((d) => d.route)).not.toContain(`/countries/${NO_AUTOMATIC_PAGES}/`);
   });
 

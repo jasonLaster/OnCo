@@ -8,6 +8,8 @@
  * link to the namesake outside the linking record's cancers (76 colorectal trials linked to the glioblastoma-indication
  * bevacizumab record), and an alias that is a generic word ("Inc."). The other classes are ratcheted, not zeroed, in
  * scripts/link-sense-audit.test.ts.
+ *
+ * The drug interaction table is checked here too (scripts/interaction-findings.ts), because it drives safety flags.
  */
 import { assertLocalCorpusScriptAllowed } from "./local-worker-guard";
 
@@ -15,9 +17,11 @@ async function main() {
   assertLocalCorpusScriptAllowed("tsx scripts/validate.ts");
   // Full JSON + Zod validation must run unconditionally in `npm run validate`.
   process.env.ONCO_CORPUS_SNAPSHOT = "0";
-  const [{ graph }, { makeCtx, nameFindings, roleFindings }] = await Promise.all([
+  const [{ graph }, { makeCtx, nameFindings, roleFindings }, { agents }, { interactionFindings }] = await Promise.all([
     import("../src/lib/graph"),
     import("./link-sense-audit"),
+    import("../src/data/interactions"),
+    import("./interaction-findings"),
   ]);
   const g = graph();
   const counts = [...g.byKind.entries()].map(([k, v]) => `${k}: ${v.length}`).join(", ");
@@ -25,6 +29,11 @@ async function main() {
   const zero = [...roleFindings(c).filter((f) => f.rule === "field-kind-namesake" && f.confidence === "high"), ...nameFindings(c).filter((f) => f.confidence === "high")];
   if (zero.length) {
     console.error(`Links that resolve to the wrong record (scripts/link-sense-audit.ts):\n${zero.map((f) => `  ${f.cls}/${f.rule}: ${f.reason}`).join("\n")}`);
+    process.exit(1);
+  }
+  const interactions = interactionFindings(agents, (id) => g.get(id)?.kind);
+  if (interactions.length) {
+    console.error(`Invalid interaction data (src/data/interactions.ts):\n${interactions.map((x) => `  ${x}`).join("\n")}`);
     process.exit(1);
   }
   console.log(`OK — ${g.entities.length} entities (${counts})`);

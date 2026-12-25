@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { allTags, NO_DESCRIPTION, publicTags, relatedTags, TAG_DESCRIPTIONS, tagIndex, tagRoute, tagSlug, tagsForSlug } from "./tags";
 import { entityYear, TAG_COLUMNS, TAG_FACETS, taggedRows, tagTables } from "./tables/tagged";
-import { hasVisual } from "./row-visual";
 import { KIND_PAGE } from "./static-tables";
 
 /**
@@ -66,7 +65,7 @@ describe("tag slugs round-trip", () => {
 });
 
 describe("tag browser rows", () => {
-  it("every row has a picture, its kind, its facets and links to its other tags", () => {
+  it("every row has its kind, its facets and links to its other tags", () => {
     const idx = tagIndex();
     for (const slug of ["pipeline", "china", "hero", "law", "supportive"]) {
       const entry = idx.get(slug)!;
@@ -74,7 +73,6 @@ describe("tag browser rows", () => {
       expect(rows.length).toBe(entry.count);
       expect(new Set(rows.map((r) => r.id)).size).toBe(rows.length);
       for (const r of rows) {
-        expect(hasVisual(r), `${slug}: ${r.id}`).toBe(true);
         expect(r.kind).toBeDefined();
         expect(r.facets.kind).toHaveLength(1);
         for (const l of r.cols.tags as Array<{ href: string }>) expect(l.href).toMatch(/^\/tagged\/[a-z0-9-]+\/$/);

@@ -5,17 +5,15 @@ import { TARGET_FIRST_DESCRIBED } from "@/data/target-first-described";
 import { TRIAL_START_DATES } from "@/data/trial-start-dates";
 import { conversionRate, mergeAcceleratedEvents, type AcceleratedRow } from "./accelerated";
 import { startYear } from "./trial-starts";
-import { findings } from "./timeline";
 
 /**
- * The three dated fields /timeline/ was missing, and the rules that keep them worth computing with.
+ * Three dated fields, and the rules that keep them worth computing with.
  *
  * Each one exists because a question the site asks could not be answered without it, and each one can be made
  * worthless in the same way: by filling it in from something that is not a source. The tests here are about that.
  * A first-description year that came from the earliest paper OnCo holds, a trial start invented from a readout, an
- * accelerated approval inferred from the word "accelerated" in prose: all three would leave the findings looking
- * answered and lying. So every populated value has to trace to the row it was read from, and every finding that
- * uses one has to count what it says it counts.
+ * accelerated approval inferred from the word "accelerated" in prose: all three would look
+ * answered and be wrong. So every populated value has to trace to the row it was read from.
  */
 const g = graph();
 
@@ -73,9 +71,6 @@ describe("accelerated approvals as typed events", () => {
     const r = conversionRate([...rows, ...ACCELERATED_UNMATCHED]);
     expect(r.converted + r.withdrawn).toBe(r.resolved);
     expect(r.converted + r.withdrawn + r.open).toBe(rows.length + ACCELERATED_UNMATCHED.length);
-    const f = findings(g).find((x) => x.id === "accelerated-to-withdrawal")!;
-    expect(f.supported).toBe(true);
-    expect(f.denominator).toContain(String(rows.length));
   });
 });
 
@@ -106,12 +101,6 @@ describe("the first-description year on targets", () => {
     expect(compared).toBeGreaterThan(50);
     expect(before / compared).toBeGreaterThan(0.5);
   });
-
-  it("is used by the timeline, with its own denominator", () => {
-    const f = findings(g).find((x) => x.id === "target-to-drug")!;
-    expect(f.supported).toBe(true);
-    expect(f.denominator).toContain(described.length.toLocaleString("en-GB"));
-  });
 });
 
 describe("the trial start date", () => {
@@ -130,11 +119,5 @@ describe("the trial start date", () => {
   it("never postdates the year the trial reported", () => {
     const wrong = started.filter((t) => t.yearReported !== undefined && startYear(t.started)! > t.yearReported);
     expect(wrong.map((t) => `${t.id}: started ${t.started}, reported ${t.yearReported}`)).toEqual([]);
-  });
-
-  it("is used by the timeline, with its own denominator", () => {
-    const f = findings(g).find((x) => x.id === "trial-start-to-readout")!;
-    expect(f.supported).toBe(true);
-    expect(f.denominator).toContain(started.length.toLocaleString("en-GB"));
   });
 });

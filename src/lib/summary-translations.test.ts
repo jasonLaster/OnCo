@@ -3,7 +3,6 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { graph } from "./graph";
-import { translationFixUrl } from "./issue-links";
 import {
   doseTokens, englishSentences, loadSummaryTranslation, parseSummaryTranslation, protectedTokens, readSummaryTranslation, SUMMARY_LANGS, SUMMARY_TRANSLATIONS_DIR,
   summaryHash, summaryTranslationIndex, summaryTranslationsFor, validateTranslation,
@@ -121,17 +120,5 @@ describe("committed examples", () => {
     const g = graph();
     const idx = summaryTranslationIndex(g.entities, SUMMARY_TRANSLATIONS_DIR);
     for (const lang of SUMMARY_LANGS) expect([...idx[lang].stale], `stale ${lang} summary translations`).toEqual([]);
-  });
-});
-
-describe("report link", () => {
-  it("opens the translation-fix form with record, language and provenance prefilled", () => {
-    const url = translationFixUrl({ kind: "term", id: "pcr", name: "Pathologic complete response (pCR)" }, "Chinese", { model: "claude-fable-5-1", date: "2026-09-17" });
-    const p = new URL(url).searchParams;
-    expect(p.get("template")).toBe("translation-fix.yml");
-    expect(p.get("language")).toBe("Chinese");
-    expect(p.get("entity")).toContain("pcr (term)");
-    expect(p.get("current")).toContain("claude-fable-5-1");
-    expect(p.get("title")).toBe("translation: pcr (Chinese)");
   });
 });

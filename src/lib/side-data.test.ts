@@ -8,7 +8,6 @@ import { CELL_LINE_IDS } from "@/data/cell-line-ids";
 import { assays } from "@/data/assays";
 import { targetXrefs } from "@/data/target-xrefs";
 import { biomarkers } from "@/data/biomarkers";
-import { resistanceGaps } from "./resistance-gaps";
 
 /**
  * Scientist-tools side data (batch C) is keyed by entity ids and must stay joined to the graph:
@@ -125,12 +124,5 @@ describe("scientist-tools side data", () => {
       if (t.uniprot && gene!.uniprot) expect(gene!.uniprot, `${t.id} uniprot`).toBe(t.uniprot);
     }
     expect(withIds).toBeGreaterThan(100);
-  });
-
-  it("resistance gaps classify every mechanism", () => {
-    const gaps = resistanceGaps();
-    expect(gaps.length).toBeGreaterThan(30);
-    expect(gaps.some((x) => x.tier !== "clinical")).toBe(true);
-    for (const x of gaps) expect(["none", "preclinical", "clinical"]).toContain(x.tier);
   });
 });

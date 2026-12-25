@@ -3,7 +3,6 @@ import { graph } from "./graph";
 import { buildBrowser } from "./kind-browser";
 import { COMPANY_TYPES } from "./schema";
 import { COMPANY_TYPE_GLYPH, COMPANY_TYPE_LABEL, COMPANY_TYPE_TIP } from "./startups";
-import { valueTone } from "./valueTone";
 import { resolveSponsor, SPONSOR_PATTERNS } from "@/data/sponsor-aliases";
 import { companyKeys } from "./completeness";
 
@@ -79,11 +78,8 @@ describe("cooperative groups as company records", () => {
     expect(resolveSponsor("Trans-Tasman Radiation Oncology Group").id).toBe("trog");
   });
 
-  it("the company type enum is covered by every label map, the tone table and the browser facet", () => {
-    for (const t of COMPANY_TYPES) {
-      expect(COMPANY_TYPE_LABEL[t], t).toBeTruthy();
-      expect(valueTone("type", COMPANY_TYPE_LABEL[t]), `tone for ${t}`).toBeTruthy();
-    }
+  it("the company type enum is covered by every label map and the browser facet", () => {
+    for (const t of COMPANY_TYPES) expect(COMPANY_TYPE_LABEL[t], t).toBeTruthy();
     expect(COMPANY_TYPE_GLYPH["cooperative-group"]).toBeTruthy();
     expect(COMPANY_TYPE_TIP["cooperative-group"]).toBeTruthy();
     const b = buildBrowser("company");

@@ -3,9 +3,8 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { graph as corpusGraph } from "@/lib/graph";
-import { EXHAUSTIVE_PROFILE_DIMENSIONS, patientOf, PROFILE_OTHER, profileDimensions } from "@/lib/reasoning/profile-dimensions";
 import { eligibilityOf } from "./decision";
-import { evaluateEligibilityLite } from "./eligibility";
+import { evaluateEligibilityLite, OTHER_VALUE } from "./eligibility";
 import { gradeClaim, resolutionStandings, whatIfResolved } from "./reasoner";
 import { DIMENSION_META, DIMENSION_NAMES, type Situation } from "./situation";
 import { replayRegulatoryAsOf } from "./statements";
@@ -235,7 +234,35 @@ describe("reasoning API timeline", () => {
   });
 });
 
-describe("the /reasoning/ patient-profile filter", () => {
+const listOf = (v: unknown): string[] => (Array.isArray(v) ? v.map(String) : []);
+
+/** Dimensions whose values cover every person, so "something else" is not a real answer (situation.ts `DIMENSION_META`, `exhaustive`). */
+const EXHAUSTIVE_PROFILE_DIMENSIONS: readonly string[] = ["axillaryNodes", "ageBand", "polypSizeBand", "gbmAgeGroup"];
+
+/**
+ * Every value a profile can set: each dimension an option's branches restrict that the decision's own situation leaves
+ * open or open to more than one value, and the cancer when branches name another. `OTHER_VALUE`, a value no branch
+ * names, joins a dimension the situation leaves unrestricted unless its values are exhaustive.
+ */
+function profileValues(d: Pick<ApiDecision, "situation" | "options">): Map<string, string[]> {
+  const situation = d.situation as unknown as Record<string, unknown>;
+  const values = new Map<string, Set<string>>();
+  for (const o of d.options) for (const b of o.branches as unknown as Record<string, unknown>[]) for (const [k, v] of Object.entries(b)) {
+    const own = listOf(situation[k]);
+    const named = k === "cancer" ? (typeof v === "string" && v !== situation.cancer ? [String(situation.cancer), v] : []) : listOf(v).filter(x => !own.length || own.includes(x));
+    if (own.length !== 1 && named.length) values.set(k, new Set([...(values.get(k) ?? []), ...named]));
+  }
+  return new Map([...values].map(([k, vs]) => [k, [...vs, ...(k !== "cancer" && !listOf(situation[k]).length && !EXHAUSTIVE_PROFILE_DIMENSIONS.includes(k) ? [OTHER_VALUE] : [])]]));
+}
+
+/** The person a profile describes: the decision's own situation, narrowed by each value set. */
+function patientOf(d: Pick<ApiDecision, "situation">, profile: Record<string, string>) {
+  const out: Record<string, unknown> = { ...(d.situation as unknown as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(profile)) out[k] = k === "cancer" ? v : [v];
+  return out as { cancer: string } & Record<string, string | readonly string[] | undefined>;
+}
+
+describe("published eligibility agrees with the engine for a patient profile", () => {
   const api = buildReasoningApi();
   const g = argumentGraph();
   const files = JSON.parse(JSON.stringify(api.decisions)) as ApiDecision[];
@@ -251,21 +278,21 @@ describe("the /reasoning/ patient-profile filter", () => {
     }
   });
 
-  it("offers only dimensions an option's branches restrict, and agrees with the engine for every single value set", () => {
+  it("agrees with the engine for every single value set on a dimension an option's branches restrict", () => {
     let checked = 0;
     for (const d of files) {
       const m = decisionModels.find(x => x.id === d.id)!;
       const parents = new Map(Object.entries(d.cancerParents));
-      const dims = profileDimensions(d);
-      for (const dim of dims) {
-        expect(d.options.some(o => o.branches.some(b => dim.id in b))).toBe(true);
-        expect(dim.values.length).toBeGreaterThan(0);
-        for (const v of [...dim.values, ...(dim.open ? [PROFILE_OTHER] : [])]) {
-          const person = patientOf(d, { [dim.id]: v });
+      const dims = profileValues(d);
+      // The enumeration misses nothing the engine says would decide an option.
+      for (const named of d.options.flatMap(o => o.missingDimensions)) expect([...dims.keys()]).toContain(named);
+      for (const [dim, values] of dims) {
+        for (const v of values) {
+          const person = patientOf(d, { [dim]: v });
           for (const o of d.options) {
             const engine = eligibilityOf(person as unknown as Situation, m.options.find(x => x.id === o.id)!.appliesTo, g.cancerParents);
             const live = evaluateEligibilityLite(o.branches as never, person, parents);
-            expect([d.id, dim.id, v, o.id, live.eligibility]).toEqual([d.id, dim.id, v, o.id, engine.eligibility]);
+            expect([d.id, dim, v, o.id, live.eligibility]).toEqual([d.id, dim, v, o.id, engine.eligibility]);
             expect(live.missingDimensions).toEqual(engine.missingDimensions);
             checked++;
           }
@@ -275,19 +302,8 @@ describe("the /reasoning/ patient-profile filter", () => {
     expect(checked).toBeGreaterThan(100);
   }, SLOW_MS);
 
-  it("offers no \"something else\" on a dimension whose values cover every person", () => {
+  it("knows every dimension whose values cover every person", () => {
     expect([...EXHAUSTIVE_PROFILE_DIMENSIONS].sort()).toEqual(DIMENSION_NAMES.filter(d => DIMENSION_META[d].exhaustive).sort());
-    for (const d of files) for (const dim of profileDimensions(d)) if (EXHAUSTIVE_PROFILE_DIMENSIONS.includes(dim.id)) expect(dim.open).toBe(false);
-  });
-
-  it("lists first the dimensions the engine named as deciding an option", () => {
-    for (const d of files) {
-      const dims = profileDimensions(d);
-      const named = new Set(d.options.flatMap(o => o.missingDimensions));
-      for (const m of named) expect(dims.map(x => x.id)).toContain(m);
-      const firstUndecisive = dims.findIndex(x => x.decisive === 0);
-      if (firstUndecisive >= 0) expect(dims.slice(firstUndecisive).every(x => x.decisive === 0)).toBe(true);
-    }
   });
 });
 

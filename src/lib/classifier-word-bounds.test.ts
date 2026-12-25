@@ -1,21 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import type { Drug } from "./schema";
-import { classifyDrug } from "./checkpoints";
 import { modalityGroup } from "./modality-group";
 import { modalityClass as sideEffectClass, symptomGroup } from "./side-effects";
-import { modalityClass as companyClass } from "./company-score";
 import { buildBrowser } from "./kind-browser";
 import { engine } from "./modular";
 import { subgroupOf } from "./sequencing";
-import { tagCriterion } from "./eligibility";
 
 /**
  * Fragments that fired from the middle of a word and put a wrong label on a record (found by
  * scripts/link-sense-audit.ts, fragment class). Each case is the record or text that was mislabelled before November
  * 2026: "agonist" inside "antagonist", "imid" inside benzimidazole and pyrimidine, "til" inside "instilled" and
- * "pastille", "alpha" inside "PI3K-alpha" and "alpha-gal", "pet" inside "competitive", "MET" inside "metabolite",
- * "HIF" inside "shift", "menin" inside "meningeal", "endocrine" inside "neuroendocrine", "egfr" inside "vegfr".
+ * "pastille", "alpha" inside "PI3K-alpha" and "alpha-gal", "MET" inside "metabolite", "menin" inside "meningeal", "endocrine" inside "neuroendocrine", "egfr" inside "vegfr".
  */
 const drug = (id: string): Drug => {
   const d = graph().get(id);
@@ -24,14 +20,8 @@ const drug = (id: string): Drug => {
 };
 
 describe("classifier patterns are word-bounded", () => {
-  it("an antagonist is not an agonist (checkpoint map)", () => {
-    for (const id of ["enzalutamide", "apalutamide", "darolutamide", "plerixafor", "ondansetron", "aprepitant", "tamoxifen"]) expect(classifyDrug(drug(id)), id).not.toBe("agonist");
-    expect(classifyDrug({ ...drug("enzalutamide"), modality: "IL-15 superagonist", mechanism: "" })).toBe("agonist");
-  });
-
   it("benzimidazoles, nitroimidazoles and pyrimidines are not IMiD degraders", () => {
     for (const id of ["mebendazole", "fenbendazole", "nimorazole", "anagrelide", "uridine-triacetate"]) expect(modalityGroup(drug(id).modality), id).not.toBe("Degrader");
-    for (const id of ["capecitabine", "fluorouracil", "cytarabine", "mebendazole", "nimorazole"]) expect(companyClass(drug(id).modality), id).not.toBe("Degrader or glue");
     expect(modalityGroup("Oral IMiD (cereblon-binding immunomodulatory drug)")).toBe("Degrader");
     expect(modalityGroup("IMiD")).toBe("Degrader");
   });
@@ -45,19 +35,11 @@ describe("classifier patterns are word-bounded", () => {
   it("'alpha' in a receptor or antigen name is not an alpha emitter", () => {
     for (const id of ["rec-7735", "algenpantucel-l", "tasonermin", "olaratumab"]) {
       expect(sideEffectClass(drug(id).modality), id).not.toBe("Radiopharmaceutical");
-      expect(companyClass(drug(id).modality), id).not.toBe("Radiopharmaceutical");
     }
     expect(sideEffectClass("Targeted alpha therapy (actinium-225)")).toBe("Radiopharmaceutical");
     const kb = new Map(buildBrowser("drug").rows.map((r) => [r.id, r.facets.modality]));
     expect(kb.get("rec-7735")).not.toContain("Radiopharmaceutical");
     expect(kb.get("tilmanocept-tc99m")).not.toContain("Cell therapy");
-  });
-
-  it("'competitive' is not PET and 'tested' is not a test (company pipeline classes)", () => {
-    expect(companyClass(drug("relcobatinib").modality)).toBe("Small molecule");
-    expect(companyClass(drug("cosibelimab").modality)).toBe("Antibody");
-    expect(companyClass(drug("mebendazole").modality)).not.toBe("Diagnostic");
-    expect(companyClass("PET imaging agent")).toBe("Imaging agent");
   });
 
   it("the modular engine reads antagonists, metabolites and gene symbols by whole word", () => {
@@ -80,10 +62,7 @@ describe("classifier patterns are word-bounded", () => {
     expect(subgroupOf("Relapsed, menin inhibitor")).toBe("KMT2A");
   });
 
-  it("checkpoints and side-effects reject mid-word fragments while keeping compounds", () => {
-    expect(classifyDrug({ ...drug("enzalutamide"), modality: "Intravenous infusion therapy", mechanism: "" })).not.toBe("fusion-protein");
-    expect(classifyDrug({ ...drug("enzalutamide"), modality: "Fc fusion protein", mechanism: "" })).toBe("fusion-protein");
-
+  it("side-effects rejects mid-word fragments while keeping compounds", () => {
     expect(symptomGroup("Backbone chemotherapy")).not.toBe("Bone loss or fractures");
     expect(symptomGroup("Bone pain")).toBe("Bone loss or fractures");
     expect(symptomGroup("Noradrenaline reuptake inhibition")).not.toBe("Adrenal insufficiency");
@@ -95,38 +74,8 @@ describe("classifier patterns are word-bounded", () => {
     expect(sideEffectClass("Oral PARP inhibitor")).toBe("PARP inhibitor");
   });
 
-  it("eligibility parser rejects mid-word fragments and keeps intended compounds", () => {
-    expect(tagCriterion("Untreated brain metastases", "inclusion").brainMets).toBeUndefined();
-    expect(tagCriterion("Treated and stable brain metastases", "inclusion").brainMets).toBe("allowed-if-treated");
-    expect(tagCriterion("Inactive brain metastases", "exclusion").brainMets).toBe("excluded");
-    expect(tagCriterion("Active brain metastases", "exclusion").brainMets).toBe("allowed-if-treated");
-    expect(tagCriterion("PrECOG 0102 study", "inclusion").ecog).toBeUndefined();
-    expect(tagCriterion("ECOG performance status 0 or 1", "inclusion").ecog).toEqual([0, 1]);
-    expect(tagCriterion("Prior treatment with mFOLFIRINOX", "inclusion").priorTherapyRequired).toContain("fluoropyrimidine");
-    expect(tagCriterion("Prior chemoradiotherapy", "inclusion").priorTherapyRequired).toContain("radiotherapy");
-    expect(tagCriterion("Prior chemoimmunotherapy", "inclusion").priorTherapyRequired).toContain("PD-1 / PD-L1 inhibitor");
-    expect(tagCriterion("Prior polychemotherapy", "inclusion").priorTherapyRequired).toContain("chemotherapy");
-    expect(tagCriterion("Prior chemohormonal therapy", "inclusion").priorTherapyRequired).toContain("endocrine therapy");
-    expect(tagCriterion("Prior aldoxorubicin", "inclusion").priorTherapyRequired).toContain("anthracycline");
-    expect(tagCriterion("Prior deulorlatinib", "inclusion").priorTherapyRequired).toContain("ALK TKI");
-    expect(tagCriterion("Prior guadecitabine", "inclusion").priorTherapyRequired).toContain("hypomethylating agent");
-    expect(tagCriterion("Prior nabpaclitaxel", "inclusion").priorTherapyRequired).toContain("taxane");
-    expect(tagCriterion("Chemorefractory disease after chemotherapy", "inclusion").priorTherapyRequired).toContain("chemotherapy");
-    expect(tagCriterion("No prior Yescarta or Piccart regimen", "exclusion").priorTherapyExcluded).toBeUndefined();
-    expect(tagCriterion("Prior CAR-T therapy", "exclusion").priorTherapyExcluded).toContain("CAR-T");
-  });
-
-  it("keeps suffixed and prefixed spellings of the same treatment or marker", () => {
+  it("keeps a suffixed spelling of the same marker", () => {
     expect(sideEffectClass("Small-molecule PARP1 inhibitor")).toBe("PARP inhibitor");
-    const required = (text: string) => tagCriterion(text, "inclusion").priorTherapyRequired;
-    expect(required("Prior Chemoradiotherapy")).toContain("radiotherapy");
-    expect(required("Prior electrochemotherapy")).toContain("chemotherapy");
-    expect(required("Prior EXELOX")).toContain("fluoropyrimidine");
-    for (const t of ["Prior CAR-Ts", "Prior CART19", "Prior UCART19", "Treated in CARTITUDE-4 after prior therapy"]) expect(required(t), t).toContain("CAR-T");
-    expect(required("Prior surgery for scar tissue of the cartilage")).toBeUndefined();
-    expect(tagCriterion("Chemotherapy with cisplatin", "exclusion").priorTherapyExcluded).toContain("chemotherapy");
-    expect(tagCriterion("Excluded because of chemotherapy", "exclusion").priorTherapyExcluded).toBeUndefined();
-    expect(tagCriterion("Unmutated IGHV; TP53 comutation", "inclusion").biomarkers).toContain("TP53");
   });
 
   it("modular engine does not read irreversible as reversible or mid-word fragments as components", () => {

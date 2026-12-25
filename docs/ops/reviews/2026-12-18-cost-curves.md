@@ -2544,3 +2544,21 @@ search fallbacks. The last completed CI runs on main failed.
 - Fork CI on `fork/main`: went green for 3 consecutive runs (`41b9b02c40`, `2444b65690`, `15361fba28`), then `cc65c2c8d8` (legacy static-site removal) broke 4 shards; root-cause fix `934ec7b9eb` landed and CI on `beb1ac1ec6`..`93ce8c3592` is in progress (`Secret scan` and `Deploy Convex` green on `93ce8c3592`).
 - Live site (`onco.jlast.io` and `/ops`): HTTP 200, build `93ce8c3592` (`fork/main` head), hosted Convex overview ok (Edition 76, synced 9:27 AM PT, 39,356 claims, 121,099 paper results, 247,964 evidence rows, 77 decision models), `searchClaims` ok (170 KB), `searchEntities` ok (17 KB), AI search 0 of 5 fallbacks (1.9–4.5 s, `google/gemini-2.5-flash`).
 - Local `main` (`db67a81c6f`) is 31 commits behind `fork/main` (`93ce8c3592`), 0 ahead (20 new commits since 8:55 AM PT); asked the continual improvement manager to fast-forward local `main` and pick up this delta.
+
+## Delta, Thu 24 Dec 8:55 PM PT
+
+| Curve, last full hour (7 PM PT) | Value | Median, previous 24 hours (19 active) | 2:55 PM PT run (1 PM PT) |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 1.865 | 0.045 | 0.271 |
+| Failed jobs $ | 0.415 | 0.013 | 0.054 |
+| CPU used % | 61 | 129 | 132 |
+| Jobs over memory request % | 1.4 | 0 | 2.1 |
+| Mean job wall seconds | 161 | 59 | 59 |
+| Full-suite runs | 0 | 0 | 0 |
+
+- Hourly check: 5 of 8 active metrics regressed (Estimated Modal $1.865 vs $0.045, $0.0252/job vs $0.0054, CPU 61% vs 129%, mean wall 161 s vs 59 s, jobs over memory 1.4% vs 0%); failed jobs $ ($0.415, 22.3% share vs 18.3% median) and full-suite runs (0) are ok; tokens per verified result insufficient (0 active hours in last 24). Only jobs over memory regressed 2 runs in a row, though falling (2.1% -> 1.4%, 1 of 74 jobs: `ask` on `t3/fix-audit07-ask-mcp-s1-s3`, 7,423 MB on 4,096 MiB, exit 0, $0.033). All four other hourly regressions come from long single-threaded reasoning-eval runs: `t3/fix-p2-audit-findings-m1-m4` ($1.046 across 8 jobs, incl. two `reval` jobs at 1,698 s / 1,152 s and 27% CPU) and `t3/fix-c1-build-eval-checks` (`full` eval 1,158 s, $0.185). Today's traced Modal spend is $6.20 (400 jobs, 119 failed for $2.23) against the $8 hold / $10 cap.
+- Daily view (trailing 3 days vs 7-day median): failed-job share regressed 2+ runs running (44.4% vs 29.6%, up from 41.6%); validate p90 still regressed 2+ runs running (81.0 s vs 33.7 s, down from 112.7 s); known-failure share newly regressed (17.2% vs 11.2%). Uncached/output tokens per verified result are insufficient (no new ledger runs in trailing 3 days). Largest opportunity on Modal is stopping failed-job waste ($15.44/wk upper bound, 43.4% of dollars; $2.53/3d repeating known same-base failures), alongside reasoning-eval graph-copy speed (`fb-daaba4d30a1bb6865a1b2734`, awaiting owner).
+- Convex spend (`scripts/convex-spend.ts --check`, exit 0): estimated database I/O holds steady at 359 GB, $62 on demand of $120 limit (limit raised in `d7ec9640e3`); 24 Dec PT payload downloads 5.6 GB (publish 1.1 GB, local 1.6 GB, ci 2.9 GB).
+- Fork CI on `fork/main`: 10 consecutive green runs through `1ae36cff5a`; `64a75163aa` and `d59725fe85` failed solely in `tests (1)` because `decisionReportCancerFilter.test.ts` was `.ts` instead of `.tsx`; manager landed the rename in `796b0c8408` (`Deploy Convex` and `Secret scan` green, `CI` in progress; scheduled `Search health` green).
+- Live site (`onco.jlast.io` and `/ops`): HTTP 200, build `796b0c8408` (`fork/main` head), hosted Convex overview ok (Edition 79, synced 6:10 PM PT, 39,355 claims, 121,105 paper results, 247,975 evidence rows, 77 decision models), `searchClaims` ok (72 KB), `searchEntities` ok (7.5 KB), AI search 0 of 5 fallbacks (1.7–4.3 s, `google/gemini-2.5-flash`; HPV no wrong endpoint).
+- Local `main` (`db67a81c6f`) is 72 commits behind `fork/main` (`796b0c8408`), 0 ahead (41 new commits since 2:55 PM PT); asked the continual improvement manager to fast-forward local `main` and pick up this delta.

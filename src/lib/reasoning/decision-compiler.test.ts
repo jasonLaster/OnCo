@@ -614,7 +614,7 @@ describe("decision compiler: compiled aids", () => {
     const t = toolById("all-treatment-decision")!;
     const a = { setting: "consolidation", age: "30-31", lineage: "b", ph: "negative", mrd: "negative" };
     expect(t.decide(a)).toEqual(["all-blina-consolidation", "all-chemo-consolidation"]);
-    expect(t.decide({ ...a, mrd: "positive" })).toEqual([GAP_CARD_ID]);
+    expect(t.decide({ ...a, mrd: "positive" })).toEqual(["all-blina-mrd-positive"]);
     expect(t.compiled!.status({ ...a, mrd: "unknown" })["all-blina-consolidation"].eligibility).toBe("undetermined");
     expect(t.decide({ ...a, age: "26-29" })).toEqual([GAP_CARD_ID]);
     expect(t.decide({ ...a, setting: "relapse", age: "25" })).toContain("all-tisa");

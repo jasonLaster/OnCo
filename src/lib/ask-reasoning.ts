@@ -233,6 +233,12 @@ export const ASK_INDICATIONS = {
       url: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
       summary: "The FDA withdrew the accelerated approval of single-agent lurbinectedin for metastatic small-cell lung cancer progressing on or after platinum chemotherapy." },
   },
+  "fda-adagrasib-cetuximab-2024-06-21": {
+    drug: "adagrasib", cancer: "colorectal", partners: ["cetuximab"],
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2026-09-01",
+      url: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+      summary: "The FDA lists the withdrawal of accelerated approval for adagrasib with cetuximab in previously treated KRAS G12C-mutated locally advanced or metastatic colorectal cancer (withdrawn 1 September 2026)." },
+  },
   "fda-zepzelca-label-2026-09-30": {
     drug: "lurbinectedin", cancer: "extensive-stage-sclc",
     decision: { authority: "FDA", status: "active-label", effectiveDate: "2026-09-30",

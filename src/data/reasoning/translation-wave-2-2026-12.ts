@@ -329,7 +329,7 @@ export const translationWave2 = defineTranslationWave({
       {
         id: "gyn-gy018-pfs-to-os-surrogate",
         statement:
-          "Mature overall survival from NRG-GY018 has not been reported; inferring an overall survival gain for first-line pembrolizumab plus carboplatin and paclitaxel in mismatch-repair-deficient endometrial cancer from progression-free survival relies on untested surrogacy despite subsequent immunotherapy use.",
+          "The updated survival comparison in mismatch repair-deficient disease provides direct evidence. A delay in progression alone cannot establish longer life.",
         situation: {
           cancer: "advanced-recurrent-endometrial-cancer",
           phase: ["metastatic-first-line"],
@@ -339,8 +339,7 @@ export const translationWave2 = defineTranslationWave({
         outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
         intervention: ["pembrolizumab", "carboplatin", "paclitaxel"],
         comparator: ["carboplatin", "paclitaxel"],
-        premises: ["gyn-gy018-d-pfs", "gyn-gy018-os-pending"],
-        absencePremises: ["gyn-gy018-os-pending"],
+        premises: ["gyn-gy018-d-pfs"],
         assumptions: [
           {
             id: "gy018-pfs-to-os-surrogacy",
@@ -351,12 +350,19 @@ export const translationWave2 = defineTranslationWave({
             bridges: ["endpoint"],
             carries: "direction-only",
             failsTo: "smaller-effect",
-            untestedPer: "gyn-gy018-os-pending",
             defeater: {
               id: "gyn-gy018-os-not-mature",
+              status: "residual",
               statement:
-                "Mature overall survival results from NRG-GY018 have not yet been reported.",
-              basis: { claim: "gyn-gy018-os-pending" },
+                "NRG reported longer overall survival in the mismatch repair-deficient group. This direct observation does not validate progression-free survival as a substitute for overall survival.",
+              basis: {
+                quote: {
+                  label: "NRG Oncology meeting update on NRG-GY018 prolonged follow-up",
+                  url: "https://www.nrgoncology.org/Home/News/Post/addition-of-immunotherapy-continues-to-show-survival-benefit-in-prolonged-follow-up-in-nrg-oncology-trial-for-primary-advanced-stage-or-recurrent-endometrial-cancer/",
+                  checkedOn: "2026-12-25",
+                  text: "At 48 months, 79% of the dMMR patients treated with pembrolizumab were alive versus 60% of the patients treated with placebo, HR 0.56 (95% CI 0.34 to 0.92).",
+                },
+              },
             },
           },
         ],

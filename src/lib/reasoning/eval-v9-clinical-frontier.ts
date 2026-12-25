@@ -106,7 +106,8 @@ function closureChecks(g: ArgumentGraph) {
       if (missing.some(x => x.model === model.id && x.option === option.id && x.claim === c.id)) continue;
       const qualified = g.defeatersOn(c.id).some(d =>
         /\b(?:surrogate|overall survival|OS|survival (?:benefit|advantage|difference|data|results?))\b/i.test(d.id + " " + d.statement)
-        && (d.status === "open" || (d.status === "resolved" && !!d.resolution)));
+        // Residual defeaters remain active doubts on a surrogate claim alongside open and resolved-with-resolution ones.
+        && (d.status === "open" || d.status === "residual" || (d.status === "resolved" && !!d.resolution)));
       const measured = c.evidence.flatMap(l => l.result ? trialsOfResult(g, l.result) : []);
       const linked = option.argumentsAgainst.some(a => {
         const os = g.claims.get(a.claim)!;

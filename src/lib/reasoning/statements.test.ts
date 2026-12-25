@@ -1197,8 +1197,9 @@ describe("probe 10: the regulatory chain", () => {
   });
 
   it("replays from before everything: every dated record appears once, in date order", () => {
-    // The initial EU authorisation for Taxotere dates to 1995. Start before any recorded authorisation.
-    const all = replayRegulatoryAsOf(REGULATORY_RECORDS, "1900-01-01", TODAY);
+    // The initial EU authorisation for Taxotere dates to 1995. Start before any recorded authorisation
+    // and end at 2026-12-25 so post-TODAY records (e.g. fda-talvey-label-2026-12-15) are included.
+    const all = replayRegulatoryAsOf(REGULATORY_RECORDS, "1900-01-01", "2026-12-25");
     const dated = REGULATORY_RECORDS.filter(r => r.effectiveDate);
     expect(all.transitions.map(t => t.recordId).sort()).toEqual(dated.map(r => r.id).sort());
     const firsts = all.transitions.map(t => dateSpan(t.date).first);

@@ -427,8 +427,15 @@ export const translationWave5aBreast = defineTranslationWave({
             defeater: {
               id: "her2-tdxd-os-benefit-not-reported",
               statement:
-                "The published abstract and label of DESTINY-Breast05 give no overall survival estimate for T-DXd against T-DM1.",
-              basis: { claim: "her2-no-reported-os-benefit-tdxd" },
+                "Overall survival was immature at the first DESTINY-Breast05 analysis. The estimate was compatible with no survival difference.",
+              basis: {
+                quote: {
+                  label: "Daiichi Sankyo / AstraZeneca DESTINY-Breast05 interim analysis press release (18 Oct 2025, p. 2)",
+                  url: "https://www.daiichisankyo.com/files/news/pressrelease/pdf/202510/20251018_E2.pdf#page=2",
+                  checkedOn: "2026-12-25",
+                  text: "Overall survival (OS) was not mature at the time of this planned interim analysis (2.9% maturity at data cutoff) and will be assessed in future analyses (HR=0.61; 95% CI: 0.34-1.10).",
+                },
+              },
             },
           },
         ],

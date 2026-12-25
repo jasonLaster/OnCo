@@ -507,7 +507,7 @@ export const translationWave5bGi = defineTranslationWave({
       {
         id: "hcc-emerald-1-bev-os-translation",
         statement:
-          "The searches found no final overall survival result for adding durvalumab and bevacizumab to chemoembolisation in EMERALD-1; inferring a survival gain from its progression-free survival result relies on untested progression-to-survival surrogacy.",
+          "OnCo could not read the EMERALD-1 survival figures published as a congress abstract in July 2026. Inferring a survival gain for durvalumab and bevacizumab from the progression-free survival result relies on untested progression-to-survival surrogacy.",
         situation: {
           cancer: "hcc",
           performanceStatus: ["0-1"],
@@ -533,7 +533,7 @@ export const translationWave5bGi = defineTranslationWave({
             untestedPer: "hcc-emerald-os-pending",
             defeater: {
               id: "hcc-emerald-1-bev-os-unreported",
-              statement: "The searches found no final overall survival result for adding durvalumab and bevacizumab to chemoembolisation in EMERALD-1.",
+              statement: "A survival abstract for EMERALD-1 exists (183O, July 2026), but OnCo could not read its figures for durvalumab and bevacizumab.",
               basis: { claim: "hcc-emerald-os-pending" },
             },
           },
@@ -542,7 +542,7 @@ export const translationWave5bGi = defineTranslationWave({
       {
         id: "hcc-emerald-1-durva-os-translation",
         statement:
-          "The searches found no final overall survival result for adding durvalumab alone to chemoembolisation in EMERALD-1; reading its progression-free survival result of no clear improvement as no survival effect relies on untested progression-to-survival surrogacy.",
+          "OnCo could not read the EMERALD-1 survival figures published as a congress abstract in July 2026. Reading durvalumab alone's progression-free survival result of no clear improvement as no survival effect relies on untested progression-to-survival surrogacy.",
         situation: {
           cancer: "hcc",
           performanceStatus: ["0-1"],
@@ -568,7 +568,7 @@ export const translationWave5bGi = defineTranslationWave({
             untestedPer: "hcc-emerald-durva-os-pending",
             defeater: {
               id: "hcc-emerald-1-durva-os-unreported",
-              statement: "The searches found no final overall survival result for adding durvalumab alone to chemoembolisation in EMERALD-1.",
+              statement: "A survival abstract for EMERALD-1 exists (183O, July 2026), but OnCo could not read its figures for durvalumab alone.",
               basis: { claim: "hcc-emerald-durva-os-pending" },
             },
           },

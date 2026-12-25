@@ -48,6 +48,10 @@ describe("written answer: checking it against the record", () => {
     expect(r["37%"]).toBe("unverified");
     expect(r["23%"]).toBe("wrong-source");
   });
+  it("reads the subject of a bullet from the lines above it", async () => {
+    const r = await statuses("## What the evidence shows and does not show\n**Drug B for breast cancer**\n- Severe side effects affected 23 in 100 (PMID 22222222).");
+    expect(r["PMID 22222222"]).toBe("verified");
+  });
   it("flags survival described with a figure for cancer control", async () => {
     expect((await statuses("People with breast cancer lived a median of 7.5 months (PMID 22222222)."))["7.5 months"]).toBe("mismatch");
   });

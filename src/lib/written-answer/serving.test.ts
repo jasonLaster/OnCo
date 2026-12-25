@@ -93,6 +93,15 @@ describe("written answer: the paid calls", () => {
     await expect(createLiveAsk({ stream, model: "m", read, fetchText, stopUsd: 0.1 }).ask(request)).rejects.toMatchObject({ code: "budget" });
     expect(bodies).toHaveLength(0);
   });
+  it("writes from what it has found when there is no money left for more research", async () => {
+    const { stream, bodies } = scripted([
+      { stop_reason: "tool_use", usage, content: [{ type: "tool_use", id: "t1", name: "read_page", input: {} }] },
+      { stop_reason: "end_turn", usage, content: [{ type: "text", text: "Done" }] },
+    ]);
+    const stopUsd = worstCase(3, true) + 0.001;
+    expect((await createLiveAsk({ stream, model: "m", read, fetchText, stopUsd }).ask(request)).text).toBe("Done");
+    expect(bodies.map(b => b.tool_choice?.type)).toEqual([undefined, "none"]);
+  });
   it("charges a broken or unpriced call in full", async () => {
     const broken = createLiveAsk({ stream: scripted([]).stream, model: "m", read, fetchText });
     await expect(broken.ask(request)).rejects.toThrow("connection lost");

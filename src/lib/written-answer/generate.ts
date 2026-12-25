@@ -51,12 +51,15 @@ export async function generate(chart: Pick<SyntheticChart, "question" | "notes">
   const verify = (text: string) => verifyAnswer(text, read, { chartText: `${chart.question}\n${P.chartText(chart)}` });
   let report = await verify(answer);
   const history = [{ answer, report }];
-  for (let round = 0; round < (opts.repairs ?? 2) && flagged(report).length; round++) {
-    const fixed = await fitLength(await improve("repair", P.repairSystem, patient + section("Answer", answer) + section("Could not be confirmed", P.describeFindings(flagged(report))), false));
+  // A figure whose paper could only be read in part may well be right, and a whole number turns up in other papers by
+  // chance: those stay, and the page marks them. Repairing them deleted true figures (24 December 2026).
+  const wrong = (r: VerificationReport) => flagged(r).filter(f => f.status !== "unverified" && f.status !== "unreachable" && !(f.status === "wrong-source" && !/\d\.\d|versus|\bvs\b/.test(f.text)));
+  for (let round = 0; round < (opts.repairs ?? 2) && wrong(report).length; round++) {
+    const fixed = await fitLength(await improve("repair", P.repairSystem, patient + section("Answer", answer) + section("Could not be confirmed", P.describeFindings(wrong(report))), false));
     if (splitParts(fixed).missing.length) continue;
     const next = await verify(fixed);
     // A repair that confirms less than the answer it replaces is not a repair.
-    if (flagged(next).length > flagged(report).length) continue;
+    if (wrong(next).length > wrong(report).length) continue;
     answer = fixed;
     report = next;
     history.push({ answer, report });

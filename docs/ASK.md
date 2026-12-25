@@ -40,7 +40,7 @@ citation check runs, with one repair.
 | At once | 3 | The visitor is asked to try again in a few minutes |
 
 Each run reserves $3 before its first call and settles at what the API reports. A run that crashes keeps its reservation, so
-the total can only be overstated. A run stops itself before $2.
+the total can only be overstated. A run stops itself before $2. When a run has no money left for more research, it writes from what it has already found.
 
 **To switch it off now:** `npx convex env set WRITTEN_ANSWERS_ENABLED off --prod` in `packages/convex-mirror`. Anything but
 `on` is off, and unset is off. **To see the spend and cost per answer:** `npx convex run writtenAnswer:spend --prod`.

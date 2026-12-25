@@ -80,13 +80,16 @@ function checkIdentifier(x: CitedIdentifier, source: SourceRecord, related: Sour
   if (source.retracted) return { ...base, status: "retracted", detail: `${name} has been retracted.`, excerpt: name };
   const all = [source, ...related];
   const line = answer.slice(answer.lastIndexOf("\n", x.start) + 1, (answer.indexOf("\n", x.start) + 1 || answer.length + 1) - 1);
-  if (x.studyName) {
-    const want = squash(x.studyName);
+  // A bullet leans on the lines above it for its subject, so the drug may be named there and not beside the number.
+  const section = answer.slice(Math.max(answer.lastIndexOf("\n## ", x.start), x.start - 500, 0), x.start) + line;
+  const studyName = /^(?:about|around|nearly|only|just|some|roughly|over|under)\b/i.test(x.studyName ?? "") ? undefined : x.studyName;
+  if (studyName) {
+    const want = squash(studyName);
     if (!all.some(s => s.texts.some(t => squash(t.text).includes(want)))) {
       // Abstracts often omit the acronym. Only call it the wrong study when the subject does not match either.
-      if (!sharesSubject(line, source)) return { ...base, status: "wrong-study", detail: `Cited as ${x.studyName}, but the record is ${name}.`, excerpt: name };
+      if (!sharesSubject(section, source)) return { ...base, status: "wrong-study", detail: `Cited as ${studyName}, but the record is ${name}.`, excerpt: name };
     }
-  } else if (!isLinkList(line) && !sharesSubject(line, source)) return { ...base, status: "wrong-study", detail: `The sentence does not match the record, which is ${name}.`, excerpt: name };
+  } else if (!isLinkList(line) && !sharesSubject(section, source)) return { ...base, status: "wrong-study", detail: `The sentence does not match the record, which is ${name}.`, excerpt: name };
   if (x.kind === "nct" && /\b(?:recruiting|enrolling|open to|now open|still open)\b/i.test(line) && source.trialStatus && !/^(?:RECRUITING|NOT_YET_RECRUITING|ENROLLING_BY_INVITATION)$/.test(source.trialStatus))
     return { ...base, status: "status-conflict", detail: `Described as open, but the registry says ${source.trialStatus.toLowerCase().replace(/_/g, " ")}.`, excerpt: name };
   return { ...base, status: "verified", detail: name };
@@ -112,7 +115,9 @@ export async function verifyAnswer(answer: string, read: SourceReader, opts: { c
   // The registry entry a paper names is the same study: its posted results can confirm the paper's figures.
   const linked = new Map<string, SourceRecord[]>();
   await Promise.all([...records.values()].map(async r => { linked.set(r.id, (await Promise.all(r.linkedTrials.slice(0, 2).map(read))).filter(t => t.state === "found")); }));
-  const family = (id: string) => [records.get(id)!, ...(linked.get(id) ?? [])].filter(r => r?.state === "found");
+  // And a figure cited to a registry entry can be printed in that trial's own paper, when the answer cites it too.
+  const papersOf = (id: string) => id.startsWith("NCT") ? [...records.values()].filter(r => r.linkedTrials.includes(id)) : [];
+  const family = (id: string) => [records.get(id)!, ...(linked.get(id) ?? []), ...papersOf(id)].filter(r => r?.state === "found");
 
   const findings: Finding[] = identifiers.map(x => checkIdentifier(x, records.get(x.id)!, linked.get(x.id) ?? [], normalise(answer)));
 
@@ -133,10 +138,13 @@ export async function verifyAnswer(answer: string, read: SourceReader, opts: { c
         done = { ...base, status: "mismatch", source: id, detail: "The number is in the study, but beside a different outcome from the one described.", excerpt: printed };
       else done = { ...base, status: hit.how === "printed" ? "verified" : "derived", source: id, detail: hit.how === "printed" ? "Printed in the study." : "Follows by arithmetic from a number in the study.", excerpt: printed };
     }
+    // A label or a whole paper holds almost every small whole number. Only a telling one (a decimal or a pair) points to
+    // another study from its full text; for the rest, look only in that study's abstract or registry entry.
+    const telling = f.values.length > 1 || f.decimals.some(d => d > 0) || f.sources.every(id => records.get(id)?.readInFull);
     if (!done) for (const id of records.keys()) {
-      if (done || f.sources.includes(id)) continue;
+      if (done || f.sources.includes(id) || id.startsWith("LABEL:")) continue;
       for (const r of family(id)) {
-        const hit: ReturnType<typeof checkAgainst> = done ? undefined : checkAgainst(f, r);
+        const hit: ReturnType<typeof checkAgainst> = done ? undefined : checkAgainst(f, telling ? r : { ...r, texts: r.texts.filter(t => t.part !== "full-text") });
         if (hit) done = { ...base, status: "wrong-source", source: id, detail: `Found in ${id.replace(":", " ")}, not in the study beside it.`, excerpt: hit.excerpt };
       }
     }
@@ -149,6 +157,10 @@ export async function verifyAnswer(answer: string, read: SourceReader, opts: { c
             detail: full ? "The cited paper was read in full and does not print this number." : "Only the abstract or registry entry could be read, and it does not print this number." };
     }
     findings.push(done);
+    // Its own telling number is better proof of the right paper than shared words are.
+    if (telling && done.status === "verified") for (const x of findings) if (x.subject === "identifier" && x.status === "wrong-study" && x.source === done.source && x.detail.startsWith("The sentence")) {
+      x.status = "verified"; x.detail = x.excerpt ?? ""; delete x.excerpt;
+    }
   }
 
   findings.sort((a, b) => a.start - b.start);

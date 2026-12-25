@@ -35,13 +35,16 @@ export function createLiveAsk(o: { stream: StreamMessage; model: string; read: S
     const messages: { role: "user" | "assistant"; content: unknown }[] = [{ role: "user", content: prompt }];
     const tools = web ? [{ type: "web_search_20250305", name: "web_search", max_uses: SEARCHES }, READ_PAGE_TOOL] : undefined;
     for (let turn = 0; ; turn++) {
-      const max = worstCase(system.length + JSON.stringify(messages).length, web);
-      if (spent.usd + max > (o.stopUsd ?? LIMITS.stopUsd)) throw new LiveError("budget", "This answer reached its spending limit.");
+      const chars = system.length + JSON.stringify(messages).length, stop = o.stopUsd ?? LIMITS.stopUsd;
+      // No money or turns left for more research: write from what has been found rather than lose the answer.
+      const last = turn >= MAX_TURNS - 2 || (turn > 0 && spent.usd + worstCase(chars, true) > stop);
+      const max = worstCase(chars, web && !last);
+      if (spent.usd + max > stop) throw new LiveError("budget", "This answer reached its spending limit.");
       let r: Message;
       try {
         r = await o.stream({
           model: o.model, max_tokens: MAX_TOKENS, system, messages, cache_control: { type: "ephemeral" },
-          ...(tools && { tools, ...(turn >= MAX_TURNS - 2 && { tool_choice: { type: "none" } }) }),
+          ...(tools && { tools, ...(last && { tool_choice: { type: "none" } }) }),
         }, { signal: o.signal }).finalMessage() as Message;
       } catch (e) {
         // A call that broke off may still be billed.

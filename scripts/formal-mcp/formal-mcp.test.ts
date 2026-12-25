@@ -1437,3 +1437,269 @@ describe("formal tool contract and verifier parity", () => {
     expect(verifyArgumentGraph(store, rejected).faults).toEqual([]);
   });
 });
+
+describe("VC2 root-cause fixes", () => {
+  it("1. does not inject a hidden Check 3 undercutting defeater for exploratory subgroups while still capping 'strong' in Check 7", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+
+    // Sound: exploratory subgroup graded moderate with unqualified recommended verdict and no corpus defeaters
+    const soundExploratory: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        {
+          id: "c1",
+          statement: "Subgroup PFS HR 0.21 (0.14 to 0.33).",
+          source: { kind: "web_primary" },
+          quote: "Subgroup PFS HR 0.21 (0.14 to 0.33).",
+          value: "0.21",
+          subgroupStatus: "exploratory",
+          strength: "moderate",
+        },
+      ],
+      options: [
+        {
+          id: "o1",
+          label: "Targeted therapy",
+          drugs: ["study drug"],
+          supportingClaimIds: ["c1"],
+          declaredVerdict: "recommended",
+          conclusionStrength: "weak",
+        },
+      ],
+    };
+    expect(verifyArgumentGraph(store, soundExploratory).faults).toEqual([]);
+
+    // Fault: exploratory subgroup graded strong still triggers Check 7 (capped to weak)
+    const strongExploratory = structuredClone(soundExploratory);
+    strongExploratory.claims[0].strength = "strong";
+    strongExploratory.options[0].conclusionStrength = "strong";
+    const res = verifyArgumentGraph(store, strongExploratory);
+    expect(res.checks.graph_defeaters_carried.passed).toBe(true);
+    expect(res.faults.some((f) => f.check === "weakest_premise_strength" && f.code === "conclusion_exceeds_weakest_premise")).toBe(true);
+  });
+
+  it("2. accepts a single concrete flipping pivot branch while rejecting empty/placeholder branches and blocking-pivot recommendations", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const base: ArgumentGraphInput = {
+      chartFacts: [{ id: "f1", text: "Autoimmune activity pending", category: "unknown" }],
+      claims: [{ id: "c1", statement: "OS HR 0.48 (0.33 to 0.68).", source: { kind: "web_primary" }, quote: "OS HR 0.48 (0.33 to 0.68).", value: "0.48", strength: "moderate" }],
+      pivots: [
+        {
+          id: "p1",
+          unknownFact: "Active autoimmune disease",
+          chartFactId: "f1",
+          changesPreferredOption: true,
+          blocksImmediateStart: true,
+          affectedOptionIds: ["o1", "o2"],
+          ifPositive: "Drop option o1 and switch to option o2.",
+        },
+      ],
+      options: [
+        { id: "o1", label: "Immunotherapy", drugs: ["study drug"], supportingClaimIds: ["c1"], declaredVerdict: "hold_pending_pivot", conclusionStrength: "moderate" },
+        { id: "o2", label: "Chemotherapy", drugs: [], supportingClaimIds: [], declaredVerdict: "equipoise", conclusionStrength: "insufficient" },
+      ],
+    };
+    // Sound: only the flipping branch is named and the blocked option is held
+    expect(verifyArgumentGraph(store, base).faults).toEqual([]);
+
+    // Fault: neither branch named
+    const noBranches = structuredClone(base);
+    delete noBranches.pivots![0].ifPositive;
+    expect(verifyArgumentGraph(store, noBranches).faults.some((f) => f.check === "pivot_unknowns" && f.code === "incomplete_pivot_branches")).toBe(true);
+
+    // Fault: blocking pivot ignored by recommended verdict
+    const ignoredBlock = structuredClone(base);
+    ignoredBlock.options[0].declaredVerdict = "recommended";
+    expect(verifyArgumentGraph(store, ignoredBlock).faults.some((f) => f.check === "pivot_unknowns" && f.code === "blocking_pivot_ignored_in_verdict")).toBe(true);
+  });
+
+  it("3. scopes implicit safety-gate order blocking to the same drug and preserves premise strength on held options with a failed gate", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const heldCrossDrug: ArgumentGraphInput = {
+      chartFacts: [{ id: "op", text: "Major surgery booked in 10 days", category: "booked_date" }],
+      claims: [{ id: "c1", statement: "PFS HR 0.67 (0.54 to 0.82).", source: { kind: "web_primary" }, quote: "PFS HR 0.67 (0.54 to 0.82).", value: "0.67", strength: "moderate" }],
+      defeaters: [
+        { id: "d1", kind: "undercutting", targetKind: "claim", targetId: "c1", status: "stands", statement: "Pooled chemotherapy backbones." },
+      ],
+      safetyGates: [
+        { id: "g-surg", optionId: "o1", drug: "drug-a", gateKind: "before_first_dose_test", order: 1, status: "failed", action: "Hold drug-a around major surgery" },
+        { id: "g-other", optionId: "o1", drug: "drug-b", gateKind: "before_first_dose_test", order: 8, status: "addressed_in_plan", action: "Check baseline labs for drug-b" },
+        { id: "g-start", optionId: "o1", drug: "drug-a", gateKind: "contraindication", order: 30, dependsOn: ["g-surg"], status: "blocked", action: "Start drug-a after wound healing" },
+      ],
+      options: [
+        {
+          id: "o1",
+          label: "Combo regimen",
+          drugs: ["drug-a", "drug-b"],
+          supportingClaimIds: ["c1"],
+          acknowledgedDefeaterIds: ["d1"],
+          declaredVerdict: "hold_pending_pivot",
+          conclusionStrength: "weak",
+        },
+      ],
+    };
+    // Sound: drug-a surgery failure does not falsely block independent drug-b baseline gate, and held option keeps its weak premise strength
+    expect(verifyArgumentGraph(store, heldCrossDrug).faults).toEqual([]);
+
+    // Fault: same-drug downstream gate passed after failed prerequisite is still caught
+    const sameDrugViolation = structuredClone(heldCrossDrug);
+    sameDrugViolation.safetyGates![1].drug = "drug-a";
+    sameDrugViolation.safetyGates![1].status = "passed";
+    expect(verifyArgumentGraph(store, sameDrugViolation).faults.some((f) => f.check === "ordered_safety_gates" && f.code === "gate_order_violation")).toBe(true);
+
+    // Fault: cross-drug explicit dependsOn is still enforced
+    const crossDrugDep = structuredClone(heldCrossDrug);
+    crossDrugDep.safetyGates![1].dependsOn = ["g-surg"];
+    expect(verifyArgumentGraph(store, crossDrugDep).faults.some((f) => f.check === "ordered_safety_gates" && f.code === "gate_order_violation")).toBe(true);
+  });
+
+  it("4. binds relative-effect ratios to the cited record's structured estimate and catches biomarker/status antonyms", () => {
+    const data = makeFixtureData();
+    data.paperResults["40454639"] = [
+      {
+        id: "rec-distant",
+        kind: "relative-effect",
+        measure: "hazard-ratio",
+        endpoint: "Distant recurrence",
+        population: "High-risk cutaneous SCC",
+        estimate: 0.35,
+        confidenceInterval: { levelPercent: 95, lower: 0.17, upper: 0.72 },
+        source: {
+          text: "Lower risks of locoregional recurrence (hazard ratio, 0.20; 95% CI, 0.09 to 0.40) and distant recurrence (hazard ratio, 0.35; 95% CI, 0.17 to 0.72).",
+        },
+      },
+    ];
+    data.paperResults["28296618"] = [
+      {
+        id: "rec-mgmt-meth",
+        kind: "relative-effect",
+        measure: "hazard-ratio",
+        endpoint: "Overall survival",
+        population: "CE.6, methylated MGMT promoter.",
+        subgroup: { definition: "Methylated MGMT promoter" },
+        estimate: 0.53,
+        confidenceInterval: { levelPercent: 95, lower: 0.38, upper: 0.73 },
+        source: { text: "Among 165 patients with methylated MGMT status, OS HR 0.53 (95% CI, 0.38 to 0.73)." },
+      },
+    ];
+    const store = createEditionStoreFromData(data);
+
+    // Fault: locoregional HR 0.20 presented as distant recurrence (record estimate is 0.35)
+    const wrongEndpointNum: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        {
+          id: "c1",
+          statement: "Distant recurrence hazard ratio 0.20 (0.09 to 0.40).",
+          source: { kind: "onco", pmid: "40454639", resultId: "rec-distant" },
+          quote: "Lower risks of locoregional recurrence (hazard ratio, 0.20; 95% CI, 0.09 to 0.40) and distant recurrence (hazard ratio, 0.35; 95% CI, 0.17 to 0.72).",
+          endpoint: "Distant recurrence",
+          value: "0.20",
+          strength: "moderate",
+        },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["study drug"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "moderate" }],
+    };
+    expect(verifyArgumentGraph(store, wrongEndpointNum).faults.some((f) => f.check === "number_quote_match" && f.code === "number_not_in_corpus_record")).toBe(true);
+
+    // Sound: matching distant recurrence HR 0.35 passes
+    const rightEndpointNum = structuredClone(wrongEndpointNum);
+    rightEndpointNum.claims[0].value = "0.35";
+    rightEndpointNum.claims[0].statement = "Distant recurrence hazard ratio 0.35 (0.17 to 0.72).";
+    expect(verifyArgumentGraph(store, rightEndpointNum).faults).toEqual([]);
+
+    // Fault: methylated MGMT result presented for unmethylated MGMT patients
+    const wrongMeth: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        {
+          id: "c1",
+          statement: "Overall survival hazard ratio 0.53 (0.38 to 0.73).",
+          source: { kind: "onco", pmid: "28296618", resultId: "rec-mgmt-meth" },
+          quote: "Among 165 patients with methylated MGMT status, OS HR 0.53 (95% CI, 0.38 to 0.73).",
+          endpoint: "Overall survival",
+          population: "CE.6, unmethylated MGMT promoter",
+          value: "0.53",
+          strength: "moderate",
+        },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["study drug"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "moderate" }],
+    };
+    expect(verifyArgumentGraph(store, wrongMeth).faults.some((f) => f.check === "number_quote_match" && f.code === "population_mismatch")).toBe(true);
+
+    // Sound: matching methylated MGMT population passes
+    const rightMeth = structuredClone(wrongMeth);
+    rightMeth.claims[0].population = "CE.6, methylated MGMT promoter";
+    expect(verifyArgumentGraph(store, rightMeth).faults).toEqual([]);
+  });
+
+  it("5. caps crossing-CI relative-effect claims graded 'strong' even with neutral phrasing, while allowing non-inferiority trials", () => {
+    const data = makeFixtureData();
+    data.paperResults["35877084"] = [
+      {
+        id: "rec-os-cross",
+        kind: "relative-effect",
+        measure: "hazard-ratio",
+        endpoint: "Overall survival",
+        estimate: 0.88,
+        confidenceInterval: { levelPercent: 95, lower: 0.64, upper: 1.21 },
+        source: { text: "No good evidence of overall survival benefit (HR = 0.88, 95% CI = 0.64 to 1.21; P = .44)." },
+      },
+    ];
+    data.entities.push({
+      id: "paper-ni-trial",
+      kind: "paper",
+      name: "Non-inferiority duration trial",
+      pmid: "33271092",
+      summary: "Noninferiority comparison of 3 versus 6 months of adjuvant therapy.",
+    });
+    data.paperResults["33271092"] = [
+      {
+        id: "rec-ni-dfs",
+        kind: "relative-effect",
+        measure: "hazard-ratio",
+        endpoint: "Disease-free survival",
+        estimate: 0.87,
+        confidenceInterval: { levelPercent: 95, lower: 0.74, upper: 1.02 },
+        source: { text: "3 Months vs 6 Months: 0.87 (0.74-1.02)." },
+      },
+    ];
+    const store = createEditionStoreFromData(data);
+
+    // Fault: neutral phrasing without 'improved'/'superior' still rejected when CI crosses 1.0 and strength is 'strong'
+    const neutralCross: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        {
+          id: "c1",
+          statement: "Standard care plus docetaxel versus standard care: overall survival hazard ratio 0.88 (0.64 to 1.21).",
+          source: { kind: "onco", pmid: "35877084", resultId: "rec-os-cross" },
+          quote: "No good evidence of overall survival benefit (HR = 0.88, 95% CI = 0.64 to 1.21; P = .44).",
+          endpoint: "Overall survival",
+          value: "0.88",
+          strength: "strong",
+        },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["study drug"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+    };
+    expect(verifyArgumentGraph(store, neutralCross).faults.some((f) => f.check === "weakest_premise_strength" && f.code === "inconclusive_ci_graded_strong")).toBe(true);
+
+    // Sound: non-inferiority trial with CI 0.74-1.02 graded strong passes
+    const niTrial: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        {
+          id: "c1",
+          statement: "Three months versus six months: DFS HR 0.87 (0.74 to 1.02).",
+          source: { kind: "onco", pmid: "33271092", resultId: "rec-ni-dfs" },
+          quote: "3 Months vs 6 Months: 0.87 (0.74-1.02).",
+          endpoint: "Disease-free survival",
+          value: "0.87",
+          strength: "strong",
+        },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["study drug"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+    };
+    expect(verifyArgumentGraph(store, niTrial).faults).toEqual([]);
+  });
+});

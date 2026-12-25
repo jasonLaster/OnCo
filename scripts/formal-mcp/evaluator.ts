@@ -335,10 +335,13 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
         }
       }
 
-      // Same-option ordered prerequisites: any lower-order gate that failed or is an open first-dose test, contraindication or drug interaction blocks g
+      // Same-option, same-drug ordered prerequisites: any lower-order gate on the same drug that failed or is an open
+      // first-dose test, contraindication or drug interaction blocks g. Cross-drug dependencies use explicit dependsOn.
       if (g.order !== undefined) {
+        const drugNorm = g.drug.trim().toLowerCase();
         for (const peer of gatesByOption.get(g.optionId) ?? []) {
           if (peer.id === g.id || peer.order === undefined || peer.order >= g.order) continue;
+          if (peer.drug.trim().toLowerCase() !== drugNorm) continue;
           const peerState = gateStates[peer.id];
           const peerBlocks =
             peerState.computedStatus === "failed" ||
@@ -499,16 +502,10 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
     }
   }
 
-  // Synthesize undercutting defeaters for exploratory subgroups and secondary-only sources
+  // Synthesize undercutting defeaters for secondary-only sources.
+  // Exploratory subgroup status is NOT synthesized as a hidden Check 3 undercutting defeater (it is not in get_graph_claims);
+  // instead, exploratory claims are capped below "strong" directly during Check 7 strength computation.
   for (const c of graph.claims) {
-    if (c.subgroupStatus === "exploratory") {
-      allDefeaters.set(`__synth:exploratory:${c.id}`, {
-        id: `__synth:exploratory:${c.id}`,
-        kind: "undercutting",
-        targetKind: "claim",
-        targetId: c.id,
-      });
-    }
     if (c.source.kind === "secondary_only") {
       allDefeaters.set(`__synth:secondary:${c.id}`, {
         id: `__synth:secondary:${c.id}`,
@@ -706,7 +703,7 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
     }
     // An exploratory subgroup cannot be "strong", stated or taken from its premises; downgrade it, but don't double-penalize
     // an already-conservative "moderate" or "weak" strength stated by the writer.
-    if (undercutters.some((id) => id.startsWith("__synth:exploratory:")) && eff === "strong") {
+    if (c.subgroupStatus === "exploratory" && eff === "strong") {
       eff = minStrength(eff, "weak");
     }
     if (undercutters.some((id) => !id.startsWith("__synth:"))) eff = lowerOneGrade(eff);
@@ -772,7 +769,7 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
     );
     for (const cid of premiseClosure(graph, activeSupportingClaimIds)) {
       for (const did of claimActiveUndercutters[cid] ?? []) {
-        if ((did.startsWith("__synth:exploratory:") || did.startsWith("__synth:secondary:")) && !neededClosure.has(cid)) {
+        if (did.startsWith("__synth:secondary:") && !neededClosure.has(cid)) {
           continue;
         }
         if (!activeUndercuttingDefeaterIds.includes(did)) {
@@ -825,9 +822,14 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
       standing = "supported";
     }
 
-    // Weakest needed premise strength
+    // Weakest needed premise strength.
+    // A failed safety gate blocks/defeats the option in Check 5, but does not erase the underlying premise strength
+    // of a held option (e.g. hold_pending_pivot while awaiting a surgical healing window).
+    const hasNonGateRebuttingDefeater = activeRebuttingDefeaterIds.some((id) => !id.startsWith("__gate:"));
+    const evidenceDefeated =
+      hasNonGateRebuttingDefeater || allSupportLost || (opt.supportingClaimIds.length === 0 && hasActiveOpposing);
     let weakest: EvidenceStrength;
-    if (standing === "defeated" || neededIds.length === 0 || activeSupportingClaimIds.length === 0) {
+    if (evidenceDefeated || neededIds.length === 0 || activeSupportingClaimIds.length === 0) {
       weakest = "insufficient";
     } else {
       weakest = "strong";

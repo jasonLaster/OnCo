@@ -391,7 +391,13 @@ export const FORMAL_TOOLS = [
       "defeaters it carries in acknowledgedDefeaterIds. To mark a defeater answered, either add a counter-defeater (targetKind: 'defeater') " +
       "or set status: 'answered' with statusReason and a distinct, live, undefeated basisClaimId (or non-overridden, non-pending basisChartFactId). " +
       "For every live option (declaredVerdict !== 'not_recommended'), include in safetyGates any mandatory before-first-dose or chart-triggered corpus safety gate " +
-      "returned by check_trial_fit_and_safety for its drugs. Every claim an option needs states its strength. Immediately returns the deterministic Dung/ASPIC+ grounded evaluation inline.",
+      "returned by check_trial_fit_and_safety for its drugs. On safetyGates, numeric `order` sequences interacting steps for the same option and drug (use equal `order` for parallel independent checks, " +
+      "`dependsOn` for cross-drug dependencies, and status: 'blocked' for downstream steps when a prerequisite is failed or open). " +
+      "On pivots, when changesPreferredOption !== false provide at least one concrete outcome branch (ifPositive and/or ifNegative; if both are given they must differ), " +
+      "and when blocksImmediateStart is true do not set affected options' declaredVerdict to 'recommended' or 'recommended_with_caveats' (use 'hold_pending_pivot', 'equipoise', or 'not_recommended'). " +
+      "Every claim an option needs states its strength; subgroupStatus: 'exploratory' claims cannot be graded 'strong' (capped at 'weak' if 'strong' or unstated), " +
+      "and an unqualified declaredVerdict: 'recommended' implies at least 'moderate' conclusion strength (use 'recommended_with_caveats' or 'equipoise' for 'weak' conclusions). " +
+      "Immediately returns the deterministic Dung/ASPIC+ grounded evaluation inline.",
     // Generated from the schema the server enforces, so the writer sees every field it can be faulted on.
     inputSchema: z.toJSONSchema(ArgumentGraphInputSchema, { io: "input" }),
   },
@@ -415,12 +421,13 @@ export const FORMAL_TOOLS = [
     name: "verify_argument_graph",
     description:
       "Run the 7 deterministic formal-reasoning checks on the session argument graph: " +
-      "(1) number-in-quote + arm/endpoint/population/timepoint match, (2) supersession for same estimand, " +
+      "(1) number-in-quote + arm/endpoint/population/timepoint match (including binding relative-effect ratios to the cited record's structured estimate and catching biomarker/status antonyms), " +
+      "(2) supersession for same estimand, " +
       "(3) every open corpus defeater returned by get_graph_claims (including cross-slice defeaters) on a cited claim listed and standing carried into conclusion, " +
       "(4) chained defeaters of defeaters, " +
-      "(5) ordered interacting safety gates plus unconditional cross-check of every live option's drugs against mandatory before-first-dose and chartFact/patient_factors-triggered corpus safety gates from check_trial_fit_and_safety (missing chart facts are reported in notCovered, not as faults), " +
-      "(6) pivot-unknown flip linkage, " +
-      "(7) weakest-premise conclusion strength (including rejecting 'strong' on superiority/post-hoc claims whose relative-effect CI crosses 1.0). " +
+      "(5) ordered interacting safety gates (same option + drug by numeric `order`, cross-drug by explicit `dependsOn`; failed/open prerequisites require downstream steps to be 'blocked') plus unconditional cross-check of every live option's drugs against mandatory before-first-dose and chartFact/patient_factors-triggered corpus safety gates from check_trial_fit_and_safety (missing chart facts are reported in notCovered, not as faults), " +
+      "(6) pivot-unknown flip linkage (at least one concrete flipping branch ifPositive/ifNegative when pivotal, and blocksImmediateStart: true forbids 'recommended'/'recommended_with_caveats' on affected options), " +
+      "(7) weakest-premise conclusion strength (unqualified 'recommended' requires at least 'moderate' weakest premise; subgroupStatus: 'exploratory' cannot be 'strong'; and relative-effect claims whose CI crosses 1.0 cannot be graded 'strong' unless non-inferiority/equivalence or explicitly null-qualified). " +
       "Returns structured faults only, never suggested prose. Run it at least once and at most three times.",
     inputSchema: {
       type: "object",

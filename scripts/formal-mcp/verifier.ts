@@ -146,10 +146,18 @@ function normalizeTokens(s: string): Set<string> {
   );
 }
 
+const RATIO_MEASURES = new Set(["hazard-ratio", "odds-ratio", "relative-risk", "risk-ratio", "incidence-rate-ratio"]);
+
 function endpointsCompatible(claimed: string, recorded: string): boolean {
   const f1 = endpointFamily(claimed);
   const f2 = endpointFamily(recorded);
   if (f1 && f2) return f1 === f2;
+  // Distinguish distant vs locoregional/local/regional recurrence even though both contain "recurrence".
+  const cDist = /\bdistant\b/i.test(claimed) && !/\b(?:locoregional|local|regional)\b/i.test(claimed);
+  const cLoc = /\b(?:locoregional|local|regional)\b/i.test(claimed) && !/\bdistant\b/i.test(claimed);
+  const rDist = /\bdistant\b/i.test(recorded) && !/\b(?:locoregional|local|regional)\b/i.test(recorded);
+  const rLoc = /\b(?:locoregional|local|regional)\b/i.test(recorded) && !/\bdistant\b/i.test(recorded);
+  if ((cDist && rLoc) || (cLoc && rDist)) return false;
   const t1 = normalizeTokens(claimed);
   const t2 = normalizeTokens(recorded);
   for (const t of t1) if (t2.has(t)) return true;
@@ -158,14 +166,39 @@ function endpointsCompatible(claimed: string, recorded: string): boolean {
 
 const OVERALL_POP_RE = /\b(?:itt|intent(?:ion)?[- ]to[- ]treat|overall|all[- ](?:randomi[sz]ed|patients)|full analysis|entire cohort)\b/i;
 
-/** "PD-L1–negative" -> pd-l1: negative. Only opposite readings of the same marker count as a contradiction. */
+/** "PD-L1–negative" -> pd-l1: negative; "unmethylated MGMT" -> mgmt: unmethylated. Only opposite readings of the same marker count as a contradiction. */
 function markerReadings(s: string): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   const norm = s.toLowerCase().replace(/[‐-―]/g, "-");
-  for (const m of norm.matchAll(/([a-z0-9][a-z0-9/-]*?)[- ](positive|negative|high|low)\b/g)) {
-    const val = m[2];
-    const bucket = val === "positive" || val === "negative" ? `${m[1]}:pn` : `${m[1]}:hl`;
-    out.set(bucket, (out.get(bucket) ?? new Set()).add(val));
+  const addReading = (marker: string, bucketSuffix: string, canonicalVal: string) => {
+    const key = `${marker}:${bucketSuffix}`;
+    out.set(key, (out.get(key) ?? new Set()).add(canonicalVal));
+  };
+  const classify = (rawVal: string): [string, string] => {
+    if (rawVal === "positive" || rawVal === "negative") return ["pn", rawVal];
+    if (rawVal === "high" || rawVal === "low") return ["hl", rawVal];
+    if (rawVal === "methylated") return ["meth", "methylated"];
+    if (rawVal === "unmethylated" || rawVal === "non-methylated") return ["meth", "unmethylated"];
+    if (rawVal === "mutated" || rawVal === "mutant") return ["mut", "mutated"];
+    if (rawVal === "unmutated" || rawVal === "non-mutated" || rawVal === "wild-type" || rawVal === "wildtype") return ["mut", "unmutated"];
+    if (rawVal === "deficient") return ["def", "deficient"];
+    if (rawVal === "proficient") return ["def", "proficient"];
+    if (rawVal === "amplified") return ["amp", "amplified"];
+    return ["amp", "unamplified"];
+  };
+  const STATUS_PAT = "positive|negative|high|low|methylated|unmethylated|non-methylated|mutated|mutant|unmutated|non-mutated|wild-type|wildtype|deficient|proficient|amplified|unamplified|non-amplified";
+  const MARKER_STOP = new Set(["with", "without", "patients", "tumors", "tumours", "status", "promoter", "gene", "genes", "the", "and", "for", "from", "that", "have", "had", "were", "was", "are", "not", "all", "any", "non"]);
+  // Suffix form: "PD-L1-negative", "MGMT methylated", "KRAS wild-type", "IGHV unmutated"
+  for (const m of norm.matchAll(new RegExp(`([a-z0-9][a-z0-9/-]*?)[- ](${STATUS_PAT})\\b`, "g"))) {
+    if (MARKER_STOP.has(m[1])) continue;
+    const [suffix, val] = classify(m[2]);
+    addReading(m[1], suffix, val);
+  }
+  // Prefix form: "unmethylated MGMT promoter", "mutated IGHV", "wild-type KRAS"
+  for (const m of norm.matchAll(new RegExp(`\\b(${STATUS_PAT})[- ]([a-z0-9][a-z0-9/-]*?)\\b`, "g"))) {
+    if (MARKER_STOP.has(m[2])) continue;
+    const [suffix, val] = classify(m[1]);
+    addReading(m[2], suffix, val);
   }
   return out;
 }
@@ -175,6 +208,28 @@ function markersContradict(a: string, b: string): boolean {
     const other = recorded.get(marker);
     return Boolean(other) && ![...says].some((v) => other!.has(v));
   });
+}
+
+const STATUS_ANTONYM_PAIRS: Array<[RegExp, RegExp]> = [
+  [/\bmethylated\b/i, /\b(?:unmethylated|non[- ]?methylated)\b/i],
+  [/\b(?:mmr[- ]?deficient|dmmr|msi[- ]?h(?:igh)?)\b/i, /\b(?:mmr[- ]?proficient|pmmr|mss|msi[- ]?l(?:ow)?)\b/i],
+  [/\b(?:hr[- ]?deficient|hrd[- ]?positive|hrd)\b/i, /\b(?:hr[- ]?proficient|hrd[- ]?negative|hrp)\b/i],
+  [/(?<!non[- ]?)\bamplified\b/i, /\b(?:unamplified|non[- ]?amplified)\b/i],
+  [/(?<!non[- ]?)\bepithelioid\b/i, /\b(?:nonepithelioid|non[- ]?epithelioid|sarcomatoid)\b/i],
+  [/(?<!non[- ]?)\bsquamous\b/i, /\b(?:nonsquamous|non[- ]?squamous)\b/i],
+  [/(?<!non[- ]?)\bmetastatic\b/i, /\b(?:nonmetastatic|non[- ]?metastatic)\b/i],
+  [/\b(?:platinum|castration|hormone|endocrine)[- ]sensitive\b/i, /\b(?:platinum|castration|hormone|endocrine)[- ]resistant\b/i],
+];
+
+function statusAntonymsContradict(a: string, b: string): boolean {
+  for (const [posRe, negRe] of STATUS_ANTONYM_PAIRS) {
+    const aPos = posRe.test(a) && !negRe.test(a);
+    const aNeg = negRe.test(a) && !posRe.test(a);
+    const bPos = posRe.test(b) && !negRe.test(b);
+    const bNeg = negRe.test(b) && !posRe.test(b);
+    if ((aPos && bNeg) || (aNeg && bPos)) return true;
+  }
+  return false;
 }
 
 const STAGE_ORDER = ["0", "i", "ia", "ib", "ii", "iia", "iib", "iii", "iiia", "iiib", "iiic", "iv"] as const;
@@ -412,6 +467,7 @@ function populationMismatch(claim: ClaimNode, row: EditionRow): boolean {
   if (claim.subgroupStatus === "overall" && restricted) return true;
   if (!claim.population) return false;
   if (markersContradict(claim.population, subgroup || recorded)) return true;
+  if (statusAntonymsContradict(claim.population, subgroup || recorded)) return true;
   if (setsDisjoint(extractStages(claim.population), extractStages(recorded))) return true;
   if (setsDisjoint(extractEgfrVariants(claim.population), extractEgfrVariants(recorded))) return true;
   if (setsDisjoint(extractPositiveDrivers(claim.population), extractPositiveDrivers(recorded))) return true;
@@ -435,6 +491,24 @@ function claimAgainstRow(claim: ClaimNode, row: EditionRow): VerificationFault[]
     faults.push({ check: "number_quote_match", code, severity: "error", claimId: claim.id, details: { ...details, resultId } });
 
   if (claim.value && !numberInText(rowTextBlob(row), claim.value)) add("number_not_in_corpus_record", { value: claim.value });
+  // Endpoint-to-number binding: when a relative-effect corpus record carries a structured numeric `estimate` (e.g. HR 0.35),
+  // a ratio claim citing that record cannot substitute another ratio from a multi-endpoint source quote (e.g. locoregional HR 0.20).
+  if (
+    claim.value &&
+    typeof row.estimate === "number" &&
+    (row.kind === "relative-effect" || RATIO_MEASURES.has(String(row.measure ?? "").toLowerCase()))
+  ) {
+    const claimedNums = parsedNumbersIn(claim.value);
+    const isNonPercentSingle = claimedNums.length === 1 && !claimedNums[0].isPercent;
+    const valEsc = claim.value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const hasDurationOrCountUnit = new RegExp(`\\b${valEsc}\\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|patients?|events?|%)\\b`, "i").test(
+      claim.statement,
+    );
+    const statesRatio = /\b(?:hr|hazard\s+ratio|odds\s+ratio|relative\s+risk|risk\s+ratio|incidence\s+rate\s+ratio)\b/i.test(claim.statement);
+    if (isNonPercentSingle && (statesRatio || !hasDurationOrCountUnit) && !numberInText(String(row.estimate), claim.value)) {
+      add("number_not_in_corpus_record", { value: claim.value, recordedEstimate: row.estimate, recordedEndpoint: row.endpoint ?? null });
+    }
+  }
   if (claim.endpoint && row.endpoint && !endpointsCompatible(claim.endpoint, String(row.endpoint))) {
     add("endpoint_mismatch", { claimedEndpoint: claim.endpoint, recordedEndpoint: String(row.endpoint) });
   }
@@ -958,7 +1032,7 @@ export function verifyArgumentGraph(
 
     const pos = branch(pv.ifPositive);
     const neg = branch(pv.ifNegative);
-    if (!pos || !neg) {
+    if (!pos && !neg) {
       faults.push({
         check: "pivot_unknowns",
         code: "incomplete_pivot_branches",
@@ -966,7 +1040,7 @@ export function verifyArgumentGraph(
         pivotId: pv.id,
         details: { unknownFact: pv.unknownFact, hasIfPositive: Boolean(pos), hasIfNegative: Boolean(neg) },
       });
-    } else if (pos === neg) {
+    } else if (pos && neg && pos === neg) {
       faults.push({
         check: "pivot_unknowns",
         code: "identical_pivot_branches",
@@ -1059,11 +1133,9 @@ export function verifyArgumentGraph(
   }
 
   // Check for relative-effect estimates whose CI crosses the null (1.0) yet are graded "strong"
-  // for a superiority / post-hoc claim on an active needed premise.
+  // on an active needed premise (unless non-inferiority/equivalence or explicitly null-qualified).
   const NON_INFERIORITY_RE = /\b(?:non[- ]?inferior\w*|equivalen\w*)\b/i;
-  const SUPERIORITY_CLAIM_RE = /\b(?:improv\w*|reduc\w*|lower\w*|prolong\w*|extend\w*|better|superior\w*|benefit\w*|favor\w*|favour\w*|longer|effective\w*|prevent\w*)\b/i;
   const NULL_QUALIFIED_RE = /\b(?:not\s+(?:established|significant|statistically|shown|demonstrated|clear|different)|no\s+(?:clear|significant|statistically|difference|benefit)|did\s+not\s+(?:differ|reach|meet|show|improve)|missed\s+(?:its\s+)?boundary|uncertain|inconclusive|immature)\b/i;
-  const RATIO_MEASURES = new Set(["hazard-ratio", "odds-ratio", "relative-risk", "risk-ratio", "incidence-rate-ratio"]);
 
   const findCrossingRelativeCi = (
     claim: ClaimNode,
@@ -1071,11 +1143,16 @@ export function verifyArgumentGraph(
   ): { lower: number; upper: number; resultId: string | null; isPostHoc: boolean } | null => {
     const stmtAndQuote = `${claim.statement} ${claim.quote ?? ""}`;
     if (NON_INFERIORITY_RE.test(stmtAndQuote)) return null;
+    if (claim.source.pmid) {
+      const paper = store.getEntityPure({ id: claim.source.pmid });
+      const paperMeta = `${String(paper?.tldr ?? "")} ${String(paper?.summary ?? "")}`;
+      if (NON_INFERIORITY_RE.test(paperMeta)) return null;
+    }
 
     const ratios = rows.filter((row) => {
       const isRatio = row.kind === "relative-effect" || RATIO_MEASURES.has(String(row.measure ?? "").toLowerCase());
       const ci = row.confidenceInterval;
-      return isRatio && ci && typeof ci.lower === "number" && typeof ci.upper === "number" && !NON_INFERIORITY_RE.test(String(row.source?.text ?? ""));
+      return isRatio && ci && typeof ci.lower === "number" && typeof ci.upper === "number" && !NON_INFERIORITY_RE.test(`${String(row.source?.text ?? "")} ${String(row.context?.text ?? "")}`);
     });
     const crosses = (row: EditionRow) => row.confidenceInterval.lower <= 1.0 && row.confidenceInterval.upper >= 1.0;
     // A claim that names no result can match several rows of its paper. One subgroup that crosses 1 says nothing about
@@ -1118,8 +1195,8 @@ export function verifyArgumentGraph(
     if (claim.strength !== "strong") continue;
     const crossing = findCrossingRelativeCi(claim, rowsBehind(store, claim));
     if (!crossing) continue;
-    const assertsBenefit = SUPERIORITY_CLAIM_RE.test(claim.statement) && !NULL_QUALIFIED_RE.test(claim.statement);
-    if (assertsBenefit || crossing.isPostHoc || claim.subgroupStatus === "exploratory") {
+    const nullQualified = NULL_QUALIFIED_RE.test(claim.statement);
+    if (!nullQualified || crossing.isPostHoc || claim.subgroupStatus === "exploratory") {
       faults.push({
         check: "weakest_premise_strength",
         code: "inconclusive_ci_graded_strong",

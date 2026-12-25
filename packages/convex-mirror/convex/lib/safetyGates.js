@@ -948,5 +948,187 @@ export const SAFETY_GATES = [
         "effective": "2026-02-20"
       }
     }
+  },
+  {
+    "id": "blood-count-baseline",
+    "phase": "before-first-dose",
+    "priority": "must",
+    "addressed": "blood (cell )?counts?|\\bCBC\\b|full blood",
+    "action": "Have a complete blood count before the first dose and as the label says during treatment.",
+    "drugs": {
+      "osimertinib": {
+        "section": "section 5.7",
+        "quote": "Perform complete blood count with differential before starting TAGRISSO, periodically throughout treatment, and more frequently if indicated.",
+        "setid": "5e81b4a7-b971-45e1-9c31-29cea8c87ce7",
+        "effective": "2026-09-14"
+      },
+      "trastuzumab-deruxtecan": {
+        "section": "section 5.2",
+        "quote": "Monitor complete blood counts prior to initiation of ENHERTU and prior to each dose, and as clinically indicated.",
+        "setid": "7e67e73e-ddf4-4e4d-8b50-09d7514910b6",
+        "effective": "2026-05-15"
+      },
+      "capecitabine": {
+        "section": "section 5.9",
+        "quote": "Monitor complete blood count at baseline and before each cycle.",
+        "setid": "e702d84d-7162-4751-bf37-d724cc7e45a5",
+        "effective": "2026-11-30"
+      },
+      "olaparib": {
+        "section": "section 5.1",
+        "quote": "Monitor complete blood count for cytopenia at baseline and monthly thereafter for clinically significant changes during treatment.",
+        "setid": "741ff3e3-dc1a-45a6-84e5-2481b27131aa",
+        "effective": "2025-07-10"
+      },
+      "oxaliplatin": {
+        "section": "section 5.3",
+        "quote": "Monitor complete blood cell count at baseline, before each subsequent cycle and as clinically indicated.",
+        "setid": "29a5d098-bfa7-4a65-bb4f-5daa1fef1c2f",
+        "effective": "2026-10-26"
+      },
+      "rituximab": {
+        "section": "section 2.1",
+        "quote": "Obtain complete blood counts (CBC) including platelets prior to the first dose.",
+        "setid": "b172773b-3905-4a1c-ad95-bab4b6126563",
+        "effective": "2026-11-13"
+      },
+      "abemaciclib": {
+        "section": "section 5.2",
+        "quote": "Monitor complete blood counts prior to the start of VERZENIO therapy, every 2 weeks for the first 2 months, monthly for the next 2 months, and as clinically indicated.",
+        "setid": "be4bc0de-0fdc-4d46-8d25-be43c79e6a06",
+        "effective": "2026-09-18"
+      },
+      "palbociclib": {
+        "section": "section 2.2",
+        "quote": "Monitor complete blood counts prior to the start of IBRANCE therapy and at the beginning of each cycle, as well as on Day 15 of the first 2 cycles, and as clinically indicated.",
+        "setid": "fecbdd7d-b729-41b5-9872-231b8fe104ce",
+        "effective": "2026-11-30"
+      },
+      "ribociclib": {
+        "section": "section 5.6",
+        "quote": "Perform a complete blood count (CBC) in all patients before initiating KISQALI.",
+        "setid": "aaeaef94-f3f5-4367-8ea2-b181d7be2da8",
+        "effective": "2026-07-01"
+      },
+      "everolimus": {
+        "section": "section 5.10",
+        "quote": "Monitor complete blood count (CBC) prior to starting AFINITOR/AFINITOR DISPERZ every 6 months for the first year of treatment and annually thereafter.",
+        "setid": "2150f73a-179b-4afc-b8ce-67c85cc72f04",
+        "effective": "2026-06-01"
+      },
+      "temozolomide": {
+        "section": "section 5.1",
+        "quote": "Obtain a complete blood count and monitor ANC and platelet counts before initiation of treatment and as clinically indicated during treatment.",
+        "setid": "046a9011-3911-4d3f-a15f-fbb56d5aad56",
+        "effective": "2026-02-20"
+      },
+      "fluorouracil": {
+        "section": "section 5.7",
+        "quote": "Obtain complete blood counts prior to each treatment cycle, weekly if administered on a weekly or similar schedule, and as needed.",
+        "setid": "a85ab26a-05ea-498f-8f34-564a925fa9d9",
+        "effective": "2026-06-09"
+      },
+      "doxorubicin": {
+        "section": "section 5.4",
+        "quote": "Obtain complete blood counts prior to each treatment and carefully monitor patients during treatment for possible clinical complications due to myelosuppression.",
+        "setid": "1fd148fb-0fbc-4b6f-b790-23546fb46a71",
+        "effective": "2026-11-17"
+      }
+    }
+  },
+  {
+    "id": "sglt2-ketoacidosis",
+    "phase": "on-treatment-urgent",
+    "priority": "triggered",
+    "trigger": "gliflozin|jardiance|farxiga|invokana|steglatro|SGLT-?2",
+    "addressed": "(ketoacidosis|\\bDKA\\b|ketones?)[^\\n]{0,260}(normal|even (if|when)|regardless|whatever|not (very )?high)|(normal|even (if|when)|regardless|whatever|not (very )?high)[^\\n]{0,260}(ketoacidosis|\\bDKA\\b|ketones?)",
+    "action": "This diabetes medicine can cause ketoacidosis even when blood sugar looks normal. Get emergency care for vomiting, belly pain, fast breathing or confusion whatever the meter says. Ask who decides if it should be paused before the cancer drug, a scan or when not eating.",
+    "drugs": {
+      "capivasertib": {
+        "section": "JARDIANCE (empagliflozin) label, section 5.1",
+        "quote": "Assess for ketoacidosis regardless of presenting blood glucose levels in patients who present with signs and symptoms consistent with severe metabolic acidosis.",
+        "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+        "effective": "2026-11-10"
+      },
+      "alpelisib": {
+        "section": "JARDIANCE (empagliflozin) label, section 5.1",
+        "quote": "Assess for ketoacidosis regardless of presenting blood glucose levels in patients who present with signs and symptoms consistent with severe metabolic acidosis.",
+        "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+        "effective": "2026-11-10"
+      },
+      "inavolisib": {
+        "section": "JARDIANCE (empagliflozin) label, section 5.1",
+        "quote": "Assess for ketoacidosis regardless of presenting blood glucose levels in patients who present with signs and symptoms consistent with severe metabolic acidosis.",
+        "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+        "effective": "2026-11-10"
+      },
+      "enfortumab-vedotin": {
+        "section": "JARDIANCE (empagliflozin) label, section 5.1",
+        "quote": "Assess for ketoacidosis regardless of presenting blood glucose levels in patients who present with signs and symptoms consistent with severe metabolic acidosis.",
+        "setid": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+        "effective": "2026-11-10"
+      }
+    }
+  },
+  {
+    "id": "ild-stop-after-chemoradiation",
+    "phase": "on-treatment-urgent",
+    "priority": "also",
+    "trigger": "chemoradi|chemo-radi",
+    "addressed": "pneumonitis|lung inflammation",
+    "action": "The stopping rule depends on recent chemoradiation. After recent definitive platinum chemoradiation, grade 1 lung inflammation may allow the drug to continue or pause, and grade 2 or higher means stopping for good. Without recent chemoradiation, confirmed lung inflammation of any grade means stopping for good.",
+    "drugs": {
+      "osimertinib": {
+        "section": "section 5.1",
+        "quote": "For patients who have received recent definitive platinum-based chemoradiation therapy with Grade 1 ILD/pneumonitis continue TAGRISSO or interrupt and restart, as appropriate. Permanently discontinue TAGRISSO in patients diagnosed with Grade ≥2 ILD/pneumonitis",
+        "setid": "5e81b4a7-b971-45e1-9c31-29cea8c87ce7",
+        "effective": "2026-09-14"
+      }
+    }
+  },
+  {
+    "id": "ild-warning-signs",
+    "phase": "on-treatment-urgent",
+    "priority": "must",
+    "addressed": "breathless|short(ness)? of breath|trouble breathing|new cough|worse(ning)? cough",
+    "action": "Report new or worse breathlessness, cough or fever the same day. This drug can cause lung inflammation.",
+    "drugs": {
+      "trastuzumab-deruxtecan": {
+        "section": "section 5.1",
+        "quote": "Monitor patients for signs and symptoms of ILD.",
+        "setid": "7e67e73e-ddf4-4e4d-8b50-09d7514910b6",
+        "effective": "2026-05-15"
+      },
+      "datopotamab-deruxtecan": {
+        "section": "section 5.1",
+        "quote": "DATROWAY can cause severe, life-threatening, or fatal interstitial lung disease (ILD) or pneumonitis.",
+        "setid": "2950227c-6230-4ca4-a135-46e44d9424a0",
+        "effective": "2026-12-18"
+      },
+      "osimertinib": {
+        "section": "section 5.1",
+        "quote": "TAGRISSO can cause severe and fatal ILD/pneumonitis.",
+        "setid": "5e81b4a7-b971-45e1-9c31-29cea8c87ce7",
+        "effective": "2026-09-14"
+      },
+      "amivantamab": {
+        "section": "section 5.2",
+        "quote": "RYBREVANT can cause severe and fatal interstitial lung disease (ILD)/pneumonitis.",
+        "setid": "1466c070-9f97-4fa4-a955-6a6b59981fb8",
+        "effective": "2025-11-11"
+      },
+      "everolimus": {
+        "section": "section 5.1",
+        "quote": "For Grade 2 to 4 non-infectious pneumonitis, withhold or permanently discontinue AFINITOR/AFINITOR DISPERZ based on severity",
+        "setid": "2150f73a-179b-4afc-b8ce-67c85cc72f04",
+        "effective": "2026-06-01"
+      },
+      "enfortumab-vedotin": {
+        "section": "section 5.3",
+        "quote": "Severe, life-threatening or fatal pneumonitis/ILD occurred in patients treated with PADCEV.",
+        "setid": "b5631d3e-4604-4363-8f20-11dfc5a4a8ed",
+        "effective": "2026-08-04"
+      }
+    }
   }
 ];

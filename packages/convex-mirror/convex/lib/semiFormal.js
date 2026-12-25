@@ -182,10 +182,10 @@ export function safetyFor(drugs, chart) {
     const reasons = reason ? matching(reason).filter(f => !/\bnormal\b/i.test(f)).slice(0, 3) : [];
     if (gate.priority === "must" && !ALWAYS_RAISE.has(gate.id) && !reasons.length) {
       if (gate.id.endsWith("-boxed")) continue; // boxedFor always reports these
-      routine.push({ gate: gate.id, drugs: hit, action: gate.action });
+      routine.push({ row: { gate: gate.id, drugs: hit, phase: gate.phase, action: gate.action }, addressed: new RegExp(gate.addressed, "i") });
       continue;
     }
-    if (gate.priority === "triggered" && !matching(trigger).length) continue;
+    if (trigger && gate.priority !== "must" && !matching(trigger).length) continue;
     const row = {
       gate: gate.id, drugs: hit, phase: gate.phase, action: gate.action,
       ...(trigger ? { because: matching(trigger).slice(0, 3) } : reasons.length ? { because: reasons } : {}),
@@ -221,7 +221,7 @@ export function freshness(trialName, reports, today) {
     trial: trialName, latestOncoReport: latest ? { pmid: latest.pmid, year: latest.year, title: latest.name } : null,
     checkWebForUpdates: stale,
     ...(stale ? { why: latest ? "OnCo's newest report of this trial is from " + latest.year + ". A later survival update or label change may exist." : "OnCo holds no report of this trial.",
-      search: trialName + " overall survival update " + (year - 1) + " " + year } : {}),
+      search: trialName + " final results update " + (year - 1) + " " + year } : {}),
   };
 }
 
@@ -332,7 +332,7 @@ export async function checkTrialFitAndSafety(db, args) {
     boxedNote: "Fatal or boxed label warnings, always worth one short line for each drug the answer recommends or the person is booked for. Join drugs that share a warning. Give the symptom and the action, not a list of side effects.",
     safetyChecks: checks.map(c => c.row),
     alsoAsk: alsoAsk.map(({ row }) => ({ gate: row.gate, drugs: row.drugs, action: row.action })),
-    routineLabelSteps: routine, routineNote: "Label steps for everyone on these drugs. Nothing in this chart singles them out. Leave them out unless the person asked about side effects or preparation.",
+    routineLabelSteps: routine.map(x => x.row), routineNote: "Label steps for everyone on these drugs. For the drugs the answer recommends, join them into one line of checks before the first dose and one line of symptoms that need urgent help. Never a list.",
     trialRules: trials.map(t => { const m = matchRules(t, factors, 10); return { trial: t.name, nct: t.nct, rulesHeld: m.total, matched: m.matched, ...(m.more ? { moreMatches: m.more } : {}) }; }),
     ...(trialsNotFound.length ? { trialsNotFound } : {}),
   };
@@ -341,6 +341,12 @@ export async function checkTrialFitAndSafety(db, args) {
 const sentences = text => String(text).split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
 const NEGATIVE = /\b(no|not|never|without|cannot|hasn['’]t|haven['’]t|wasn['’]t|weren['’]t|didn['’]t|doesn['’]t|isn['’]t|yet to)\b[^.]{0,80}\b(surviv\w*|live longer|benefit|evidence|data|results?|trials?|stud(?:y|ied|ies)|shown|proven?|prove|approved|report(?:ed)?)\b/i;
 const CATEGORICAL = /\b(you (?:are|would be|will be) (?:eligible|ineligible|safe)|is (?:completely |perfectly )?safe for you|must (?:not|never)\b|mandatory|guarantee[sd]?|rules? (?:it|you|this) out)\b/i;
+
+// "Don't start pembrolizumab tomorrow" orders a treatment change. "Don't stop aspirin without asking" protects the person.
+const COMMAND = /^(?:please )?(?:do not|don['’]t|never|refuse|start|stop|skip|cancel|delay|hold|postpone|choose|decline)\b/i;
+const SAFE_COMMAND = /\b(without|unless|until you (?:have )?(?:ask|talk|speak|spoke)|on your own|yourself|before (?:asking|talking|speaking))\b|\b(ask|discuss|talk)\b[^.]{0,60}\b(oncolog\w*|team|doctor|cardiolog\w*)/i;
+// A choice between treatments that leans on one group inside a trial.
+const PREFERENCE = /(?=.*\b(favou?rs?|prefer\w*|leans?|lean toward|better (?:fit|choice|option)|stronger (?:case|choice|option)|tips?|points? (?:to|toward)|edge)\b)(?=.*\b(subgroups?|squamous|your (?:group|type|subtype|stage)|people (?:like|with)|separate trials?|across trials?)\b)/i;
 
 /** Is this figure printed in anything OnCo extracted from the paper? Returns the rows, so the reader can check the arm and population. */
 function findFigure(rows, value) {
@@ -364,6 +370,9 @@ export async function verifyArgument(db, args, today) {
     if (c.addressed.test(draft) || omitted.some(o => o.gate === c.row.gate)) continue;
     omitted.push({ ...c.row, note: "The draft names this drug but `regimen` did not. If it is planned, address this. If it is past treatment, list it in prior_drugs." });
   }
+
+  // Checks and warning signs for everyone on a drug: worth a line, never a section.
+  const omittedRoutine = inRegimen.routine.filter(c => !c.addressed.test(draft)).map(c => c.row);
 
   // Boxed warnings: every drug in the regimen, whatever the chart says.
   const boxed = boxedFor(drugs, factors, draft);
@@ -417,6 +426,8 @@ export async function verifyArgument(db, args, today) {
   const lines = sentences(draft);
   const negative = lines.filter(s => NEGATIVE.test(s)).slice(0, 5).map(s => clip(s, 240));
   const categorical = lines.filter(s => CATEGORICAL.test(s)).slice(0, 4).map(s => clip(s, 240));
+  const commands = lines.filter(s => COMMAND.test(s.replace(/^[\W\d]+/, "")) && !SAFE_COMMAND.test(s)).slice(0, 4).map(s => clip(s, 240));
+  const preference = lines.filter(s => PREFERENCE.test(s)).slice(0, 4).map(s => clip(s, 240));
   const wordCount = draft.trim().split(/\s+/).length;
   const stale = fresh.filter(f => f.checkWebForUpdates);
   // A death rate given for one option and not the other makes the second look safer than its evidence says.
@@ -427,12 +438,15 @@ export async function verifyArgument(db, args, today) {
     ...(coverage.uncovered.length ? [coverage.uncovered.length + " uncoveredChartFacts: say what each means for this person's choice, with the matching result if there is one, or say plainly that it was not studied or you could not find it."] : []),
     ...(omittedBoxed.length ? ["omittedBoxedWarnings: add one short line for each drug the answer recommends or the person is booked for. A drug the answer advises against, or names only as a comparison, needs none."] : []),
     ...(omitted.length ? [omitted.length + " omittedSafetyGates: add each to the answer in a few plain words, or drop the drug."] : []),
+    ...(omittedRoutine.length ? ["omittedRoutineSteps: for each drug the answer recommends, join these into one line of checks before the first dose and one line of symptoms that need urgent help. Skip drugs it only compares."] : []),
+    ...(commands.length ? ["treatmentCommands: turn each into a clear recommendation to take to the care team, such as \"Call your oncologist today and ask to hold pembrolizumab until the result is back\"."] : []),
+    ...(preference.length ? ["preferenceWording: a preference must not rest on an exploratory subgroup or on different results from separate trials. Give the reason that does hold, such as a chart fact, label or guideline, or say the evidence does not separate the options."] : []),
     ...(unverifiedIds.length ? ["unverifiedIds: open each source now and confirm the exact number, or delete it and cite the trial, journal and year."] : []),
     ...(omittedTrialRules.length ? ["omittedTrialRules: say whether this person would have been in the trial."] : []),
     ...(negative.length ? ["negativeClaims: confirm each against the paper or the registry, not OnCo's silence. For any line like \"I found no results for people like you\", open the full text of each paper you cite and search it for that chart fact, including single patients who were harmed or died. If you could not open it, say so."] : []),
     ...(deaths && compared.length > 1 ? ["harmsCompared: the draft mentions deaths and names " + compared.slice(0, 6).join(", ") + ". For each option it weighs, give the same kind of harm figure, including treatment deaths in its cited paper, or say it was not reported."] : []),
     ...(figureChecks.some(f => f.status !== "printed_in_source_extract") ? ["figureChecks: confirm or drop figures not found."] : []),
-    ...(stale.length ? ["checkWebForUpdates: search for a newer report of " + stale.map(f => f.trial).join(", ") + "."] : []),
+    ...(stale.length ? ["checkWebForUpdates: search the web for a newer or final report of " + stale.map(f => f.trial).join(", ") + ", for safety as well as survival. If there is one, use its figures and drop the older ones."] : []),
     ...(categorical.length ? ["categoricalWording: soften unless a label contraindication or trial rule says exactly this."] : []),
     ...(unrecognised.length ? ["regimenNotRecognised: check these labels yourself."] : []),
     ...(wordCount > maxWords * 1.1 ? ["The draft is " + wordCount + " words, over the " + maxWords + " asked for. Cut general background and routine safety text first. Keep the deciding evidence and the chart facts."] : []),
@@ -443,6 +457,7 @@ export async function verifyArgument(db, args, today) {
     uncoveredChartFacts: coverage.uncovered, coveredChartFacts: coverage.covered,
     ...(coverage.notCheckable.length ? { chartFactsNotCheckable: coverage.notCheckable } : {}),
     omittedBoxedWarnings: omittedBoxed,
+    omittedRoutineSteps: omittedRoutine, treatmentCommands: commands, preferenceWording: preference,
     omittedSafetyGates: omitted, addressedSafetyGates: covered.map(c => c.gate),
     unverifiedIds, verifiedIds, ...(webVerified.length ? { seenOnWebOnly: webVerified } : {}),
     omittedTrialRules, negativeClaims: negative, categoricalWording: categorical, figureChecks,

@@ -118,6 +118,31 @@ describe("regimen-wide safety", () => {
     expect(gates((await run(["mFOLFIRINOX"], [])).safetyChecks)).toContain("dpyd-before-fluoropyrimidine");
     expect(gates((await verify({ regimen: ["alectinib"], draft_answer: "Ask your team." })).omittedSafetyGates)).toEqual([]);
   });
+  it("asks for the checks and warning signs everyone on a drug needs, and clears them once they are there", async () => {
+    const left = async (draft_answer: string) => gates((await verify({ regimen: ["osimertinib"], draft_answer })).omittedRoutineSteps);
+    expect(await left("Ask your team.")).toEqual(expect.arrayContaining(["blood-count-baseline", "ild-warning-signs"]));
+    const said = await left("Have a complete blood count first. Report new breathlessness or cough the same day.");
+    expect(said).not.toContain("blood-count-baseline");
+    expect(said).not.toContain("ild-warning-signs");
+  });
+  it("warns that ketoacidosis can come with normal glucose on an SGLT2 medicine, and only then", async () => {
+    const left = async (patient_factors: string[], draft_answer = "Know the signs of ketoacidosis.") => gates((await verify({ regimen: ["capivasertib"], patient_factors, draft_answer })).omittedSafetyGates);
+    expect(await left(["empagliflozin 10 mg", "HbA1c 8.4%"])).toContain("sglt2-ketoacidosis");
+    expect(await left(["empagliflozin 10 mg"], "Ketoacidosis can happen even when your blood sugar looks normal.")).not.toContain("sglt2-ketoacidosis");
+    expect(await left(["metformin", "HbA1c 8.4%"])).not.toContain("sglt2-ketoacidosis");
+  });
+  it("gives osimertinib's stopping rule for the right group", async () => {
+    const run = async (patient_factors: string[]) => JSON.stringify((await checkTrialFitAndSafety(db, { regimen: ["osimertinib"], patient_factors, trials: [] })).alsoAsk);
+    expect(await run(["chemoradiation finished 2 weeks ago"])).toMatch(/After recent definitive platinum chemoradiation, grade 1 .* grade 2 or higher means stopping for good/);
+    expect(await run(["stage IV, no radiation"])).not.toContain("ild-stop-after-chemoradiation");
+  });
+  it("flags orders and preferences that rest on a subgroup, not safe advice", async () => {
+    const run = (draft_answer: string) => verify({ regimen: ["pembrolizumab"], draft_answer });
+    expect((await run("**Don't start pembrolizumab tomorrow.** Wait.")).treatmentCommands).toHaveLength(1);
+    expect((await run("Don't stop aspirin without asking cardiology. Ask your oncologist to hold pembrolizumab.")).treatmentCommands).toEqual([]);
+    expect((await run("The squamous subgroup result favors pembrolizumab for you.")).preferenceWording).toHaveLength(1);
+    expect((await run("Your heart history favors asciminib.")).preferenceWording).toEqual([]);
+  });
   it("needs an affirmed chart fact, never an unnamed exposure or a denied history", async () => {
     const run = (patient_factors: string[]) => checkTrialFitAndSafety(db, { regimen: ["ponatinib"], patient_factors, trials: [] });
     expect(gates((await run(["no history of stroke or MI"])).safetyChecks)).toEqual(["arterial-events-boxed"]);

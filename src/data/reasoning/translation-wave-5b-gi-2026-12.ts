@@ -507,7 +507,7 @@ export const translationWave5bGi = defineTranslationWave({
       {
         id: "hcc-emerald-1-bev-os-translation",
         statement:
-          "OnCo could not read the EMERALD-1 survival figures published as a congress abstract in July 2026. Inferring a survival gain for durvalumab and bevacizumab from the progression-free survival result relies on untested progression-to-survival surrogacy.",
+          "The EMERALD-1 progression-free survival gain for adding durvalumab and bevacizumab to chemoembolisation did not translate into longer overall survival in the July 2026 final analysis (Abstract 183O: median 29.9 versus 33.3 months; HR 1.10, 95% CI 0.87 to 1.39; p = 0.470; full peer-reviewed report pending).",
         situation: {
           cancer: "hcc",
           performanceStatus: ["0-1"],
@@ -533,7 +533,8 @@ export const translationWave5bGi = defineTranslationWave({
             untestedPer: "hcc-emerald-os-pending",
             defeater: {
               id: "hcc-emerald-1-bev-os-unreported",
-              statement: "A survival abstract for EMERALD-1 exists (183O, July 2026), but OnCo could not read its figures for durvalumab and bevacizumab.",
+              kind: "rebutting",
+              statement: "The July 2026 EMERALD-1 final overall survival abstract (183O; full paper pending) found no survival benefit for adding durvalumab and bevacizumab to chemoembolisation (median 29.9 versus 33.3 months; HR 1.10, 95% CI 0.87 to 1.39; p = 0.470), directly rebutting progression-to-survival surrogacy.",
               basis: { claim: "hcc-emerald-os-pending" },
             },
           },
@@ -542,7 +543,7 @@ export const translationWave5bGi = defineTranslationWave({
       {
         id: "hcc-emerald-1-durva-os-translation",
         statement:
-          "OnCo could not read the EMERALD-1 survival figures published as a congress abstract in July 2026. Reading durvalumab alone's progression-free survival result of no clear improvement as no survival effect relies on untested progression-to-survival surrogacy.",
+          "In EMERALD-1, adding durvalumab alone to chemoembolisation showed neither a clear progression-free survival gain nor an overall survival benefit in the July 2026 final analysis (Abstract 183O: median 33.6 versus 33.3 months; HR 0.93, 95% CI 0.74 to 1.19; p = 0.666; full peer-reviewed report pending).",
         situation: {
           cancer: "hcc",
           performanceStatus: ["0-1"],
@@ -568,7 +569,7 @@ export const translationWave5bGi = defineTranslationWave({
             untestedPer: "hcc-emerald-durva-os-pending",
             defeater: {
               id: "hcc-emerald-1-durva-os-unreported",
-              statement: "A survival abstract for EMERALD-1 exists (183O, July 2026), but OnCo could not read its figures for durvalumab alone.",
+              statement: "The July 2026 EMERALD-1 final overall survival abstract (183O; full paper pending) found no survival benefit for adding durvalumab alone to chemoembolisation (median 33.6 versus 33.3 months; HR 0.93, 95% CI 0.74 to 1.19; p = 0.666).",
               basis: { claim: "hcc-emerald-durva-os-pending" },
             },
           },

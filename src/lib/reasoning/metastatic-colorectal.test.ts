@@ -137,7 +137,7 @@ describe("metastatic colorectal treatment", () => {
       expect(g.results.get(id)?.pmid).toBe(pmid);
     }
     expect(new Set(ids.map(id => g.results.get(id)!.pmid)).size).toBe(17);
-    const openSurrogate = new Set(["mcrc-cm-first-pfs", "mcrc-cm-all-pfs", "mcrc-tribe-pfs"]);
+    const openSurrogate = new Set(["mcrc-tribe-pfs"]);
     for (const input of g.inputs.filter(i => i.use === "metastatic-colorectal-plan")) {
       const standing = g.inputStanding(input);
       expect(standing.unsourcedValues, input.id).toEqual([]);

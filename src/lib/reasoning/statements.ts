@@ -672,6 +672,7 @@ function registryIndex(registry: StatementRegistry) {
  */
 export const WITHDRAWAL_TABLE = "fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals";
 export const WITHDRAWAL_ROWS: Record<string, { claim: string; drug: string; cancer: string }> = {
+  "fda-adagrasib-cetuximab-2024-06-21": { claim: "mcrc-reg-fda-adagrasib-cetuximab", drug: "adagrasib", cancer: "colorectal" },
   "fda-ibrutinib-2023-05-18": { claim: "iml-fda-ibrutinib-withdrawal-date", drug: "ibrutinib", cancer: "mantle-cell-lymphoma" },
   "fda-ibrutinib-mzl-2023-05-18": { claim: "iml-fda-ibrutinib-mzl-withdrawal", drug: "ibrutinib", cancer: "marginal-zone-lymphoma" },
   "fda-opdivo-sclc-withdrawn-2020-12-29": { claim: "sclc-reg-fda-nivolumab-withdrawn", drug: "nivolumab", cancer: "sclc" },

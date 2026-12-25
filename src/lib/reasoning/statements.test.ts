@@ -854,7 +854,9 @@ describe("probe 10: the regulatory chain", () => {
 
   it("preserves line and prior-treatment restrictions across blood cancer labels", () => {
     const scope = (id: string) => registry.claimsById.get(id)!.situation;
-    for (const drug of ["teclistamab", "elranatamab", "talquetamab"]) {
+    expect(scope("mm-reg-us-teclistamab").priorMyelomaLines).toEqual(["two", "three", "four", "five-or-more"]);
+    expect(scope("mm-reg-eu-teclistamab").priorMyelomaLines).toEqual(["three", "four", "five-or-more"]);
+    for (const drug of ["elranatamab", "talquetamab"]) {
       expect(scope("mm-reg-us-" + drug).priorMyelomaLines).toEqual(["four", "five-or-more"]);
       expect(scope("mm-reg-eu-" + drug).priorMyelomaLines).toEqual(["three", "four", "five-or-more"]);
     }
@@ -944,7 +946,7 @@ describe("probe 10: the regulatory chain", () => {
 
   it("distinguishes the two skin cancers on the Qlex label and the two basal cell carcinoma criteria", () => {
     expect(derivedImpact(registry, byId.get("fda-keytruda-qlex-label-2026-10-16")!).claims).toEqual([
-      "cscc-reg-us-pembrolizumab-qlex", "mcc-reg-us-pembrolizumab-qlex",
+      "cscc-reg-us-pembrolizumab-qlex", "mcc-reg-us-pembrolizumab-qlex", "rcc-reg-us-pembrolizumab-adjuvant-risk",
     ]);
     const quote = (id: string) => registry.claimsById.get(id)!.evidence[0]!.quote!.text;
     expect(quote("mcc-reg-us-pembrolizumab-qlex")).toContain("12 years and older");

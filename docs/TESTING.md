@@ -28,7 +28,7 @@ The root [package scripts](../package.json) define the wider gates.
 
 [ci.yml](../.github/workflows/ci.yml) runs on pull requests and pushes to `main`. The `materialize`, `gates`,
 `mirror`, `build-eval` and 16 `tests` shards run on Ubuntu with Node 22 and `npm ci`. The final `check` job runs
-even if a dependency fails or is cancelled and requires `materialize`, `gates`, `mirror` and `tests` to succeed.
+even if a dependency fails or is cancelled and requires `materialize`, `gates`, `mirror`, `build-eval` and `tests` to succeed.
 (The old static Next.js `build` job and `a11y.yml` workflow were removed on 24 December 2026.)
 
 The `gates` job runs validation, type checking, lint and freshness checks, while `tests` runs the sharded Vitest suite:

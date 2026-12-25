@@ -91,13 +91,13 @@ describe("ci-check-summary (T4)", () => {
     expect(md).toContain("| `tests` | success [>=80% cap] | 25.0m / 30m (83%) |");
   });
 
-  it("preserves check's exact required-job pass/fail logic", () => {
+  it("preserves check's exact required-job pass/fail logic including build-eval", () => {
     expect(
       evaluateRequiredJobs({
         materialize: "success",
         gates: "success",
         mirror: "success",
-        "build-eval": "failure", // optional speedup for tests; shards fall back to in-process eval
+        "build-eval": "success",
         tests: "success",
       }),
     ).toEqual({ ok: true, failedJobs: [] });
@@ -105,8 +105,29 @@ describe("ci-check-summary (T4)", () => {
     expect(
       evaluateRequiredJobs({
         materialize: "success",
+        gates: "success",
+        mirror: "success",
+        "build-eval": "failure",
+        tests: "success",
+      }),
+    ).toEqual({ ok: false, failedJobs: ["build-eval"] });
+
+    expect(
+      evaluateRequiredJobs({
+        materialize: "success",
+        gates: "success",
+        mirror: "success",
+        "build-eval": "cancelled",
+        tests: "success",
+      }),
+    ).toEqual({ ok: false, failedJobs: ["build-eval"] });
+
+    expect(
+      evaluateRequiredJobs({
+        materialize: "success",
         gates: "failure",
         mirror: "success",
+        "build-eval": "success",
         tests: "cancelled",
       }),
     ).toEqual({ ok: false, failedJobs: ["gates", "tests"] });

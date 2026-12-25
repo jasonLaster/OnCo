@@ -165,13 +165,9 @@ jobs:
           overwrite: true
 
   # The whole suite runs well past the job limit on one runner, and three of four shards hit it too, so it runs as sixteen. Eight still timed out on shards 1 and 4.
-  # Same files, same limits.
+  # Shards start right after `materialize` and exclude the two reasoning-eval consumer tests, which run in `build-eval` in parallel.
   tests:
-    # /reasoning/ and the API export read the same summary as the static build.
-    # Computing the whole benchmark inside a page render exceeded its 600s guard.
-    # Keep running the shards with in-process evaluation if the producer fails.
-    needs: [materialize, build-eval]
-    if: ${{ !cancelled() && needs.materialize.result == 'success' }}
+    needs: materialize
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -190,15 +186,6 @@ jobs:
         run: npx tsx scripts/ci-runner-telemetry.ts --job="tests-shard-${{ matrix.shard }}" --out="$RUNNER_TEMP/ci-telemetry/runner-tests-shard-${{ matrix.shard }}.json"
       - name: Materialize Convex edition and site cache
         uses: ./.github/actions/materialize
-      - uses: actions/download-artifact@v4
-        if: needs.build-eval.result == 'success'
-        with:
-          name: reasoning-eval-${{ github.sha }}
-          path: ${{ runner.temp }}
-      - if: needs.build-eval.result == 'success'
-        run: |
-          echo "ONCO_BUILD_EVAL=$(cat "$RUNNER_TEMP/reasoning-eval.json")" >> "$GITHUB_ENV"
-          echo "ONCO_EVAL_REPORT=$RUNNER_TEMP/reasoning-eval-report.json" >> "$GITHUB_ENV"
       # Match the release gates: the first page render initializes the whole graph on the runner.
       # Bound graph-heavy workers to the runner's memory; preserve every page-size assertion.
       # Use the whole-page render allowance (scripts/gates-parity.test.ts keeps every runner on it).
@@ -208,6 +195,7 @@ jobs:
           # scorers can run. Split 12 GiB across the two forks on the same runner.
           NODE_OPTIONS: --max-old-space-size=6144
           SLOW_TEST_MS: 600000
+          ONCO_EXCLUDE_BUILD_EVAL_TESTS: "1"
           ONCO_CI_TELEMETRY_FILE: ${{ runner.temp }}/ci-telemetry/vitest-shard-${{ matrix.shard }}.jsonl
           ONCO_CI_SHARD: ${{ matrix.shard }}/16
       - name: Upload CI telemetry
@@ -227,8 +215,8 @@ jobs:
           site: ${{ vars.ONCO_EVAL_SITE }}
           token: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
 
-  # A full export took 17m43s and tests took over 11 minutes: running both serially
-  # exceeded the 30-minute job window. Keep the limits and run independent work in parallel.
+  # Runs all 168 reasoning evaluation checks and the two test files that consume their output,
+  # in parallel with the 16 `tests` shards. Required by `check`.
   build-eval:
     needs: materialize
     runs-on: ubuntu-latest
@@ -256,6 +244,15 @@ jobs:
             reasoning-eval-timings.jsonl
           if-no-files-found: error
           overwrite: true
+      - name: Run reasoning evaluation tests
+        run: |
+          export ONCO_BUILD_EVAL="$(cat reasoning-eval.json)"
+          export ONCO_EVAL_REPORT="$PWD/reasoning-eval-report.json"
+          npx vitest run --maxWorkers=2 --testTimeout=600000 --hookTimeout=600000 src/lib/reasoning/api-export.test.ts src/lib/reasoning/eval-v4-surfaces-stress.test.ts
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          SLOW_TEST_MS: 600000
+          ONCO_CI_TELEMETRY_FILE: ${{ runner.temp }}/ci-telemetry/vitest-build-eval.jsonl
       - name: Upload CI telemetry
         if: always()
         continue-on-error: true
@@ -266,8 +263,14 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
           overwrite: true
+      - uses: ./.github/actions/eval-receipts
+        if: always()
+        continue-on-error: true
+        with:
+          site: ${{ vars.ONCO_EVAL_SITE }}
+          token: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
 
-  # Preserve the existing required status, including when either dependency fails or is cancelled.
+  # Preserve the existing required status, including when any dependency fails or is cancelled.
   check:
     needs: [materialize, gates, tests, mirror, build-eval]
     if: always()
@@ -281,7 +284,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Require validation, tests, mirror and freshness
+      - name: Require validation, tests, mirror, build-eval and freshness
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MATERIALIZE_RESULT: ${{ needs.materialize.result }}

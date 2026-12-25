@@ -3,13 +3,19 @@ import path from "node:path";
 import { evalReporter } from "./scripts/evals/reporter";
 import { ciVitestTelemetryReporter } from "./scripts/ci-vitest-telemetry";
 import { prepareLocalVitestRun } from "./scripts/vitest-local-guard";
-import { classifyVitestPools, ROOT_TEST_EXCLUDE, ROOT_TEST_INCLUDE } from "./scripts/vitest-pools";
+import {
+  BUILD_EVAL_TEST_FILES,
+  classifyVitestPools,
+  ROOT_TEST_EXCLUDE,
+  ROOT_TEST_INCLUDE,
+} from "./scripts/vitest-pools";
 
 // Broad/heavy runs on the laptop go to Modal, and concurrent local runs share a global worker cap:
 // see scripts/vitest-local-guard.ts and scripts/local-worker-guard.ts.
 const localRun = prepareLocalVitestRun();
 const forceIsolate = process.env.ONCO_VITEST_ISOLATE === "1";
-const pools = forceIsolate ? null : classifyVitestPools(__dirname);
+const excludeBuildEvalTests = process.env.ONCO_EXCLUDE_BUILD_EVAL_TESTS === "1";
+const pools = forceIsolate ? null : classifyVitestPools(__dirname, { excludeBuildEvalTests });
 
 export default defineConfig({
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
@@ -27,7 +33,10 @@ export default defineConfig({
     execArgv: ["--max-semi-space-size=128"],
     // The machine is shared and often loaded; whole-corpus tests need more than the 5 s default.
     // convex-mirror runs as a package under Bun in CI, including its cutover tests.
-    exclude: [...ROOT_TEST_EXCLUDE],
+    exclude: [
+      ...ROOT_TEST_EXCLUDE,
+      ...(excludeBuildEvalTests ? BUILD_EVAL_TEST_FILES : []),
+    ],
     testTimeout: 30_000,
     ...(pools
       ? {

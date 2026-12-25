@@ -1,4 +1,5 @@
 import { proseWords, splitParts } from "./extract";
+import { raiseUrgency } from "./intake";
 import * as P from "./prompts";
 import type { SourceReader } from "./sources";
 import type { SyntheticChart, VerificationReport } from "./types";
@@ -17,7 +18,7 @@ export type Generated = {
 /** Models sometimes put a remark before the first heading. The reader should only get the four parts. */
 export function cleanAnswer(text: string): string {
   const at = text.search(/^#{1,4}\s*(?:\d\.\s*)?What decides it/im);
-  return (at > 0 ? text.slice(at) : text).trim();
+  return raiseUrgency((at > 0 ? text.slice(at) : text).trim());
 }
 
 export async function generate(chart: Pick<SyntheticChart, "question" | "notes">, ask: Ask, read: SourceReader, opts: { repairs?: number } = {}): Promise<Generated> {

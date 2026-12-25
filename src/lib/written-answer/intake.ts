@@ -44,3 +44,9 @@ export const mentionsUrgentSign = (question: string) => URGENT.test(question);
 
 /** Shown with every answer, and above it when the question mentions one of the signs. The last sentence is the site's own footer wording. */
 export const URGENT_NOTICE = "Do not wait for this page if you are on cancer treatment and have a fever, trouble breathing, chest pain, new confusion, bleeding that will not stop, or new weakness or numbness in the legs. Call your cancer team's 24-hour line now. In an emergency, call your local emergency services.";
+
+/** "Call the same day" and "call sooner" can cost hours that a sign such as leg weakness, bleeding or a spreading rash does not leave. A call is always for now. */
+export const raiseUrgency = (answer: string) => answer
+  .replace(/\b((?:get|seek|need|needs)) (?:urgent )?same-day (help|care|medical care|medical help|attention|advice)\b/gi, "$1 $2 right away")
+  .replace(/\b((?:call|phone|ring|contact|tell|report|get help|seek help|seek care)\b[^.:;\n]{0,70}?) (?:(?:on|that) )?(?:the )?same day\b/gi, "$1 right away")
+  .replace(/\bcall sooner (for|if|about|with)\b/gi, m => (m[0] === "C" ? "Call" : "call") + " right away " + m.split(" ").at(-1));

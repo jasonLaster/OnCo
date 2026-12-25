@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cleanAnswer, generate, type Generated } from "./generate";
-import { checkQuestion, mentionsUrgentSign, QUESTION_MAX } from "./intake";
+import { checkQuestion, mentionsUrgentSign, QUESTION_MAX, raiseUrgency } from "./intake";
 import { admit, costOf, LIMITS, switchedOn, visitorKey, visitorNetwork, type Ledger } from "./limits";
 import { createLiveAsk, LiveError, publishable, worstCase, type StreamMessage } from "./live";
 import { allowedPage, passages } from "./pages";
@@ -26,6 +26,14 @@ describe("written answer: what is checked before the model is asked", () => {
   it("puts up the urgent notice for signs that cannot wait", () => {
     for (const q of ["I had chemo last week and have a fever of 38.4 C", "my temp is 101 F on chemo", "I can't breathe well since immunotherapy", "My legs feel weak and I have prostate cancer in my spine", "he is suddenly confused after CAR-T", "I took too many capecitabine pills", "I don't want to live like this"]) expect(mentionsUrgentSign(q), q).toBe(true);
     expect(mentionsUrgentSign("Is lutetium better than cabazitaxel for prostate cancer?")).toBe(false);
+  });
+});
+
+describe("written answer: urgent wording", () => {
+  it("never tells someone with a warning sign to wait until later that day", () => {
+    expect(raiseUrgency("**Get same-day help for** leg weakness. Call the team the same day for fever. Call sooner for bleeding.")).toBe("**Get help right away for** leg weakness. Call the team right away for fever. Call right away for bleeding.");
+    expect(raiseUrgency("Phone the nurse on the same day if a rash spreads.")).toBe("Phone the nurse right away if a rash spreads.");
+    for (const s of ["Ask whether the scan and visit can be on the same day.", "It is same-day surgery."]) expect(raiseUrgency(s)).toBe(s);
   });
 });
 

@@ -223,6 +223,27 @@ describe("Explorer Q2 trial entry-rule caveats", () => {
     expect(ecog01).toEqual([]);
   });
 
+  it("words numeric caveats by the criterion's polarity, not the heading the rule was listed under", () => {
+    const questions = [{
+      id: "performanceStatus",
+      label: "Performance status",
+      options: [{ value: "2", label: "ECOG 2", set: { performanceStatus: ["2"] } }],
+    }];
+    const ecog = { atom: "number" as const, quantity: "ecogScore", unit: "score" };
+    const reasons = (statedAs: "required" | "excluded", criterion: DoubtScopeRule["criterion"]) =>
+      evaluateCardTrialCaveats(makeHer2Card([{ ...KEYNOTE_ECOG_RULE, statedAs, criterion }]), questions, { performanceStatus: "2" }, {})
+        .map(c => c.reason);
+    const excluded = ["Trial excluded ECOG performance status at least 2; the stated situation is 2."];
+    const required = ["Trial required ECOG performance status at most 1; the stated situation is 2."];
+    for (const statedAs of ["required", "excluded"] as const) {
+      expect(reasons(statedAs, { not: { ...ecog, min: 2 } })).toEqual(excluded);
+      expect(reasons(statedAs, { ...ecog, max: 1 })).toEqual(required);
+    }
+    expect(reasons("excluded", { unless: { rule: { not: { ...ecog, min: 2 } }, except: { ...ecog, min: 3 } } })).toEqual([
+      `${excluded[0]} Trial made an exception for ECOG performance status at least 3; the stated situation is 2.`,
+    ]);
+  });
+
   it("renders trial entry caveats cleanly on the list row and card drill-down without removing the option or leaking IDs", () => {
     const report = makeHer2Report(makeHer2Card());
 

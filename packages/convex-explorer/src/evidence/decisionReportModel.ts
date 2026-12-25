@@ -1046,6 +1046,10 @@ function formatTrialCaveatExplanation(
   const hasPrimaryNodeNegWitness = atoms.some(
     a => a.atom === "dimension" && a.dimension === "axillaryNodes" && a.values.length === 1 && a.values[0] === "none",
   );
+  // As in describeTrialCaveatReason (src/lib/reasoning/trial-eligibility.ts): a matched atom was ruled out by the trial,
+  // an unmatched one was required, or is the exception to a matched exclusion. `statedAs` alone cannot decide this.
+  const matched = (a: DoubtScopeAtom) => evaluateScopeCriterion(a, facts).verdict === "met";
+  const failedException = rule.statedAs === "excluded" && atoms.some(matched);
   for (const atom of atoms) {
     if (atom.atom === "dimension") {
       const vals = facts.dimensions[atom.dimension];
@@ -1066,6 +1070,8 @@ function formatTrialCaveatExplanation(
       const overlaps = vals.some(v => atom.values.includes(v));
       if (overlaps) {
         parts.push(`Trial excluded patients when ${dim} is ${stated}; the stated situation is ${stated}.`);
+      } else if (failedException) {
+        parts.push(`Trial made an exception when ${dim} is ${formatDoubtValues(atom.values)}; the stated situation is ${stated}.`);
       } else {
         parts.push(`Trial required ${dim} to be ${formatDoubtValues(atom.values)}; the stated situation is ${stated}.`);
       }
@@ -1076,11 +1082,8 @@ function formatTrialCaveatExplanation(
       const range = formatNumericRangeText(atom, atom.unit);
       const stated = formatNumericFactText(fact, atom.unit);
       if (range && stated) {
-        if (rule.statedAs === "excluded") {
-          parts.push(`Trial excluded ${qty} ${range}; the stated situation is ${stated}.`);
-        } else {
-          parts.push(`Trial required ${qty} ${range}; the stated situation is ${stated}.`);
-        }
+        const verb = matched(atom) ? "excluded" : failedException ? "made an exception for" : "required";
+        parts.push(`Trial ${verb} ${qty} ${range}; the stated situation is ${stated}.`);
       }
     }
   }

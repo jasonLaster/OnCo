@@ -125,6 +125,11 @@ function compare(a: Atom, f?: Fact): Verdict {
   return below(hi) || above(lo) ? "not-met" : below(lo) || above(hi) ? "unknown" : "met";
 }
 
+/** Whether the patient's stated fact meets one atom, before any enclosing `not` is applied. */
+export function evaluateAtom(a: Atom, patient: Patient): Verdict {
+  return compare(a, lookupPatientFact(patient, a));
+}
+
 export function evaluateRule(rule: Rule, patient: Patient): Result {
   const unknown = (...missing: string[]): Result => ({ verdict: "unknown", witness: { ruleIds: [], atoms: [] }, missing });
   if (rule.statedAs === "permitted") return unknown("permitted-not-a-constraint");

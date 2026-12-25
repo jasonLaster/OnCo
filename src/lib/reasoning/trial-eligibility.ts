@@ -14,6 +14,7 @@ import {
   normalizeNumberKey,
 } from "./canonical-vocab";
 import {
+  evaluateAtom,
   evaluateRule,
   loadRules,
   lookupPatientFact,
@@ -943,6 +944,11 @@ function formatNumericFact(fact: { min?: number; max?: number }, unit: string): 
   return "";
 }
 
+/** "at least 1 lines" reads as "at least 1 line". */
+function formatTreatmentCount(text: string): string {
+  return text.replace(/(?<![\d.])1 (cycle|line|dose)s$/, "1 $1");
+}
+
 /**
  * Plain-language patient-facing explanation of why a checked Q2 trial entry rule produced a caveat.
  * Uses no internal identifiers, camelCase slugs, or em/en dashes.
@@ -956,6 +962,11 @@ export function describeTrialCaveatReason(
   const hasPrimaryNodeNegWitness = witness.atoms.some(
     a => a.atom === "dimension" && a.dimension === "axillaryNodes" && a.values.length === 1 && a.values[0] === "none",
   );
+  // An atom the patient matches can only fail a rule from under a `not`: the trial ruled that fact out. An atom the
+  // patient does not match failed as a requirement, or, beside a matched exclusion, as the exception to it.
+  // `statedAs` cannot decide this: "No prior chemotherapy" is stored as `required` with a `not`.
+  const matched = (a: Atom) => evaluateAtom(a, patient) === "met";
+  const failedException = rule.statedAs === "excluded" && witness.atoms.some(matched);
   for (const atom of witness.atoms) {
     const fact = lookupPatientFact(patient, atom);
     if (atom.atom === "dimension" && fact && "values" in fact && fact.values.length > 0) {
@@ -975,6 +986,8 @@ export function describeTrialCaveatReason(
       const overlaps = fact.values.some(v => atom.values.includes(v));
       if (overlaps) {
         parts.push(`Trial excluded patients when ${dim} is ${patientText}; the stated situation is ${patientText}.`);
+      } else if (failedException) {
+        parts.push(`Trial made an exception when ${dim} is ${formatValueList(atom.values)}; the stated situation is ${patientText}.`);
       } else {
         parts.push(`Trial required ${dim} to be ${formatValueList(atom.values)}; the stated situation is ${patientText}.`);
       }
@@ -993,11 +1006,8 @@ export function describeTrialCaveatReason(
         continue;
       }
       if (range && stated) {
-        if (rule.statedAs === "excluded") {
-          parts.push(`Trial excluded ${qty} ${range}; the stated situation is ${stated}.`);
-        } else {
-          parts.push(`Trial required ${qty} ${range}; the stated situation is ${stated}.`);
-        }
+        const verb = matched(atom) ? "excluded" : failedException ? "made an exception for" : "required";
+        parts.push(`Trial ${verb} ${qty} ${range}; the stated situation is ${stated}.`);
       }
     } else if (atom.atom === "finding" && fact && "values" in fact && fact.values.length > 0) {
       if (atom.finding === "fdg-psma-discordant-disease" && fact.values.includes("yes")) {
@@ -1009,6 +1019,8 @@ export function describeTrialCaveatReason(
       const overlaps = fact.values.some(v => atom.values.includes(v));
       if (overlaps) {
         parts.push(`Trial excluded patients when ${label} is ${patientText}; the stated finding is ${patientText}.`);
+      } else if (failedException) {
+        parts.push(`Trial made an exception when ${label} is ${formatValueList(atom.values)}; the stated finding is ${patientText}.`);
       } else {
         parts.push(`Trial required ${label} to be ${formatValueList(atom.values)}; the stated finding is ${patientText}.`);
       }
@@ -1018,7 +1030,8 @@ export function describeTrialCaveatReason(
       const range = formatNumericRange(atom, atom.unit);
       const stated = formatNumericFact(fact, atom.unit);
       if (range && stated) {
-        parts.push(`Trial required time from ${fromLabel} to ${toLabel} of ${range}; the stated interval is ${stated}.`);
+        const verb = matched(atom) ? "excluded a" : failedException ? "made an exception for a" : "required";
+        parts.push(`Trial ${verb} time from ${fromLabel} to ${toLabel} of ${range}; the stated interval is ${stated}.`);
       }
     } else if (atom.atom === "treatment" && fact) {
       const rawSlug = atom.agentOrClass.toLowerCase();
@@ -1027,10 +1040,18 @@ export function describeTrialCaveatReason(
           ? "systemic anticancer therapy for RCC"
           : humanizeToken(atom.agentOrClass);
       const phrase = /\b(?:therapy|treatment)\b/i.test(agent) ? agent : `${agent} treatment`;
-      if (rule.statedAs === "excluded") {
-        parts.push(`Trial excluded prior ${phrase} matching the stated history.`);
+      const timing = atom.settings?.includes("concurrent") && !atom.settings.includes("prior") ? "concurrent" : "prior";
+      const verb = matched(atom) ? "excluded" : failedException ? "made an exception for" : "required";
+      if (atom.count && !("values" in fact)) {
+        const amount = formatTreatmentCount(formatNumericRange(atom.count, atom.count.unit));
+        const stated = formatTreatmentCount(formatNumericFact(fact, atom.count.unit));
+        if (amount && stated) parts.push(`Trial ${verb} ${amount} of ${timing} ${phrase}; the stated history is ${stated}.`);
+      } else if (!matched(atom)) {
+        parts.push(`Trial ${verb} ${timing} ${phrase} not matched by the stated history.`);
+      } else if (rule.statedAs === "required") {
+        parts.push(`Trial required no ${timing} ${phrase}; the stated history includes it.`);
       } else {
-        parts.push(`Trial required prior ${phrase} not matched by the stated history.`);
+        parts.push(`Trial excluded ${timing} ${phrase} matching the stated history.`);
       }
     }
   }

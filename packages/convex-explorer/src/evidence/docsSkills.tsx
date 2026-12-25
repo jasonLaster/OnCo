@@ -195,6 +195,21 @@ export function SkillMcpDoc() {
           </thead>
           <tbody>
             <tr>
+              <td><code>get_clinical_dossier</code></td>
+              <td><code>trial</code>, <code>pmid</code>, <code>drug</code>, <code>cancer</code>, <code>query</code>, <code>patient_factors</code>, <code>subgroup</code>, <code>endpoint</code>, <code>offset</code></td>
+              <td>A trial or paper in one reply: reports newest first, the closest numbers with quotes, conflicts, objections, entry rules and what OnCo has not extracted.</td>
+            </tr>
+            <tr>
+              <td><code>check_trial_fit_and_safety</code></td>
+              <td><code>regimen*</code>, <code>patient_factors*</code>, <code>trials</code>, <code>prior_drugs</code></td>
+              <td>US label safety steps for every drug in the regimen, and trial entry rules that touch the patient&rsquo;s facts. It never decides eligibility or safety.</td>
+            </tr>
+            <tr>
+              <td><code>verify_argument</code></td>
+              <td><code>draft_answer*</code>, <code>regimen*</code>, <code>patient_factors*</code>, <code>trials</code>, <code>prior_drugs</code>, <code>sourced_figures</code>, <code>web_verified_ids</code>, <code>pivot_unknown</code></td>
+              <td>What a finished draft left out or could not support: missed safety steps, unverified PMIDs and NCT numbers, unmatched figures and trials to recheck on the web.</td>
+            </tr>
+            <tr>
               <td><code>search_claims</code></td>
               <td><code>query</code>, <code>cancer</code>, <code>drug</code>, <code>kind</code>, <code>limit</code>, <code>offset</code></td>
               <td>Matching claims with IDs, statements, cited PMIDs, open objections and linked decision models.</td>

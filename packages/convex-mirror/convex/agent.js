@@ -5,6 +5,8 @@ import { anyApi, httpActionGeneric as httpAction, internalMutationGeneric, inter
 import { v } from "convex/values";
 import { compactClaim, draftRefs, handleRpc, MAX_SESSION_DRAFTS, ToolError } from "./lib/agentTools.js";
 
+import { checkTrialFitAndSafety, getClinicalDossier, verifyArgument } from "./lib/semiFormal.js";
+
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
@@ -51,6 +53,60 @@ export const sessionDrafts = internalQueryGeneric({
   },
 });
 
+const MAX_LINKED_PAPERS = 40;
+
+// Full records without their result rows, so a trial lookup does not read every number of every linked paper.
+export const evidenceRecord = internalQueryGeneric({
+  args: { entityId: v.optional(v.string()), pmid: v.optional(v.string()), nct: v.optional(v.string()) },
+  handler: async (ctx, { entityId, pmid, nct }) => {
+    const table = ctx.db.query("explorerEntities");
+    const doc = entityId ? await table.withIndex("by_entity_id", q => q.eq("entityId", entityId)).unique()
+      : pmid ? await table.withIndex("by_pmid", q => q.eq("pmid", pmid)).first()
+      : nct ? await table.withIndex("by_nct", q => q.eq("nctId", nct)).first() : null;
+    return doc ? JSON.parse(doc.payload) : null;
+  },
+});
+
+export const trialPapers = internalQueryGeneric({
+  args: { trialId: v.string() },
+  handler: async (ctx, { trialId }) => {
+    const edges = await ctx.db.query("explorerEdges").withIndex("by_from", q => q.eq("fromId", trialId).eq("toKind", "paper")).take(MAX_LINKED_PAPERS);
+    const docs = await Promise.all([...new Set(edges.map(e => e.toId))].map(id =>
+      ctx.db.query("explorerEntities").withIndex("by_entity_id", q => q.eq("entityId", id)).unique()));
+    return docs.filter(d => d?.pmid).map(d => JSON.parse(d.payload));
+  },
+});
+
+/** The lookups lib/semiFormal.js needs, over the Explorer's tables. Reads are kept once per request. */
+export function evidenceDb(ctx) {
+  const kept = new Map();
+  const once = (key, read) => { if (!kept.has(key)) kept.set(key, read()); return kept.get(key); };
+  const record = args => once(JSON.stringify(args), async () => {
+    const e = await ctx.runQuery(anyApi.agent.evidenceRecord, args);
+    return e ? { ...e, registryStatus: e.participation?.[0]?.overallStatus } : null;
+  });
+  const ofKind = async (args, kind) => { const e = await record(args); return e?.kind === kind ? e : null; };
+  const search = async (q, kind, limit) => (await ctx.runQuery(anyApi.explorer.searchEntities, { q, kind, limit }))?.items ?? [];
+  return {
+    findTrials: async text => (await search(text.slice(0, 200), "trial", 10)).map(e => ({ id: e.entityId, name: e.name, nct: e.nctId })),
+    trial: id => ofKind({ entityId: id }, "trial"),
+    trialByNct: nct => ofKind({ nct }, "trial"),
+    paper: pmid => ofKind({ pmid }, "paper"),
+    papersOfTrial: trial => once("papers:" + trial.id, () => ctx.runQuery(anyApi.agent.trialPapers, { trialId: trial.id })),
+    findPapers: async ({ text, drug, cancer }) => {
+      const hits = await search([drug, cancer, text].filter(Boolean).join(" ").slice(0, 200), "paper", 8);
+      return (await Promise.all(hits.map(e => record({ entityId: e.entityId })))).filter(p => p?.pmid);
+    },
+    results: pmid => once("results:" + pmid, async () =>
+      ((await ctx.runQuery(anyApi.explorer.getPaperResults, { pmid }))?.rows ?? []).map(r => r.body).filter(b => b && typeof b === "object")),
+    objections: async pmids => {
+      if (!pmids.length) return [];
+      const res = await ctx.runQuery(anyApi.explorer.searchClaims, { pmids, limit: 20 });
+      return (res?.items ?? []).flatMap(c => (c.defeaters ?? []).filter(d => d.status !== "resolved").map(d => ({ id: d.id, claim: c.claimId, statement: d.statement })));
+    },
+  };
+}
+
 function mintSession() {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   return "s-" + Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
@@ -70,7 +126,11 @@ async function save(ctx, kind, { session, draft }) {
 
 export async function callTool(ctx, name, args) {
   const q = (fn, a) => ctx.runQuery(anyApi.explorer[fn], a);
+  const today = new Date().toISOString().slice(0, 10);
   switch (name) {
+    case "get_clinical_dossier": return getClinicalDossier(evidenceDb(ctx), args, today);
+    case "check_trial_fit_and_safety": return checkTrialFitAndSafety(evidenceDb(ctx), args);
+    case "verify_argument": return verifyArgument(evidenceDb(ctx), args, today);
     case "search_claims": {
       const res = await q("searchClaims", { q: args.query, cancer: args.cancer, drug: args.drug, claimKind: args.kind, limit: args.limit, offset: args.offset });
       return { totalMatched: res.totalMatched, hasMore: res.hasMore, offset: res.offset, claims: res.items.map(compactClaim) };

@@ -1,0 +1,404 @@
+// The three evidence-check tools behind /mcp: get_clinical_dossier, check_trial_fit_and_safety, verify_argument.
+// Pure and deterministic: no model call, no Convex context. Reads go through a small `db` adapter (see DB below), so
+// convex/agent.js and the local server scripts/semiformal-mcp/server.ts run exactly the same logic.
+//
+// What these tools may conclude is deliberately narrow. They match words, identifiers and stored rows. They never
+// decide eligibility, and a check that finds nothing is reported as "not found here", never as "safe" or "not shown".
+//
+// DB: findTrials(text) -> trials; trial(id) -> trial|null; trialByNct(nct) -> trial|null; paper(pmid) -> paper|null;
+//     papersOfTrial(trial) -> papers; findPapers({text, drug, cancer}) -> papers; results(pmid) -> rows;
+//     objections(pmids, rows) -> [{id, claim, statement, result}]
+import { classifyTrialMatch, normalizeEntityName, TRIAL_MATCH_TIER } from "./entitySearch.js";
+import { LABEL_RULE_GATES } from "./labelRuleGates.js";
+import { drugsInText, expandRegimen } from "./regimens.js";
+import { SAFETY_GATES } from "./safetyGates.js";
+
+export const COVERAGE_WARNING =
+  "OnCo silence is not a negative finding. A missing trial, endpoint, subgroup or safety warning means OnCo has not extracted it. " +
+  "Never write that something was not shown, not studied or is safe because it is absent here. Check the paper's abstract or the registry first.";
+export const FIT_NOTE =
+  "A trial exclusion means people like this were not studied. It is not a ban on treatment. Entry rules here are matched by topic, so read each quote and compare the numbers yourself.";
+
+const uniq = list => [...new Set(list)];
+const clip = (s, n) => { const t = String(s ?? "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t; };
+const setidUrl = id => "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=" + id;
+
+// ---------- identity ----------
+
+const NCT_RE = /NCT[\s-]?(\d{8})(?!\d)/gi;
+const PMID_RE = /(?:PMIDs?|PubMed(?:\s+ID)?)[\s:#(\[]*(\d{6,9}(?:(?:\s*[,;/&]\s*(?:and\s+)?|\s+and\s+)\d{6,9})*)(?!\d)|pubmed\.ncbi\.nlm\.nih\.gov\/(\d{6,9})/gi;
+
+/** Every PMID and NCT number written in a text. */
+export function citedIds(text) {
+  const t = String(text ?? "");
+  const pmids = [...t.matchAll(PMID_RE)].flatMap(m => (m[1] ?? m[2]).match(/\d{6,9}/g) ?? []);
+  return { pmids: uniq(pmids), ncts: uniq([...t.matchAll(NCT_RE)].map(m => "NCT" + m[1])) };
+}
+
+const nameParts = trial => [trial.name, ...(trial.aka ?? [])].flatMap(n => [n, ...String(n).split(/\s*[/(),]\s*/)]).map(normalizeEntityName).filter(Boolean);
+const STOP = /\b(trial|study|phase|the|protocol|regimen|results?|update)\b/gi;
+
+/**
+ * Keep only trials whose own name, alias, id or NCT number is what was asked for, on whole words. LAURA never returns
+ * FLAURA, CLL13 never returns CLL14. An exact name beats a name that merely contains the words.
+ */
+export function resolveTrials(query, candidates) {
+  const text = String(query ?? "").replace(NCT_RE, " ").replace(PMID_RE, " ").replace(STOP, " ").replace(/[()]/g, " ").trim();
+  if (!text) return [];
+  const wanted = normalizeEntityName(text);
+  const scored = candidates.map(trial => {
+    const parts = nameParts(trial);
+    let tier = parts.includes(wanted) ? TRIAL_MATCH_TIER.EXACT : classifyTrialMatch({ entityId: trial.id, name: trial.name, nctId: trial.nct }, text);
+    // "CHOPIN uveal melanoma": the asked text contains one of the trial's whole names.
+    if (tier < TRIAL_MATCH_TIER.WORD && parts.some(p => p.length >= 4 && (" " + wanted + " ").includes(" " + p + " "))) tier = TRIAL_MATCH_TIER.WORD;
+    return { trial, tier };
+  }).filter(x => x.tier >= TRIAL_MATCH_TIER.WORD);
+  const best = Math.max(0, ...scored.map(x => x.tier));
+  return scored.filter(x => x.tier === best).map(x => x.trial).slice(0, 3);
+}
+
+/** A report belongs to a trial when it is linked to that trial alone, is its key paper, or names it in the title. */
+export function reportsOwnTrial(paper, trial) {
+  const links = paper.trials ?? [];
+  if (links.length <= 1 || (trial.keyPapers ?? []).includes(paper.id)) return true;
+  const title = " " + normalizeEntityName(paper.name) + " ";
+  return nameParts(trial).some(p => p.length >= 4 && title.includes(" " + p + " "));
+}
+
+async function resolveAnchors(db, { trial, pmid }) {
+  const asked = citedIds(trial);
+  const pmids = uniq([...(pmid ? [pmid] : []), ...asked.pmids]);
+  const trials = [];
+  for (const nct of asked.ncts) { const t = await db.trialByNct(nct); if (t) trials.push(t); }
+  if (trial && !trials.length) trials.push(...resolveTrials(trial, await db.findTrials(trial)));
+  // Search rows are thin. Read the full record of each trial that matched.
+  for (const [i, t] of trials.entries()) trials[i] = (await db.trial(t.id)) ?? t;
+  const anchors = (await Promise.all(pmids.map(id => db.paper(id)))).filter(Boolean);
+  // A PMID on its own brings in its trial only when the paper reports that one trial.
+  if (!trials.length) {
+    for (const p of anchors) {
+      if (p.trials?.length === 1) { const t = await db.trial(p.trials[0]); if (t && !trials.some(x => x.id === t.id)) trials.push(t); }
+    }
+  }
+  const own = new Map(anchors.map(p => [p.pmid, p]));
+  const related = new Map();
+  for (const t of trials) {
+    for (const p of await db.papersOfTrial(t)) {
+      if (!p.pmid || own.has(p.pmid)) continue;
+      (reportsOwnTrial(p, t) ? own : related).set(p.pmid, p);
+    }
+  }
+  for (const id of own.keys()) related.delete(id);
+  return {
+    trials, reports: [...own.values()].sort((a, b) => (b.year ?? 0) - (a.year ?? 0)),
+    related: [...related.values()], notInOnco: pmids.filter(id => !own.has(id)),
+    unresolvedTrial: trial && !trials.length ? trial : undefined,
+  };
+}
+
+// ---------- topics: how a chart fact meets a rule ----------
+
+const TOPICS = {
+  "kidney function": /\b(renal|kidney|crcl|creatinine|egfr ?\d|clcr)\b/i,
+  "liver function": /\b(hepatic (impair|insuff|function)|liver (function|disease|impair)|bilirubin|child.?pugh|alt|ast|cirrhosis)\b/i,
+  "heart and arteries": /\b(cardiac|cardiovascular|arterial|stroke|infarct\w*|mi|nstemi|stemi|stent|angina|heart|lvef|ejection|coronary|ischa?emi\w*|vascular event|tia)\b/i,
+  "lung inflammation": /\b(pneumonitis|ild|interstitial|pulmonary fibrosis|lung (fibrosis|inflammation)|basilar fibro\w*)\b/i,
+  "neuropathy": /\b(neuropath\w*|numbness|tingling)\b/i,
+  "diabetes and glucose": /\b(diabet\w*|hba1c|a1c|glucose|insulin|hyperglyc\w*)\b/i,
+  "TP53 or del(17p)": /\b(tp53|17p\w*|p53)\b|del\s?\(?17p/i,
+  "brain metastases": /\b(brain|cns|central nervous system|cerebral|leptomeningeal|meningeal)\b/i,
+  "hepatitis B": /\b(hepatitis b|hbv|hbsag)\b/i,
+  "autoimmune disease": /\bautoimmun\w*/i,
+  "HLA type": /\bhla\b/i,
+  "time since chemoradiation": /\b(chemoradi\w*|chemo-radi\w*|crt|thoracic radiat\w*)\b/i,
+  "anticoagulation": /\b(anticoag\w*|warfarin|apixaban|rivaroxaban|heparin)\b/i,
+  "pregnancy": /\b(pregnan\w*|breastfeeding)\b/i,
+  "performance status": /\b(ecog|performance status|karnofsky)\b/i,
+  "bowel or clotting risk": /\b(perforation|fistula|thrombo\w*|embol\w*)\b/i,
+  "prior checkpoint inhibitor": /\b(prior|previous\w*|received|progress\w*)\b[^.]{0,60}\b(pd-?\(?l?\)?-?1\w*|checkpoint|pembrolizumab|nivolumab|durvalumab|atezolizumab)/i,
+  "prior systemic treatment": /\b(prior|previous\w*|no)\b[^.]{0,30}\b(systemic|chemotherap\w*|lines?|therap(y|ies))\b/i,
+  "EGFR": /\begfr\b(?! ?\d)/i, "ALK": /\balk\b/i, "PIK3CA pathway": /\b(pik3ca|akt1|pten)\b/i, "FGFR2": /\bfgfr2?\b/i, "BRCA": /\bbrca/i,
+  "HER2": /\bher2\b/i, "MMR or MSI": /\b(d?mmr|msi(-h)?|microsatellite|mismatch repair|mlh1)\b/i, "bone metastases": /\bbone (met\w*|lesions?|spots?)\b/i,
+  "disease volume": /\b(low|high)[- ]volume\b|chaarted/i,
+};
+
+/** "No history of stroke" must not trigger a stroke rule. */
+export const affirmed = fact => String(fact).replace(/\b(no|without|denies|negative for|never had)\b(?! longer)[^.;,]*/gi, " ");
+const topicsOf = text => Object.keys(TOPICS).filter(name => TOPICS[name].test(text));
+
+function matchRules(trial, factors, limit = 8) {
+  const rules = (trial.entryRules ?? []).filter(r => ["checked", "quoted"].includes(r.trust) && r.source?.quote);
+  const byTopic = factors.map(f => [f, topicsOf(affirmed(f))]);
+  const matched = [];
+  for (const r of rules) {
+    const topics = topicsOf(r.source.quote);
+    const hits = byTopic.filter(([, ts]) => ts.some(t => topics.includes(t)));
+    if (!hits.length) continue;
+    matched.push({
+      trial: trial.name, nct: trial.nct, stated: r.statedAs, topics: topics.filter(t => hits.some(([, ts]) => ts.includes(t))),
+      quote: clip(r.source.quote, 700), chartFacts: hits.map(([f]) => f).slice(0, 3),
+    });
+  }
+  matched.sort((a, b) => Number(b.stated === "excluded") - Number(a.stated === "excluded") || b.topics.length - a.topics.length);
+  return { total: rules.length, matched: matched.slice(0, limit), more: Math.max(0, matched.length - limit) };
+}
+
+// ---------- safety ----------
+
+/** Safety checks each drug in the regimen brings, split by whether they always apply or need something in the chart. */
+export function safetyFor(drugs, chart) {
+  const matching = re => chart.filter(f => re.test(affirmed(f)));
+  const checks = [];
+  const alsoAsk = [];
+  for (const gate of SAFETY_GATES) {
+    const hit = drugs.filter(d => gate.drugs[d]);
+    if (!hit.length) continue;
+    const trigger = gate.trigger ? new RegExp(gate.trigger, "i") : null;
+    if (gate.priority === "triggered" && !matching(trigger).length) continue;
+    const row = {
+      gate: gate.id, drugs: hit, phase: gate.phase, action: gate.action,
+      ...(trigger ? { because: matching(trigger).slice(0, 3) } : {}),
+      label: hit.slice(0, 2).map(d => ({ drug: d, section: gate.drugs[d].section, quote: gate.drugs[d].quote, url: setidUrl(gate.drugs[d].setid), effective: gate.drugs[d].effective })),
+    };
+    (gate.priority === "also" ? alsoAsk : checks).push({ row, addressed: new RegExp(gate.addressed, "i") });
+  }
+  for (const rule of LABEL_RULE_GATES) {
+    const hit = drugs.filter(d => rule.drugs.includes(d));
+    const trigger = new RegExp(rule.trigger, "i");
+    const because = matching(trigger).slice(0, 3);
+    if (!hit.length || !because.length) continue;
+    checks.push({
+      row: { gate: rule.id, drugs: hit, phase: "before-first-dose", action: rule.action, because, label: [{ drug: hit[0], basis: clip(rule.basis, 600) }],
+        ...(rule.window ? { checkTiming: "This rule depends on how recent the event was. Compare the date in the chart." } : {}) },
+      addressed: new RegExp(rule.addressed, "i"),
+    });
+  }
+  return { checks, alsoAsk };
+}
+const REVIEWED = new Set([...SAFETY_GATES.flatMap(g => Object.keys(g.drugs)), ...LABEL_RULE_GATES.flatMap(r => r.drugs)]);
+const SUPPORTIVE = new Set(["leucovorin", "prednisone", "dexamethasone"]);
+const notReviewed = drugs => drugs.filter(d => !REVIEWED.has(d) && !SUPPORTIVE.has(d));
+
+// ---------- freshness ----------
+
+export function freshness(trialName, reports, today) {
+  const year = Number(String(today).slice(0, 4));
+  const latest = reports.find(p => p.year);
+  // Papers carry a year only, so any report from an earlier calendar year may be over 12 months old.
+  const stale = !latest || latest.year < year;
+  return {
+    trial: trialName, latestOncoReport: latest ? { pmid: latest.pmid, year: latest.year, title: latest.name } : null,
+    checkWebForUpdates: stale,
+    ...(stale ? { why: latest ? "OnCo's newest report of this trial is from " + latest.year + ". A later survival update or label change may exist." : "OnCo holds no report of this trial.",
+      search: trialName + " overall survival update " + (year - 1) + " " + year } : {}),
+  };
+}
+
+// ---------- results ----------
+
+const DROP = new Set(["source", "context", "contextHeader", "timeOrigin", "cohort", "sourceConflict", "endpointType", "groupBasis", "trust", "endpointDefinition", "reader", "analysisUnit"]);
+function compactRow(pmid, row) {
+  const out = { pmid };
+  for (const [k, v] of Object.entries(row)) if (!DROP.has(k)) out[k] = k === "subgroup" && v?.definition ? v.definition : v;
+  if (row.events?.length > 12) out.events = row.events.slice(0, 12);
+  out.quote = clip(row.source?.text, 420);
+  if (row.source?.location) out.location = row.source.location;
+  if (row.sourceConflict) out.sourceConflict = row.sourceConflict;
+  return out;
+}
+const COMMON = new Set("with without from that this than have been were patients patient disease cancer treatment stage years year prior after before metastatic advanced diagnosed newly grade therapy status positive negative".split(" "));
+const words = s => uniq(String(s ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2 && !COMMON.has(w)));
+const SURVIVAL = /overall survival/i;
+const TIME = /(progression|event|disease|metastasis|recurrence|relapse|failure)[- ]free/i;
+
+function rankRows(reports, rowsByPmid, { factors, subgroup, endpoint }) {
+  const want = words([...(factors ?? []), subgroup].join(" "));
+  const topics = topicsOf((factors ?? []).join(" . ") + " " + (subgroup ?? ""));
+  const newest = Math.max(0, ...reports.map(p => p.year ?? 0));
+  const rows = reports.flatMap(p => (rowsByPmid.get(p.pmid) ?? []).map(row => {
+    const who = [row.subgroup?.definition, row.population].join(" ");
+    let score = SURVIVAL.test(row.endpoint) ? 4 : TIME.test(row.endpoint ?? "") ? 3 : row.kind === "adverse-event-table" ? 2 : 0;
+    if (row.kind === "relative-effect" || row.kind === "landmark-rate" || row.kind === "median-time-to-event") score += 1;
+    const rowWords = new Set(words(who));
+    score += Math.min(4, want.filter(w => rowWords.has(w)).length * 1.5);
+    if (row.subgroup) score += topicsOf(who).some(t => topics.includes(t)) ? 4 : -1.5;
+    if (p.year === newest) score += 1.5;
+    if (subgroup && words(subgroup).every(w => rowWords.has(w))) score += 8;
+    if (endpoint && String(row.endpoint ?? "").toLowerCase().includes(endpoint.toLowerCase())) score += 8;
+    return { score, pmid: p.pmid, row };
+  }));
+  return rows.map((r, i) => ({ ...r, i })).sort((a, b) => b.score - a.score || a.i - b.i);
+}
+
+const ENDPOINTS = { "overall survival": SURVIVAL, "time without the cancer growing or returning": TIME, "side effects": /adverse|toxicit|neuropathy|pneumonitis|discontinu/i, "response": /respon|complete remission/i };
+
+// ---------- the tools ----------
+
+export async function getClinicalDossier(db, args, today) {
+  const factors = args.patient_factors ?? [];
+  let anchors;
+  let searched;
+  if (args.trial || args.pmid) anchors = await resolveAnchors(db, args);
+  else {
+    const found = await db.findPapers({ text: args.query, drug: args.drug, cancer: args.cancer });
+    searched = "Loose search by drug, cancer or words. These reports may cover other settings. Check each title, then call again with one trial or PMID.";
+    anchors = { trials: [], reports: found.slice(0, 8), related: [], notInOnco: [] };
+  }
+  const { trials, reports, related, notInOnco, unresolvedTrial } = anchors;
+  const read = reports.slice(0, 6);
+  const rowsByPmid = new Map(await Promise.all(read.map(async p => [p.pmid, await db.results(p.pmid)])));
+  const ranked = rankRows(read, rowsByPmid, { factors, subgroup: args.subgroup, endpoint: args.endpoint });
+  const start = args.offset ?? 0;
+  const size = 8;
+  const allRows = [...rowsByPmid].flatMap(([pmid, rows]) => rows.map(row => ({ pmid, row })));
+  const extracted = Object.keys(ENDPOINTS).filter(name => allRows.some(({ row }) => ENDPOINTS[name].test([row.endpoint, row.kind].join(" "))));
+  const objections = await db.objections(read.map(p => p.pmid), allRows.map(x => x.row));
+  const conflicts = allRows.filter(x => x.row.sourceConflict);
+  return {
+    coverageWarning: COVERAGE_WARNING,
+    ...(unresolvedTrial ? { trialNotFound: "OnCo has no trial record named “" + unresolvedTrial + "”. That says nothing about the trial. Look it up on the web." } : {}),
+    ...(notInOnco.length ? { pmidsNotInOnco: notInOnco } : {}),
+    ...(searched ? { searched } : {}),
+    trials: trials.map(t => ({ id: t.id, name: t.name, nct: t.nct, setting: t.setting, registryStatus: t.registryStatus })),
+    freshness: trials.map(t => freshness(t.name, reports, today)),
+    reports: read.map(p => ({ pmid: p.pmid, title: p.name, year: p.year, role: p.studyRole, summary: clip(p.summary || p.tldr, 420), caveats: (p.caveats ?? []).slice(0, 3), extractedRows: rowsByPmid.get(p.pmid)?.length ?? 0 })),
+    coverage: {
+      endpointsExtracted: extracted, endpointsNotExtracted: Object.keys(ENDPOINTS).filter(n => !extracted.includes(n)),
+      reportsWithNoRows: read.filter(p => !rowsByPmid.get(p.pmid)?.length).map(p => p.pmid),
+    },
+    results: ranked.slice(start, start + size).map(r => compactRow(r.pmid, r.row)),
+    resultsTotal: ranked.length, ...(start + size < ranked.length ? { nextOffset: start + size } : {}),
+    sourceConflicts: conflicts.slice(0, 3).map(({ pmid, row }) => ({ pmid, id: row.id, endpoint: row.endpoint, conflict: row.sourceConflict })),
+    openObjections: objections.slice(0, 5).map(o => ({ ...o, statement: clip(o.statement, 320) })),
+    trialRules: trials.map(t => { const m = matchRules(t, factors, 6); return { trial: t.name, rulesHeld: m.total, matched: m.matched, ...(m.more ? { moreMatches: m.more } : {}) }; }),
+    ...(related.length ? { linkedButDifferentTrial: related.slice(0, 5).map(p => ({ pmid: p.pmid, title: p.name })) } : {}),
+  };
+}
+
+function regimenView(args) {
+  const { drugs, expanded, unrecognised } = expandRegimen(args.regimen);
+  const prior = new Set(expandRegimen(args.prior_drugs ?? []).drugs);
+  return { drugs, expanded, unrecognised, prior };
+}
+
+export async function checkTrialFitAndSafety(db, args) {
+  const factors = args.patient_factors;
+  const { drugs, expanded, unrecognised } = regimenView(args);
+  const { checks, alsoAsk } = safetyFor(drugs, factors);
+  const trials = [];
+  const trialsNotFound = [];
+  for (const name of args.trials ?? []) {
+    const { trials: found } = await resolveAnchors(db, { trial: name });
+    if (found.length) trials.push(...found.filter(t => !trials.some(x => x.id === t.id))); else trialsNotFound.push(name);
+  }
+  return {
+    coverageWarning: COVERAGE_WARNING, fitNote: FIT_NOTE,
+    regimen: expanded,
+    ...(unrecognised.length ? { regimenNotRecognised: unrecognised } : {}),
+    drugsWithNoCheckHere: notReviewed(drugs),
+    safetyChecks: checks.map(c => c.row),
+    alsoAsk: alsoAsk.map(({ row }) => ({ gate: row.gate, drugs: row.drugs, action: row.action })),
+    trialRules: trials.map(t => { const m = matchRules(t, factors, 10); return { trial: t.name, nct: t.nct, rulesHeld: m.total, matched: m.matched, ...(m.more ? { moreMatches: m.more } : {}) }; }),
+    ...(trialsNotFound.length ? { trialsNotFound } : {}),
+  };
+}
+
+const sentences = text => String(text).split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+const NEGATIVE = /\b(no|not|never|without|cannot|hasn['’]t|haven['’]t|wasn['’]t|weren['’]t|didn['’]t|doesn['’]t|isn['’]t|yet to)\b[^.]{0,80}\b(surviv\w*|live longer|benefit|evidence|data|results?|trials?|stud(?:y|ied|ies)|shown|proven?|prove|approved|report(?:ed)?)\b/i;
+const CATEGORICAL = /\b(you (?:are|would be|will be) (?:eligible|ineligible|safe)|is (?:completely |perfectly )?safe for you|must (?:not|never)\b|mandatory|guarantee[sd]?|rules? (?:it|you|this) out)\b/i;
+
+/** Is this figure printed in anything OnCo extracted from the paper? Returns the rows, so the reader can check the arm and population. */
+function findFigure(rows, value) {
+  const text = String(value).replace(/[·‧]/g, ".").trim();
+  const re = new RegExp("(?<![\\d.])" + text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\d]|\\.\\d)");
+  return rows.filter(r => re.test(JSON.stringify(r, (k, v) => (k === "id" || k === "url" ? undefined : v)).replace(/[·‧]/g, ".")));
+}
+
+export async function verifyArgument(db, args, today) {
+  const draft = args.draft_answer;
+  const factors = args.patient_factors;
+  const { drugs, expanded, unrecognised, prior } = regimenView(args);
+  const mentioned = drugsInText(draft).filter(d => !drugs.includes(d) && !prior.has(d));
+
+  // Safety: every drug in the regimen, then drugs the draft names that the caller left out of the regimen.
+  const omitted = [];
+  const covered = [];
+  const inRegimen = safetyFor(drugs, factors);
+  for (const c of inRegimen.checks) (c.addressed.test(draft) ? covered : omitted).push(c.row);
+  for (const c of safetyFor(mentioned, factors).checks) {
+    if (c.addressed.test(draft) || omitted.some(o => o.gate === c.row.gate)) continue;
+    omitted.push({ ...c.row, note: "The draft names this drug but `regimen` did not. If it is planned, address this. If it is past treatment, list it in prior_drugs." });
+  }
+
+  // Identifiers.
+  const ids = citedIds(draft + " " + (args.sourced_figures ?? []).map(f => "PMID " + f.pmid).join(" "));
+  const web = citedIds((args.web_verified_ids ?? []).map(x => (/^\d+$/.test(x) ? "PMID " + x : x)).join(" ; "));
+  const verifiedIds = [];
+  const unverifiedIds = [];
+  const webVerified = [];
+  const papers = new Map();
+  for (const id of ids.pmids) {
+    const p = await db.paper(id);
+    if (p) { papers.set(id, p); verifiedIds.push({ id: "PMID " + id, title: p.name, year: p.year }); }
+    else (web.pmids.includes(id) ? webVerified : unverifiedIds).push("PMID " + id);
+  }
+  for (const id of ids.ncts) {
+    const t = await db.trialByNct(id);
+    if (t) verifiedIds.push({ id, title: t.name });
+    else (web.ncts.includes(id) ? webVerified : unverifiedIds).push(id);
+  }
+
+  // Trials: rules that meet the chart but never come up in the draft, and how old OnCo's newest report is.
+  const omittedTrialRules = [];
+  const fresh = [];
+  const trialsNotFound = [];
+  const seen = new Set();
+  for (const name of args.trials ?? []) {
+    const a = await resolveAnchors(db, { trial: name });
+    if (!a.trials.length) trialsNotFound.push(name);
+    for (const t of a.trials) {
+      if (seen.has(t.id)) continue;
+      seen.add(t.id);
+      fresh.push(freshness(t.name, a.reports, today));
+      const said = topicsOf(draft);
+      omittedTrialRules.push(...matchRules(t, factors, 10).matched.filter(r => r.stated === "excluded" && r.topics.every(topic => !said.includes(topic))).slice(0, 4));
+    }
+  }
+
+  const figureChecks = [];
+  for (const f of args.sourced_figures ?? []) {
+    const rows = findFigure(await db.results(f.pmid), f.value);
+    figureChecks.push(rows.length
+      ? { ...f, status: "printed_in_source_extract", in: rows.slice(0, 3).map(r => ({ endpoint: r.endpoint, population: r.population, subgroup: r.subgroup?.definition, quote: clip(r.source?.text, 260), ...(r.sourceConflict ? { sourceConflict: r.sourceConflict } : {}) })) }
+      : { ...f, status: "not_found_in_onco", next: "Open the abstract or paper and confirm the number, arm and population, or drop it." });
+  }
+
+  const lines = sentences(draft);
+  const negative = lines.filter(s => NEGATIVE.test(s)).slice(0, 5).map(s => clip(s, 240));
+  const categorical = lines.filter(s => CATEGORICAL.test(s)).slice(0, 4).map(s => clip(s, 240));
+  const wordCount = draft.trim().split(/\s+/).length;
+  const stale = fresh.filter(f => f.checkWebForUpdates);
+  const toResolve = [
+    ...(omitted.length ? [omitted.length + " omittedSafetyGates: add each to the answer in a few plain words, or drop the drug."] : []),
+    ...(unverifiedIds.length ? ["unverifiedIds: open each source now and confirm the exact number, or delete it and cite the trial, journal and year."] : []),
+    ...(omittedTrialRules.length ? ["omittedTrialRules: say whether this person would have been in the trial."] : []),
+    ...(negative.length ? ["negativeClaims: confirm each against the paper's abstract or the registry, not OnCo's silence."] : []),
+    ...(figureChecks.some(f => f.status !== "printed_in_source_extract") ? ["figureChecks: confirm or drop figures not found."] : []),
+    ...(stale.length ? ["checkWebForUpdates: search for a newer report of " + stale.map(f => f.trial).join(", ") + "."] : []),
+    ...(categorical.length ? ["categoricalWording: soften unless a label contraindication or trial rule says exactly this."] : []),
+    ...(unrecognised.length ? ["regimenNotRecognised: check these labels yourself."] : []),
+    ...(wordCount > 400 ? ["The draft is " + wordCount + " words. Trim to 400 by cutting background, never a safety check."] : []),
+  ];
+  return {
+    status: toResolve.length ? "resolve_before_answering" : "nothing_missing_in_these_checks",
+    toResolve,
+    omittedSafetyGates: omitted, addressedSafetyGates: covered.map(c => c.gate),
+    unverifiedIds, verifiedIds, ...(webVerified.length ? { seenOnWebOnly: webVerified } : {}),
+    omittedTrialRules, negativeClaims: negative, categoricalWording: categorical, figureChecks,
+    checkWebForUpdates: stale.length > 0, freshness: fresh,
+    regimen: expanded, drugsWithNoCheckHere: notReviewed(uniq([...drugs, ...mentioned])),
+    ...(unrecognised.length ? { regimenNotRecognised: unrecognised } : {}), ...(trialsNotFound.length ? { trialsNotFound } : {}),
+    pivotUnknown: args.pivot_unknown, coverageWarning: COVERAGE_WARNING,
+    limits: "These checks match drugs, words, identifiers and numbers. They cannot tell whether a figure fits this person or whether the advice is right. No clinical verdict.",
+  };
+}

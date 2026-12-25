@@ -180,7 +180,7 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     sourceHref: "/skill.md",
     title: SKILL_DOC_TITLE,
     summary:
-      "Connect an AI agent to the public evidence graph, check objections and cohort boundaries, and save a session graph of draft claims and decisions.",
+      "Connect an AI agent to the public evidence tools, check a whole regimen for safety steps and trial fit, and verify a draft answer before sending it.",
     sections: SKILL_HEADINGS,
     folder: "skills",
     evergreen: true,

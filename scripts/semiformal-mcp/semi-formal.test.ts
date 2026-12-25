@@ -1,0 +1,179 @@
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { checkArgs, TOOLS } from "../../packages/convex-mirror/convex/lib/agentTools.js";
+import { drugsInText, expandRegimen } from "../../packages/convex-mirror/convex/lib/regimens.js";
+import { SAFETY_GATES } from "../../packages/convex-mirror/convex/lib/safetyGates.js";
+import { checkTrialFitAndSafety, citedIds, freshness, getClinicalDossier, verifyArgument } from "../../packages/convex-mirror/convex/lib/semiFormal.js";
+import { render } from "./build-label-rules";
+import { editionDb, readEdition } from "./edition-db";
+
+const TODAY = "2026-12-25";
+const trial = (id: string, name: string, nct: string, extra = {}) => ({ id, kind: "trial", name, nct, aka: [], entryRules: [], ...extra });
+const paper = (pmid: string, name: string, year: number, trials: string[], extra = {}) => ({ id: "p" + pmid, kind: "paper", pmid, name, year, trials, ...extra });
+const conflict = { text: "281 participants", location: "Table 2" };
+const db = editionDb({
+  entities: [
+    trial("laura", "LAURA", "NCT03521154"), trial("flaura", "FLAURA", "NCT02296125"), trial("adaura", "ADAURA", "NCT02511106"), trial("aurelia", "AURELIA", "NCT00976911"),
+    trial("cll13-gaia", "CLL13 / GAIA", "NCT02950051", { entryRules: [{ id: "r1", statedAs: "excluded", trust: "checked", source: { quote: "4. Detected del(17p) or TP53 mutation" } }] }),
+    trial("cll14", "CLL14", "NCT02242942"), trial("chopin", "CHOPIN", "NCT04283890"), trial("polarix", "POLARIX", "NCT03274492"),
+    paper("1000001", "Osimertinib after chemoradiotherapy", 2024, ["laura"]), paper("1000002", "FLAURA: first-line osimertinib", 2018, ["flaura"]),
+    paper("1000003", "First-line venetoclax combinations", 2023, ["cll13-gaia"]), paper("1000004", "CLL14: one year of venetoclax", 2019, ["cll14", "cll13-gaia"]),
+    paper("1000005", "CHOPIN: liver perfusion", 2026, ["chopin"]), paper("1000006", "Swapping vincristine (CHOP in combination)", 2022, ["polarix"]),
+  ],
+  paperResults: {
+    "1000001": [{ id: "pfs", kind: "relative-effect", endpoint: "Progression-free survival", population: "All", estimate: 0.16, source: { text: "39.1 months versus 5.6 months, hazard ratio 0.16" } }],
+    "1000004": [{ id: "c14", kind: "relative-effect", endpoint: "Progression-free survival", population: "All", sourceConflict: conflict, source: { text: "x" } }],
+    "1000005": [{ id: "ch", kind: "landmark-rate", endpoint: "Progression-free survival", population: "All", source: { text: "54·7% versus 15·8%" } }],
+    "1000006": [{ id: "px", kind: "relative-effect", endpoint: "Disease-free survival", population: "All", sourceConflict: conflict, source: { text: "x" } }],
+  },
+  graph: { slices: [] },
+});
+const dossier = (args: object, on = db) => getClinicalDossier(on, args, TODAY);
+const verify = (args: object, on = db) => verifyArgument(on, { regimen: ["osimertinib"], patient_factors: [], draft_answer: "Draft.", ...args }, TODAY);
+const gates = (rows: { gate: string }[]) => rows.map(r => r.gate);
+
+describe("trial identity", () => {
+  it("LAURA never brings in FLAURA, ADAURA or AURELIA", async () => {
+    const d = await dossier({ trial: "LAURA" });
+    expect(d.trials.map((t: { id: string }) => t.id)).toEqual(["laura"]);
+    expect(d.reports.map((r: { pmid: string }) => r.pmid)).toEqual(["1000001"]);
+  });
+  it("CLL13 quarantines a CLL14 report linked to both trials, with its conflicts", async () => {
+    const d = await dossier({ trial: "CLL13 (GAIA) trial" });
+    expect(d.trials.map((t: { id: string }) => t.id)).toEqual(["cll13-gaia"]);
+    expect(d.reports.map((r: { pmid: string }) => r.pmid)).toEqual(["1000003"]);
+    expect(d.sourceConflicts).toEqual([]);
+    expect(d.linkedButDifferentTrial).toEqual([{ pmid: "1000004", title: "CLL14: one year of venetoclax" }]);
+  });
+  it("CHOPIN, with or without its PMID, never returns POLARIX conflicts", async () => {
+    for (const args of [{ trial: "CHOPIN" }, { trial: "CHOPIN PMID 1000005" }, { trial: "CHOPIN uveal melanoma", pmid: "1000005" }]) {
+      const d = await dossier(args);
+      expect(d.reports.map((r: { pmid: string }) => r.pmid)).toEqual(["1000005"]);
+      expect(d.sourceConflicts).toEqual([]);
+    }
+  });
+  it("says a trial is not held instead of returning a lookalike", async () => {
+    const d = await dossier({ trial: "AURA3" });
+    expect(d.trials).toEqual([]);
+    expect(d.trialNotFound).toContain("AURA3");
+    expect(d.coverageWarning).toContain("not a negative finding");
+  });
+});
+
+describe("coverage and age", () => {
+  it("names the endpoints OnCo did not extract", async () => {
+    const d = await dossier({ trial: "CHOPIN" });
+    expect(d.coverage.endpointsNotExtracted).toContain("overall survival");
+  });
+  it("asks for a web check once the newest report is from an earlier year", () => {
+    expect(freshness("X", [{ pmid: "1", year: 2024 }], TODAY).checkWebForUpdates).toBe(true);
+    expect(freshness("X", [], TODAY).checkWebForUpdates).toBe(true);
+    expect(freshness("X", [{ pmid: "1", year: 2026 }], TODAY).checkWebForUpdates).toBe(false);
+  });
+});
+
+describe("regimen-wide safety", () => {
+  it("finds fluorouracil and capecitabine inside regimen names", () => {
+    for (const name of ["mFOLFIRINOX", "FOLFOX", "mFOLFOX6", "FOLFIRI", "FLOT", "NALIRIFOX", "5-FU"]) expect(drugsInText(name)).toContain("fluorouracil");
+    for (const name of ["CAPOX", "XELOX", "Xeloda"]) expect(drugsInText(name)).toContain("capecitabine");
+    expect(expandRegimen(["pola-R-CHP"]).drugs).toEqual(expect.arrayContaining(["polatuzumab-vedotin", "rituximab", "doxorubicin"]));
+    expect(drugsInText("trastuzumab deruxtecan")).toEqual(["trastuzumab-deruxtecan"]);
+    expect(expandRegimen(["mystery drug"]).unrecognised).toEqual(["mystery drug"]);
+  });
+  it("reports missing DPYD testing for FOLFIRINOX when the draft covers only MMR", async () => {
+    const args = { regimen: ["mFOLFIRINOX", "dostarlimab"], draft_answer: "Wait for your MMR result before the first infusion." };
+    const missing = (await verify(args)).omittedSafetyGates;
+    const row = missing.find((g: { gate: string }) => g.gate === "dpyd-before-fluoropyrimidine");
+    expect(row.drugs).toEqual(["fluorouracil"]);
+    expect(row.label[0].section).toContain("section 2.1");
+    const fixed = await verify({ ...args, draft_answer: args.draft_answer + " Ask for DPYD testing too." });
+    expect(gates(fixed.omittedSafetyGates)).not.toContain("dpyd-before-fluoropyrimidine");
+    expect(fixed.addressedSafetyGates).toContain("dpyd-before-fluoropyrimidine");
+  });
+  it("catches a planned regimen the caller forgot to list, unless it is past treatment", async () => {
+    const draft_answer = "FOLFIRINOX is booked for Monday. Wait for MMR.";
+    expect(gates((await verify({ regimen: ["dostarlimab"], draft_answer })).omittedSafetyGates)).toContain("dpyd-before-fluoropyrimidine");
+    expect(gates((await verify({ regimen: ["dostarlimab"], draft_answer, prior_drugs: ["FOLFIRINOX"] })).omittedSafetyGates)).not.toContain("dpyd-before-fluoropyrimidine");
+  });
+  it("covers ketoacidosis, arterial events, hepatitis B and ejection fraction", async () => {
+    const missing = async (regimen: string[], patient_factors: string[] = []) => gates((await verify({ regimen, patient_factors, draft_answer: "Ask your team." })).omittedSafetyGates);
+    expect(await missing(["capivasertib"], ["HbA1c 7.9%, type 2 diabetes"])).toEqual(expect.arrayContaining(["ketoacidosis-urgent", "glucose-before-start", "glucose-hold-threshold", "hba1c-trial-gap"]));
+    expect(await missing(["alpelisib"])).toContain("ketoacidosis-urgent");
+    expect(await missing(["ponatinib"], ["NSTEMI with stent 22 months ago"])).toEqual(expect.arrayContaining(["arterial-events-boxed", "ponatinib-arterial-occlusive-event"]));
+    expect(await missing(["venetoclax plus obinutuzumab"])).toEqual(expect.arrayContaining(["hbv-screen", "tls-prophylaxis"]));
+    expect(await missing(["Enhertu"])).toContain("lvef-baseline");
+  });
+  it("needs an affirmed chart fact, never an unnamed exposure or a denied history", async () => {
+    const run = (patient_factors: string[]) => checkTrialFitAndSafety(db, { regimen: ["ponatinib"], patient_factors, trials: [] });
+    expect(gates((await run(["no history of stroke or MI"])).safetyChecks)).toEqual(["arterial-events-boxed"]);
+    expect(gates((await run(["prior stroke"])).safetyChecks)).toContain("ponatinib-arterial-occlusive-event");
+  });
+  it("names drugs it has not reviewed", async () => {
+    expect((await checkTrialFitAndSafety(db, { regimen: ["fulvestrant"], patient_factors: [] })).drugsWithNoCheckHere).toEqual(["fulvestrant"]);
+  });
+  it("every gate names a source and compiles", () => {
+    for (const g of SAFETY_GATES as { addressed: string; trigger?: string; drugs: Record<string, { quote: string; setid: string; section: string; effective: string }> }[]) {
+      expect(() => [new RegExp(g.addressed), new RegExp(g.trigger ?? "")]).not.toThrow();
+      for (const [drug, s] of Object.entries(g.drugs)) {
+        expect(drugsInText(drug), drug).toContain(drug);
+        expect(s.setid).toMatch(/^[0-9a-f-]{36}$/);
+        expect(s.effective).toMatch(/^20\d\d-\d\d-\d\d$/);
+        expect(s.section && s.quote.length > 20).toBeTruthy();
+      }
+    }
+  });
+  it("the generated label rules match the reasoning engine's", () => {
+    expect(readFileSync(new URL("../../packages/convex-mirror/convex/lib/labelRuleGates.js", import.meta.url), "utf8")).toBe(render());
+  });
+});
+
+describe("verify_argument", () => {
+  it("separates confirmed, web-seen and unverified identifiers", async () => {
+    const v = await verify({ draft_answer: "See PMID 1000001, PMIDs 39975762 and 40293177, NCT03521154 and NCT99999999.", web_verified_ids: ["40293177"] });
+    expect(v.verifiedIds.map((x: { id: string }) => x.id)).toEqual(["PMID 1000001", "NCT03521154"]);
+    expect(v.unverifiedIds).toEqual(["PMID 39975762", "NCT99999999"]);
+    expect(v.seenOnWebOnly).toEqual(["PMID 40293177"]);
+    expect(v.status).toBe("resolve_before_answering");
+    expect(citedIds("(PMID: 111111, 222222) pubmed.ncbi.nlm.nih.gov/333333").pmids).toEqual(["111111", "222222", "333333"]);
+  });
+  it("reports a trial exclusion that meets the chart and is missing from the draft", async () => {
+    const args = { trials: ["CLL13"], patient_factors: ["del(17p) in 28% of nuclei"], regimen: ["zanubrutinib"] };
+    expect((await verify({ ...args, draft_answer: "CLL13 supports this plan." })).omittedTrialRules[0].quote).toContain("del(17p)");
+    expect((await verify({ ...args, draft_answer: "CLL13 left out people with del(17p)." })).omittedTrialRules).toEqual([]);
+  });
+  it("finds printed figures on exact digits only and flags negative claims", async () => {
+    const v = await verify({ draft_answer: "Longer survival wasn't shown.", sourced_figures: [{ pmid: "1000001", value: "39.1" }, { pmid: "1000001", value: "9.1" }, { pmid: "1000005", value: "54.7" }] });
+    expect(v.figureChecks.map((f: { status: string }) => f.status)).toEqual(["printed_in_source_extract", "not_found_in_onco", "printed_in_source_extract"]);
+    expect(v.negativeClaims).toHaveLength(1);
+  });
+});
+
+describe("arguments", () => {
+  it("lists the three tools first and refuses unknown or missing fields", () => {
+    expect(TOOLS.slice(0, 3).map((t: { name: string }) => t.name)).toEqual(["get_clinical_dossier", "check_trial_fit_and_safety", "verify_argument"]);
+    expect(() => checkArgs("get_clinical_dossier", {})).toThrow(/trial or pmid/);
+    expect(() => checkArgs("verify_argument", { regimen: ["x"], patient_factors: [] })).toThrow(/draft_answer/);
+    expect(() => checkArgs("check_trial_fit_and_safety", { regimen: [], patient_factors: [] })).toThrow(/regimen/);
+    expect(() => checkArgs("verify_argument", { draft_answer: "d", regimen: ["x"], patient_factors: [], sourced_figures: [{ pmid: "1", value: "39.1 months" }] })).toThrow(/bare number/);
+  });
+});
+
+const root = fileURLToPath(new URL("../..", import.meta.url));
+const lock = JSON.parse(readFileSync(root + "/convex-edition.lock.json", "utf8"));
+describe.skipIf(!existsSync(root + "/.convex-edition/" + lock.manifestSha256 + "/graph.json"))("the pinned edition", () => {
+  it("keeps LAURA, CLL13 and CHOPIN clear of their lookalikes and verifies within four seconds", async () => {
+    const real = editionDb(readEdition(root));
+    for (const [name, id, foreign] of [["LAURA", "laura", /FLAURA|ADAURA|AURELIA/], ["CLL13", "cll13-gaia", /CLL14|AMPLIFY/], ["CHOPIN", "chopin", /POLARIX/]] as const) {
+      const d = await dossier({ trial: name }, real);
+      expect(d.trials.map((t: { id: string }) => t.id)).toEqual([id]);
+      expect(d.reports.length).toBeGreaterThan(0);
+      expect(JSON.stringify([d.reports.map((r: { title: string }) => r.title), d.sourceConflicts])).not.toMatch(foreign);
+    }
+    const started = performance.now();
+    const v = await verify({ regimen: ["mFOLFIRINOX"], trials: ["PRODIGE 23"], patient_factors: ["MMR pending"], draft_answer: "PRODIGE 23 (PMID 38986769). Wait for MMR." }, real);
+    expect(performance.now() - started).toBeLessThan(4000);
+    expect(gates(v.omittedSafetyGates)).toContain("dpyd-before-fluoropyrimidine");
+    expect(v.unverifiedIds).toEqual([]);
+  }, 60_000);
+});

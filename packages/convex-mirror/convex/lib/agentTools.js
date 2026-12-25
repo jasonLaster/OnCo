@@ -26,7 +26,55 @@ const session = str("The session id a previous create_claim or create_decision r
 const refs = { type: "array", items: { type: "string" }, maxItems: 6 };
 const PAGED = " Long replies are paged: pass offset=nextOffset for more, or find for a literal passage.";
 
+const factors = {
+  type: "array", items: { type: "string", maxLength: 300 }, maxItems: 24,
+  description: "Chart facts that matter, one per item, without names or dates of birth: genetics, stage, organ function, lab values with units, other illnesses, current medicines, past treatment and side effects.",
+};
+const regimenArg = {
+  type: "array", items: { type: "string", maxLength: 200 }, minItems: 1, maxItems: 12,
+  description: "EVERY drug or regimen in play, one per item: the plan already booked, the one asked about and each alternative you will mention, e.g. [\"mFOLFIRINOX\", \"dostarlimab\"]. Regimen names are expanded to their drugs.",
+};
+const priorDrugs = { type: "array", items: { type: "string", maxLength: 200 }, maxItems: 20, description: "Drugs already taken and stopped." };
+const trialNames = { type: "array", items: { type: "string", maxLength: 120 }, maxItems: 6, description: "Trials the answer relies on, by name or NCT number, e.g. [\"CLL13\"]." };
+
+/** Tools for the short route: gather, check the plan, check the draft. */
+const CHECK_TOOLS = [
+  {
+    name: "get_clinical_dossier",
+    description: "Start here. One call returns what OnCo holds on a trial or paper: its reports newest first, the numbers that best fit this patient with source quotes, " +
+      "table-versus-text conflicts, open objections, entry rules that touch the chart, what was NOT extracted and whether to search the web for a newer report. " +
+      "Give a trial name, NCT number or PMID. Without one, drug, cancer or query gives a loose list of reports.",
+    inputSchema: { type: "object", additionalProperties: false, properties: {
+      trial: str("One trial name or NCT number, e.g. LAURA.", { maxLength: 120 }), pmid: str("PubMed id digits."),
+      drug: str("Drug name, for a loose search.", { maxLength: 120 }), cancer: str("Cancer, for a loose search.", { maxLength: 120 }), query: str("Words, for a loose search.", { maxLength: 200 }),
+      patient_factors: factors, subgroup: str("Subgroup to rank first, e.g. brain metastases.", { maxLength: 120 }), endpoint: str("Endpoint to rank first, e.g. overall survival.", { maxLength: 120 }),
+      offset: { type: "integer", minimum: 0, maximum: 2000, description: "Continue results from nextOffset." },
+    } },
+  },
+  {
+    name: "check_trial_fit_and_safety",
+    description: "Check a whole regimen against US label safety steps (tests before the first dose, boxed warnings, urgent symptoms) and against trial entry rules that touch the chart. " +
+      "Checks every drug, including those inside regimen names. Topic matches with verbatim quotes. Never decides eligibility or safety.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["regimen", "patient_factors"], properties: {
+      regimen: regimenArg, patient_factors: factors, trials: trialNames, prior_drugs: priorDrugs,
+    } },
+  },
+  {
+    name: "verify_argument",
+    description: "Run on your finished draft before you answer. Reports what the draft LEFT OUT (safety steps for any drug in the regimen, trial exclusions that meet the chart), " +
+      "every PMID or NCT number OnCo cannot confirm, figures it cannot find, negative claims to confirm and trials whose newest report may be out of date. Fix each item, then answer.",
+    inputSchema: { type: "object", additionalProperties: false, required: ["draft_answer", "regimen", "patient_factors"], properties: {
+      draft_answer: str("The full draft, exactly as you plan to send it.", { maxLength: 9000 }), regimen: regimenArg, patient_factors: factors, trials: trialNames, prior_drugs: priorDrugs,
+      sourced_figures: { type: "array", maxItems: 12, description: "Key numbers in the draft and the paper each came from.", items: { type: "object", additionalProperties: false, required: ["pmid", "value"],
+        properties: { pmid: str("PubMed id digits."), value: str("The number as printed, e.g. 39.1.", { maxLength: 20 }), claim: str("What the number is.", { maxLength: 200 }) } } },
+      web_verified_ids: { type: "array", items: { type: "string", maxLength: 20 }, maxItems: 20, description: "PMIDs or NCT numbers you saw digit for digit in a web result this session." },
+      pivot_unknown: str("The one missing fact most likely to change the choice.", { maxLength: 300 }),
+    } },
+  },
+];
+
 export const TOOLS = [
+  ...CHECK_TOOLS,
   {
     name: "search_claims",
     description: "Find evidence claims by keywords, generic drug name or PMID. Filter by cancer id, drug id or claim kind " +
@@ -159,6 +207,16 @@ function sessionId(value, required) {
   return value;
 }
 
+function textList(value, name, maxItems, max, min = 0) {
+  if (value === undefined && !min) return [];
+  if (!Array.isArray(value) || value.length < min || value.length > maxItems) throw new ToolError(name + " must list " + min + " to " + maxItems + " items");
+  return value.map((v, i) => text(v, name + "[" + i + "]", max));
+}
+const checkFitArgs = args => ({
+  regimen: textList(args.regimen, "regimen", 12, 200, 1), patient_factors: textList(args.patient_factors, "patient_factors", 24, 300),
+  trials: textList(args.trials, "trials", 6, 120), prior_drugs: textList(args.prior_drugs, "prior_drugs", 20, 200),
+});
+
 // Strict: an unknown key is an error, as it is for the checkout's session-graph server.
 export function checkArgs(name, raw) {
   const tool = BY_NAME.get(name);
@@ -170,6 +228,31 @@ export function checkArgs(name, raw) {
   for (const key of tool.inputSchema.required ?? []) if (args[key] === undefined) throw new ToolError("Missing argument: " + key);
   const paging = tool.paged ? { offset: int(args.offset, "offset", 0, 50_000_000, 0), find: optText(args.find, "find", 160) } : {};
   switch (name) {
+    case "get_clinical_dossier": {
+      const out = { trial: optText(args.trial, "trial", 120), pmid: args.pmid === undefined ? undefined : pattern(args.pmid, "pmid", PMID, "PubMed id digits"),
+        drug: optText(args.drug, "drug", 120), cancer: optText(args.cancer, "cancer", 120), query: optText(args.query, "query"),
+        patient_factors: textList(args.patient_factors, "patient_factors", 24, 300), subgroup: optText(args.subgroup, "subgroup", 120),
+        endpoint: optText(args.endpoint, "endpoint", 120), offset: int(args.offset, "offset", 0, 2000, 0) };
+      if (!out.trial && !out.pmid && !out.drug && !out.cancer && !out.query) throw new ToolError("Give a trial or pmid, or a drug, cancer or query for a loose search");
+      return out;
+    }
+    case "check_trial_fit_and_safety": return checkFitArgs(args);
+    case "verify_argument": {
+      const figures = args.sourced_figures ?? [];
+      if (!Array.isArray(figures) || figures.length > 12) throw new ToolError("sourced_figures must list at most 12 figures");
+      return {
+        ...checkFitArgs(args), draft_answer: text(args.draft_answer, "draft_answer", 9000),
+        sourced_figures: figures.map((f, i) => {
+          if (!f || typeof f !== "object" || Array.isArray(f)) throw new ToolError("sourced_figures[" + i + "] must be an object");
+          for (const key of Object.keys(f)) if (!["pmid", "value", "claim"].includes(key)) throw new ToolError("Unknown argument: sourced_figures[" + i + "]." + key);
+          const value = typeof f.value === "number" ? String(f.value) : f.value;
+          return { pmid: pattern(f.pmid, "sourced_figures[" + i + "].pmid", PMID, "PubMed id digits"),
+            value: pattern(value, "sourced_figures[" + i + "].value", /^\d+(?:[.·]\d+)?$/, "one bare number as printed, such as 39.1, without % or units"),
+            claim: optText(f.claim, "sourced_figures[" + i + "].claim", 200) };
+        }),
+        web_verified_ids: textList(args.web_verified_ids, "web_verified_ids", 20, 20), pivot_unknown: optText(args.pivot_unknown, "pivot_unknown", 300),
+      };
+    }
     case "search_claims": {
       const out = { query: optText(args.query, "query"), cancer: optText(args.cancer, "cancer"), drug: optText(args.drug, "drug"),
         kind: optText(args.kind, "kind"), limit: int(args.limit, "limit", 1, 30, 10), offset: int(args.offset, "offset", 0, 400, 0) };

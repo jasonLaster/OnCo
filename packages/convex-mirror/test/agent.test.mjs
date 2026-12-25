@@ -85,7 +85,7 @@ test("initialize, tools/list and notifications follow MCP framing", async () => 
   assert.equal(init.result.protocolVersion, "2025-06-18");
   assert.deepEqual(init.result.capabilities, { tools: {} });
   const list = await tools.handleRpc({ jsonrpc: "2.0", id: 1, method: "tools/list" }, () => {});
-  assert.deepEqual(list.result.tools.map(t => t.name), ["search_claims", "get_claim", "search_entities", "get_entity", "get_paper_results",
+  assert.deepEqual(list.result.tools.map(t => t.name), ["get_clinical_dossier", "check_trial_fit_and_safety", "verify_argument", "search_claims", "get_claim", "search_entities", "get_entity", "get_paper_results",
     "search_decisions", "get_decision", "create_claim", "create_decision", "get_session"]);
   assert.equal(await tools.handleRpc({ jsonrpc: "2.0", method: "notifications/initialized" }, () => {}), null);
   assert.equal((await tools.handleRpc({ jsonrpc: "2.0", id: 2, method: "resources/list" }, () => {})).error.code, -32601);
@@ -144,6 +144,32 @@ test("reads go through the Explorer queries and page long records", async () => 
   assert.equal(trialJson.trialSpec.wave, "wave01");
   assert.equal(trialJson.trialSpec.values[0].fillMethod, "code-copied");
   assert.equal(trialJson.trialSpec.gaps[0], "ecogMax: no value read from the sources.");
+});
+
+test("the evidence checks read through internal records, not whole entity pages", async () => {
+  const records = {
+    laura: { id: "laura", kind: "trial", name: "LAURA", nct: "NCT03521154", entryRules: [] },
+    "1000001": { id: "p1", kind: "paper", pmid: "1000001", name: "Osimertinib after chemoradiotherapy", year: 2024, trials: ["laura"] },
+  };
+  const seen = [];
+  const ctx = { runQuery: async (ref, args) => {
+    const n = ref[Symbol.for("functionName")] ?? String(ref);
+    seen.push(n);
+    if (n.includes("searchEntities")) return { items: [{ entityId: "flaura", name: "FLAURA" }, { entityId: "laura", name: "LAURA", nctId: "NCT03521154" }] };
+    if (n.includes("evidenceRecord")) return records[args.entityId ?? args.pmid] ?? null;
+    if (n.includes("trialPapers")) return [records["1000001"]];
+    if (n.includes("getPaperResults")) return { rows: [{ body: { id: "pfs", kind: "relative-effect", endpoint: "Progression-free survival", estimate: 0.16, source: { text: "hazard ratio 0.16" } } }] };
+    if (n.includes("searchClaims")) return { items: [{ claimId: "c", defeaters: [{ id: "d", status: "open", statement: "Survival is immature." }] }] };
+    return null;
+  } };
+  const found = JSON.parse((await call(ctx, "get_clinical_dossier", { trial: "LAURA" })).text);
+  assert.deepEqual(found.trials.map(t => t.id), ["laura"]);
+  assert.equal(found.results[0].estimate, 0.16);
+  assert.equal(found.openObjections[0].id, "d");
+  const checked = JSON.parse((await call(ctx, "verify_argument", { draft_answer: "LAURA (PMID 1000001, PMID 7654321).", regimen: ["FOLFOX"], patient_factors: [], trials: ["LAURA"] })).text);
+  assert.deepEqual(checked.unverifiedIds, ["PMID 7654321"]);
+  assert.ok(checked.omittedSafetyGates.some(g => g.gate === "dpyd-before-fluoropyrimidine"));
+  assert.ok(!seen.some(n => n.includes("getEntity")));
 });
 
 test("drafts start a session, cite only known claims and read back", async () => {

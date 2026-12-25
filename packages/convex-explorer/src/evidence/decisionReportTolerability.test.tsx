@@ -252,4 +252,49 @@ describe("DecisionReport Q4 benefit + tolerability side-by-side display", () => 
     expect(riskEval?.pricedInBenefit).toBe("not-priced-patient-risk");
     expect(riskEval?.patientRiskWitnesses).toEqual(["test-ecog-risk"]);
   });
+
+  it("elevates client-side tolerability via ageBand, finding entailments, and treatment projections", () => {
+    const makeRuleCard = (claimId: string, elevatedRiskWhen: NonNullable<DecisionCardRow["claims"][number]["safetyProfile"]>["elevatedRiskWhen"]) =>
+      makeCard({
+        tolerability: {
+          standing: "severe-organ-risk",
+          pricedInBenefit: "priced-in-itt",
+          claims: {
+            favorable: [],
+            manageable: [],
+            tolerability: [],
+            severeHarm: [
+              {
+                claimId,
+                statement: "Elevated risk for a matching patient.",
+                summary: "Elevated risk.",
+                tier: "moderate",
+                category: "severe-organ-risk",
+                standing: "severe-organ-risk",
+                pricedInBenefit: "priced-in-itt",
+                trust: "checked",
+                elevatedRiskWhen,
+              },
+            ],
+          },
+          quotedClaims: [],
+          patientRiskWitnesses: [],
+        },
+      });
+
+    const ageCard = makeRuleCard("colon-capox-diarrhoea-older", { atom: "number", quantity: "ageYears", unit: "years", min: 70 });
+    expect(evaluateCardTolerability(ageCard, [], {}, { ageBand: ["70-or-older"] })?.standing).toBe("elevated-patient-risk");
+    expect(evaluateCardTolerability(ageCard, [], {}, { ageBand: ["under-70"] })?.standing).toBe("severe-organ-risk");
+
+    const ildCard = makeRuleCard("nsclc-ild-pneumonitis", { atom: "finding", finding: "pre-existing-ild", values: ["yes"] });
+    expect(evaluateCardTolerability(ildCard, [], {}, { priorIld: ["history-of-ild"] })?.standing).toBe("elevated-patient-risk");
+    expect(evaluateCardTolerability(ildCard, [], {}, { priorIld: ["none"] })?.standing).toBe("severe-organ-risk");
+
+    const sotCard = makeRuleCard("csccm-sot-rejection", { atom: "finding", finding: "solid-organ-transplant-recipient", values: ["yes"] });
+    expect(evaluateCardTolerability(sotCard, [], {}, { immuneHistory: ["solid-organ-transplant"] })?.standing).toBe("elevated-patient-risk");
+
+    const platCard = makeRuleCard("her2-tdm1-toxicity", { atom: "treatment", agentOrClass: "platinum", settings: ["prior", "neoadjuvant"] });
+    expect(evaluateCardTolerability(platCard, [], {}, { neoadjuvantPlatinum: ["given"] })?.standing).toBe("elevated-patient-risk");
+    expect(evaluateCardTolerability(platCard, [], {}, { neoadjuvantPlatinum: ["not-given"] })?.standing).toBe("severe-organ-risk");
+  });
 });

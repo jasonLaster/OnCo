@@ -958,8 +958,31 @@ type NumericFact = { min?: number; max?: number };
 type ClientFacts = {
   dimensions: Record<string, string[]>;
   numbers: Record<string, NumericFact>;
+  findings: Record<string, string[]>;
+  treatments: Record<string, string[]>;
   reach?: Partial<Record<string, string>>;
 };
+
+function normalizeClientSlug(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+function clientTreatmentKey(agentOrClass: string, settings?: readonly string[]): string {
+  return JSON.stringify([normalizeClientSlug(agentOrClass), settings?.slice().sort()]);
+}
+
+const CLIENT_DIMENSION_FINDINGS: readonly { dimension: string; values: readonly string[]; findings: readonly string[] }[] = [
+  { dimension: "priorIld", values: ["history-of-ild"], findings: ["pre-existing-ild"] },
+  { dimension: "immuneHistory", values: ["solid-organ-transplant"], findings: ["solid-organ-transplant-recipient"] },
+  { dimension: "ksGraft", values: ["kidney", "liver", "lung", "other-organ"], findings: ["solid-organ-transplant-recipient"] },
+  { dimension: "pregnancyStatus", values: ["pregnant"], findings: ["pregnant", "pregnancy"] },
+  { dimension: "clinicalStage", values: ["IV"], findings: ["stage-iv-disease"] },
+  { dimension: "thymicHistology", values: ["thymoma"], findings: ["thymoma"] },
+];
 
 function buildClientFacts(
   questions: DecisionSituationQuestion[],
@@ -997,10 +1020,45 @@ function buildClientFacts(
     }
   }
 
+  if (dimensions.ageBand?.length === 1) {
+    if (dimensions.ageBand[0] === "70-or-older") {
+      numbers[JSON.stringify(["ageYears", "years"])] = { min: 70 };
+      numbers[JSON.stringify(["age", "years"])] = { min: 70 };
+    } else if (dimensions.ageBand[0] === "under-70") {
+      numbers[JSON.stringify(["ageYears", "years"])] = { max: 69 };
+      numbers[JSON.stringify(["age", "years"])] = { max: 69 };
+    }
+  }
+
+  const findings: Record<string, string[]> = {};
+  for (const e of CLIENT_DIMENSION_FINDINGS) {
+    const stated = dimensions[e.dimension];
+    if (stated?.length && stated.every(v => e.values.includes(v))) {
+      for (const f of e.findings) findings[f] ??= ["yes"];
+    }
+  }
+
+  const treatments: Record<string, string[]> = {};
+  if (dimensions.neoadjuvantPlatinum?.length === 1) {
+    if (dimensions.neoadjuvantPlatinum[0] === "given") {
+      treatments[clientTreatmentKey("platinum", ["prior", "neoadjuvant"])] = ["yes"];
+    } else if (dimensions.neoadjuvantPlatinum[0] === "not-given") {
+      treatments[clientTreatmentKey("platinum", ["prior", "neoadjuvant"])] = ["no"];
+    }
+  }
+  const concurrentAgent = dimensions.concurrentSystemicRt?.length === 1 ? dimensions.concurrentSystemicRt[0] : undefined;
+  if (concurrentAgent && concurrentAgent !== "none") {
+    treatments[clientTreatmentKey(concurrentAgent, ["concurrent"])] = ["yes"];
+    treatments[clientTreatmentKey("radiotherapy", ["concurrent"])] = ["yes"];
+  }
+  if (dimensions.cyp3a4Comedication?.length === 1 && dimensions.cyp3a4Comedication[0] === "strong-inducer") {
+    treatments[clientTreatmentKey("strong or moderate cyp3a4 inducers", ["concurrent"])] = ["yes"];
+  }
+
   // Post-neoadjuvant `residualNodes` (ypN0 / ypN+) is intentionally not collapsed into primary-surgery
   // `axillaryNodes`: a baseline node-positive tumor clearing to ypN0 is not node-negative at diagnosis.
 
-  return { dimensions, numbers };
+  return { dimensions, numbers, findings, treatments };
 }
 
 type ScopeVerdict = "met" | "not-met" | "unknown";
@@ -1035,6 +1093,22 @@ function evaluateScopeCriterion(c: DoubtScopeCriterion, facts: ClientFacts): Sco
       const fact = facts.numbers[JSON.stringify([c.quantity, c.unit])];
       const verdict = compareNumericAtom(c, fact);
       return verdict === "unknown" ? { verdict: "unknown", atoms: [] } : { verdict, atoms: [c] };
+    }
+    if (c.atom === "finding") {
+      const vals = facts.findings[normalizeClientSlug(c.finding)];
+      if (!vals?.length) return { verdict: "unknown", atoms: [] };
+      const matches = vals.filter(v => c.values.includes(v));
+      if (!matches.length) return { verdict: "not-met", atoms: [c] };
+      if (matches.length === vals.length) return { verdict: "met", atoms: [c] };
+      return { verdict: "unknown", atoms: [] };
+    }
+    if (c.atom === "treatment" && !c.count && !c.outcome && !c.combinedWith && !c.window) {
+      const vals = facts.treatments[clientTreatmentKey(c.agentOrClass, c.settings)];
+      if (!vals?.length) return { verdict: "unknown", atoms: [] };
+      const matches = vals.filter(v => v === "yes");
+      if (!matches.length) return { verdict: "not-met", atoms: [c] };
+      if (matches.length === vals.length) return { verdict: "met", atoms: [c] };
+      return { verdict: "unknown", atoms: [] };
     }
     return { verdict: "unknown", atoms: [] };
   }

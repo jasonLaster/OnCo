@@ -15,7 +15,20 @@ import type { Situation } from "./situation";
  *
  * Every finding named here is one a checked rule in the pinned edition uses (dimension-findings.test.ts).
  */
-type Entailment = { dimension: "priorIld" | "immuneHistory" | "hbvStatus" | "baselineNeuropathy" | "pregnancyStatus" | "cnsMetastasisStatus"; values: readonly string[]; findings: readonly string[] };
+type Entailment = {
+  dimension:
+    | "priorIld"
+    | "immuneHistory"
+    | "hbvStatus"
+    | "baselineNeuropathy"
+    | "pregnancyStatus"
+    | "cnsMetastasisStatus"
+    | "clinicalStage"
+    | "thymicHistology"
+    | "ksGraft";
+  values: readonly string[];
+  findings: readonly string[];
+};
 
 const ACTIVE_CNS = ["active-untreated", "active-progressing"];
 const BRAIN = [...ACTIVE_CNS, "stable-treated"];
@@ -25,6 +38,7 @@ export const DIMENSION_FINDINGS: readonly Entailment[] = [
   // "A history of non-infectious interstitial lung disease or pneumonitis, including drug-induced."
   { dimension: "priorIld", values: ["history-of-ild"], findings: [
     "history-of-ild", "past-medical-history-of-ild", "history-of-interstitial-lung-disease", "interstitial-lung-disease-history",
+    "pre-existing-ild",
     "active-or-history-of-interstitial-lung-disease", "known-history-of-or-evidence-of-interstitial-lung-disease",
     "active-or-past-interstitial-lung-disease-or-pneumonitis-including-drug-induced-or-radiation",
     "previous-clinical-diagnosis-of-non-infectious-interstitial-lung-disease-including-noninfectious-pneumonitis",
@@ -32,6 +46,7 @@ export const DIMENSION_FINDINGS: readonly Entailment[] = [
   // "A solid-organ transplant, or active autoimmune disease needing systemic treatment."
   { dimension: "immuneHistory", values: ["solid-organ-transplant"], findings: [
     "prior-solid-organ-transplantation", "prior-solid-organ-transplant", "solid-organ-transplant-history", "organ-transplant-history",
+    "solid-organ-transplant-recipient",
     "history-of-organ-transplant", "history-of-organ-transplantation", "known-history-of-organ-transplantation",
     "previous-organ-transplantation", "prior-organ-transplantation", "allogenic-tissue-or-solid-organ-transplant",
     "history-of-allogeneic-tissue-or-solid-organ-transplant", "prior-allogeneic-tissue-or-solid-organ-transplant",
@@ -82,6 +97,10 @@ export const DIMENSION_FINDINGS: readonly Entailment[] = [
     "leptomeningeal-disease", "leptomeningeal-metastases", "leptomeningeal-carcinomatosis", "meningeal-carcinomatosis", "carcinomatosis-meningitis",
     "known-carcinomatous-meningitis", "history-or-known-leptomeningeal-disease", "active-or-past-leptomeningeal-disease",
   ] },
+  // Exact clinical stage, thymic histology, and Kaposi graft entailments used by checked safety elevatedRiskWhen rules.
+  { dimension: "clinicalStage", values: ["IV"], findings: ["stage-iv-disease"] },
+  { dimension: "thymicHistology", values: ["thymoma"], findings: ["thymoma"] },
+  { dimension: "ksGraft", values: ["kidney", "liver", "lung", "other-organ"], findings: ["solid-organ-transplant-recipient"] },
 ];
 
 /** The findings a stated situation makes true. A dimension with several values entails only what every one of them does. */

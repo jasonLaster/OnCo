@@ -476,6 +476,37 @@ export function situationToPatient(
     }
   }
 
+  // Bridge ageBand to numeric ageYears bounds; explicit contextAtoms.ageYears below overrides this with an exact point.
+  if (norm.ageBand?.length === 1) {
+    if (norm.ageBand[0] === "70-or-older") {
+      facts[JSON.stringify(["ageYears", "years"])] = { min: 70 };
+    } else if (norm.ageBand[0] === "under-70") {
+      facts[JSON.stringify(["ageYears", "years"])] = { max: 69 };
+    }
+  }
+
+  // Exact treatment projections from situation dimensions.
+  if (norm.neoadjuvantPlatinum?.length === 1) {
+    const platKey = JSON.stringify([canonicalTreatment("platinum"), ["neoadjuvant", "prior"], undefined, undefined, undefined, undefined]);
+    if (norm.neoadjuvantPlatinum[0] === "given") {
+      facts[platKey] = { values: ["yes"] };
+    } else if (norm.neoadjuvantPlatinum[0] === "not-given") {
+      facts[platKey] = { values: ["no"] };
+    }
+  }
+
+  if (norm.concurrentSystemicRt?.length === 1 && norm.concurrentSystemicRt[0] !== "none") {
+    const agent = canonicalTreatment(norm.concurrentSystemicRt[0]);
+    facts[JSON.stringify([agent, ["concurrent"], undefined, undefined, undefined, undefined])] = { values: ["yes"] };
+    facts[JSON.stringify([canonicalTreatment("radiotherapy"), ["concurrent"], undefined, undefined, undefined, undefined])] = { values: ["yes"] };
+  }
+
+  if (norm.cyp3a4Comedication?.length === 1 && norm.cyp3a4Comedication[0] === "strong-inducer") {
+    facts[JSON.stringify([canonicalTreatment("strong or moderate cyp3a4 inducers"), ["concurrent"], undefined, undefined, undefined, undefined])] = {
+      values: ["yes"],
+    };
+  }
+
   // Post-neoadjuvant `residualNodes` (ypN0 / ypN+) is intentionally NOT mapped to primary-surgery
   // `axillaryNodes`: a tumor that was node-positive at diagnosis (e.g. cN1) and cleared to ypN0
   // after neoadjuvant therapy is not a node-negative tumor at diagnosis.
@@ -590,6 +621,10 @@ export function situationToPatient(
       for (const agent of agents) {
         const key = JSON.stringify([agent, ["prior"], undefined, undefined, undefined, undefined]);
         facts[key] = { values: ["yes"] };
+        if (line.outcome === "ongoing") {
+          const concurrentKey = JSON.stringify([agent, ["concurrent"], undefined, undefined, undefined, undefined]);
+          facts[concurrentKey] = { values: ["yes"] };
+        }
       }
     }
   }
@@ -638,6 +673,12 @@ export function projectChartToPatient(
       if (fact.dimension === "performanceStatus" && quote) {
         factQuotes[JSON.stringify(["ecogScore", "score"])] = quote;
         factQuotes[JSON.stringify(["whoPerformanceStatus", "score"])] = quote;
+      }
+      if (fact.dimension === "ageBand" && quote) {
+        factQuotes[JSON.stringify(["ageYears", "years"])] = quote;
+      }
+      if (fact.dimension === "neoadjuvantPlatinum" && quote) {
+        factQuotes[JSON.stringify([canonicalTreatment("platinum"), ["neoadjuvant", "prior"], undefined, undefined, undefined, undefined])] = quote;
       }
       if (fact.dimension === "cnsMetastasisStatus" && quote) {
         for (const f of [

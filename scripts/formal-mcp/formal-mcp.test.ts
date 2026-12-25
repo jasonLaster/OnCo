@@ -1702,4 +1702,76 @@ describe("VC2 root-cause fixes", () => {
     };
     expect(verifyArgumentGraph(store, niTrial).faults).toEqual([]);
   });
+
+  /** One claim that cites one ratio record. Returns the fault codes. */
+  const ratioClaim = (claim: Partial<ArgumentGraphInput["claims"][number]>, population = "HR-positive breast cancer") => {
+    const data = makeFixtureData();
+    const text = "HR 0.70 (0.60 to 0.80), P=0.004; median PFS 24.9 vs 18.1 months; distant recurrence HR 0.35.";
+    data.paperResults["99000088"] = [
+      { id: "ratio-row", kind: "relative-effect", measure: "hazard-ratio", endpoint: "PFS", population, estimate: 0.7, confidenceInterval: { lower: 0.6, upper: 0.8 }, source: { text } },
+    ];
+    return verifyArgumentGraph(createEditionStoreFromData(data), {
+      chartFacts: [],
+      claims: [{ id: "c1", statement: "PFS HR 0.70.", source: { kind: "onco", pmid: "99000088", resultId: "ratio-row" }, quote: text, value: "0.70", strength: "moderate", ...claim }],
+      options: [{ id: "o1", label: "Opt", drugs: ["study drug"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "moderate" }],
+    }).faults.map((f) => f.code);
+  };
+
+  it("6. reads a marker's status without pinning it on the next word, and keeps each status on its own axis", () => {
+    const pop = (claimed: string, recorded: string) => ratioClaim({ population: claimed }, recorded).includes("population_mismatch");
+    expect(pop("HR-positive, HER2-negative breast cancer", "HR-positive breast cancer")).toBe(false);
+    expect(pop("EGFR-mutated NSCLC", "KRAS wild-type NSCLC")).toBe(false);
+    expect(pop("MET-amplified NSCLC", "HER2 non-amplified NSCLC")).toBe(false);
+    expect(pop("hormone-sensitive breast cancer", "endocrine-resistant breast cancer")).toBe(false);
+
+    expect(pop("HER2-positive breast cancer", "HER2-negative breast cancer")).toBe(true);
+    expect(pop("wild-type KRAS colorectal cancer", "KRAS-mutated colorectal cancer")).toBe(true);
+    expect(pop("HRD-negative ovarian cancer", "HRD ovarian cancer")).toBe(true);
+    expect(pop("non-methylated glioblastoma", "methylated MGMT glioblastoma")).toBe(true);
+    expect(pop("castration-sensitive prostate cancer", "castration-resistant prostate cancer")).toBe(true);
+  });
+
+  it("7. binds only ratios to a ratio record, not the medians and p-values its quote also prints", () => {
+    expect(ratioClaim({ value: "24.9", statement: "Median PFS 24.9 versus 18.1 months (HR 0.70)." })).toEqual([]);
+    expect(ratioClaim({ value: "24.9 months", statement: "Median PFS was 24.9 months." })).toEqual([]);
+    expect(ratioClaim({ value: "0.004", statement: "PFS HR 0.70, P=0.004." })).toEqual([]);
+    expect(ratioClaim({ value: "0.70 (0.60 to 0.80)" })).toEqual([]);
+
+    expect(ratioClaim({ value: "0.35", statement: "PFS HR 0.35." })).toEqual(["number_not_in_corpus_record"]);
+    expect(ratioClaim({ value: "0.35 (0.60 to 0.80)", statement: "PFS HR 0.35 (0.60 to 0.80)." })).toEqual(["number_not_in_corpus_record"]);
+  });
+
+  it("8. orders gates by drug whatever name or combination the writer used", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const violated = (first: string, second: string) =>
+      verifyArgumentGraph(store, {
+        chartFacts: [],
+        claims: [],
+        safetyGates: [
+          { id: "g1", optionId: "o1", drug: first, gateKind: "before_first_dose_test", order: 1, status: "failed", action: "First step" },
+          { id: "g2", optionId: "o1", drug: second, gateKind: "before_first_dose_test", order: 2, status: "passed", action: "Second step" },
+        ],
+        options: [{ id: "o1", label: "Opt", drugs: [], supportingClaimIds: [], declaredVerdict: "not_recommended" }],
+      }).faults.some((f) => f.code === "gate_order_violation");
+    expect(violated("Keytruda", "pembrolizumab")).toBe(true);
+    expect(violated("dabrafenib + trametinib", "trametinib")).toBe(true);
+    expect(violated("pembrolizumab", "carboplatin")).toBe(false);
+  });
+
+  it("9. finds a non-inferiority design from the result alone, and is not fooled by the word 'equivalent' in a summary", () => {
+    const graded = (summary: string) => {
+      const data = makeFixtureData();
+      data.entities.push({ id: "paper-x", kind: "paper", name: "X", pmid: "99000089", summary });
+      data.paperResults["99000089"] = [
+        { id: "x-os", kind: "relative-effect", measure: "hazard-ratio", endpoint: "Overall survival", estimate: 0.88, confidenceInterval: { lower: 0.64, upper: 1.21 }, source: { text: "HR 0.88 (0.64 to 1.21)." } },
+      ];
+      return verifyArgumentGraph(createEditionStoreFromData(data), {
+        chartFacts: [],
+        claims: [{ id: "c1", statement: "Overall survival HR 0.88.", source: { kind: "onco", resultId: "x-os" }, quote: "HR 0.88 (0.64 to 1.21).", value: "0.88", strength: "strong" }],
+        options: [{ id: "o1", label: "Opt", drugs: ["study drug"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+      }).faults.some((f) => f.code === "inconclusive_ci_graded_strong");
+    };
+    expect(graded("A noninferiority trial.")).toBe(false);
+    expect(graded("Superiority trial; both arms had equivalent doses.")).toBe(true);
+  });
 });

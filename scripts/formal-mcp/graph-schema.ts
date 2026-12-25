@@ -26,12 +26,16 @@ export const ChartFactSchema = z.strictObject({
   ]),
   date: z.string().max(40).optional(),
   overrides: z.string().min(1).max(120).optional(),
-  nonPivotalReason: z.string().min(1).max(400).optional(),
+  nonPivotalReason: z.string().min(1).max(400).optional().describe(
+    "A 'pending_test', 'failed_test' or 'unknown' fact, or one behind an 'unknown_pending' trial rule, needs either this reason or a pivot whose chartFactId names it.",
+  ),
 });
 export type ChartFactNode = z.infer<typeof ChartFactSchema>;
 
 export const ClaimSourceSchema = z.strictObject({
-  kind: z.enum(["onco", "web_primary", "fda_label", "guideline", "secondary_only"]),
+  kind: z.enum(["onco", "web_primary", "fda_label", "guideline", "secondary_only"]).describe(
+    "A claim from a 'secondary_only' source counts as 'weak' at best, and an option that needs it cannot be an unqualified 'recommended'.",
+  ),
   pmid: z.string().regex(/^\d{1,9}$/, "pmid must be digits only").optional(),
   resultId: z.string().min(1).max(180).optional(),
   nct: z.string().regex(/^NCT\d{8}$/i, "nct must be NCT followed by 8 digits").optional(),
@@ -50,12 +54,20 @@ export const ClaimSchema = z.strictObject({
   endpoint: z.string().max(200).optional(),
   population: z.string().max(300).optional(),
   timepoint: z.string().max(120).optional(),
-  subgroupStatus: z.enum(["overall", "prespecified", "exploratory", "not_stated"]).optional(),
-  value: z.string().max(40).optional(),
+  subgroupStatus: z.enum(["overall", "prespecified", "exploratory", "not_stated"]).optional().describe(
+    "'exploratory' caps a 'strong' claim at 'weak'; a stated 'moderate' or 'weak' is kept.",
+  ),
+  value: z.string().max(40).optional().describe(
+    "The number the claim rests on. It must appear in the quote and in the cited record. A ratio must be the cited record's own estimate, not another endpoint's ratio printed in the same quote.",
+  ),
   comparator: z.string().max(240).optional(),
   premises: z.array(z.string().min(1).max(120)).max(12).optional(),
   assumptions: z.array(z.string().min(1).max(300)).max(12).optional(),
-  strength: StrengthSchema.optional(),
+  strength: StrengthSchema.optional().describe(
+    "Left out, it counts as 'insufficient', or as the weakest premise when the claim has premises. It may not exceed the weakest premise. " +
+      "Each claim with a standing defeater listed in defeaters loses one grade, once. 'strong' is refused for a needed ratio whose CI includes 1.0, " +
+      "unless the design is non-inferiority/equivalence or the statement says the difference was not significant; that second exception does not cover post-hoc or exploratory results.",
+  ),
 });
 export type ClaimNode = z.infer<typeof ClaimSchema>;
 
@@ -79,7 +91,9 @@ export const ConflictSchema = z.strictObject({
   claimA: z.string().min(1).max(120),
   claimB: z.string().min(1).max(120),
   reason: z.string().min(1).max(400),
-  resolution: z.enum(["prefer_a", "prefer_b", "unresolved_disclose"]),
+  resolution: z.enum(["prefer_a", "prefer_b", "unresolved_disclose"]).describe(
+    "A preferred claim defeats the other, which then supports nothing. 'unresolved_disclose' caps both at 'weak' and rules out an unqualified 'recommended' for options resting on either.",
+  ),
   rationale: z.string().min(1).max(500),
 });
 export type ConflictEdge = z.infer<typeof ConflictSchema>;
@@ -92,7 +106,9 @@ export const TrialFitSchema = z.strictObject({
   criterion: z.string().min(1).max(400),
   criterionKind: z.enum(["inclusion", "exclusion", "subgroup_boundary"]),
   relation: z.enum(["matches", "mismatches", "excluded", "unknown_pending"]),
-  severity: z.enum(["hard_exclusion", "extrapolation_gap", "minor"]),
+  severity: z.enum(["hard_exclusion", "extrapolation_gap", "minor"]).describe(
+    "With relation 'mismatches' or 'excluded', 'hard_exclusion' and 'extrapolation_gap' each rule out an unqualified 'recommended', and together cost the option one grade of strength. 'minor' has no effect.",
+  ),
   quote: z.string().max(700).optional(),
 });
 export type TrialFitEdge = z.infer<typeof TrialFitSchema>;
@@ -108,10 +124,18 @@ export const SafetyGateSchema = z.strictObject({
     "drug_interaction",
     "monitoring",
   ]),
-  order: z.number().int().min(1).max(50).optional(),
-  dependsOn: z.array(z.string().min(1).max(120)).max(12).optional(),
+  order: z.number().int().min(1).max(50).optional().describe(
+    "Sequence within one option and drug (brand and generic names match, and a combination includes each of its drugs). A gate cannot be 'passed', 'satisfied_in_chart' or 'addressed_in_plan' " +
+      "after a lower-order gate that is 'failed' or 'blocked', or that is an 'open' before_first_dose_test, contraindication or drug_interaction.",
+  ),
+  dependsOn: z.array(z.string().min(1).max(120)).max(12).optional().describe(
+    "Gate ids that must clear first, for any drug and any gateKind. A 'failed', 'blocked' or 'open' one blocks this gate.",
+  ),
   chartFactIds: z.array(z.string().min(1).max(120)).max(12).optional(),
-  status: z.enum(["open", "passed", "failed", "satisfied_in_chart", "addressed_in_plan", "blocked"]),
+  status: z.enum(["open", "passed", "failed", "satisfied_in_chart", "addressed_in_plan", "blocked"]).describe(
+    "'satisfied_in_chart' needs satisfiedByChartFactId naming a current fact with a result. The option cannot be 'recommended' or 'recommended_with_caveats' while any gate is 'failed', " +
+      "a contraindication is 'open', or a before_first_dose_test or drug_interaction is 'open' or 'blocked'. A failed gate does not lower the strength of the evidence itself.",
+  ),
   satisfiedByChartFactId: z.string().min(1).max(120).optional(),
   action: z.string().min(1).max(500),
 });
@@ -122,7 +146,9 @@ export const PivotSchema = z.strictObject({
   unknownFact: z.string().min(1).max(400),
   chartFactId: z.string().min(1).max(120).optional(),
   changesPreferredOption: z.boolean().optional(),
-  nonPivotalReason: z.string().max(400).optional(),
+  nonPivotalReason: z.string().max(400).optional().describe(
+    "Required when changesPreferredOption is false. In that case ifPositive and ifNegative must not name different outcomes.",
+  ),
   blocksImmediateStart: z.boolean(),
   affectedOptionIds: z.array(z.string().min(1).max(120)).max(12),
   ifPositive: z.string().max(400).optional(),
@@ -149,8 +175,13 @@ export const OptionSchema = z.strictObject({
   neededClaimIds: z.array(z.string().min(1).max(120)).max(24).optional(),
   opposingClaimIds: z.array(z.string().min(1).max(120)).max(24).optional(),
   acknowledgedDefeaterIds: z.array(z.string().min(1).max(120)).max(24).optional(),
-  declaredVerdict: OptionVerdictSchema,
-  conclusionStrength: StrengthSchema.optional(),
+  declaredVerdict: OptionVerdictSchema.describe(
+    "'recommended' is unqualified: it needs at least 'moderate' support and no standing defeater. Name every standing defeater in acknowledgedDefeaterIds unless the verdict is 'not_recommended'.",
+  ),
+  conclusionStrength: StrengthSchema.optional().describe(
+    "May not exceed the weakest needed claim. Left out, the verdict implies it: recommended = strong, recommended_with_caveats = moderate, hold_pending_pivot and equipoise = weak. " +
+      "'recommended' counts as at least 'moderate' whatever is stated.",
+  ),
 });
 export type OptionNode = z.infer<typeof OptionSchema>;
 
@@ -395,7 +426,7 @@ export const FORMAL_TOOLS = [
       "`dependsOn` for cross-drug dependencies, and status: 'blocked' for downstream steps when a prerequisite is failed or open). " +
       "On pivots, when changesPreferredOption !== false provide at least one concrete outcome branch (ifPositive and/or ifNegative; if both are given they must differ), " +
       "and when blocksImmediateStart is true do not set affected options' declaredVerdict to 'recommended' or 'recommended_with_caveats' (use 'hold_pending_pivot', 'equipoise', or 'not_recommended'). " +
-      "Every claim an option needs states its strength; subgroupStatus: 'exploratory' claims cannot be graded 'strong' (capped at 'weak' if 'strong' or unstated), " +
+      "Every claim an option needs states its strength; subgroupStatus: 'exploratory' claims cannot be graded 'strong' (a 'strong' one counts as 'weak'), " +
       "and an unqualified declaredVerdict: 'recommended' implies at least 'moderate' conclusion strength (use 'recommended_with_caveats' or 'equipoise' for 'weak' conclusions). " +
       "Immediately returns the deterministic Dung/ASPIC+ grounded evaluation inline.",
     // Generated from the schema the server enforces, so the writer sees every field it can be faulted on.
@@ -427,7 +458,7 @@ export const FORMAL_TOOLS = [
       "(4) chained defeaters of defeaters, " +
       "(5) ordered interacting safety gates (same option + drug by numeric `order`, cross-drug by explicit `dependsOn`; failed/open prerequisites require downstream steps to be 'blocked') plus unconditional cross-check of every live option's drugs against mandatory before-first-dose and chartFact/patient_factors-triggered corpus safety gates from check_trial_fit_and_safety (missing chart facts are reported in notCovered, not as faults), " +
       "(6) pivot-unknown flip linkage (at least one concrete flipping branch ifPositive/ifNegative when pivotal, and blocksImmediateStart: true forbids 'recommended'/'recommended_with_caveats' on affected options), " +
-      "(7) weakest-premise conclusion strength (unqualified 'recommended' requires at least 'moderate' weakest premise; subgroupStatus: 'exploratory' cannot be 'strong'; and relative-effect claims whose CI crosses 1.0 cannot be graded 'strong' unless non-inferiority/equivalence or explicitly null-qualified). " +
+      "(7) weakest-premise conclusion strength (unqualified 'recommended' requires at least 'moderate' weakest premise; subgroupStatus: 'exploratory' cannot be 'strong'; and relative-effect claims whose CI crosses 1.0 cannot be graded 'strong' unless non-inferiority/equivalence, or explicitly null-qualified and neither post-hoc nor exploratory). " +
       "Returns structured faults only, never suggested prose. Run it at least once and at most three times.",
     inputSchema: {
       type: "object",

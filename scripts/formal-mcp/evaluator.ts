@@ -1,10 +1,11 @@
 // Pure deterministic Dung/ASPIC+ grounded semantics evaluator for scripts/formal-mcp/.
 // Handles:
-// - Structural defeater synthesis (overrides, supersessions, conflicts, trialFits, safetyGates, exploratory/secondary claims, pivots)
+// - Structural defeater synthesis (overrides, supersessions, conflicts, trialFits, safetyGates, secondary-only claims, pivots)
 // - Arbitrary-depth chained defeaters of defeaters (grounded fixed point: IN / OUT / UNDEC)
 // - Ordered interacting safety gates (failed/open prerequisite blocks downstream gates)
 // - Weakest-premise strength propagation (strong > moderate > weak > insufficient)
 // - Deterministic option standings & non-mutating what-if pivot simulation.
+import { expandRegimen } from "../../packages/convex-mirror/convex/lib/regimens.js";
 import type {
   ArgumentGraphInput,
   DefeaterNode,
@@ -319,6 +320,10 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
     };
   }
 
+  // "Keytruda" and "pembrolizumab" are one drug, and a gate on a combination is a gate on each drug in it.
+  const gateDrugs = new Map(gates.map((g) => [g.id, new Set([g.drug.trim().toLowerCase(), ...expandRegimen([g.drug]).drugs])]));
+  const shareDrug = (a: string, b: string) => [...gateDrugs.get(a)!].some((d) => gateDrugs.get(b)!.has(d));
+
   // Propagate gate blocking along explicit dependsOn and same-option numeric order
   for (let iter = 0; iter <= gates.length; iter++) {
     let changed = false;
@@ -338,10 +343,9 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
       // Same-option, same-drug ordered prerequisites: any lower-order gate on the same drug that failed or is an open
       // first-dose test, contraindication or drug interaction blocks g. Cross-drug dependencies use explicit dependsOn.
       if (g.order !== undefined) {
-        const drugNorm = g.drug.trim().toLowerCase();
         for (const peer of gatesByOption.get(g.optionId) ?? []) {
           if (peer.id === g.id || peer.order === undefined || peer.order >= g.order) continue;
-          if (peer.drug.trim().toLowerCase() !== drugNorm) continue;
+          if (!shareDrug(peer.id, g.id)) continue;
           const peerState = gateStates[peer.id];
           const peerBlocks =
             peerState.computedStatus === "failed" ||
@@ -387,7 +391,7 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
   }
 
   // 4. Build Dung/ASPIC+ argumentation framework over claims & defeaters
-  // Synthesize structural defeaters from conflicts, exploratory/secondary claims, trialFits, gates
+  // Synthesize structural defeaters from conflicts, secondary-only claims, trialFits, gates
   interface InternalDefeater {
     id: string;
     kind: DefeaterNode["kind"];
@@ -761,7 +765,7 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
     const optionUndercut = activeUndercuttingDefeaterIds.length > 0;
 
     // Carry undercutting defeaters from active supporting claims and from every premise under them.
-    // Synthetic exploratory/secondary labels only apply to claims actually needed by the conclusion.
+    // Synthetic secondary-only labels only apply to claims actually needed by the conclusion.
     const neededIds = opt.neededClaimIds?.length ? opt.neededClaimIds : opt.supportingClaimIds;
     const neededClosure = premiseClosure(
       graph,

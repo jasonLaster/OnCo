@@ -180,23 +180,26 @@ function markerReadings(s: string): Map<string, Set<string>> {
     if (rawVal === "methylated") return ["meth", "methylated"];
     if (rawVal === "unmethylated" || rawVal === "non-methylated") return ["meth", "unmethylated"];
     if (rawVal === "mutated" || rawVal === "mutant") return ["mut", "mutated"];
-    if (rawVal === "unmutated" || rawVal === "non-mutated" || rawVal === "wild-type" || rawVal === "wildtype") return ["mut", "unmutated"];
+    if (/^(?:unmutated|non-mutated|wild[- ]?type)$/.test(rawVal)) return ["mut", "unmutated"];
     if (rawVal === "deficient") return ["def", "deficient"];
     if (rawVal === "proficient") return ["def", "proficient"];
     if (rawVal === "amplified") return ["amp", "amplified"];
     return ["amp", "unamplified"];
   };
-  const STATUS_PAT = "positive|negative|high|low|methylated|unmethylated|non-methylated|mutated|mutant|unmutated|non-mutated|wild-type|wildtype|deficient|proficient|amplified|unamplified|non-amplified";
-  const MARKER_STOP = new Set(["with", "without", "patients", "tumors", "tumours", "status", "promoter", "gene", "genes", "the", "and", "for", "from", "that", "have", "had", "were", "was", "are", "not", "all", "any", "non"]);
+  const STATUS_PAT = "positive|negative|high|low|methylated|unmethylated|non-methylated|mutated|mutant|unmutated|non-mutated|wild[- ]?type|deficient|proficient|amplified|unamplified|non-amplified";
+  const MARKER_STOP = new Set(["with", "without", "patients", "tumors", "tumours", "status", "promoter", "gene", "genes", "the", "and", "for", "from", "that", "have", "had", "were", "was", "are", "not", "all", "any", "non", "or", "to", "vs", "versus", "in", "of"]);
   // Suffix form: "PD-L1-negative", "MGMT methylated", "KRAS wild-type", "IGHV unmutated"
   for (const m of norm.matchAll(new RegExp(`([a-z0-9][a-z0-9/-]*?)[- ](${STATUS_PAT})\\b`, "g"))) {
     if (MARKER_STOP.has(m[1])) continue;
     const [suffix, val] = classify(m[2]);
     addReading(m[1], suffix, val);
   }
-  // Prefix form: "unmethylated MGMT promoter", "mutated IGHV", "wild-type KRAS"
+  // Prefix form: "unmethylated MGMT promoter", "mutated IGHV", "wild-type KRAS". A status that already belongs to the
+  // word before it says nothing about the word after: "HER2-negative breast cancer" is not "breast: negative".
   for (const m of norm.matchAll(new RegExp(`\\b(${STATUS_PAT})[- ]([a-z0-9][a-z0-9/-]*?)\\b`, "g"))) {
     if (MARKER_STOP.has(m[2])) continue;
+    const owner = norm.slice(0, m.index).match(/([a-z0-9][a-z0-9/]*)[- ]$/)?.[1];
+    if (owner && !MARKER_STOP.has(owner)) continue;
     const [suffix, val] = classify(m[1]);
     addReading(m[2], suffix, val);
   }
@@ -210,15 +213,17 @@ function markersContradict(a: string, b: string): boolean {
   });
 }
 
+/** Opposite statuses that name their own axis. Gene-specific ones (amplified, mutated) are left to markerReadings, which knows the gene. */
 const STATUS_ANTONYM_PAIRS: Array<[RegExp, RegExp]> = [
-  [/\bmethylated\b/i, /\b(?:unmethylated|non[- ]?methylated)\b/i],
+  [/(?<!non[- ]?)\bmethylated\b/i, /\b(?:unmethylated|non[- ]?methylated)\b/i],
   [/\b(?:mmr[- ]?deficient|dmmr|msi[- ]?h(?:igh)?)\b/i, /\b(?:mmr[- ]?proficient|pmmr|mss|msi[- ]?l(?:ow)?)\b/i],
-  [/\b(?:hr[- ]?deficient|hrd[- ]?positive|hrd)\b/i, /\b(?:hr[- ]?proficient|hrd[- ]?negative|hrp)\b/i],
-  [/(?<!non[- ]?)\bamplified\b/i, /\b(?:unamplified|non[- ]?amplified)\b/i],
+  [/\b(?:hr[- ]?deficient|hrd(?![- ]?(?:negative|unknown)))\b/i, /\b(?:hr[- ]?proficient|hrd[- ]?negative|hrp)\b/i],
   [/(?<!non[- ]?)\bepithelioid\b/i, /\b(?:nonepithelioid|non[- ]?epithelioid|sarcomatoid)\b/i],
   [/(?<!non[- ]?)\bsquamous\b/i, /\b(?:nonsquamous|non[- ]?squamous)\b/i],
   [/(?<!non[- ]?)\bmetastatic\b/i, /\b(?:nonmetastatic|non[- ]?metastatic)\b/i],
-  [/\b(?:platinum|castration|hormone|endocrine)[- ]sensitive\b/i, /\b(?:platinum|castration|hormone|endocrine)[- ]resistant\b/i],
+  [/\bplatinum[- ]sensitive\b/i, /\bplatinum[- ]resistant\b/i],
+  [/\b(?:castration|castrate|hormone)[- ]sensitive\b/i, /\b(?:castration|castrate|hormone)[- ]resistant\b/i],
+  [/\bendocrine[- ]sensitive\b/i, /\bendocrine[- ]resistant\b/i],
 ];
 
 function statusAntonymsContradict(a: string, b: string): boolean {
@@ -297,7 +302,7 @@ const NEGATED_BEFORE = new RegExp(
   `\\b(?:no|without|negative for|lacking|non|absent)[- ]+(?:(?:known|sensiti[sz]ing|activating|actionable|targetable|detectable|documented|classical|common)\\s+)*(?:${GENE_LIST}[^.;a-z0-9]*(?:(?:or|and|nor)\\s+)?)*$`,
 );
 /** "EGFR/ALK wild-type", "EGFR and ALK negative". */
-const NEGATED_AFTER = new RegExp(`^(?:\\s*(?:/|,|or|and|nor)+\\s*${GENE_LIST})*[- ]*(?:negative|wild[- ]?type|wt\\b|unmutated)`);
+const NEGATED_AFTER = new RegExp(`^(?:\\s*(?:/|,|or|and|nor)+\\s*${GENE_LIST})*[- ]*(?:negative|wild[- ]?type|wt\\b|unmutated|unamplified|non[- ]?(?:mutated|amplified))`);
 
 function extractPositiveDrivers(raw: string): Set<string> {
   const out = new Set<string>();
@@ -484,30 +489,48 @@ function populationMismatch(claim: ClaimNode, row: EditionRow): boolean {
   return claimed.length > 0 && !claimed.some((t) => held.includes(t));
 }
 
+/**
+ * The number a claim gives as its ratio, or null when its value is something else a ratio record's quote also prints:
+ * a median, a count, a percentage, a p-value or an interval bound.
+ */
+function claimedRatio(claim: ClaimNode): string | null {
+  const value = String(claim.value ?? "").replace(/[·‧]/g, ".").trim();
+  const nums = parsedNumbersIn(value);
+  if (!nums.length || nums[0].isPercent) return null;
+  const UNIT = "(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|patients?|events?|deaths?|percent|%)";
+  if (new RegExp(`\\d\\s*-?${UNIT}(?![a-z])`, "i").test(value) || /^p\b/i.test(value)) return null;
+  // One number, or a ratio followed by its interval: "0.35 (0.17 to 0.72)".
+  if (nums.length > 1 && !/^[^\d.]*\d*\.?\d+\s*(?:[([,;]|95)/.test(value)) return null;
+  const num = value.match(/\d+(?:\.\d+)?|\.\d+/)![0];
+
+  const text = claim.statement.replace(/[·‧]/g, ".");
+  const uses = [...text.matchAll(new RegExp(`(?<![\\d.])${num.replace(".", "\\.")}(?!\\d|\\.\\d)`, "g"))];
+  if (!uses.length) return num;
+  const otherUse = uses.every((m) => {
+    const before = text.slice(0, m.index);
+    const after = text.slice(m.index + m[0].length);
+    if (/\b(?:hr|ratio|relative risk)\s*(?:of|was|is|[=:,(])?\s*$/i.test(before)) return false;
+    return (
+      new RegExp(`^(?:\\s*(?:vs\\.?|versus|and|or|to|compared with|against|[-–])\\s*\\d+(?:\\.\\d+)?)?\\s*-?${UNIT}(?![a-z])`, "i").test(after) ||
+      /\bp(?:[- ]?value)?\s*(?:[=<>≤]|of|was|is)\s*$/i.test(before) ||
+      /\b(?:bound|limit|CI|interval)\b[^.;)]{0,12}$/i.test(before)
+    );
+  });
+  return otherUse ? null : num;
+}
+
 function claimAgainstRow(claim: ClaimNode, row: EditionRow): VerificationFault[] {
   const faults: VerificationFault[] = [];
   const resultId = row.id ? String(row.id) : null;
   const add = (code: string, details: Record<string, unknown>) =>
     faults.push({ check: "number_quote_match", code, severity: "error", claimId: claim.id, details: { ...details, resultId } });
 
+  // A ratio record holds one ratio. Its quote may print others (another endpoint's HR), and those are not its result.
+  const isRatioRow = row.kind === "relative-effect" || RATIO_MEASURES.has(String(row.measure ?? "").toLowerCase());
+  const ratio = isRatioRow && typeof row.estimate === "number" ? claimedRatio(claim) : null;
   if (claim.value && !numberInText(rowTextBlob(row), claim.value)) add("number_not_in_corpus_record", { value: claim.value });
-  // Endpoint-to-number binding: when a relative-effect corpus record carries a structured numeric `estimate` (e.g. HR 0.35),
-  // a ratio claim citing that record cannot substitute another ratio from a multi-endpoint source quote (e.g. locoregional HR 0.20).
-  if (
-    claim.value &&
-    typeof row.estimate === "number" &&
-    (row.kind === "relative-effect" || RATIO_MEASURES.has(String(row.measure ?? "").toLowerCase()))
-  ) {
-    const claimedNums = parsedNumbersIn(claim.value);
-    const isNonPercentSingle = claimedNums.length === 1 && !claimedNums[0].isPercent;
-    const valEsc = claim.value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const hasDurationOrCountUnit = new RegExp(`\\b${valEsc}\\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|patients?|events?|%)\\b`, "i").test(
-      claim.statement,
-    );
-    const statesRatio = /\b(?:hr|hazard\s+ratio|odds\s+ratio|relative\s+risk|risk\s+ratio|incidence\s+rate\s+ratio)\b/i.test(claim.statement);
-    if (isNonPercentSingle && (statesRatio || !hasDurationOrCountUnit) && !numberInText(String(row.estimate), claim.value)) {
-      add("number_not_in_corpus_record", { value: claim.value, recordedEstimate: row.estimate, recordedEndpoint: row.endpoint ?? null });
-    }
+  else if (ratio && !numberInText(String(row.estimate), ratio)) {
+    add("number_not_in_corpus_record", { value: claim.value, recordedEstimate: row.estimate, recordedEndpoint: row.endpoint ?? null });
   }
   if (claim.endpoint && row.endpoint && !endpointsCompatible(claim.endpoint, String(row.endpoint))) {
     add("endpoint_mismatch", { claimedEndpoint: claim.endpoint, recordedEndpoint: String(row.endpoint) });
@@ -1143,10 +1166,12 @@ export function verifyArgumentGraph(
   ): { lower: number; upper: number; resultId: string | null; isPostHoc: boolean } | null => {
     const stmtAndQuote = `${claim.statement} ${claim.quote ?? ""}`;
     if (NON_INFERIORITY_RE.test(stmtAndQuote)) return null;
-    if (claim.source.pmid) {
-      const paper = store.getEntityPure({ id: claim.source.pmid });
+    const pmid = claim.source.pmid ?? (claim.source.resultId ? store.getPaperResultById(claim.source.resultId)?.pmid : undefined);
+    if (pmid) {
+      const paper = store.getEntityPure({ id: pmid });
       const paperMeta = `${String(paper?.tldr ?? "")} ${String(paper?.summary ?? "")}`;
-      if (NON_INFERIORITY_RE.test(paperMeta)) return null;
+      // Only the design's own name counts here: a summary may call two doses "equivalent" in a superiority trial.
+      if (/\b(?:non[- ]?inferior\w*|equivalence)\b/i.test(paperMeta)) return null;
     }
 
     const ratios = rows.filter((row) => {

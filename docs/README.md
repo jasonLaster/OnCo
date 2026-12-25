@@ -48,7 +48,7 @@ Repository entry points: [README](../README.md), [Contributing](../CONTRIBUTING.
 
 | Document | Covers |
 | --- | --- |
-| [Ask OnCo](ASK.md) | Deterministic question-answering pipeline, synthesis modules and source-conflict disclosure |
+| [Ask OnCo](ASK.md) | The model-written answer on the Explorer (rules, limits, kill switch), the deterministic question-answering pipeline, synthesis modules and source-conflict disclosure |
 | [Evaluation suites](evals/README.md) | Registry of eval suites, fixtures, floors, ratchets and `/admin/ops/` scoreboard mapping |
 | [Opus and graph guidance](evals/EVIDENCE.md) | [Use the skill](ACCESS.md#research-with-the-argument-graph), compare [clinical judgment](evals/JUDGMENT.md) and inspect [decisions under changed assumptions](evals/PLANS.md) |
 | [Eval coverage map](evals/EVAL-COVERAGE-MAP.md) | Eval gap audit, coverage status and dated suite baselines |

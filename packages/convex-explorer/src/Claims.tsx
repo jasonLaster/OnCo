@@ -51,7 +51,7 @@ import {
   transferLabel,
   whatIfScenarios,
 } from "./transfer";
-import { buildHash, buildUrl, setParams } from "./router";
+import { askUrl, buildHash, setParams } from "./router";
 import { HistoryButton, Raw, Skeleton } from "./ui";
 import { isDisplayOnlyTrust, parseTrustLabel, TRUST_LABEL_META } from "./evidence/trust";
 import { TrustLegendButton, TrustPill } from "./evidence/TrustLegend";
@@ -1658,7 +1658,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
         <h1>Claims viewer</h1>
         <span className="explorer-status">{count(stats.totalClaims)} structured claims</span>
         <TrustLegendButton label="What do trust labels mean?" />
-        <a className="ask-link" href={buildUrl("ask", "", { q: q.trim() || undefined })}>
+        <a className="ask-link" href={askUrl(q)}>
           <SparkleIcon />
           Ask a clinical question
         </a>
@@ -1880,7 +1880,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
             <span className="interpret-badge" title={parser.result.warning}>
               {sourceBadge(parser.result)}
             </span>
-            <a className="interpret-ask" href={buildUrl("ask", "", { q: parser.result.query })}>
+            <a className="interpret-ask" href={askUrl(parser.result.query)}>
               Explore as a question →
             </a>
             <button type="button" className="interpret-dismiss" onClick={parser.reset} aria-label="Dismiss">

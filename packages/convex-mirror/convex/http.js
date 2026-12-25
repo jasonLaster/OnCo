@@ -1,6 +1,7 @@
 import { anyApi, httpActionGeneric as httpAction, httpRouter } from "convex/server";
 import { evidence } from "./evidenceHttp.js";
 import { mcp, mcpGet, mcpOptions } from "./agent.js";
+import { writtenAnswer, writtenAnswerOptions, writtenAnswerStatus } from "./writtenAnswer.js";
 
 const router = httpRouter();
 const hash = async text => {
@@ -89,4 +90,8 @@ router.route({ path: "/evals", method: "POST", handler: httpAction(async (ctx, r
 router.route({ path: "/mcp", method: "POST", handler: mcp });
 router.route({ path: "/mcp", method: "GET", handler: mcpGet });
 router.route({ path: "/mcp", method: "OPTIONS", handler: mcpOptions });
+// The model-written answer on /ask. Spend cap, visitor limit and kill switch are in writtenAnswer.js.
+router.route({ path: "/written-answer", method: "POST", handler: writtenAnswer });
+router.route({ path: "/written-answer", method: "GET", handler: writtenAnswerStatus });
+router.route({ path: "/written-answer", method: "OPTIONS", handler: writtenAnswerOptions });
 export default router;

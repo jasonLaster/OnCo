@@ -44,7 +44,7 @@ import {
   type UrlParams,
 } from "./smartSearchParams";
 
-const parseClaimQueryRef = makeFunctionReference<"action", { query: string }, ParseClaimQueryResult>(
+const parseClaimQueryRef = makeFunctionReference<"action", { query: string; words?: boolean }, ParseClaimQueryResult>(
   "aiSearch:parseClaimQuery",
 );
 
@@ -70,9 +70,9 @@ export type ParsedQuery = ParseClaimQueryResult & { query: string };
 
 /**
  * The one call to `aiSearch:parseClaimQuery`, shared by the search bar, the Claims toolbar's Interpret button and
- * the Ask page. `run` resolves to the parsed result, or null when the text is empty or the action failed.
+ * the Ask page. Ask passes `words`, which matches word lists and sends the question to no model. `run` resolves to the parsed result, or null when the text is empty or the action failed.
  */
-export function useClaimQueryParser() {
+export function useClaimQueryParser(words = false) {
   const parseClaimQuery = useAction(parseClaimQueryRef);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ParsedQuery | null>(null);
@@ -84,7 +84,7 @@ export function useClaimQueryParser() {
       setLoading(true);
       setError(null);
       try {
-        const parsed = { ...(await parseClaimQuery({ query: trimmed })), query: trimmed };
+        const parsed = { ...(await parseClaimQuery({ query: trimmed, ...(words && { words }) })), query: trimmed };
         setResult(parsed);
         return parsed;
       } catch {
@@ -95,7 +95,7 @@ export function useClaimQueryParser() {
         setLoading(false);
       }
     },
-    [parseClaimQuery],
+    [parseClaimQuery, words],
   );
   const reset = useCallback(() => {
     setResult(null);

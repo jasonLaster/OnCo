@@ -1,6 +1,53 @@
 # How Ask answers a question
 
-Ask uses **no language model**. It searches OnCo records, selects passages and fills templates from
+There are two kinds of Ask, and they follow different rules:
+
+- **The Explorer page, `onco.jlast.io/ask`, shows an answer written by an AI model.** It is a research prototype and no
+  clinician has reviewed it. See [the model-written answer](#the-model-written-answer).
+- **The CLI, the MCP `ask` tool and the `onco.cc/ask` page use no language model.** The rest of this guide describes them.
+
+## The model-written answer
+
+`POST /written-answer` on the hosted Convex deployment ([writtenAnswer.js](../packages/convex-mirror/convex/writtenAnswer.js))
+runs the pipeline in [src/lib/written-answer](../src/lib/written-answer/generate.ts). The answer has four parts: what decides it,
+what the evidence shows and does not show, what to do this week, and what to ask. It has at most 400 words, not counting
+headings and citations.
+
+**The rules that replace "no model text":**
+
+- The page labels the answer model-written, a research prototype and not clinician-reviewed, above the first sentence.
+- A program, not a model, looks up every PMID, trial number, label link, percentage, survival time, hazard ratio and
+  interval in Europe PMC, PubMed Central, ClinicalTrials.gov or DailyMed ([verify.ts](../src/lib/written-answer/verify.ts)).
+  The page marks each one it could not confirm. An answer that cites a study which does not exist or was retracted, or
+  cites none, is not shown. The check shows that a number is in its source. It does not show that the advice is sound.
+- The urgent-care notice is always on the page. A word list, not the model, puts it above the answer when the question
+  mentions a sign such as fever or trouble breathing ([intake.ts](../src/lib/written-answer/intake.ts)).
+- Computed outcome labels (`outcomeLabel`, `outcomeGrades`) stay off the page.
+- The page tells people not to paste real charts or personal details. The server refuses a question over 700 characters, or
+  one that looks as if it holds a name, a date, contact details, an ID number or text from a record.
+- **Questions and answers are never stored or logged by OnCo.** The question travels in a request body, never in the address.
+  Do not add a table field, a mutation argument, a log line or an analytics event that carries either. The model provider
+  receives the question and may keep it for a limited time, and the page says so.
+
+**Limits** ([limits.ts](../src/lib/written-answer/limits.ts)), all checked on the server before the paid API is called:
+
+| Limit | Value | When it is reached |
+| --- | --- | --- |
+| Month | $50, UTC calendar month | No model is called. The page says so and shows OnCo's own records, matched without a model. |
+| Day | $8 | The same |
+| One visitor | 3 answers a day | The same. Counted by a keyed hash of the network address that changes daily |
+| At once | 3 | The visitor is asked to try again in a few minutes |
+
+Each run reserves $3 before its first call and settles at what the API reports. A run that crashes keeps its reservation, so
+the total can only be overstated. A run stops itself before $1.60.
+
+**To switch it off now:** `npx convex env set WRITTEN_ANSWERS_ENABLED off --prod` in `packages/convex-mirror`. Anything but
+`on` is off, and unset is off. **To see the spend and cost per answer:** `npx convex run writtenAnswer:spend --prod`.
+`AI_GATEWAY_API_KEY` pays for it. `WRITTEN_ANSWER_MODEL` overrides the model.
+
+## The deterministic pipeline
+
+This pipeline uses **no language model**. It searches OnCo records, selects passages and fills templates from
 structured fields. Each answer sentence points to a record. When checking a figure, follow that citation
 and read the population, endpoint, treatment group and time point together. A record in the list of
 consulted sources may have supplied no sentence at all.

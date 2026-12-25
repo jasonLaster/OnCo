@@ -52,7 +52,7 @@ The top bar links eleven tabs: **Overview** (`/`), **Catalog** (`/catalog`), **C
 
 - **Keyboard shortcut:** Press `/` anywhere outside an input, textarea, select or open modal dialog to focus the active search box (or jump to `/catalog` if the current view has no search box).
 - **Header actions:** Click the magnifying glass (**Search catalog**) to jump straight to `/catalog` and focus search, or click the sun/moon toggle (**Use light mode** / **Use dark mode**) to switch themes.
-- **Shareable URLs:** Every view, search term, kind filter, sort order, slice tab and open revision drawer is stored in the path and query of the address (for example `/catalog?kind=paper&sort=results` or `/slices/<slice-id>?kind=claim`), so links can be shared and browser Back/Forward works directly.
+- **Shareable URLs:** Except on Ask, which keeps questions out of the address, every view, search term, kind filter, sort order, slice tab and open revision drawer is stored in the path and query of the address (for example `/catalog?kind=paper&sort=results` or `/slices/<slice-id>?kind=claim`), so links can be shared and browser Back/Forward works directly.
 - **Connection status:** When connected, **Overview** shows `Connected to Convex · <url>`. If the WebSocket drops for more than 2.5 seconds, a warning banner states `Disconnected from Convex at <url>. Retrying automatically.` Before the first sync finishes, Explorer displays **Waiting for the first sync** with the Bun sync command and updates automatically when the sync completes.
 
 ## The six views
@@ -148,7 +148,7 @@ gives the function and limit behind each.
 | Page | What it shows | Reads |
 | --- | --- | --- |
 | **Claims** (`/claims`) | Every claim in the argument graph, filtered by cancer, setting, drug, endpoint, claim kind and more. A search box turns a typed question into those filters. | `explorer:searchClaims`, `aiSearch:parseClaimQuery` |
-| **Ask** (`/ask`) | The same claims, starting from a question. | `explorer:searchClaims`, `aiSearch:parseClaimQuery` |
+| **Ask** (`/ask`) | A short answer written by an AI model, with its citations checked by a program, then the matching OnCo claims. A research prototype that no clinician has reviewed. | `POST /written-answer`, `explorer:searchClaims`, `aiSearch:parseClaimQuery` |
 | **Research** (`/research`) | The one reviewed public research release. | `researchBoard:current` |
 | **Ingest** (`/ingest`) | The queue of papers awaiting ingestion, with counts by status and source. | `ingestQueue:summary`, `ingestQueue:list` |
 | **Ops** (`/ops`) | Operations measurements and open feedback. | `ops:dashboard` |

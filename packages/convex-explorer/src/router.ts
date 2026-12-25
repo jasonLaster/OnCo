@@ -22,6 +22,9 @@ export function buildUrl(page: Page, id = "", params: Params = {}) {
 
 export const buildHash = buildUrl;
 
+/** Ask with a question filled in. It sits after the #, which browsers do not send to a server, so it reaches no access log. */
+export const askUrl = (question = "") => buildUrl("ask") + (question.trim() ? "#" + new URLSearchParams({ q: question.trim() }) : "");
+
 export function parseUrl(input: string): Route {
   let raw = input.trim();
   if (/^https?:\/\//i.test(raw)) {

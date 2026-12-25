@@ -3557,7 +3557,7 @@ main.shell:has(.claims-page) {
   }
 }
 
-/* Ask: question to graph */
+/* Ask: the model-written answer (wa-) and the record search under it (ask-) */
 .claims-page.ask-page {
   min-height: calc(100vh - 66px);
 }
@@ -3568,17 +3568,6 @@ main.shell:has(.claims-page) {
   max-width: 880px;
   margin: 0 auto;
   padding: 28px 24px 56px;
-}
-.claims-page .ask-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--j-sage-ink);
 }
 .claims-page .ask-header h1 {
   margin: 6px 0 6px;
@@ -3593,46 +3582,219 @@ main.shell:has(.claims-page) {
   max-width: 70ch;
   color: var(--j-muted-2);
 }
-.claims-page .ask-form {
+.claims-page .wa-labels {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 6px 6px 14px;
-  border: 1px solid var(--j-rule-med);
-  border-radius: 8px;
-  background: var(--j-surface);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(0, 0, 0, 0.04);
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
 }
-.claims-page .ask-form:focus-within {
-  border-color: var(--j-focus-ring);
+.claims-page .wa-labels li {
+  padding: 2px 8px;
+  border: 1px solid var(--j-amber-border);
+  border-radius: 999px;
+  background: var(--j-amber-bg);
+  color: var(--j-amber-ink);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
 }
-.claims-page .ask-form > .icon {
-  color: var(--j-sage);
-}
-.claims-page .ask-input {
-  flex: 1;
-  min-width: 0;
-  padding: 8px 0;
-  border: 0;
-  outline: 0;
-  border-radius: 0;
-  background: transparent;
-  font: inherit;
-  font-size: 15px;
-  line-height: 22px;
+.claims-page .ask-header .wa-urgent,
+.claims-page .wa-urgent {
+  margin: 10px 0 0;
+  max-width: none;
+  padding-left: 12px;
+  border-left: 3px solid #be123c;
+  font-size: 14px;
+  line-height: 21px;
   color: var(--j-ink);
 }
-.claims-page .ask-input::placeholder {
-  color: var(--j-muted-4);
+.claims-page .wa-urgent.is-loud {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #be123c;
+  border-left-width: 6px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 23px;
 }
-.claims-page .ask-submit {
-  height: 36px;
-  padding: 0 16px;
-  flex-shrink: 0;
+.claims-page .wa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-.claims-page .ask-submit:disabled {
+.claims-page .wa-form label {
+  align-self: flex-start;
+  font-weight: 600;
+  color: var(--j-ink-strong);
+}
+.claims-page .wa-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--j-rule-strong);
+  border-radius: 8px;
+  background: var(--j-surface);
+  color: var(--j-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  resize: vertical;
+}
+.claims-page .wa-form textarea:focus-visible {
+  outline: 2px solid var(--j-focus-ring);
+  outline-offset: 1px;
+}
+.claims-page .wa-privacy,
+.claims-page .wa-muted {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--j-muted-2);
+}
+.claims-page .wa-closed {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--j-neutral-bg);
+  color: var(--j-ink);
+}
+.claims-page .wa-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.claims-page .wa-actions .btn-primary {
+  min-height: 44px;
+  padding: 0 18px;
+}
+.claims-page .wa-actions .btn-primary:disabled {
   opacity: 0.55;
   cursor: default;
+}
+.claims-page .wa-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.claims-page .wa-card {
+  padding: 20px 22px;
+  border: 1px solid var(--j-rule-med);
+  border-radius: 10px;
+  background: var(--j-surface);
+}
+.claims-page .wa-card > h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 24px;
+}
+.claims-page .wa-caution {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--j-muted-2);
+}
+.claims-page .wa-answer {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--j-ink);
+}
+.claims-page .wa-answer h2 {
+  margin: 22px 0 6px;
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 650;
+  color: var(--j-ink-strong);
+}
+.claims-page .wa-answer p,
+.claims-page .wa-answer ul,
+.claims-page .wa-answer ol {
+  margin: 0 0 12px;
+}
+.claims-page .wa-answer ul,
+.claims-page .wa-answer ol {
+  padding-left: 22px;
+}
+.claims-page .wa-answer li {
+  margin-bottom: 6px;
+}
+.claims-page .wa-answer a,
+.claims-page .wa-check a {
+  color: var(--j-active-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.claims-page .wa-answer a.wa-dagger {
+  padding: 0 2px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.claims-page .wa-check {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--j-rule-med);
+  font-size: 14px;
+  line-height: 21px;
+}
+.claims-page .wa-check h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 650;
+}
+.claims-page .wa-check p,
+.claims-page .wa-check ul {
+  margin: 0 0 12px;
+}
+.claims-page .wa-check ul,
+.claims-page .wa-sources {
+  padding-left: 20px;
+}
+.claims-page .wa-sources {
+  margin: 0;
+}
+.claims-page .wa-sources li {
+  margin-bottom: 6px;
+}
+.claims-page .wa-sources span {
+  display: block;
+  color: var(--j-muted-2);
+}
+.claims-page .wa-steps {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.claims-page .wa-steps li {
+  position: relative;
+  margin-bottom: 6px;
+  padding-left: 22px;
+}
+.claims-page .wa-steps li::before {
+  position: absolute;
+  left: 2px;
+  content: "✓";
+  color: var(--j-active-ink);
+}
+.claims-page .wa-steps li.is-now {
+  font-weight: 600;
+}
+.claims-page .wa-steps li.is-now::before {
+  content: "•";
+}
+.claims-page .ask-records-head {
+  margin-top: 18px;
+}
+.claims-page .ask-records-head h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 24px;
+}
+.claims-page .ask-records-head p {
+  margin: 0;
+  color: var(--j-muted-2);
 }
 .claims-page .ask-examples {
   display: flex;
@@ -3640,7 +3802,9 @@ main.shell:has(.claims-page) {
   gap: 6px;
 }
 .claims-page .ask-examples .preset-pill {
-  text-decoration: none;
+  height: auto;
+  white-space: normal;
+  text-align: left;
 }
 .claims-page .ask-section {
   padding: 14px 16px;
@@ -3885,12 +4049,6 @@ main.shell:has(.claims-page) {
   }
   .claims-page .ask-tile-note {
     display: none;
-  }
-  .claims-page .ask-form {
-    flex-wrap: wrap;
-  }
-  .claims-page .ask-submit {
-    width: 100%;
   }
 }
 

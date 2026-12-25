@@ -7,6 +7,7 @@ import { evalTables } from "./evalSchema.js";
 import { researchTables } from "./researchSchema.js";
 import { siteTables } from "./siteSchema.js";
 import { agentTables } from "./agentSchema.js";
+import { writtenAnswerTables } from "./writtenAnswerSchema.js";
 import * as usage from "./opsConvexFields";
 import * as ops from "./opsFields";
 
@@ -63,4 +64,5 @@ export default defineSchema({
   ...researchTables,
   ...siteTables,
   ...agentTables,
+  ...writtenAnswerTables,
 });

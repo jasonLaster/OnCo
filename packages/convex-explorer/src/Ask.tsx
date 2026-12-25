@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "convex/react";
 import { api, type ClaimFacets, type ClaimRow, type FacetOption, type Stats } from "./api";
 import { claimArgsFromFilters, hasScope, ingestQueryFor, lastChecked, scopeArgsFromFilters, uniqueDecisions } from "./askQuery";
 import { assumptionStatus, assumptionStatusLabel, bridgeSummary } from "./claimView";
 import { count, label } from "./format";
-import { CloseIcon, SparkleIcon, TransferIcon } from "./icons";
-import { buildUrl, navigate } from "./router";
+import { CloseIcon, TransferIcon } from "./icons";
+import { buildUrl } from "./router";
 import {
   filtersToUrlParams,
   sourceBadge,
@@ -14,13 +14,23 @@ import {
 } from "./SmartClaimSearch";
 import { hasTypedTransfer, TRANSFER_CLAIM_KIND } from "./transfer";
 import { Skeleton } from "./ui";
+import { AnswerPanel, AskForm, Labels, URGENT_NOTICE, useWrittenAnswer } from "./WrittenAnswer";
+import { siteUrl } from "./answerClient";
+
+const ENDPOINT = siteUrl(import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210") + "/written-answer";
 
 export const ASK_EXAMPLES: readonly string[] = [
-  "Does adjuvant capecitabine help in TNBC with residual disease after neoadjuvant pembrolizumab?",
-  "Olaparib or capecitabine for gBRCA residual breast cancer?",
-  "Should pembrolizumab stop after an immune side effect in early TNBC?",
-  "Lutetium or cabazitaxel in metastatic prostate cancer?",
+  "I have triple-negative breast cancer with some left after chemo and pembrolizumab. No BRCA mutation. Would adding capecitabine help?",
+  "My father is 78 with stage III colon cancer after surgery. Is it worth adding oxaliplatin to his chemo?",
+  "My prostate cancer is growing after enzalutamide. Should I have lutetium or cabazitaxel next?",
 ];
+
+/** A question handed over from another page arrives after the # or in an old ?q= link. It is read once and taken out of the address. */
+export function takeQuestion(href: string): { question: string; clean: string } {
+  const url = new URL(href);
+  const question = (new URLSearchParams(url.hash.replace(/^#/, "")).get("q") ?? url.searchParams.get("q") ?? "").trim();
+  return { question, clean: url.pathname };
+}
 
 const FILTER_LABELS: ReadonlyArray<[keyof ParsedClaimFilters, string, keyof ClaimFacets | null]> = [
   ["cancer", "Cancer", "cancers"],
@@ -104,20 +114,32 @@ function ClaimLine({ row, children }: { row: ClaimRow; children?: ReactNode }) {
   );
 }
 
-export function Ask({ stats, params }: { stats: Stats; params: URLSearchParams }) {
-  const q = (params.get("q") ?? "").trim();
-  const [draft, setDraft] = useState(q);
-  const parser = useClaimQueryParser();
-  const lastRun = useRef("");
+export function Ask({ stats }: { stats: Stats }) {
+  const [draft, setDraft] = useState("");
+  const [q, setQ] = useState("");
+  const parser = useClaimQueryParser(true);
+  const { state, closed, ask } = useWrittenAnswer(ENDPOINT);
   const { run } = parser;
 
   useEffect(() => {
-    setDraft(q);
-    if (q && q !== lastRun.current) {
-      lastRun.current = q;
-      void run(q);
-    }
-  }, [q, run]);
+    const take = () => {
+      const { question, clean } = takeQuestion(location.href);
+      if (!question) return;
+      setDraft(question);
+      history.replaceState(null, "", clean);
+    };
+    take();
+    window.addEventListener("hashchange", take);
+    return () => window.removeEventListener("hashchange", take);
+  }, []);
+
+  const submit = (question: string) => {
+    setQ(question);
+    void run(question);
+    if (!closed) ask(question);
+  };
+  // A question the server sent back for editing has personal details in it: do not go on searching with it.
+  const showRecords = q && !(state.kind === "stopped" && state.edit);
 
   const parsed = parser.result && parser.result.query === q ? parser.result : null;
   // Filters the reader removed from the parser's reading, to widen the search without retyping the question.
@@ -135,16 +157,6 @@ export function Ask({ stats, params }: { stats: Stats; params: URLSearchParams }
     filters && scoped ? { ...scopeArgsFromFilters(filters), claimKind: TRANSFER_CLAIM_KIND, limit: 60 } : "skip",
   );
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const next = draft.trim();
-    if (!next) return;
-    if (next === q) {
-      lastRun.current = next;
-      void run(next);
-    } else navigate(buildUrl("ask", "", { q: next }));
-  };
-
   const typed = (transfers?.items ?? []).filter(hasTypedTransfer);
   const contested = typed.filter(r => (r.assumptions ?? []).some(a => a.status === "contested")).length;
   const decisions = uniqueDecisions(matched?.items ?? []);
@@ -161,50 +173,46 @@ export function Ask({ stats, params }: { stats: Stats; params: URLSearchParams }
     <div className="claims-page ask-page">
       <div className="ask-column">
         <div className="ask-header">
-          <span className="ask-kicker">
-            <SparkleIcon /> Question to graph
-          </span>
-          <h1>Ask a clinical question</h1>
+          <h1>Ask about a cancer treatment decision</h1>
+          <Labels />
           <p>
-            OnCo reads a plain-English question as filters on its claims graph, then shows what was measured, which
-            assumptions carry that evidence to the situation asked about, and what nobody has tested yet. It is a map of
-            the evidence, not medical advice.
+            An AI model reads the published studies, trial registries and drug labels, then writes a short answer: what
+            decides it, what the evidence shows and does not show, what to do this week and what to ask. A program then
+            looks up every study number and figure in its source. It is not medical advice.
           </p>
+          <p className="wa-urgent">{URGENT_NOTICE}</p>
         </div>
 
-        <form className="ask-form" onSubmit={submit}>
-          <SparkleIcon />
-          <input
-            type="search"
-            className="ask-input"
-            aria-label="Your clinical question"
-            placeholder="e.g. Does capecitabine still help after pembrolizumab in TNBC with residual disease?"
-            value={draft}
-            maxLength={500}
-            onChange={e => setDraft(e.target.value)}
-          />
-          <button type="submit" className="btn-primary ask-submit" disabled={!draft.trim() || parser.loading}>
-            {parser.loading ? "Reading…" : "Explore"}
-          </button>
-        </form>
+        <AskForm draft={draft} setDraft={setDraft} busy={state.kind === "writing"} closed={closed} onAsk={submit} />
         {!q && (
           <div className="ask-examples" role="group" aria-label="Example questions">
             {ASK_EXAMPLES.map(ex => (
-              <a key={ex} className="preset-pill" href={buildUrl("ask", "", { q: ex })}>
+              <button key={ex} type="button" className="preset-pill" onClick={() => setDraft(ex)}>
                 {ex}
-              </a>
+              </button>
             ))}
           </div>
         )}
 
-        {parser.error && q && (
+        <AnswerPanel state={state} />
+
+        {showRecords && (
+          <div className="ask-records-head">
+            <h2>What OnCo's own records hold</h2>
+            <p>
+              Matched by word lists, with no AI model. These are the claims, untested questions and decision models in
+              OnCo's evidence graph; the written answer above does not use them.
+            </p>
+          </div>
+        )}
+        {showRecords && parser.error && (
           <p className="interpret-status is-error" role="alert">
             {parser.error}
           </p>
         )}
-        {q && !parsed && !parser.error && <Skeleton />}
+        {showRecords && !parsed && !parser.error && <Skeleton />}
 
-        {parsed && filters && (
+        {showRecords && parsed && filters && (
           <>
             <Section title="How OnCo read it" kicker={<span className="interpret-badge">{sourceBadge(parsed)}</span>}>
               {read.length > 0 ? (
@@ -397,10 +405,10 @@ export function Ask({ stats, params }: { stats: Stats; params: URLSearchParams }
                 <h2>Is newer evidence waiting to be read?</h2>
                 <p>
                   The ingest queue lists public papers OnCo has found but not yet extracted. Search it for{" "}
-                  <code>{ingestQ || q}</code> to see whether a relevant paper is pending.
+                  <code>{ingestQ || "your topic"}</code> to see whether a relevant paper is pending.
                 </p>
               </div>
-              <a className="btn-secondary" href={buildUrl("ingest", "", { q: ingestQ || q })}>
+              <a className="btn-secondary" href={buildUrl("ingest", "", { q: ingestQ || undefined })}>
                 Check the ingest queue →
               </a>
             </section>

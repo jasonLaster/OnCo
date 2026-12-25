@@ -202,7 +202,7 @@ function DataView({ route }: { route: Route }) {
                 {page === "catalog" && <Catalog stats={stats} params={params} />}
                 {page === "entity" && <EntityPage key={id} id={id} />}
                 {page === "claims" && <Claims stats={stats} params={params} />}
-                {page === "ask" && <Ask stats={stats} params={params} />}
+                {page === "ask" && <Ask stats={stats} />}
                 {page === "slices" && <Slices stats={stats} id={id} params={params} />}
                 {page === "conflicts" && <Conflicts params={params} />}
                 {page === "ingest" && <Ingest params={params} />}
@@ -250,6 +250,7 @@ function App({ client, evalClient }: { client: ConvexReactClient; evalClient: Co
       if (dest.origin !== location.origin || !isAppPath(dest.pathname) || !staysInShell) return;
       e.preventDefault();
       navigate(dest.pathname + dest.search);
+      if (dest.hash) location.hash = dest.hash;
     }
     document.addEventListener("click", onLinkClick);
     return () => document.removeEventListener("click", onLinkClick);

@@ -58,7 +58,9 @@ Readers can switch **region** (so "approved" reflects their regulator's verdict,
 
 ## Ask OnCo: what it guarantees
 
-Ask OnCo (`/ask/`, `npx onco-cc ask` and the `ask` tool in `onco-mcp`) answers questions directly from the OnCo corpus. Its technical pipeline is documented in [Ask OnCo](ASK.md); its product guarantees come from `src/lib/ask.ts`, `src/lib/ask-compose.ts` and `src/lib/ask-reasoning.ts`:
+The Explorer's Ask page (`onco.jlast.io/ask`) is the exception to everything in this section: an AI model writes its answers. It is labelled model-written, a research prototype and not clinician-reviewed. A program checks its citations and figures, spending is capped, and questions are not stored. Its rules are in [the model-written answer](ASK.md#the-model-written-answer).
+
+Elsewhere, Ask OnCo (`onco.cc/ask/`, `npx onco-cc ask` and the `ask` tool in `onco-mcp`) answers questions directly from the OnCo corpus. Its technical pipeline is documented in [Ask OnCo](ASK.md); its product guarantees come from `src/lib/ask.ts`, `src/lib/ask-compose.ts` and `src/lib/ask-reasoning.ts`:
 
 - **No language model is involved.** Retrieval fuses lexical search and concept search, then assembles answers deterministically from record text and reviewed structured rows.
 - **Every sentence carries a citation.** Intent templates cover twelve question shapes (define, treatments, approval, mechanism, side effects, trials, results, compare, prognosis, who, cost and biomarkers), putting the plain-English TL;DR first and one level deeper after. When no template applies, extractive sentence retrieval returns the highest-scoring sentences from the retrieved records with their source links.

@@ -33,7 +33,7 @@ I would like to hear what is wrong, what is missing, and what you would build on
 - "How do you know it is right?" Every fact links its primary source and carries the date it was checked. Weekly workflows cross-check trial statuses against ClinicalTrials.gov and US labels against openFDA; the audit page lists contradictions and stale records; corrections are public. Named clinical review has not started and is the biggest gap.
 - "Why NC?" Individuals, students, charities and academics use it free. Companies that want it inside a product pay, which is how the work is funded without advertising or tracking.
 - "Why static?" Everything is derived from the corpus at build time, so there is nothing to scale, nothing to leak, and the API is just files on a CDN.
-- "Is it an LLM writing this?" Records are TypeScript files in the repository with a git history per record (/history/); sources are checked by scripts against the registries named above. Summaries are edited text with a source list, not generated at request time.
+- "Is it an LLM writing this?" Records are TypeScript files in the repository with a git history per record (/history/); sources are checked by scripts against the registries named above. Summaries are edited text with a source list, not generated at request time. One page is different: Ask on onco.jlast.io is written by an AI model at request time, is labelled that way, and is a research prototype.
 
 ## Product Hunt
 

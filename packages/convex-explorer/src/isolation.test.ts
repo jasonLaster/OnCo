@@ -110,6 +110,10 @@ describe("Convex isolation", () => {
                 '"/data/paper-backfill/index.json"',
                 "`/data/paper-backfill/b-${bucket}.json`",
               ]).toContain(node.arguments[0]?.getText(file));
+            } else if (fn === "fetch" && (name === "answerClient.ts" || name === "WrittenAnswer.tsx")) {
+              // The model-written answer on Ask: a POST body, so the question stays out of addresses and caches.
+              expect(node.arguments[0]?.getText(file)).toBe("endpoint");
+              if (name === "answerClient.ts") expect(node.arguments[1]?.getText(file)).toContain('method: "POST"');
             } else expect(fn, name).not.toMatch(
               /(?:^|\.)(?:fetch|query|action|mutation|useMutation|useAction|glob|readFileSync)$/,
             );

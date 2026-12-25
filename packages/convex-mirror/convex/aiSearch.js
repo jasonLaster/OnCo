@@ -539,9 +539,12 @@ export async function parseWithGateway(query, facets, env = process.env, fetchIm
 }
 
 export const parseClaimQuery = actionGeneric({
-  args: { query: v.string() },
-  handler: async (ctx, { query }) => {
+  // `words` keeps the question on this server: the Ask page promises its record search uses no model.
+  args: { query: v.string(), words: v.optional(v.boolean()) },
+  handler: async (ctx, { query, words }) => {
     const data = await ctx.runQuery(overview, {});
-    return parseWithGateway(query, data?.stats?.claimFacets ?? null);
+    const facets = data?.stats?.claimFacets ?? null;
+    if (words) return buildResult(validateParsedFilters(fallbackParseQuery(query, facets), facets).filters, facets, "fallback", null);
+    return parseWithGateway(query, facets);
   },
 });

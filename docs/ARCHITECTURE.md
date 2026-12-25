@@ -56,7 +56,7 @@ flowchart LR
 | Convex store | Revisions, changesets and immutable editions of the same records, plus the Explorer read model. | [Convex overview](convex/README.md) |
 | Explorer | A separate client that reads the Convex store through public queries. | [How the Explorer reads Convex](convex/EXPLORER.md) |
 | Evaluations | Probe suites with floors that only rise, and an archive of every run. | [Evaluation registry](evals/README.md) |
-| Ask | Deterministic question answering over the catalogue and the graph. | [Ask OnCo](ASK.md) |
+| Ask | Deterministic question answering over the catalogue and the graph in the CLI and MCP. On the Explorer, a labelled model-written research prototype. | [Ask OnCo](ASK.md) |
 
 ## As built
 

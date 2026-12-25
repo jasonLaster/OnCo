@@ -7,6 +7,7 @@ import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import * as Data from "@/data/reasoning";
 import * as St from "./statements";
 import * as Td from "./tool-differential";
+import { COHORT_ONLY_SLICES, cohortOnlyProblems, priorHistoryProblems } from "./eval-assertions";
 import * as A from "./argument";
 import * as D from "./decision";
 import * as I from "./intervention";
@@ -36,7 +37,8 @@ import type { Dimension, Situation, SituationOrUnion } from "./situation";
  *   crossover-closure              an OS claim on a trial with a subsequent-therapy imbalance carries that doubt.
  *   grade-no-subgroup-high         randomized evidence made only of subgroup lines is never graded high.
  *   calibration-and-scale          slices enumerate themselves; landmarks are part of an estimand; an input carried
- *                                  only by a superseded cut says so; BCC creams owe no OS trial; the run is timed.
+ *                                  only by a superseded cut says so; BCC creams owe no OS trial.
+ *   eval-runtime-budget            the run reaches this point within EVAL_BUDGET_MS. Timing only, never correctness.
  *
  * HOOK FOR PARALLEL PROBES. A probe file of its own (statement store, decide()-differential) exports a function of
  * the same shape as `runV3Probes` and is called beside it in `runReasoningEval`; it receives the same `ProbeContext`.
@@ -66,8 +68,19 @@ export type ProbeContext = {
   startedAt: number;
 };
 
-/** The eval's time budget for the whole run on the 13-slice graph: about ten times what it takes on a quiet machine. */
+/**
+ * The eval's time budget, read after `calibration-and-scale`. It was set on the 13-slice graph, at about ten times what
+ * the run took on a quiet machine. The graph now has 74 slices, and CI reads 46 to 153 s at this point depending partly
+ * on the runner (130 reports, 22 to 24 December 2026). Do not raise it: the miss is real, and stays reported as a
+ * failure until the eval is faster. Owner: the Continual improvement manager.
+ */
 export const EVAL_BUDGET_MS = 60_000;
+
+/**
+ * The only check whose result depends on the clock. It is separate so that a slow runner can neither cause nor hide a
+ * correctness failure; eval-v4-surfaces-stress.test.ts requires every other check to pass. Keep it to one assertion.
+ */
+export const EVAL_RUNTIME_CHECK = "eval-runtime-budget";
 
 const sameJson = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -462,14 +475,33 @@ export function runV3Probes(ctx: ProbeContext): void {
       }
     }
     L.check(unlocked === 0, `${unlocked}/${n} options unlocked by an unrelated prior line`);
-    // Through a plan: the prerequisite error names the class; a real model without history rules is unchanged.
+    // Through a plan: the prerequisite error names the class; a real model without history rules gains only trial caveats.
     const plan = g.validatePlan(m, metastatic, ["eval-after-cdk-progression"], [], { priorLines: [completedClass] });
     L.check(!plan.valid && plan.issues.some(x => x.kind === "requires-prior-line" && /cdk46-inhibitor/.test(x.detail)), `plan with a completed CDK4/6 course: ${JSON.stringify(plan.issues.map(x => x.kind))}`);
     const first = g.validatePlan(m, metastatic, ["eval-no-history-rule", "eval-first-line-only"], [], { priorLines: [] });
     L.check(first.issues.some(x => x.kind === "excluded-by-prior-line" && x.option === "eval-first-line-only"), "a first-line-only option placed after another plan step is not excluded");
-    let realSame = 0, realN = 0;
-    for (const rm of decisionModels) { realN++; if (sameJson(D.evaluateDecision(g, rm, rm.situation), D.evaluateDecision(g, rm, rm.situation, { priorLines: [progressedPalbo, platinum] }))) realSame++; }
-    L.check(realSame === realN, `${realN - realSame}/${realN} real models change with a prior history although no option states a history rule`);
+    // This compared the whole output until prior lines began to reach the linked trials' entry rules (939b8b681f). Added
+    // caveats are intended, so each part is now checked by itself; everything else must still be identical.
+    const changed: string[] = [], lost: string[] = [], unexplained: string[] = [], emptyChanged: string[] = [];
+    let added = 0;
+    for (const rm of decisionModels) {
+      const before = D.evaluateDecision(g, rm, rm.situation);
+      const diff = priorHistoryProblems(before, D.evaluateDecision(g, rm, rm.situation, { priorLines: [progressedPalbo, platinum] }));
+      changed.push(...diff.changedFields);
+      lost.push(...diff.lostCaveats);
+      unexplained.push(...diff.unexplainedCaveats);
+      added += diff.addedCaveats.length;
+      if (!sameJson(before, D.evaluateDecision(g, rm, rm.situation, { priorLines: [] }))) emptyChanged.push(rm.id);
+    }
+    L.check(changed.length === 0, `a prior history changes more than trial caveats although no option states a history rule: ${changed.slice(0, 5).join(", ")}`);
+    L.check(lost.length === 0, `a prior history removes trial caveats: ${lost.slice(0, 5).join(", ")}`);
+    L.check(unexplained.length === 0, `caveats added by a prior history without a prior-treatment atom: ${unexplained.slice(0, 5).join(", ")}`);
+    L.check(emptyChanged.length === 0, `an empty history changes ${emptyChanged.slice(0, 5).join(", ")}`);
+    // Positive control: CheckMate 227 took patients with no prior systemic anticancer therapy.
+    const nsclc = model("metastatic-nsclc-1l-decision");
+    const caveats227 = (priorLines: D.PriorLine[]) => D.evaluateDecision(g, nsclc, nsclc.situation, { priorLines }).find(o => o.id === "opt-mnsclc-227-positive")?.trialCaveats.map(x => x.ruleId);
+    L.check(caveats227([])?.includes("checkmate-227-reg-1") === false && caveats227([platinum])?.includes("checkmate-227-reg-1") === true, "control: prior carboplatin does not add checkmate-227-reg-1 to opt-mnsclc-227-positive");
+    L.note(`${added} trial caveats added across ${decisionModels.length} real models`);
   });
 
   // ===================================================================================================================
@@ -599,16 +631,19 @@ export function runV3Probes(ctx: ProbeContext): void {
   // ===================================================================================================================
   // 10. calibration-and-scale
   // ===================================================================================================================
-  probe("freshness", "calibration-and-scale", "Slices enumerate from the decision models; a landmark is part of the estimand; a superseded-only input says so; BCC creams owe no OS trial; the run fits its budget", L => {
-    // (a) Slices: every registered entry in namedSlices and reasoningSlices is covered and owns >=1 decision model.
+  probe("freshness", "calibration-and-scale", "Slices enumerate from the decision models; a landmark is part of the estimand; a superseded-only input says so; BCC creams owe no OS trial", L => {
+    // (a) Slices: every registered entry in namedSlices and reasoningSlices is covered and owns >=1 decision model,
+    // except the named cohort-only slices, which must hold cohorts and nothing else.
     const named = Data.namedSlices as readonly (readonly [string, { readonly claims: readonly unknown[]; readonly decisions?: readonly { id: string }[] }])[] | undefined;
     const registry = Data.reasoningSlices as readonly { slice: string; decisionIds: readonly string[] }[] | undefined;
     L.check(Array.isArray(named) && named.length >= 33, `namedSlices: ${named?.length}`);
     L.check(Array.isArray(registry) && registry.length === (named?.length ?? -1), `reasoningSlices: ${registry?.length} vs namedSlices: ${named?.length}`);
     if (named && registry) {
       L.check(named.every(([name], i) => registry[i]?.slice === name), "namedSlices and reasoningSlices order diverged");
-      const emptySlices = named.filter(([, s]) => !s.claims.length || !(s.decisions?.length)).map(([name]) => name);
+      const emptySlices = named.filter(([name, s]) => !COHORT_ONLY_SLICES.has(name) && (!s.claims.length || !(s.decisions?.length))).map(([name]) => name);
       L.check(emptySlices.length === 0, `slices without claims or decisions: ${emptySlices.join(", ")}`);
+      const cohortOnly = [...COHORT_ONLY_SLICES].flatMap(id => cohortOnlyProblems(named.find(([name]) => name === id)?.[1], g.cohorts).map(p => `${id}: ${p}`));
+      L.check(cohortOnly.length === 0, `cohort-only slices: ${cohortOnly.join("; ")}`);
       const owners = decisionModels.map(m => registry.filter(r => r.decisionIds.includes(m.id)).length);
       L.check(owners.every(n => n === 1), `${owners.filter(n => n !== 1).length} decision models not owned by exactly one slice`);
     }
@@ -667,10 +702,14 @@ export function runV3Probes(ctx: ProbeContext): void {
     L.check(bccOs.length === 0, `${bccOs.length} BCC topical groups asked for overall survival`);
     L.check(pat.gaps.some(x => x.subject.startsWith("basal-cell-carcinoma:") && x.slot === "safety-or-discontinuation"), "control: BCC safety slots are no longer asked for");
     L.check(pat.gaps.some(x => x.subject.startsWith("colorectal:") && x.slot === "overall-survival"), "control: colorectal OS slots are no longer asked for");
-    // (e) The run fits its budget.
+    L.note(`${mism} landmark changes`);
+  });
+
+  // Read at the same point as when it was part of calibration-and-scale, so earlier readings stay comparable.
+  probe("freshness", EVAL_RUNTIME_CHECK, "The evaluation reaches this point within its time budget (timing only)", L => {
     const elapsed = Math.round(performance.now() - ctx.startedAt);
     L.check(elapsed < EVAL_BUDGET_MS, `eval took ${elapsed} ms, budget ${EVAL_BUDGET_MS} ms`);
-    L.note(`${mism} landmark changes; ${elapsed} ms to this probe (budget ${EVAL_BUDGET_MS} ms)`);
+    L.note(`${elapsed} ms to this probe`);
   });
 
   // ===================================================================================================================

@@ -10,6 +10,7 @@ import * as D from "./decision";
 import * as P from "./patterns";
 import * as Rz from "./reasoner";
 import * as S from "./situation";
+import { COHORT_ONLY_SLICES, cohortOnlyProblems } from "./eval-assertions";
 import { runV3Probes } from "./eval-v3";
 import { runV4BiasProbes } from "./eval-v4-bias";
 import { runV4TumorBoardProbes } from "./eval-v4-tumor-board";
@@ -508,6 +509,13 @@ export function runReasoningEval(options: {
   for (const { slice, sliceName, claimsCount, decisionId } of SLICES) {
     probe("decisions", `dec-${slice}`, `Decision model for ${slice} evaluates, resolves every claim, and each branch applies to itself`, L => {
       L.check(Boolean(sliceName), `decision model ${decisionId} is in no registered slice of namedSlices`);
+      if (COHORT_ONLY_SLICES.has(sliceName)) {
+        const data = namedSlices.find(([name]) => name === sliceName)?.[1];
+        const problems = cohortOnlyProblems(data, g.cohorts);
+        L.check(problems.length === 0, `cohort-only slice ${sliceName}: ${problems.join("; ")}`);
+        L.note(`cohort-only: ${data?.cohorts.length} cohorts`);
+        return;
+      }
       L.check(claimsCount > 0, `slice ${sliceName || slice} registers ${claimsCount} claims`);
       L.check(Boolean(decisionId), `slice ${sliceName} in namedSlices registers no decision model`);
       if (!decisionId) return;

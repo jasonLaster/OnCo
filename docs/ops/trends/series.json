@@ -1733,6 +1733,133 @@
    "tests": null,
    "tokens": null,
    "tokensByModel": []
+  },
+  {
+   "day": "2026-12-24",
+   "modal": {
+    "jobs": 331,
+    "estUsd": 3.23,
+    "billedUsd": 3.69,
+    "billedCpuUsd": 2.41,
+    "billedMemoryUsd": 1.29,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 12,
+    "unfinishedFloorUsd": 0.04,
+    "unfinishedCeilingUsd": 0.32,
+    "baseBuildUsd": 0.058,
+    "accountedUsd": 3.32,
+    "billedOverAccounted": 1.11,
+    "failedJobs": 112,
+    "failedUsd": 1.06,
+    "failedSharePct": 33,
+    "knownFailureJobs": 36,
+    "knownFailureUsd": 0.473,
+    "knownFailureSharePct": 14.7,
+    "refusedReruns": 8,
+    "requestedCoreS": 36869,
+    "usedCoreS": 45787,
+    "cpuUtilPct": 124.2,
+    "requestedGibS": 161100,
+    "rssGibS": 95777,
+    "memUtilPct": 59.5,
+    "memOver90Pct": 3.9
+   },
+   "runs": 146,
+   "emptyTraceDirs": 1,
+   "wall": {
+    "audit": {
+     "jobs": 15,
+     "p50S": 34.4,
+     "p90S": 49.9,
+     "hours": 0.15
+    },
+    "build": {
+     "jobs": 9,
+     "p50S": 26.6,
+     "p90S": 93.7,
+     "hours": 0.09
+    },
+    "eval": {
+     "jobs": 5,
+     "p50S": 72.3,
+     "p90S": 1041.2,
+     "hours": 0.35
+    },
+    "freshness": {
+     "jobs": 2,
+     "p50S": 2,
+     "p90S": 10.9,
+     "hours": 0
+    },
+    "lint": {
+     "jobs": 41,
+     "p50S": 78.2,
+     "p90S": 128.9,
+     "hours": 0.95
+    },
+    "other": {
+     "jobs": 57,
+     "p50S": 84.1,
+     "p90S": 582.4,
+     "hours": 3.19
+    },
+    "typecheck": {
+     "jobs": 68,
+     "p50S": 83.3,
+     "p90S": 129.9,
+     "hours": 1.52
+    },
+    "validate": {
+     "jobs": 49,
+     "p50S": 16,
+     "p90S": 25.3,
+     "hours": 0.26
+    },
+    "vitest": {
+     "jobs": 85,
+     "p50S": 18.7,
+     "p90S": 85.6,
+     "hours": 1.57
+    }
+   },
+   "tests": {
+    "files": 582,
+    "slowest": [
+     {
+      "file": "src/lib/reasoning/decision-compiler.test.ts",
+      "runs": 13,
+      "medianS": 110.9,
+      "totalS": 1360.8
+     },
+     {
+      "file": "src/lib/ask.test.ts",
+      "runs": 5,
+      "medianS": 109.6,
+      "totalS": 577.9
+     },
+     {
+      "file": "src/lib/reasoning/proof.test.ts",
+      "runs": 6,
+      "medianS": 47.5,
+      "totalS": 264.1
+     },
+     {
+      "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+      "runs": 2,
+      "medianS": 41.1,
+      "totalS": 82.2
+     },
+     {
+      "file": "scripts/link-sense-audit.test.ts",
+      "runs": 1,
+      "medianS": 40.1,
+      "totalS": 40.1
+     }
+    ]
+   },
+   "tokens": null,
+   "tokensByModel": []
   }
  ],
  "waves": [
@@ -8188,6 +8315,8 @@
   "2026-12-22, 10 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.26 and at most 0.44 dollars",
   "2026-12-22, 2 trace directories with no meta, so runs that died before starting a sandbox",
   "2026-12-23, 7 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.1 and at most 0.47 dollars",
+  "2026-12-24, 12 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.04 and at most 0.32 dollars",
+  "2026-12-24, 1 trace directories with no meta, so runs that died before starting a sandbox",
   "Pools 433 to 441 have ledger runs rebuilt after the fact, so their tokens count but they claim no verified results",
   "Pools 464 to 465, 633, 646, 672, 735, 738 to 739, 742 to 744 have Modal traces but no ledger run event, so no tokens or verified results"
  ],
@@ -10294,6 +10423,188 @@
     {
      "file": "scripts/search-health.test.ts",
      "seconds": 105.8
+    }
+   ]
+  },
+  {
+   "atMs": 1798217638029,
+   "commit": "36f8fe507",
+   "since": "2026-12-11",
+   "through": "2026-12-24",
+   "windowDays": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "billing": false,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 15.44,
+     "sharePct": 43.4
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 0.93,
+     "sharePct": 2.6
+    },
+    {
+     "title": "Lower the eval CPU request",
+     "basis": "dollars",
+     "perWeek": 0.73,
+     "sharePct": 2.1
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 1.51,
+     "sharePct": 2
+    },
+    {
+     "title": "Lower the validate CPU request",
+     "basis": "dollars",
+     "perWeek": 0.25,
+     "sharePct": 0.7
+    }
+   ],
+   "regressions": [
+    "Failed-job share of dollars",
+    "Known-failure share of checked dollars",
+    "Validate p90 seconds"
+   ],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 448.4
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 260.5
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 227.2
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 163.1
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 144.9
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 112.5
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",
+     "seconds": 97.4
+    },
+    {
+     "file": "src/lib/reasoning/zz-audit01b.test.ts",
+     "seconds": 72.9
+    },
+    {
+     "file": "src/lib/ask-reasoning.test.ts",
+     "seconds": 70.9
+    },
+    {
+     "file": "scripts/migrate-paper-results-v3.test.ts",
+     "seconds": 69.5
+    }
+   ]
+  },
+  {
+   "atMs": 1798217652899,
+   "commit": "36f8fe507",
+   "since": "2026-12-11",
+   "through": "2026-12-24",
+   "windowDays": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "billing": true,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 15.44,
+     "sharePct": 39
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 0.93,
+     "sharePct": 2.4
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 1.51,
+     "sharePct": 2
+    },
+    {
+     "title": "Lower the eval CPU request",
+     "basis": "dollars",
+     "perWeek": 0.73,
+     "sharePct": 1.9
+    },
+    {
+     "title": "Lower the validate CPU request",
+     "basis": "dollars",
+     "perWeek": 0.25,
+     "sharePct": 0.6
+    }
+   ],
+   "regressions": [
+    "Failed-job share of dollars",
+    "Known-failure share of checked dollars",
+    "Validate p90 seconds"
+   ],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 448.4
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 260.5
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 227.2
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 163.1
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 144.9
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 112.5
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",
+     "seconds": 97.4
+    },
+    {
+     "file": "src/lib/reasoning/zz-audit01b.test.ts",
+     "seconds": 72.9
+    },
+    {
+     "file": "src/lib/ask-reasoning.test.ts",
+     "seconds": 70.9
+    },
+    {
+     "file": "scripts/migrate-paper-results-v3.test.ts",
+     "seconds": 69.5
     }
    ]
   }

@@ -24,7 +24,7 @@ const RULES: Array<[RegExp, string]> = [
   [/tumou?r flare/i, "Tumour flare"],
   [/icans|neurolog|neurotox|encephalopath|parkinson/i, "Confusion or brain effects (neurotoxicity, ICANS)"],
   [/cognitive|mood/i, "Memory, thinking or mood changes"],
-  [/induction mortality|treatment-related mortality|mortality/i, "Treatment-related death"],
+  [/induction mortality|treatment-related mortality|mortality|\bfatal toxicity\b/i, "Treatment-related death"],
   [/^grade\b/i, "Any severe side effect (grade 3 or higher)"],
   [/immune-related/i, "Immune-related side effects (general)"],
 

@@ -800,12 +800,16 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     adjustment: z.enum(["adjusted", "unadjusted"]).optional(),
     model: regressionModel.optional(),
     /** Absolute difference in percentage points (signed: negative, zero, or positive as printed). */
-    percentagePoints: z.number(),
+    percentagePoints: z.number().optional(),
+    /** Absolute difference printed on the proportion scale (-1 to 1, e.g. 0.031). Never converted to or from percentage points. */
+    proportionDifference: z.number().min(-1).max(1).optional(),
     confidenceInterval: numericInterval.optional(),
     confidenceBound: confidenceBound.optional(),
     credibleInterval: numericInterval.optional(),
     posteriorProbability: z.strictObject({ statement: label, probability }).optional(),
   })
+    .refine(r => (r.percentagePoints === undefined) !== (r.proportionDifference === undefined),
+      "Give the risk difference in percentagePoints or proportionDifference, as printed")
     .refine(r => r.groupBasis !== "single-group", "A risk difference compares two groups")
     .refine(r => r.confidenceInterval || r.confidenceBound || r.credibleInterval || r.hypothesisTest,
       "A risk difference needs a confidence or credible interval, a one-sided bound, or a hypothesis test")

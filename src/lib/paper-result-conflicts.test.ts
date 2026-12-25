@@ -58,5 +58,23 @@ describe("paper result conflict rules", () => {
     const doc = migratePaper([rd]);
     expect(doc.results[0]).toMatchObject({ kind: "contrast", statistic: "risk-difference", trust: "quoted" });
     expect(uncovered(rd, doc.results[0]!, doc)).toEqual([]);
+
+    const propRd = PaperResultSchema.parse({
+      kind: "risk-difference",
+      id: "rd-prop-test",
+      endpoint: "Remission at week 12",
+      population: "ITT",
+      groupBasis: "assigned-treatment",
+      group: "Arm A",
+      referenceGroup: "Arm B",
+      proportionDifference: 0.031,
+      confidenceInterval: { levelPercent: 97.5, lower: -0.052, upper: 0.083 },
+      trust: "quoted",
+      source: { section: "full-text", text: "Risk difference 0.031 (−0.052 to 0.083)." },
+    });
+    expect(reviewResultNumbers(propRd).missing).toEqual([]);
+    const propDoc = migratePaper([propRd]);
+    expect(propDoc.results[0]).toMatchObject({ kind: "contrast", statistic: "risk-difference", estimate: { scale: "measure", unit: "proportion", value: 0.031 } });
+    expect(uncovered(propRd, propDoc.results[0]!, propDoc)).toEqual([]);
   });
 });

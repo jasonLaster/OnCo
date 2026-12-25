@@ -838,7 +838,9 @@ export function convertResult(r: PaperResult, reg: Registries): ResultBody {
           kind: "contrast", statistic: "risk-difference", ...c, endpoint: clinicalEndpoint(r),
           group: g(r.group), reference: g(r.referenceGroup),
           statedDirection: r.direction, adjustment: adjustment(r.adjustment, r.model, ccAdjustment),
-          estimate: { scale: "percentage-points", value: r.percentagePoints, intervals: intervals(ci(r.confidenceInterval), oneSided(r.confidenceBound), ci(r.credibleInterval, "credible")) },
+          estimate: r.proportionDifference !== undefined
+            ? { scale: "measure", unit: "proportion", value: r.proportionDifference, intervals: intervals(ci(r.confidenceInterval), oneSided(r.confidenceBound), ci(r.credibleInterval, "credible")) }
+            : { scale: "percentage-points", value: r.percentagePoints!, intervals: intervals(ci(r.confidenceInterval), oneSided(r.confidenceBound), ci(r.credibleInterval, "credible")) },
           posterior: r.posteriorProbability && { statement: r.posteriorProbability.statement, probability: probabilityQ(r.posteriorProbability.probability)! },
         };
       case "score-difference":

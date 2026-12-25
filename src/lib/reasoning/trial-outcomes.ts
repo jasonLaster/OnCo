@@ -129,7 +129,9 @@ export function figureOf(r: PaperResult): string {
     }
     case "risk-difference": {
       const ci = r.confidenceInterval, bound = r.confidenceBound, cred = r.credibleInterval;
-      const head = `risk difference ${num(r.percentagePoints)} percentage points`;
+      const head = r.proportionDifference !== undefined
+        ? `risk difference ${num(r.proportionDifference)}`
+        : `risk difference ${num(r.percentagePoints!)} percentage points`;
       if (ci) return `${head} (${level(ci)} ${num(ci.lower)} to ${num(ci.upper)})`;
       if (cred) return `${head} (credible interval ${num(cred.lower)} to ${num(cred.upper)})`;
       if (bound) return `${head} (one-sided ${bound.direction} bound ${num(bound.value)})`;

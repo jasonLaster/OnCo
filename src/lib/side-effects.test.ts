@@ -21,6 +21,7 @@ describe("symptomGroup", () => {
       ["Haemorrhagic cystitis", "Bladder symptoms"],
       ["Nausea, fatigue", "Nausea or vomiting"],
       ["Pain", "Pain"],
+      ["Serious or fatal toxicity in complete DPD deficiency", "Treatment-related death"],
     ];
     for (const [event, group] of cases) expect(symptomGroup(event), event).toBe(group);
   });

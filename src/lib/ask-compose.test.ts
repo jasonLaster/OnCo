@@ -87,6 +87,9 @@ describe("Ask never states a withdrawn or refused use as a current approval", ()
     const text = ask("treatments", drug({ approvals: LURBINECTEDIN }));
     expect(text).toContain("Fixturinib is approved for: First-line maintenance with atezolizumab in ES-SCLC (full approval) (US 2025).");
     expect(text).toMatch(/Past approvals of Fixturinib[^.]*: Metastatic SCLC after platinum chemotherapy \(accelerated\) \(US 2020: No longer an approved use/);
+    const defined = ask("define", drug({ approvals: LURBINECTEDIN }));
+    expect(defined).toMatch(/First approved in US in 2020 for Metastatic SCLC after platinum chemotherapy \(accelerated\)\. That approval has since ended\./);
+    expect(defined).toContain("Fixturinib is approved for: First-line maintenance with atezolizumab in ES-SCLC (full approval) (US 2025).");
   });
 
   it("pralsetinib: a NICE refusal is stated as one, never listed with the approvals", () => {

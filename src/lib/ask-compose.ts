@@ -292,10 +292,15 @@ function tDefine(c: Ctx, r: AskEntityRecord): boolean {
     case "technology": for (const x of first(e.principle, 1)) c.b.add(s, x, "principle"); break;
     case "drug": {
       c.b.add(s, e.mechanism, "mechanism");
-      const a = licenceRows(e)[0];
+      const licences = licenceRows(e);
+      const a = licences[0];
       if (a) {
         const note = approvalNote(a.row, hasSurvivalFigure);
         c.b.add(s, `First approved in ${a.row.region} in ${a.row.year} for ${a.row.indication}.${a.standing === "ended" ? " That approval has since ended." : a.standing === "unconfirmed" ? ` OnCo lists ${short(r)} as withdrawn.` : ""}${note ? ` ${note}.` : ""}`, "approvals");
+        if (a.standing === "ended") {
+          const current = licences.filter((x) => x.standing === "current").map((x) => x.row);
+          if (current.length) for (const x of approvalSentences(short(r), { ...e, approvals: current }, { drop: hasSurvivalFigure })) c.b.add(s, x, "approvals");
+        }
       }
       const brand = e.brand?.split(/\s*[\/;]\s*/)[0]?.replace(/\s*\([^)]*\)\s*/g, " ").trim();
       const cos = (e.companies ?? []).map((id) => c.lookup(id)?.name).filter((x): x is string => !!x).slice(0, 3);

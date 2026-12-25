@@ -694,7 +694,11 @@ describe("probe 10: the regulatory chain", () => {
     const prevention = registry.claimsById.get("nb-reg-us-eflornithine")!;
     expect(prevention.situation).toMatchObject({ nblPhase: ["after-antibody"], nblPostAntibodyResponse: ["partial-or-better"] });
     expect(prevention.evidence[0]!.quote!.text).toContain("including anti-GD2 immunotherapy");
-    expect(byId.get("fda-iwilfin-label-2026-03-26")!.affectedClaims).toEqual([prevention.id]);
+    expect(byId.get("fda-iwilfin-label-2026-03-26")!.affectedClaims).toEqual([
+      prevention.id,
+      "nb-eflornithine-warn-myelo-hepato-hearing",
+      "bsarc-eflornithine-warn-myelo-hepato-hearing",
+    ]);
   });
 
   it("distinguishes managed access, previously treated disease and non-recommendation for RET fusion-positive NSCLC", () => {

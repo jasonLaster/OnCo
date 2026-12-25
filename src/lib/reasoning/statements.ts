@@ -705,15 +705,28 @@ export type RegulatoryAudit = {
 
 /** The claims and cards the registry says rest on what a record owns, derived the way `affectedClaims` is declared. */
 export function derivedImpact(registry: StatementRegistry, record: Pick<RegulatoryRecord, "id" | "url">): { claims: string[]; cards: string[]; checkedOn: string | undefined } {
+  const key = regulatoryKey(record.url);
   const claims = new Set<string>(), cards = new Set<string>();
   let checkedOn: string | undefined;
   const { defeaterById } = registryIndex(registry);
   for (const st of statementsOfRecord(registry, record)) {
     const l = registry.links.get(st.id)!;
-    l.citedByClaims.forEach(c => claims.add(c));
+    // Shared verbatim class boilerplate across distinct regulatory documents (e.g. FDA PD-1/PD-L1 labels
+    // with different DailyMed setids) merges into one StatementRecord; attribute a claim or defeater to this
+    // record only when it actually quotes this record's document key.
+    const multiDoc = l.mirrors.some(m => regulatoryKey(m) !== regulatoryKey(st.url));
+    const stHash = multiDoc ? hashStatement(st.text) : undefined;
+    for (const c of l.citedByClaims) {
+      if (!multiDoc || (registry.claimsById.get(c)?.evidence ?? []).some(e => e.quote && regulatoryKey(e.quote.url) === key && hashStatement(e.quote.text) === stHash)) {
+        claims.add(c);
+      }
+    }
     l.citedByToolCards.forEach(c => cards.add(c));
     for (const d of l.citedByDefeaters) {
-      const t = defeaterById.get(d)?.target;
+      const def = defeaterById.get(d);
+      if (!def) continue;
+      if (multiDoc && (!("quote" in def.basis) || regulatoryKey(def.basis.quote.url) !== key || hashStatement(def.basis.quote.text) !== stHash)) continue;
+      const t = def.target;
       if (t && "claim" in t) claims.add(t.claim);
     }
     if (!checkedOn || st.checkedOn > checkedOn) checkedOn = st.checkedOn;

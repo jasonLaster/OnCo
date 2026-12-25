@@ -29,7 +29,7 @@ export interface EvidenceRoute {
 
 export function parseEvidencePath(pathname: string): EvidenceRoute {
   const clean = pathname.replace(/\/+$/, "");
-  if (!clean) {
+  if (!clean || clean === "/ask" || clean.startsWith("/ask/")) {
     return { view: "home", sliceId: "" };
   }
   if (clean === "/docs" || clean.startsWith("/docs/")) {

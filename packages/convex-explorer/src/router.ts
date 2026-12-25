@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const pages = ["", "catalog", "entity", "claims", "ask", "slices", "research", "conflicts", "ingest", "editions", "ops", "admin", "evals", "design"] as const;
+const pages = ["", "catalog", "entity", "claims", "slices", "research", "conflicts", "ingest", "editions", "ops", "admin", "evals", "design"] as const;
 export type Page = (typeof pages)[number];
 export type Route = { page: Page; id: string; params: URLSearchParams };
 type Params = Record<string, string | undefined>;
@@ -21,9 +21,6 @@ export function buildUrl(page: Page, id = "", params: Params = {}) {
 }
 
 export const buildHash = buildUrl;
-
-/** Ask with a question filled in. It sits after the #, which browsers do not send to a server, so it reaches no access log. */
-export const askUrl = (question = "") => buildUrl("ask") + (question.trim() ? "#" + new URLSearchParams({ q: question.trim() }) : "");
 
 export function parseUrl(input: string): Route {
   let raw = input.trim();

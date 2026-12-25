@@ -148,7 +148,6 @@ gives the function and limit behind each.
 | Page | What it shows | Reads |
 | --- | --- | --- |
 | **Claims** (`/claims`) | Every claim in the argument graph, filtered by cancer, setting, drug, endpoint, claim kind and more. A search box turns a typed question into those filters. | `explorer:searchClaims`, `aiSearch:parseClaimQuery` |
-| **Ask** (`/ask`) | A short answer written by an AI model, with its citations checked by a program, then the matching OnCo claims. A research prototype that no clinician has reviewed. | `POST /written-answer`, `explorer:searchClaims`, `aiSearch:parseClaimQuery` |
 | **Research** (`/research`) | The one reviewed public research release. | `researchBoard:current` |
 | **Ingest** (`/ingest`) | The queue of papers awaiting ingestion, with counts by status and source. | `ingestQueue:summary`, `ingestQueue:list` |
 | **Ops** (`/ops`) | Operations measurements and open feedback. | `ops:dashboard` |

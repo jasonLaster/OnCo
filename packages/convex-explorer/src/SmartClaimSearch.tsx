@@ -69,8 +69,8 @@ function SparkleIcon() {
 export type ParsedQuery = ParseClaimQueryResult & { query: string };
 
 /**
- * The one call to `aiSearch:parseClaimQuery`, shared by the search bar, the Claims toolbar's Interpret button and
- * the Ask page. Ask passes `words`, which matches word lists and sends the question to no model. `run` resolves to the parsed result, or null when the text is empty or the action failed.
+ * The one call to `aiSearch:parseClaimQuery`, shared by the search bar and the Claims toolbar's Interpret button.
+ * Passing `words = true` matches word lists and sends the question to no model. `run` resolves to the parsed result, or null when the text is empty or the action failed.
  */
 export function useClaimQueryParser(words = false) {
   const parseClaimQuery = useAction(parseClaimQueryRef);

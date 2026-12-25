@@ -56,11 +56,11 @@ The public site organises oncology into 21 entity kinds (`src/lib/kinds.ts`: can
 
 Readers can switch **region** (so "approved" reflects their regulator's verdict, with other regions shown beside it), **reading layer** (Technical, Plain or Simple in `src/lib/layer.ts`), and **interface language** across nine languages (English, Spanish, Chinese, Portuguese, Hindi, French, German, Japanese and Arabic, with right-to-left layout for Arabic, in `src/lib/i18n/`).
 
-## Ask OnCo: what it guarantees
+## Asking questions: bring Claude + OnCo skill
 
-The Explorer's Ask page (`onco.jlast.io/ask`) is the exception to everything in this section: an AI model writes its answers. It is labelled model-written, a research prototype and not clinician-reviewed. A program checks its citations and figures, spending is capped, and questions are not stored. Its rules are in [the model-written answer](ASK.md#the-model-written-answer).
+The Explorer (`onco.jlast.io`) serves **no on-site model answers** and runs no paid model API. Readers who want to ask clinical or research questions bring their own Claude session, load the hosted skill (`https://onco.jlast.io/skill.md`), and connect to OnCo's Convex-backed public MCP endpoint (`https://onco.jlast.io/mcp`). Old `/ask` links redirect to **Getting started** (`/#getting-started`).
 
-Elsewhere, Ask OnCo (`onco.cc/ask/`, `npx onco-cc ask` and the `ask` tool in `onco-mcp`) answers questions directly from the OnCo corpus. Its technical pipeline is documented in [Ask OnCo](ASK.md); its product guarantees come from `src/lib/ask.ts`, `src/lib/ask-compose.ts` and `src/lib/ask-reasoning.ts`:
+The deterministic retrieval library (`src/lib/ask*.ts`) remains in the repository for the CLI (`onco-cli`), local MCP server (`onco-mcp`) and evaluation suites:
 
 - **No language model is involved.** Retrieval fuses lexical search and concept search, then assembles answers deterministically from record text and reviewed structured rows.
 - **Every sentence carries a citation.** Intent templates cover twelve question shapes (define, treatments, approval, mechanism, side effects, trials, results, compare, prognosis, who, cost and biomarkers), putting the plain-English TL;DR first and one level deeper after. When no template applies, extractive sentence retrieval returns the highest-scoring sentences from the retrieved records with their source links.

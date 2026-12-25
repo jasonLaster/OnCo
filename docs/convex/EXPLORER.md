@@ -29,9 +29,7 @@ Where a query accepts `limit`, the minimum is 1.
 | Entity, selected paper | `explorer:getPaperResults` | `heads`, `bodies`, `explorerEntities` | 300 results per PMID, default 150. The query applies the conflict filter after taking the heads. |
 | Entity, article pane | `articles:getArticle` (action) | `explorerArticles` through an internal cache | One article by PMID or PMCID. The action requests Europe PMC only, and treats a source URL as an identifier, never as an address to fetch. |
 | Claims `/claims` | `explorer:searchClaims` | `explorerClaims` | 80 claims, default 50, with an offset. Filters cover cancer, subtype, setting, stage, drug, target, endpoint, claim kind, slice, conflict and whether a decision model cites the claim. |
-| Claims, search box | `aiSearch:parseClaimQuery` (action) | none | Turns a typed question into claim filters. See [the query parser](#the-query-parser). Ask calls it with `words`, which uses no model. |
-| Ask `/ask` | `POST /written-answer` (HTTP) | `writtenAnswerSpend`, `writtenAnswerRuns`, `writtenAnswerVisits` | One model-written answer of at most 400 words. The tables hold spending and counts, never a question. See [Ask](../ASK.md#the-model-written-answer). |
-| Ask `/ask`, OnCo's own records | `explorer:searchClaims` | `explorerClaims` | The same query as Claims, driven by the parsed question. |
+| Claims, search box | `aiSearch:parseClaimQuery` (action) | none | Turns a typed question into claim filters. See [the query parser](#the-query-parser). |
 | Slices `/slices/ID` | `explorer:getSlice` | `heads`, `bodies` | 150 rows for a selected kind, default 60. Without a kind the query caps decision models at 20 and each other section at 30, or the requested limit if lower. |
 | Research `/research` | `researchBoard:current` | `researchReleases` | The one reviewed public release, or nothing. |
 | Conflicts `/conflicts` | `explorer:searchEvidence` | `explorerEvidenceIndex`, `bodies` | 80 matches, default 30. Each match uses the body at the indexed revision. |

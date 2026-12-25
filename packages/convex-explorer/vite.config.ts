@@ -14,6 +14,7 @@ const LEGACY_REDIRECTS: [RegExp, (m: RegExpMatchArray) => string][] = [
   [/^\/entity\/(.+)$/, m => `/entities/id/${m[1]}`],
   [/^\/slices(?:\/(.*))?$/, m => `/graph${m[1] ? "/" + m[1] : ""}`],
   [/^\/conflicts\/?$/, () => "/claims?focus=contested"],
+  [/^\/ask(?:\/.*)?$/, () => "/#getting-started"],
 ];
 
 export default defineConfig({
@@ -43,7 +44,7 @@ export default defineConfig({
             const match = pathname.match(pattern);
             if (match) {
               const target = dest(match);
-              const qs = target.includes("?") ? "" : parsed.search;
+              const qs = target.includes("?") || target.includes("#") ? "" : parsed.search;
               res.statusCode = 308;
               res.setHeader("Location", target + qs);
               res.end();
@@ -61,7 +62,7 @@ export default defineConfig({
             return next();
           }
 
-          if (/^\/(?:research|editions|ask|design)(?:[/?]|$)/.test(url)) {
+          if (/^\/(?:research|editions|design)(?:[/?]|$)/.test(url)) {
             req.url = "/legacy.html";
             return next();
           }

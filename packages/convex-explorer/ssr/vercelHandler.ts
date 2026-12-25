@@ -36,6 +36,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const proto = String(req.headers["x-forwarded-proto"] || "https");
   const origin = `${proto}://${host}`;
   const requestPath = reconstructOriginalPath(req.url || "/");
+  const cleanPathname = new URL(requestPath, origin).pathname.replace(/\/+$/, "");
+  if (cleanPathname === "/ask" || cleanPathname.startsWith("/ask/")) {
+    res.statusCode = 308;
+    res.setHeader("Location", "/#getting-started");
+    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=3600");
+    res.end();
+    return;
+  }
 
   const evalRedirect = resolveLegacyEvalRedirect(`${origin}${requestPath}`);
   if (evalRedirect) {

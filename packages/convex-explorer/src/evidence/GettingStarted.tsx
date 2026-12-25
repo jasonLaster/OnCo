@@ -33,18 +33,18 @@ export function GettingStarted() {
       <div className="shell">
         <div className="land-section-head">
           <div className="kicker">Getting started</div>
-          <h2 id="land-start-title">Give your own agent the evidence graph.</h2>
+          <h2 id="land-start-title">Bring Claude and connect it to the OnCo evidence graph.</h2>
           <p className="land-lede">
-            Paste this prompt into Claude, ChatGPT, Cursor or any agent that can read a URL and call a web API. It loads the
-            OnCo skill and connects to the public graph. Reading needs no account or key, and the agent can save its
-            own claims and decisions to a private session while it works. Saved drafts are never reviewed or added to
-            OnCo, so send only public or synthetic details.
+            OnCo does not run on-site model answers. Bring your own Claude session, load the OnCo skill (
+            <code>{SKILL_URL}</code>), and connect to our Convex-backed public tools at <code>{MCP_URL}</code>.
+            Reading needs no account or key, and Claude can save its own claims and decisions to a session while it
+            works. Saved drafts are never reviewed or added to OnCo, so send only public or synthetic details.
           </p>
         </div>
         <div className="start-grid">
           <div className="start-prompt">
             <div className="start-prompt-bar">
-              <span>Prompt for your agent</span>
+              <span>Prompt for Claude</span>
               <button type="button" className="start-copy" onClick={copy} aria-live="polite">
                 {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
                 {copied ? "Copied" : "Copy prompt"}
@@ -55,17 +55,20 @@ export function GettingStarted() {
           <ul className="start-links">
             <li>
               <a href="/docs/skills/use-onco-graph">
-                The skill <ArrowRight size={13} aria-hidden="true" />
+                Install the OnCo skill <ArrowRight size={13} aria-hidden="true" />
               </a>
-              <span>How to search, weigh objections and build a session graph.</span>
+              <span>
+                Hosted at <code>{SKILL_URL}</code> — how Claude searches claims, weighs objections and reads paper
+                results.
+              </span>
             </li>
             <li>
               <code>claude mcp add --transport http onco {MCP_URL}</code>
-              <span>Add the server to Claude Code directly. Any MCP client can use the same URL.</span>
+              <span>Connect Claude Code to our Convex-backed MCP tools. Any MCP client can use the same URL.</span>
             </li>
             <li>
               <a href="/evals/examples">
-                See it answer patient charts <ArrowRight size={13} aria-hidden="true" />
+                See Claude answer patient charts <ArrowRight size={13} aria-hidden="true" />
               </a>
               <span>Synthetic charts, the exact prompts, the latest responses and every tool call.</span>
             </li>

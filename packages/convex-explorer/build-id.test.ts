@@ -89,6 +89,8 @@ describe("Explorer build id", () => {
     expect(vercel.redirects.find(r => r.source === "/evals/reports/:path*")).toBeUndefined();
     expect(vercel.redirects.find(r => r.source === "/evidence")?.destination).toBe("/claims");
     expect(vercel.redirects.find(r => r.source === "/catalog")?.destination).toBe("/entities");
+    expect(vercel.redirects.find(r => r.source === "/ask")?.destination).toBe("/#getting-started");
+    expect(vercel.redirects.find(r => r.source === "/ask/:path*")?.destination).toBe("/#getting-started");
     const headers = vercel.headers.find(h => h.source === "/build-id.txt")!.headers;
     expect(headers).toContainEqual({ key: "Cache-Control", value: "no-store" });
     expect(headers.find(h => h.key === "Content-Type")?.value).toMatch(/^text\/plain/);
@@ -124,7 +126,6 @@ describe("Explorer public reports", () => {
     expect(matches("/admin")[0]?.destination).toBe("/ops.html");
     expect(matches("/admin/quality")[0]?.destination).toBe("/ops.html");
     expect(matches("/ingest")[0]?.destination).toBe("/ops.html");
-    expect(matches("/ask")[0]?.destination).toBe("/legacy.html");
     expect(matches("/reports/targets-other").map(r => r.destination)).toEqual(["/app.html"]);
   });
 });

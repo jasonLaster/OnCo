@@ -14,7 +14,6 @@ import {
   Network,
   Quote,
   Search,
-  Sparkles,
   Sun,
   WifiOff,
   Workflow,
@@ -27,7 +26,6 @@ import { Overview } from "./Overview";
 import { Catalog } from "./Catalog";
 import { EntityPage } from "./Entity";
 import { Claims } from "./Claims";
-import { Ask } from "./Ask";
 import { Slices } from "./Slices";
 import { Conflicts } from "./Evidence";
 import { Ingest } from "./Ingest";
@@ -44,7 +42,6 @@ const tabs = [
   ["", "Overview", LayoutGrid],
   ["catalog", "Catalog", BookOpen],
   ["claims", "Claims", Quote],
-  ["ask", "Ask", Sparkles],
   ["slices", "Slices", GitFork],
   ["research", "Research", Compass],
   ["conflicts", "Conflicts", CircleAlert],
@@ -67,7 +64,7 @@ function Header({ page }: { page: Page }) {
   const isOpsSurface = page === "ops" || page === "admin" || page === "ingest";
   return (
     <header>
-      {!isOpsSurface && page !== "ask" && (
+      {!isOpsSurface && (
         <div
           role="status"
           style={{
@@ -202,7 +199,6 @@ function DataView({ route }: { route: Route }) {
                 {page === "catalog" && <Catalog stats={stats} params={params} />}
                 {page === "entity" && <EntityPage key={id} id={id} />}
                 {page === "claims" && <Claims stats={stats} params={params} />}
-                {page === "ask" && <Ask stats={stats} />}
                 {page === "slices" && <Slices stats={stats} id={id} params={params} />}
                 {page === "conflicts" && <Conflicts params={params} />}
                 {page === "ingest" && <Ingest params={params} />}
@@ -246,7 +242,7 @@ function App({ client, evalClient }: { client: ConvexReactClient; evalClient: Co
       if (!href || href.startsWith("#") || /^(?:mailto|tel|javascript):/i.test(href)) return;
       const dest = new URL(anchor.href, location.origin);
       const firstSegment = dest.pathname.replace(/^\/+/, "").split("/")[0] ?? "";
-      const staysInShell = ["research", "ops", "admin", "ingest", "editions", "ask", "design"].includes(firstSegment);
+      const staysInShell = ["research", "ops", "admin", "ingest", "editions", "design"].includes(firstSegment);
       if (dest.origin !== location.origin || !isAppPath(dest.pathname) || !staysInShell) return;
       e.preventDefault();
       navigate(dest.pathname + dest.search);

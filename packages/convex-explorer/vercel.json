@@ -19,7 +19,9 @@
     { "source": "/entity/:id", "destination": "/entities/id/:id", "permanent": true },
     { "source": "/slices", "destination": "/graph", "permanent": true },
     { "source": "/slices/:path*", "destination": "/graph/:path*", "permanent": true },
-    { "source": "/conflicts", "destination": "/claims?focus=contested", "permanent": true }
+    { "source": "/conflicts", "destination": "/claims?focus=contested", "permanent": true },
+    { "source": "/ask", "destination": "/#getting-started", "permanent": true },
+    { "source": "/ask/:path*", "destination": "/#getting-started", "permanent": true }
   ],
   "rewrites": [
     {
@@ -76,7 +78,6 @@
     { "source": "/admin/:path*", "destination": "/ops.html" },
     { "source": "/ingest", "destination": "/ops.html" },
     { "source": "/editions", "destination": "/legacy.html" },
-    { "source": "/ask", "destination": "/legacy.html" },
     { "source": "/design", "destination": "/legacy.html" },
     {
       "source": "/((?!api/|app\\.html$|evals\\.html$|ops\\.html$|legacy\\.html$|assets/|data/|docs-diagrams/|favicon\\.ico|robots\\.txt|build-id\\.txt|skill\\.md|mcp$|reports/fonts/|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",

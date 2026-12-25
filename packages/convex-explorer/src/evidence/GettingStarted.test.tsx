@@ -9,6 +9,8 @@ describe("GettingStarted", () => {
     expect(AGENT_PROMPT).toMatch(/public or synthetic/);
     const html = renderToStaticMarkup(<GettingStarted />);
     expect(html).toContain('id="getting-started"');
+    expect(html).toContain("Bring Claude");
+    expect(html).toContain(SKILL_URL);
     expect(html).toContain('href="/evals/examples"');
     expect(html).toContain("claude mcp add --transport http onco " + MCP_URL);
   });

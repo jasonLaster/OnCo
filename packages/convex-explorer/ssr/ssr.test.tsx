@@ -698,4 +698,20 @@ describe("SSR handler & renderer", () => {
     expect(res.cacheControl).toBe("no-store");
     expect(res.html).toBe(TEMPLATE);
   });
+
+  it("redirects /ask and /ask/* permanently to /#getting-started", async () => {
+    for (const url of ["/ask", "/ask?q=test", "/ask/anything"]) {
+      const headers: Record<string, string> = {};
+      const res = {
+        statusCode: 0,
+        setHeader(k: string, v: string) {
+          headers[k.toLowerCase()] = v;
+        },
+        end() {},
+      };
+      await handler({ url, headers: { host: "onco.jlast.io" } } as never, res as never);
+      expect(res.statusCode).toBe(308);
+      expect(headers.location).toBe("/#getting-started");
+    }
+  });
 });

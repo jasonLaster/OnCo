@@ -78,7 +78,7 @@ complete, accurate synthesis of what you retrieved.
 - **Study or method.** Use `search_entities` with `kind: "paper"` or `get_paper_results` with PMID digits.
   For a decisive eligibility gate or treatment sequence, inspect the primary publication's methods or full
   results rather than a trial summary.
-- **Decision model.** Use `search_decisions`, then `get_decision` with the `decisionId`. Read the situation
+- **Decision model.** Use `search_decisions`, then `get_decision` with `id` set to the `decisionId`. Read the situation
   it covers, each option's evidence tier and what cannot be compared. A compiled model is a reference
   comparison: it does not assess an individual patient, and a missing dimension or unmodeled risk cannot
   establish safety.

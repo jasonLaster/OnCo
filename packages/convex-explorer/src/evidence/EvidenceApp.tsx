@@ -108,6 +108,12 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const state = parseEvidenceParams(url.searchParams);
 
   useEffect(() => {
+    const clean = location.pathname.replace(/\/+$/, "");
+    if (clean === "/ask" || clean.startsWith("/ask/")) {
+      history.replaceState(null, "", "/#getting-started");
+      setUrl(new URL(location.href));
+      requestAnimationFrame(() => document.getElementById("getting-started")?.scrollIntoView());
+    }
     const onPop = () => setUrl(new URL(location.href));
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);

@@ -8,6 +8,7 @@
  * Pure and browser-safe. The retrieval step lives in the client component (it needs the search
  * indexes); this module turns retrieved records into an answer.
  */
+import { approvalSentences } from "./approval-standing";
 import type { Kind } from "./kinds";
 import type { PaperResult } from "./paper-result";
 import {
@@ -52,7 +53,8 @@ export type EntityLike = ScopedFields & {
   findings?: string[]; whatItMeans?: string; caveats?: string[]; causes?: string[]; currentEfforts?: string[]; successLooksLike?: string;
   analogy?: string; interventions?: string[]; holds?: string; /** A person's role line, or a target's roles in cancer. */ role?: string | readonly string[];
   outcomes?: Array<{ endpoint: string; unit?: string; arms: Array<{ name: string; value?: number; n?: number }>; hr?: number; p?: string }>;
-  approvals?: Array<{ region: string; year: number; indication: string }>;
+  approvals?: Array<{ region: string; year: number; indication: string; /** Limits, conditions, and that the use was withdrawn or refused. */ note?: string }>;
+  regulatoryEvents?: Array<{ date: string; type: string; region: string; note: string; indication?: string }>;
   dosing?: { route: string; schedule: string };
   /** A paper's reviewed result rows (src/data/paper-results.ts); Ask reads their kind, endpoint, quoted source and any recorded conflict. */
   reportedResults?: ReadonlyArray<PaperResult | { kind?: string; endpoint?: string; source?: { text: string }; sourceConflict?: { text: string; location: string; note: string } }>;
@@ -105,7 +107,8 @@ export function recordFromEntity(e: EntityLike, route: string): AskRecord {
   addAll("state of the art", e.stateOfArt);
   e.standardOfCare?.forEach((s) => add("standard of care", `${s.setting}: ${s.approach}`));
   for (const o of e.outcomes ?? []) add("outcome", trialOutcome(e.name, o));
-  if (e.approvals?.length) add("approvals", `${e.name} approvals: ${e.approvals.map((a) => `${a.region} ${a.year} for ${a.indication}`).join("; ")}.`);
+  // Whole, like the scoped passages below: splitting on sentences could detach "withdrawn" from the use it is about.
+  for (const text of approvalSentences(e.name, e, { max: Infinity })) p.push({ text, field: "approvals" });
   add("mechanism", e.mechanism);
   add("principle", e.principle);
   add("biology", e.biology);

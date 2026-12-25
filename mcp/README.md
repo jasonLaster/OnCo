@@ -59,7 +59,7 @@ Cursor (`.cursor/mcp.json`):
 | `compare` | Two to five records of one kind side by side, with the fields that differ. |
 | `regimens` | Standard-of-care rows for a cancer with cited products and trials and guideline mapping. |
 | `calendar` | PDUFA dates, advisory committees, expected readouts, congresses, policy dates; filter by range, kind or record. |
-| `toxicity_compare` | Grade 3+ and any-grade adverse-event rates across products or a modality, grouped by event family. |
+| `toxicity_compare` | Grade 3+ and any-grade adverse-event rates across products or a modality, grouped by event family, with every recorded event in a family listed. |
 | `path_between` | Shortest routes between two records, every hop labelled with its relationship. |
 | `trials_near` | Live ClinicalTrials.gov query for recruiting studies by condition or intervention near a country or coordinates, cross-referenced to OnCo trial records. |
 

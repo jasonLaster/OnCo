@@ -7,15 +7,31 @@ import { scoreRows } from "../../src/lib/biomarker-match";
 import { matchRows } from "../../src/lib/biomarker-match-rows";
 import { describePath, findPaths, hopLabel } from "../../src/lib/paths";
 import { pathData } from "../../src/lib/paths-data";
+import { approvalNote, approvalStandings, licenceRows, regulatoryCautions, type ApprovalStanding, type StandingRow } from "../../src/lib/approval-standing";
 import type { Entity } from "../../src/lib/schema";
 import { brief, fail, g, text, url } from "./context";
 
 const names = (ids: string[]) => ids.map((id) => g.must(id).name);
 
+const STANDING_LABEL: Record<ApprovalStanding, string> = {
+  current: "",
+  changed: "later withdrawal, change or limit on record",
+  ended: "NO LONGER APPROVED: withdrawn, expired or replaced",
+  unconfirmed: "product recorded as withdrawn; this approval has no end date on the record",
+  recommended: "recommendation, not a licence",
+  "not-recommended": "NOT RECOMMENDED: an appraisal that refused it, not an approval",
+};
+
+/** "US 2021: EGFR exon 20 insertion NSCLC after platinum [NO LONGER APPROVED: …]. Note: Withdrawn 2023-24". */
+function approvalLine({ row, standing }: StandingRow): string {
+  const label = STANDING_LABEL[standing], note = approvalNote(row);
+  return `${row.region} ${row.year}: ${row.indication}${label ? ` [${label}]` : ""}${note ? `. Note: ${note}` : ""}`;
+}
+
 /** The same field set the Compare page shows, per kind. */
 function compareFields(e: Entity): Record<string, string | number | string[] | undefined> {
   switch (e.kind) {
-    case "drug": return { brand: e.brand, code: e.code, modality: e.modality, mechanism: e.mechanism, payload: e.payload, linker: e.linker, targets: names(e.targets), cancers: names(e.cancers), companies: names(e.companies), firstApproval: e.approvals.length ? Math.min(...e.approvals.map((a) => a.year)) : undefined, approvals: e.approvals.map((a) => `${a.region} ${a.year}: ${a.indication}`), dosing: e.dosing ? `${e.dosing.route}; ${e.dosing.schedule}` : undefined, grade3Toxicities: e.toxicity.filter((t) => t.grade3PlusPct !== undefined).map((t) => `${t.event} ${t.grade3PlusPct}%`), keyTrials: names(e.trials) };
+    case "drug": return { brand: e.brand, code: e.code, modality: e.modality, mechanism: e.mechanism, payload: e.payload, linker: e.linker, targets: names(e.targets), cancers: names(e.cancers), companies: names(e.companies), firstApproval: licenceRows(e)[0]?.row.year, approvals: approvalStandings(e).map(approvalLine), regulatoryEvents: regulatoryCautions(e, { labelChanges: true }), dosing: e.dosing ? `${e.dosing.route}; ${e.dosing.schedule}` : undefined, grade3Toxicities: e.toxicity.filter((t) => t.grade3PlusPct !== undefined).map((t) => `${t.event} ${t.grade3PlusPct}%`), keyTrials: names(e.trials) };
     case "technology": return { principle: e.principle, generation: e.generation, since: e.since, strengths: e.strengths, limitations: e.limitations, cancers: names(e.cancers), drugs: names(e.drugs), targets: names(e.targets) };
     case "target": return { symbol: e.symbol, targetClass: e.targetClass, biology: e.biology, whereFound: e.whereFound, drugs: names(e.drugs), cancers: names(e.cancers), pathways: names(e.pathways), prevalence: e.prevalence.map((p) => `${g.must(p.cancerId).name}: ${p.pct}${typeof p.pct === "number" ? "%" : ""}`) };
     case "trial": return { nct: e.nct, phase: e.phase, setting: e.setting, sponsor: e.sponsor, enrolled: e.enrolled, yearReported: e.yearReported, result: e.result, outcomes: e.outcomes.map((o) => `${o.endpoint}: ${o.arms.map((a) => `${a.name}${a.value !== undefined ? ` ${a.value}${o.unit ?? ""}` : ""}`).join(" vs ")}${o.hr !== undefined ? ` (HR ${o.hr})` : ""}`), drugs: names(e.drugs), cancers: names(e.cancers), replication: e.replication };
@@ -26,9 +42,22 @@ function compareFields(e: Entity): Record<string, string | number | string[] | u
 
 function toxicityFamily(event: string): string {
   const e = event.toLowerCase();
-  const table: Array<[RegExp, string]> = [[/neutro/, "Neutropenia"], [/anaem|anemia|haemoglobin|hemoglobin/, "Anaemia"], [/thrombocyt|platelet/, "Thrombocytopenia"], [/lymph/, "Lymphopenia"], [/diarr/, "Diarrhoea"], [/nausea/, "Nausea"], [/vomit/, "Vomiting"], [/fatigue|asthenia/, "Fatigue"], [/rash|cutaneous|skin/, "Rash / skin"], [/neuropath|paraesth|paresth/, "Peripheral neuropathy"], [/stomatitis|mucos/, "Stomatitis"], [/alopecia|hair/, "Alopecia"], [/appetite/, "Decreased appetite"], [/ild|interstitial|pneumonitis/, "ILD / pneumonitis"], [/crs|cytokine release/, "Cytokine release syndrome"], [/icans|neurolog|neurotox/, "Neurotoxicity"], [/infect|pneumonia/, "Infections"], [/hepat|\balt\b|\bast\b|transamin/, "Hepatotoxicity"], [/eye|ocular|kerat|vision|conjunct/, "Ocular"], [/qt/, "QT prolongation"], [/hypergly/, "Hyperglycaemia"], [/thyroid/, "Thyroid"], [/colitis/, "Colitis"]];
+  const table: Array<[RegExp, string]> = [[/immune-related adverse/, "Immune-related adverse events"], [/malignan|carcinoma/, "Second cancers"], [/neutro/, "Neutropenia"], [/anaem|anemia|haemoglobin|hemoglobin/, "Anaemia"], [/thrombocyt|platelet/, "Thrombocytopenia"], [/lymph/, "Lymphopenia"], [/diarr/, "Diarrhoea"], [/nausea/, "Nausea"], [/vomit/, "Vomiting"], [/fatigue|asthenia/, "Fatigue"], [/rash|cutaneous|skin/, "Rash / skin"], [/neuropath|paraesth|paresth/, "Peripheral neuropathy"], [/stomatitis|mucos/, "Stomatitis"], [/alopecia|hair/, "Alopecia"], [/appetite/, "Decreased appetite"], [/ild|interstitial|pneumonitis/, "ILD / pneumonitis"], [/crs|cytokine release/, "Cytokine release syndrome"], [/icans|neurolog|neurotox/, "Neurotoxicity"], [/infect|pneumonia/, "Infections"], [/hepat|\balt\b|\bast\b|transamin/, "Hepatotoxicity"], [/eye|ocular|kerat|vision|conjunct/, "Ocular"], [/qt/, "QT prolongation"], [/hypergly/, "Hyperglycaemia"], [/thyroid/, "Thyroid"], [/colitis/, "Colitis"]];
   for (const [re, fam] of table) if (re.test(e)) return fam;
   return event;
+}
+
+type ToxicityRow = { event: string; anyGradePct?: number; grade3PlusPct?: number; note?: string; source?: string };
+
+/**
+ * A product's adverse events by family, every row kept: neutropenia and febrile neutropenia share a family and are
+ * different figures. Highest grade 3+ rate first, then highest any-grade rate.
+ */
+function toxicityByFamily(rows: readonly ToxicityRow[]): Record<string, ToxicityRow[]> {
+  const out: Record<string, ToxicityRow[]> = {};
+  for (const { event, anyGradePct, grade3PlusPct, note, source } of rows) (out[toxicityFamily(event)] ??= []).push({ event, anyGradePct, grade3PlusPct, note, source });
+  for (const list of Object.values(out)) list.sort((a, b) => (b.grade3PlusPct ?? -1) - (a.grade3PlusPct ?? -1) || (b.anyGradePct ?? -1) - (a.anyGradePct ?? -1));
+  return out;
 }
 
 export function registerPower(server: McpServer) {
@@ -48,7 +77,7 @@ export function registerPower(server: McpServer) {
 
   server.registerTool("compare", {
     title: "Compare records side by side",
-    description: "Compare two to five records of the same kind (drug, technology, target, trial or cancer) on the fields the Compare page shows. Returns one column per record and flags the fields that differ.",
+    description: "Compare two to five records of the same kind (drug, technology, target, trial or cancer) on the fields the Compare page shows. For a drug, an approval that was withdrawn, limited or refused is labelled so and carries its note, and regulatoryEvents lists withdrawals, complete response letters and label changes; an approval line is current only when it has no label. Returns one column per record and flags the fields that differ.",
     inputSchema: { ids: z.array(z.string()).min(2).max(5) },
   }, async ({ ids }) => {
     const items = ids.map((id) => g.get(id));
@@ -84,15 +113,15 @@ export function registerPower(server: McpServer) {
 
   server.registerTool("toxicity_compare", {
     title: "Compare adverse-event rates",
-    description: "Grade 3+ and any-grade adverse-event rates across products, from the prescribing information or pivotal trial as recorded in OnCo. Give product ids, or a modality keyword (e.g. 'ADC', 'CDK4/6', 'radioligand') to compare a class. Events are grouped into families (Neutropenia, Diarrhoea, ILD / pneumonitis...). Blank means not recorded, not zero; trial populations differ.",
+    description: "Grade 3+ and any-grade adverse-event rates across products, from the prescribing information or pivotal trial as recorded in OnCo. Give product ids, or a modality keyword (e.g. 'ADC', 'CDK4/6', 'radioligand') to compare a class. Events are grouped into families (Neutropenia, Diarrhoea, ILD / pneumonitis...); each family lists every recorded event, highest grade 3+ rate first, because related events such as neutropenia and febrile neutropenia have different rates. Blank means not recorded, not zero; trial populations differ.",
     inputSchema: { ids: z.array(z.string()).optional(), modality: z.string().optional(), grade3Only: z.boolean().default(false) },
   }, async ({ ids, modality, grade3Only }) => {
     const drugs = g.kind("drug").filter((d) => d.toxicity.length && ((ids && ids.includes(d.id)) || (modality && d.modality.toLowerCase().includes(modality.toLowerCase()))));
     if (!drugs.length) return fail("No products with recorded toxicity match. Give product ids or a modality keyword.");
     const families = new Set<string>();
     const table = drugs.map((d) => {
-      const byFamily: Record<string, { anyGradePct?: number; grade3PlusPct?: number; event: string; source?: string }> = {};
-      for (const t of d.toxicity) { if (grade3Only && t.grade3PlusPct === undefined) continue; const f = toxicityFamily(t.event); families.add(f); byFamily[f] = { event: t.event, anyGradePct: t.anyGradePct, grade3PlusPct: t.grade3PlusPct, source: t.source }; }
+      const byFamily = toxicityByFamily(d.toxicity.filter((t) => !grade3Only || t.grade3PlusPct !== undefined));
+      for (const f of Object.keys(byFamily)) families.add(f);
       return { ...brief(d), modality: d.modality, toxicity: byFamily };
     });
     return text({ families: [...families].sort(), products: table, compareUrl: "https://onco.cc/toxicity/" });

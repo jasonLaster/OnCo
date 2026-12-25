@@ -10,6 +10,7 @@ import { benchmark } from "@/data/benchmark";
 import { questions as patientQuestions } from "@/data/questions";
 import { buildMatcher, findMatches } from "./entity-matcher";
 import { approvalDates, deriveAliases, regionCode, shortTldr, type AskIndex, type AskIndexEntry, type AskIndexExtra, type AskPair } from "./ask-index";
+import { licenceRows } from "./approval-standing";
 import { ASK_ALIASES } from "./ask-lexicon";
 import { gradeFromTags } from "./complementary";
 import { nonMedicineClass } from "./product-class";
@@ -26,7 +27,8 @@ export function extrasFor(e: Entity): AskIndexExtra {
   if (e.kind === "company" && e.ycBatch) x.batch = e.ycBatch;
   if (e.kind === "drug") {
     const regions = new Set<string>();
-    for (const a of e.approvals) { const c = regionCode(a.region); if (c) regions.add(c); }
+    // A region whose only approvals were withdrawn or expired is not one the product is approved in.
+    for (const { row, standing } of licenceRows(e)) { const c = regionCode(row.region); if (c && (standing === "current" || standing === "changed")) regions.add(c); }
     const row = regionalApprovals[e.id];
     if (row) for (const r of approvedRegions(row)) regions.add(r);
     if (regions.size) x.regions = [...regions];

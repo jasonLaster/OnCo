@@ -841,3 +841,45 @@ describe("evaluate_argument_graph what-if simulation and session merge", () => {
     expect(verRes.parsed.status).toBe("verified");
   });
 });
+
+describe("server limits found in review", () => {
+  const formal = () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    return createFormalMcpHandler({ mode: "formal", getStore: () => store, today: "2026-12-25" });
+  };
+
+  it("runs the verifier three times for a case and then refuses", async () => {
+    const handler = formal();
+    const verify = async () => parseToolReply(await rpcCall(handler, "tools/call", { name: "verify_argument_graph", arguments: { graph: makeBaseCleanGraph() } }));
+    for (let i = 0; i < 3; i++) expect((await verify()).isError).toBe(false);
+    expect((await verify()).rawText).toMatch(/already run 3 times/);
+  });
+
+  it("refuses a misspelled field instead of dropping it, takes an undermining objection, and publishes every field", async () => {
+    const handler = formal();
+    const build = async (graph: unknown) => parseToolReply(await rpcCall(handler, "tools/call", { name: "build_argument_graph", arguments: graph }));
+    expect((await build({ ...makeBaseCleanGraph(), safety_gates: [] })).rawText).toMatch(/safety_gates/);
+    const undermined = makeBaseCleanGraph();
+    undermined.defeaters![0].kind = "undermining";
+    const reply = await build(undermined);
+    expect(reply.isError).toBe(false);
+    expect(reply.parsed.evaluation.optionStandings["opt-lorlatinib"]).toBe("caveated");
+
+    const tools = (await rpcCall(handler, "tools/list")).result!.tools as Array<{ name: string; inputSchema: unknown }>;
+    const schema = JSON.stringify(tools.find((t) => t.name === "build_argument_graph")!.inputSchema);
+    for (const field of ["acknowledgedDefeaterIds", "neededClaimIds", "satisfiedByChartFactId", "changesPreferredOption", "strength"]) expect(schema).toContain(`"${field}"`);
+  });
+
+  it("does not let an unrelated gate on the same drug cover a triggered one", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const g = makeBaseCleanGraph();
+    g.options[0].drugs = ["capecitabine"];
+    const gate = { optionId: "opt-lorlatinib", drug: "capecitabine", order: 1, status: "passed" as const };
+    const missing = () => verifyArgumentGraph(store, g, { patient_factors: ["DPYD testing not done"] }).faults.filter((f) => f.code === "missing_triggered_safety_gate").map((f) => f.gateId);
+    g.safetyGates = [{ ...gate, id: "hand-foot", gateKind: "monitoring", action: "Watch for hand-foot syndrome" }];
+    const before = missing();
+    expect(before.length).toBeGreaterThan(0);
+    g.safetyGates.push({ ...gate, id: "dpyd", gateKind: "before_first_dose_test", action: "Check DPYD genotype before the first dose" });
+    expect(missing().length).toBeLessThan(before.length);
+  });
+});

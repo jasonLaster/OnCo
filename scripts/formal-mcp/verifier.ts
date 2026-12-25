@@ -14,7 +14,7 @@
 import { expandRegimen } from "../../packages/convex-mirror/convex/lib/regimens.js";
 import { safetyFor } from "../../packages/convex-mirror/convex/lib/semiFormal.js";
 import type { CorpusDefeaterRecord, EditionRow, EditionStore } from "./edition-store";
-import { evaluateArgumentGraph, STRENGTH_RANK, type GraphEvaluation } from "./evaluator";
+import { evaluateArgumentGraph, premiseClosure, STRENGTH_RANK, type GraphEvaluation } from "./evaluator";
 import type { ArgumentGraphInput, ClaimNode, VerifyGraphInput } from "./graph-schema";
 
 export type FormalCheckName =
@@ -49,46 +49,57 @@ export interface VerificationResult {
 
 // ---------- Check 1 helpers: number, arm, endpoint, population, timepoint ----------
 
-function extractBareNumbers(raw: string): string[] {
-  const cleaned = String(raw).replace(/[·‧]/g, ".").trim();
-  const matches = cleaned.match(/\d+(?:\.\d+)?/g);
-  return matches ?? [];
+/** Every number in a text. Middle dots are decimal points, and commas between thousands are dropped. */
+function numbersIn(raw: string): number[] {
+  const cleaned = String(raw ?? "").replace(/[·‧]/g, ".").replace(/(?<=\d),(?=\d{3}(?!\d))/g, "");
+  return (cleaned.match(/\d+(?:\.\d+)?|(?<!\d)\.\d+/g) ?? []).map(Number);
 }
 
+/** 0.80 in a quote and 0.8 in a record are the same number. */
 function numberInText(text: string, value: string): boolean {
-  const hay = String(text ?? "").replace(/[·‧]/g, ".");
-  const nums = extractBareNumbers(value);
-  if (!nums.length) return true;
-  return nums.every((num) => {
-    const escaped = num.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const re = new RegExp(`(?<![\\d.])${escaped}(?![\\d]|\\.\\d)`);
-    return re.test(hay);
-  });
+  const held = new Set(numbersIn(text));
+  return numbersIn(value).every((n) => held.has(n));
 }
 
+const NOT_EVIDENCE_KEYS = new Set(["id", "url", "cohort", "supersedes", "supersededBy", "citingClaims"]);
 function rowTextBlob(row: EditionRow): string {
-  return JSON.stringify(row, (k, v) => (k === "id" || k === "url" ? undefined : v)).replace(/[·‧]/g, ".");
+  return JSON.stringify(row, (k, v) => (NOT_EVIDENCE_KEYS.has(k) ? undefined : v));
+}
+
+/**
+ * Results printed in a sentence: percentages and decimals. Interval levels, thresholds, doses and versions are not
+ * results, and whole numbers are left alone because trial names, stages and years are full of them.
+ */
+function resultNumbers(statement: string): string[] {
+  const text = statement.replace(/[·‧]/g, ".");
+  const out: string[] = [];
+  for (const m of text.matchAll(/(?<![\w.-])\d+(?:\.\d+)?(?:\s?(?:%|percent\b))?/g)) {
+    if (!/[.%]|percent/.test(m[0])) continue;
+    const before = text.slice(Math.max(0, m.index - 14), m.index);
+    const after = text.slice(m.index + m[0].length, m.index + m[0].length + 14);
+    if (/^\s*(?:CI\b|confidence|credible)/i.test(after)) continue;
+    if (/(?:[≥≤<>]=?|at least|less than|more than|under|over|above|below|CTCAE|version|v)\s*$/i.test(before)) continue;
+    if (/^\s*(?:mg|mcg|µg|g\/|ml|gy|cm|mm\b|kg|mmol|µmol|x\s*uln|×)/i.test(after)) continue;
+    out.push(m[0]);
+  }
+  return out;
 }
 
 const ENDPOINT_FAMILIES: Array<[string, RegExp]> = [
-  ["os", /\b(?:overall survival|\bos\b)\b/i],
-  ["pfs", /\b(?:progression[- ]free survival|\bpfs\b)\b/i],
-  ["dfs", /\b(?:disease[- ]free survival|\bdfs\b)\b/i],
-  ["efs", /\b(?:event[- ]free survival|\befs\b)\b/i],
-  ["rfs", /\b(?:recurrence[- ]free survival|relapse[- ]free survival|\brfs\b)\b/i],
-  ["dmfs", /\b(?:distant metastasis[- ]free survival|\bdmfs\b)\b/i],
-  ["orr", /\b(?:overall response rate|objective response rate|\borr\b)\b/i],
-  ["pcr", /\b(?:pathologic(?:al)? complete response|\bpcr\b)\b/i],
-  ["cr", /\b(?:complete response|complete remission|\bcr\b)\b/i],
+  ["os", /\b(?:overall survival|os|overall mortality|death from any cause|all-cause mortality)\b/i],
+  ["pfs", /\b(?:progression[- ]free survival|pfs)\b/i],
+  ["dmfs", /\b(?:distant metastasis[- ]free survival|dmfs)\b/i],
+  ["dfs", /\b(?:disease[- ]free survival|i?dfs)\b/i],
+  ["efs", /\b(?:event[- ]free survival|efs)\b/i],
+  ["rfs", /\b(?:recurrence[- ]free survival|relapse[- ]free survival|rfs)\b/i],
+  ["orr", /\b(?:overall response|objective response|orr)\b/i],
+  ["pcr", /\b(?:pathologic(?:al)? complete response|pcr)\b/i],
+  ["cr", /\b(?:complete response|complete remission|cr)\b/i],
   ["ae", /\b(?:adverse events?|toxicity|toxicities|grade\s*[345]|safety|discontinuation)\b/i],
 ];
 
 function endpointFamily(s: string | undefined): string | null {
-  if (!s) return null;
-  for (const [fam, re] of ENDPOINT_FAMILIES) {
-    if (re.test(s)) return fam;
-  }
-  return null;
+  return ENDPOINT_FAMILIES.find(([, re]) => re.test(s ?? ""))?.[0] ?? null;
 }
 
 function normalizeTokens(s: string): Set<string> {
@@ -110,136 +121,211 @@ function endpointsCompatible(claimed: string, recorded: string): boolean {
   return false;
 }
 
-const OVERALL_POP_RE = /\b(?:itt|intent[- ]to[- ]treat|overall|all[- ]randomi[sz]ed|full analysis|entire cohort)\b/i;
+const OVERALL_POP_RE = /\b(?:itt|intent(?:ion)?[- ]to[- ]treat|overall|all[- ](?:randomi[sz]ed|patients)|full analysis|entire cohort)\b/i;
 
-function extractTimepointMonths(s: string | undefined): number | null {
-  if (!s) return null;
-  const text = String(s).toLowerCase();
-  const yr = text.match(/\b(\d+(?:\.\d+)?)[- ]*(?:years?|yrs?|y)\b/);
-  if (yr) return Math.round(Number(yr[1]) * 12 * 10) / 10;
-  const mo = text.match(/\b(\d+(?:\.\d+)?)[- ]*(?:months?|mos?|m)\b/);
-  if (mo) return Math.round(Number(mo[1]) * 10) / 10;
-  const wk = text.match(/\b(\d+(?:\.\d+)?)[- ]*(?:weeks?|wks?)\b/);
-  if (wk) return Math.round((Number(wk[1]) / 4.345) * 10) / 10;
-  return null;
+/** "PD-L1–negative" -> pd-l1: negative. Only opposite readings of the same marker count as a contradiction. */
+function markerReadings(s: string): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  for (const m of s.toLowerCase().replace(/[‐-―]/g, "-").matchAll(/([a-z0-9][a-z0-9/-]*?)[- ](positive|negative)\b/g)) {
+    out.set(m[1], (out.get(m[1]) ?? new Set()).add(m[2]));
+  }
+  return out;
+}
+function markersContradict(a: string, b: string): boolean {
+  const recorded = markerReadings(b);
+  return [...markerReadings(a)].some(([marker, says]) => {
+    const other = recorded.get(marker);
+    return Boolean(other) && ![...says].some((v) => other!.has(v));
+  });
 }
 
-function recordArmsText(row: EditionRow): string {
-  const parts: string[] = [];
-  if (typeof row.group === "string") parts.push(row.group);
-  if (typeof row.referenceGroup === "string") parts.push(row.referenceGroup);
-  if (Array.isArray(row.groups)) {
-    for (const g of row.groups) {
-      if (typeof g === "string") parts.push(g);
-      else if (g && typeof g === "object") {
-        if (g.name) parts.push(String(g.name));
-        if (g.label) parts.push(String(g.label));
-        if (g.arm) parts.push(String(g.arm));
-        if (g.regimen) parts.push(String(g.regimen));
-      }
+const NUMBER_WORDS: Record<string, string> = {
+  one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10",
+};
+const inMonths = (n: number, unit: string) => (/^y/i.test(unit) ? n * 12 : /^w/i.test(unit) ? n / 4.345 : /^d/i.test(unit) ? n / 30.44 : n);
+
+interface Duration {
+  months: number;
+  /** What the words before it say it is: a follow-up, a time point, or nothing, in which case it may be a result. */
+  cue: "follow-up" | "time" | null;
+}
+function durationsIn(raw: string | undefined): Duration[] {
+  if (!raw) return [];
+  const text = raw
+    .toLowerCase()
+    .replace(/[·‧]/g, ".")
+    .replace(/[‐-―]/g, "-")
+    .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)(?=[- ](?:years?|months?|weeks?|and\b|or\b))/g, (w) => NUMBER_WORDS[w]);
+  const out: Duration[] = [];
+  for (const m of text.matchAll(/((?:\d+(?:\.\d+)?(?:,| and| or|, and)\s+)*)(\d+(?:\.\d+)?)(-| )?(years?|yrs?|y|months?|mos?|weeks?|wks?|days?)\b/g)) {
+    const before = text.slice(Math.max(0, m.index - 40), m.index);
+    const cue = /follow[- ]?up[^.;\d]*$/.test(before) ? "follow-up"
+      : m[3] === "-" || /\b(?:at|after|through|by|within)\s+(?:a |the |about )?$/.test(before) ? "time"
+      : null;
+    for (const n of [...numbersIn(m[1]), Number(m[2])]) out.push({ months: inMonths(n, m[4]), cue });
+  }
+  return out;
+}
+
+/** Records hold `{ value, unit }`; a plain string is read as words. */
+function recordedMonths(v: unknown): number[] {
+  if (typeof v === "string") return durationsIn(v).map((d) => d.months);
+  if (v && typeof v === "object") {
+    const { value, unit } = v as { value?: unknown; unit?: unknown };
+    if (typeof value === "number" && typeof unit === "string") return [inMonths(value, unit)];
+  }
+  return [];
+}
+
+/** A stated time contradicts the record when the quote or record gives times of that kind and none is close to it. */
+function checkTimepoint(claim: ClaimNode, row: EditionRow | null, resultId: string | null, faults: VerificationFault[]) {
+  const claimed = durationsIn(claim.timepoint).map((d) => d.months);
+  if (!claimed.length) return;
+  const cued = durationsIn(`${claim.quote ?? ""} . ${row?.source?.text ?? ""}`).filter((d) => d.cue);
+  const fixed = row ? [...recordedMonths(row.landmark), ...recordedMonths(row.timepoint)] : [];
+  const followUp = row ? recordedMonths(row.followUp) : [];
+  const held = /follow/i.test(claim.timepoint!) ? [...followUp, ...cued.filter((d) => d.cue === "follow-up").map((d) => d.months)]
+    : fixed.length ? fixed
+    : [...followUp, ...cued.map((d) => d.months)];
+  if (!held.length || claimed.some((c) => held.some((h) => Math.abs(c - h) <= Math.max(1, h * 0.05)))) return;
+  faults.push({
+    check: "number_quote_match",
+    code: "timepoint_mismatch",
+    severity: "error",
+    claimId: claim.id,
+    details: { claimedTimepoint: claim.timepoint, claimedMonths: claimed, recordedMonths: held, resultId },
+  });
+}
+
+const ARM_STOPWORDS = new Set(["arm", "group", "the", "with", "plus", "and", "then", "followed", "patients", "therapy", "treatment"]);
+function armTokens(s: string): Set<string> {
+  const words = [...normalizeTokens(s)].filter((t) => (t.length >= 3 || t === "no" || t === "fl") && !ARM_STOPWORDS.has(t));
+  return new Set([...words, ...expandRegimen([s]).drugs]);
+}
+function overlap(a: Set<string>, b: Set<string>): number {
+  const both = [...a].filter((t) => b.has(t)).length;
+  return both / Math.max(1, a.size + b.size - both);
+}
+
+/** The arms a record names, and whether each one holds the claimed number. */
+function namedArms(row: EditionRow, value: string | undefined): Array<{ name: string; holds: boolean }> {
+  const arms: Array<{ name: string; holds: boolean }> = [];
+  const groups: unknown[] = Array.isArray(row.groups) ? row.groups : [];
+  for (const g of groups) {
+    if (typeof g === "string") arms.push({ name: g, holds: true });
+    else if (g && typeof g === "object") {
+      const { group, name, label, arm, regimen, ...rest } = g as Record<string, unknown>;
+      const title = [group, name, label, arm, regimen].filter(Boolean).join(" ");
+      if (title) arms.push({ name: title, holds: !value || numberInText(JSON.stringify(rest), value) });
     }
   }
-  if (row.source?.text) parts.push(String(row.source.text));
-  return parts.join(" ");
+  // An estimate against a reference belongs to the group, never to the reference.
+  if (typeof row.group === "string") arms.push({ name: row.group, holds: true });
+  if (typeof row.referenceGroup === "string") arms.push({ name: row.referenceGroup, holds: false });
+  return arms;
 }
 
-function recordTimepointText(row: EditionRow): string {
-  const parts: string[] = [];
-  if (row.timepoint) parts.push(String(row.timepoint));
-  if (row.landmark) parts.push(String(row.landmark));
-  if (typeof row.followUp === "string") parts.push(row.followUp);
-  else if (row.followUp && typeof row.followUp === "object") parts.push(JSON.stringify(row.followUp));
-  if (row.source?.text) parts.push(String(row.source.text));
-  return parts.join(" ");
-}
-
-function checkClaimAgainstRow(claim: ClaimNode, row: EditionRow, faults: VerificationFault[]) {
-  const quoteText = row.source?.text ? String(row.source.text) : "";
-  const blob = rowTextBlob(row);
-
-  if (claim.value && !numberInText(quoteText || blob, claim.value) && !numberInText(blob, claim.value)) {
-    faults.push({
-      check: "number_quote_match",
-      code: "number_not_in_corpus_record",
-      severity: "error",
-      claimId: claim.id,
-      details: { value: claim.value, resultId: row.id ?? null, pmid: claim.source.pmid ?? null },
-    });
+function armMismatch(claim: ClaimNode, row: EditionRow): boolean {
+  if (!claim.arm || /\b(?:vs?\.?|versus|compared|against)\b/i.test(claim.arm)) return false;
+  const arms = namedArms(row, claim.value);
+  if (!arms.length) return false;
+  const wanted = armTokens(claim.arm);
+  if (!wanted.size) return false;
+  const scored = arms.map((a) => ({ ...a, score: overlap(wanted, armTokens(a.name)) }));
+  const best = Math.max(...scored.map((a) => a.score));
+  if (best === 0) {
+    const elsewhere = armTokens(`${row.source?.text ?? ""} ${row.population ?? ""} ${row.context?.text ?? ""}`);
+    return ![...wanted].some((t) => elsewhere.has(t));
   }
+  // Only a number the record gives to some arms and not to others can be credited to the wrong one.
+  return scored.some((a) => a.holds) && scored.filter((a) => a.score === best).every((a) => !a.holds);
+}
 
+function populationMismatch(claim: ClaimNode, row: EditionRow): boolean {
+  const subgroup = typeof row.subgroup === "string" ? row.subgroup : String(row.subgroup?.definition ?? "");
+  const recorded = [row.population, subgroup].filter(Boolean).join(" ");
+  if (!recorded.trim()) return false;
+  const restricted = Boolean(subgroup) && !OVERALL_POP_RE.test(subgroup);
+  if (claim.subgroupStatus === "overall" && restricted) return true;
+  if (!claim.population) return false;
+  if (markersContradict(claim.population, subgroup || recorded)) return true;
+
+  const words = (s: string) => [...normalizeTokens(s)].filter((t) => t.length >= 3 && !["patients", "population", "subgroup", "cohort", "with", "the", "and", "for", "all", "itt", "overall", "randomized", "randomised"].includes(t));
+  const claimed = words(claim.population);
+  if (OVERALL_POP_RE.test(claim.population)) {
+    const named = new Set(words(subgroup));
+    return restricted && !claimed.some((t) => named.has(t));
+  }
+  const held = `${recorded} ${row.source?.text ?? ""}`.toLowerCase();
+  return claimed.length > 0 && !claimed.some((t) => held.includes(t));
+}
+
+function claimAgainstRow(claim: ClaimNode, row: EditionRow): VerificationFault[] {
+  const faults: VerificationFault[] = [];
+  const resultId = row.id ? String(row.id) : null;
+  const add = (code: string, details: Record<string, unknown>) =>
+    faults.push({ check: "number_quote_match", code, severity: "error", claimId: claim.id, details: { ...details, resultId } });
+
+  if (claim.value && !numberInText(rowTextBlob(row), claim.value)) add("number_not_in_corpus_record", { value: claim.value });
   if (claim.endpoint && row.endpoint && !endpointsCompatible(claim.endpoint, String(row.endpoint))) {
-    faults.push({
-      check: "number_quote_match",
-      code: "endpoint_mismatch",
-      severity: "error",
-      claimId: claim.id,
-      details: { claimedEndpoint: claim.endpoint, recordedEndpoint: String(row.endpoint), resultId: row.id ?? null },
+    add("endpoint_mismatch", { claimedEndpoint: claim.endpoint, recordedEndpoint: String(row.endpoint) });
+  }
+  if (armMismatch(claim, row)) add("arm_mismatch", { claimedArm: claim.arm, recordedArms: namedArms(row, claim.value).map((a) => a.name) });
+  if (populationMismatch(claim, row)) {
+    add("population_mismatch", {
+      claimedPopulation: claim.population ?? claim.subgroupStatus,
+      recordedPopulation: String(row.population ?? "").slice(0, 200),
+      recordedSubgroup: row.subgroup?.definition ?? row.subgroup ?? null,
     });
   }
+  checkTimepoint(claim, row, resultId, faults);
+  return faults;
+}
 
-  if (claim.arm) {
-    const armsHay = recordArmsText(row).toLowerCase();
-    if (armsHay.trim()) {
-      const armTokens = [...normalizeTokens(claim.arm)].filter((t) => t.length >= 3 && !["arm", "group", "the", "with", "plus", "and"].includes(t));
-      if (armTokens.length > 0 && !armTokens.some((t) => armsHay.includes(t))) {
-        faults.push({
-          check: "number_quote_match",
-          code: "arm_mismatch",
-          severity: "error",
-          claimId: claim.id,
-          details: { claimedArm: claim.arm, resultId: row.id ?? null },
-        });
-      }
+/** The recorded results a claim rests on: the one it names, or those of its paper that hold its number and endpoint. */
+function rowsBehind(store: EditionStore, claim: ClaimNode): EditionRow[] {
+  if (claim.source.resultId) {
+    const indexed = store.getPaperResultById(claim.source.resultId);
+    return indexed ? [indexed.row] : [];
+  }
+  if (!claim.source.pmid) return [];
+  const rows = store.getPaperResultsForPmid(claim.source.pmid);
+  const withNumber = claim.value ? rows.filter((r) => numberInText(rowTextBlob(r), claim.value!)) : [];
+  const pool = withNumber.length ? withNumber : rows;
+  if (!claim.endpoint) return withNumber;
+  return pool.filter((r) => r.endpoint && endpointsCompatible(claim.endpoint!, String(r.endpoint)));
+}
+
+function checkNumbers(store: EditionStore, graph: ArgumentGraphInput, claim: ClaimNode, faults: VerificationFault[]) {
+  const add = (code: string, details: Record<string, unknown>) =>
+    faults.push({ check: "number_quote_match", code, severity: "error", claimId: claim.id, details });
+  const { resultId, pmid } = claim.source;
+  const named = resultId ? store.getPaperResultById(resultId) : undefined;
+
+  if (resultId && !named) add("result_id_not_in_edition", { resultId });
+  if (named && pmid && named.pmid !== pmid) add("result_belongs_to_another_paper", { resultId, pmid, recordedPmid: named.pmid });
+
+  if (claim.value && claim.quote && !numberInText(claim.quote, claim.value)) add("number_not_in_quote", { value: claim.value });
+
+  // The number can also be confirmed by the record itself, so work out which record that is.
+  const paperRows = pmid && !resultId ? store.getPaperResultsForPmid(pmid) : [];
+  const holding = named ? [named.row] : claim.value ? paperRows.filter((r) => numberInText(rowTextBlob(r), claim.value!)) : [];
+  if (holding.length) {
+    const perRow = holding.map((r) => claimAgainstRow(claim, r)).sort((a, b) => a.length - b.length);
+    faults.push(...perRow[0]);
+  } else {
+    if (claim.value && !claim.quote) {
+      if (paperRows.length) add("number_not_in_corpus_record", { value: claim.value, pmid });
+      else add("missing_quote_for_number", { value: claim.value });
     }
+    checkTimepoint(claim, null, null, faults);
   }
 
-  if (claim.population) {
-    const recSubgroup = typeof row.subgroup === "string" ? row.subgroup : row.subgroup?.definition ? String(row.subgroup.definition) : "";
-    const recPop = [row.population, recSubgroup].filter(Boolean).join(" ");
-    if (recPop.trim()) {
-      // Catch claiming overall/ITT when the record is actually a restricted subgroup
-      if (OVERALL_POP_RE.test(claim.population) && recSubgroup && !OVERALL_POP_RE.test(recSubgroup)) {
-        faults.push({
-          check: "number_quote_match",
-          code: "population_mismatch",
-          severity: "error",
-          claimId: claim.id,
-          details: { claimedPopulation: claim.population, recordedSubgroup: recSubgroup, resultId: row.id ?? null },
-        });
-      } else if (!OVERALL_POP_RE.test(claim.population)) {
-        const popTokens = [...normalizeTokens(claim.population)].filter(
-          (t) => t.length >= 3 && !["patients", "population", "subgroup", "cohort", "with", "the", "and", "for"].includes(t),
-        );
-        const recLower = `${recPop} ${quoteText}`.toLowerCase();
-        if (popTokens.length > 0 && !popTokens.some((t) => recLower.includes(t))) {
-          faults.push({
-            check: "number_quote_match",
-            code: "population_mismatch",
-            severity: "error",
-            claimId: claim.id,
-            details: { claimedPopulation: claim.population, recordedPopulation: recPop.slice(0, 200), resultId: row.id ?? null },
-          });
-        }
-      }
-    }
-  }
-
-  if (claim.timepoint) {
-    const claimedMo = extractTimepointMonths(claim.timepoint);
-    const recExplicit = extractTimepointMonths(
-      [row.timepoint, row.landmark, typeof row.followUp === "string" ? row.followUp : ""].filter(Boolean).join(" "),
-    );
-    const recAny = recExplicit ?? extractTimepointMonths(recordTimepointText(row));
-    if (claimedMo !== null && recAny !== null && Math.abs(claimedMo - recAny) > 0.5) {
-      faults.push({
-        check: "number_quote_match",
-        code: "timepoint_mismatch",
-        severity: "error",
-        claimId: claim.id,
-        details: { claimedTimepoint: claim.timepoint, claimedMonths: claimedMo, recordedMonths: recAny, resultId: row.id ?? null },
-      });
-    }
-  }
+  // Numbers written only in the claim sentence need the same backing. A claim drawn from premises may use theirs.
+  const premises = graph.claims.filter((c) => claim.premises?.includes(c.id));
+  const backing = [claim.quote ?? "", ...holding.map(rowTextBlob), ...premises.flatMap((p) => [p.quote ?? "", p.value ?? ""])].join(" ");
+  const loose = resultNumbers(claim.statement).filter((n) => !numberInText(backing, n) && !(claim.value && numberInText(claim.value, n)));
+  if (loose.length) add(backing.trim() ? "statement_number_not_in_quote" : "missing_quote_for_number", { numbers: loose });
 }
 
 // ---------- Main 7-Check Verifier ----------
@@ -261,105 +347,7 @@ export function verifyArgumentGraph(
   // Every number appears in the cited quote, with matching arm, endpoint,
   // population and time point where the record holds them.
   // =========================================================================
-  for (const claim of graph.claims) {
-    if (claim.value) {
-      if (claim.quote) {
-        if (!numberInText(claim.quote, claim.value)) {
-          faults.push({
-            check: "number_quote_match",
-            code: "number_not_in_quote",
-            severity: "error",
-            claimId: claim.id,
-            details: { value: claim.value },
-          });
-        }
-        // Check explicit timepoint contradiction inside the cited quote itself
-        if (claim.timepoint) {
-          const claimedMo = extractTimepointMonths(claim.timepoint);
-          const quoteMo = extractTimepointMonths(claim.quote);
-          if (claimedMo !== null && quoteMo !== null && Math.abs(claimedMo - quoteMo) > 0.5) {
-            faults.push({
-              check: "number_quote_match",
-              code: "timepoint_mismatch",
-              severity: "error",
-              claimId: claim.id,
-              details: { claimedTimepoint: claim.timepoint, claimedMonths: claimedMo, quoteMonths: quoteMo },
-            });
-          }
-        }
-      } else if (!claim.source.resultId && !claim.source.pmid) {
-        faults.push({
-          check: "number_quote_match",
-          code: "missing_quote_for_number",
-          severity: "error",
-          claimId: claim.id,
-          details: { value: claim.value },
-        });
-      }
-    }
-
-    // Cross-check against local corpus record when resultId or pmid is present in edition
-    if (claim.source.resultId) {
-      const indexed = store.getPaperResultById(claim.source.resultId);
-      if (indexed) {
-        checkClaimAgainstRow(claim, indexed.row, faults);
-      } else if (claim.value && !claim.quote) {
-        faults.push({
-          check: "number_quote_match",
-          code: "number_not_in_quote",
-          severity: "error",
-          claimId: claim.id,
-          details: { value: claim.value, resultId: claim.source.resultId, reason: "result_id_not_in_edition_and_no_quote" },
-        });
-      }
-    } else if (claim.source.pmid && claim.value) {
-      const rows = store.getPaperResultsForPmid(claim.source.pmid);
-      if (rows.length > 0) {
-        const matchingRows = rows.filter((r) => numberInText(rowTextBlob(r), claim.value!));
-        if (matchingRows.length === 0 && !claim.quote) {
-          faults.push({
-            check: "number_quote_match",
-            code: "number_not_in_corpus_record",
-            severity: "error",
-            claimId: claim.id,
-            details: { value: claim.value, pmid: claim.source.pmid },
-          });
-        } else if (matchingRows.length === 1) {
-          checkClaimAgainstRow(claim, matchingRows[0], faults);
-        } else if (matchingRows.length > 1) {
-          // If multiple rows match the number, require at least one to match endpoint/timepoint
-          if (claim.endpoint && matchingRows.every((r) => r.endpoint && !endpointsCompatible(claim.endpoint!, String(r.endpoint)))) {
-            faults.push({
-              check: "number_quote_match",
-              code: "endpoint_mismatch",
-              severity: "error",
-              claimId: claim.id,
-              details: {
-                claimedEndpoint: claim.endpoint,
-                recordedEndpoints: matchingRows.map((r) => String(r.endpoint)).slice(0, 5),
-                pmid: claim.source.pmid,
-              },
-            });
-          }
-          if (claim.timepoint) {
-            const claimedMo = extractTimepointMonths(claim.timepoint);
-            if (claimedMo !== null) {
-              const recMonths = matchingRows.map((r) => extractTimepointMonths(recordTimepointText(r))).filter((m): m is number => m !== null);
-              if (recMonths.length > 0 && recMonths.every((m) => Math.abs(m - claimedMo) > 0.5)) {
-                faults.push({
-                  check: "number_quote_match",
-                  code: "timepoint_mismatch",
-                  severity: "error",
-                  claimId: claim.id,
-                  details: { claimedTimepoint: claim.timepoint, claimedMonths: claimedMo, recordedMonths: recMonths, pmid: claim.source.pmid },
-                });
-              }
-            }
-          }
-        }
-      }
-    }
-  }
+  for (const claim of graph.claims) checkNumbers(store, graph, claim, faults);
 
   // =========================================================================
   // CHECK 2: supersession
@@ -376,104 +364,64 @@ export function verifyArgumentGraph(
     }
   }
 
-  // Build set of active supporting claim IDs across non-not_recommended options
-  const activeCitedClaimIds = new Set<string>();
-  for (const opt of graph.options) {
-    if (opt.declaredVerdict === "not_recommended") continue;
-    for (const cid of opt.supportingClaimIds) {
-      activeCitedClaimIds.add(cid);
+  // The claims the live options rest on, down to their premises. Rejected options may cite old results as history.
+  const activeCitedClaimIds = premiseClosure(
+    graph,
+    graph.options.filter((o) => o.declaredVerdict !== "not_recommended").flatMap((o) => o.supportingClaimIds),
+  );
+
+  for (const sup of graph.supersessions ?? []) {
+    const newer = endpointFamily(claimMap.get(sup.newerClaimId)?.endpoint);
+    const older = endpointFamily(claimMap.get(sup.olderClaimId)?.endpoint);
+    if (newer && older && newer !== older) {
+      faults.push({
+        check: "supersession",
+        code: "supersession_estimand_mismatch",
+        severity: "error",
+        claimId: sup.olderClaimId,
+        details: { newerClaimId: sup.newerClaimId, newerEndpoint: claimMap.get(sup.newerClaimId)!.endpoint, olderEndpoint: claimMap.get(sup.olderClaimId)!.endpoint },
+      });
     }
   }
-
-  // Check graph-level supersessions: an option should not actively rely on a superseded claim
-  for (const opt of graph.options) {
-    if (opt.declaredVerdict === "not_recommended") continue;
-    for (const cid of opt.supportingClaimIds) {
-      if (supersededSet.has(cid)) {
-        const supEdge = (graph.supersessions ?? []).find((s) => s.olderClaimId === cid);
-        const hasNewerInOption = supEdge ? opt.supportingClaimIds.includes(supEdge.newerClaimId) : false;
-        if (!hasNewerInOption) {
-          faults.push({
-            check: "supersession",
-            code: "superseded_claim_used_as_support",
-            severity: "error",
-            optionId: opt.id,
-            claimId: cid,
-            details: { newerClaimId: supEdge?.newerClaimId ?? null },
-          });
-        }
-      }
-    }
-  }
-
-  // Check corpus-level supersessions in paper-results.json
-  const graphCitedResultIds = new Set(graph.claims.map((c) => c.source.resultId).filter((x): x is string => Boolean(x)));
-  const graphCitedPmids = new Set(graph.claims.map((c) => c.source.pmid).filter((x): x is string => Boolean(x)));
 
   for (const claim of graph.claims) {
-    if (supersededSet.has(claim.id)) continue; // already superseded in the graph
-    if (!activeCitedClaimIds.has(claim.id) && graph.options.length > 0) continue;
+    if (!activeCitedClaimIds.has(claim.id)) continue;
 
-    // Direct resultId supersession lookup
-    if (claim.source.resultId) {
-      const links = store.getSupersessionForResult(claim.source.resultId);
-      for (const link of links) {
-        const newerAlreadyPresent =
-          graphCitedResultIds.has(link.newerResultId) ||
-          (link.newerPmid ? graphCitedPmids.has(link.newerPmid) : false);
-        if (!newerAlreadyPresent) {
-          faults.push({
-            check: "supersession",
-            code: "superseded_corpus_result_cited",
-            severity: "error",
-            claimId: claim.id,
-            details: {
-              olderResultId: link.olderResultId,
-              newerResultId: link.newerResultId,
-              newerPmid: link.newerPmid ?? null,
-              newerYear: link.newerYear ?? null,
-              endpoint: link.newerEndpoint ?? link.olderEndpoint ?? null,
-            },
-          });
-        }
-      }
-    } else if (claim.source.pmid) {
-      // Check if a matched row for this pmid+value/endpoint is superseded for the same estimand
-      const rows = store.getPaperResultsForPmid(claim.source.pmid);
-      for (const r of rows) {
-        if (!r.id) continue;
-        const links = store.getSupersessionForResult(String(r.id));
-        if (!links.length) continue;
-        const valueMatches = claim.value ? numberInText(rowTextBlob(r), claim.value) : false;
-        const endpointMatches = claim.endpoint && r.endpoint ? endpointsCompatible(claim.endpoint, String(r.endpoint)) : false;
-        if (!valueMatches && !endpointMatches) continue;
-        for (const link of links) {
-          const sameEstimand =
-            !link.olderEndpoint ||
-            !link.newerEndpoint ||
-            endpointsCompatible(link.olderEndpoint, link.newerEndpoint);
-          if (!sameEstimand) continue;
-          const newerAlreadyPresent =
-            graphCitedResultIds.has(link.newerResultId) ||
-            (link.newerPmid ? graphCitedPmids.has(link.newerPmid) : false);
-          if (!newerAlreadyPresent) {
-            faults.push({
-              check: "supersession",
-              code: "superseded_corpus_result_cited",
-              severity: "error",
-              claimId: claim.id,
-              details: {
-                olderResultId: link.olderResultId,
-                olderPmid: claim.source.pmid,
-                newerResultId: link.newerResultId,
-                newerPmid: link.newerPmid ?? null,
-                newerYear: link.newerYear ?? null,
-                endpoint: link.newerEndpoint ?? link.olderEndpoint ?? null,
-              },
-            });
-          }
-        }
-      }
+    if (supersededSet.has(claim.id)) {
+      faults.push({
+        check: "supersession",
+        code: "superseded_claim_used_as_support",
+        severity: "error",
+        claimId: claim.id,
+        details: {
+          newerClaimIds: (graph.supersessions ?? []).filter((s) => s.olderClaimId === claim.id).map((s) => s.newerClaimId),
+          optionIds: graph.options.filter((o) => o.supportingClaimIds.includes(claim.id)).map((o) => o.id),
+        },
+      });
+      continue;
+    }
+
+    // Having the newer result somewhere in the graph is not enough: the option still rests on the older one.
+    const links = new Map(
+      rowsBehind(store, claim)
+        .filter((r) => r.id)
+        .flatMap((r) => store.getSupersessionForResult(String(r.id)))
+        .map((l) => [`${l.olderResultId}>${l.newerResultId}`, l]),
+    );
+    for (const link of links.values()) {
+      faults.push({
+        check: "supersession",
+        code: "superseded_corpus_result_cited",
+        severity: "error",
+        claimId: claim.id,
+        details: {
+          olderResultId: link.olderResultId,
+          newerResultId: link.newerResultId,
+          newerPmid: link.newerPmid ?? null,
+          newerYear: link.newerYear ?? null,
+          endpoint: link.newerEndpoint ?? link.olderEndpoint ?? null,
+        },
+      });
     }
   }
 
@@ -482,38 +430,46 @@ export function verifyArgumentGraph(
   // Every graph defeater on a cited claim is listed, and any that stands is
   // carried into the conclusion.
   // =========================================================================
-  const listedCorpusDefeaterIds = new Set(
-    defeaters.flatMap((d) => [d.id, ...(d.corpusDefeaterId ? [d.corpusDefeaterId] : [])]),
-  );
-
-  const checkMissingCorpusDefeaters = (claim: ClaimNode, corpusDefs: CorpusDefeaterRecord[]) => {
-    for (const cd of corpusDefs) {
-      if (cd.status === "resolved") continue;
-      if (!listedCorpusDefeaterIds.has(cd.id)) {
-        faults.push({
-          check: "graph_defeaters_carried",
-          code: "unlisted_corpus_defeater",
-          severity: "error",
-          claimId: claim.id,
-          defeaterId: cd.id,
-          details: {
-            corpusClaimId: cd.target.claim ?? null,
-            corpusResultId: cd.target.result ?? null,
-            defeaterKind: cd.kind,
-            defeaterStatus: cd.status,
-          },
-        });
-      }
-    }
-  };
-
+  // Which graph claims each open corpus defeater bears on.
+  const corpusDefeaters = new Map<string, { record: CorpusDefeaterRecord; claimIds: Set<string> }>();
   for (const claim of graph.claims) {
-    if (claim.corpusClaimId) {
-      checkMissingCorpusDefeaters(claim, store.getCorpusDefeatersForClaim(claim.corpusClaimId));
+    if (supersededSet.has(claim.id)) continue;
+    const records = [
+      ...(claim.corpusClaimId ? store.getCorpusDefeatersForClaim(claim.corpusClaimId) : []),
+      ...rowsBehind(store, claim).flatMap((r) => (r.id ? store.getCorpusDefeatersForResult(String(r.id)) : [])),
+    ];
+    for (const record of records) {
+      if (record.status === "resolved") continue;
+      const entry = corpusDefeaters.get(record.id) ?? { record, claimIds: new Set<string>() };
+      entry.claimIds.add(claim.id);
+      corpusDefeaters.set(record.id, entry);
     }
-    if (claim.source.resultId) {
-      checkMissingCorpusDefeaters(claim, store.getCorpusDefeatersForResult(claim.source.resultId));
-    }
+  }
+
+  const optionReach = new Map(graph.options.map((o) => [o.id, premiseClosure(graph, o.supportingClaimIds)]));
+  for (const { record: cd, claimIds } of corpusDefeaters.values()) {
+    const listed = defeaters.filter((d) => d.id === cd.id || d.corpusDefeaterId === cd.id);
+    // Listed against something it does not bear on, it would never reach the conclusion.
+    const attached = listed.some(
+      (d) =>
+        (d.targetKind === "claim" && claimIds.has(d.targetId)) ||
+        (d.targetKind === "option" && [...claimIds].some((id) => optionReach.get(d.targetId)?.has(id))),
+    );
+    if (attached) continue;
+    faults.push({
+      check: "graph_defeaters_carried",
+      code: listed.length ? "corpus_defeater_on_wrong_target" : "unlisted_corpus_defeater",
+      severity: "error",
+      claimId: [...claimIds][0],
+      defeaterId: cd.id,
+      details: {
+        claimIds: [...claimIds],
+        corpusClaimId: cd.target.claim ?? null,
+        corpusResultId: cd.target.result ?? null,
+        defeaterKind: cd.kind,
+        defeaterStatus: cd.status,
+      },
+    });
   }
 
   // Check defeater status justifications (answered needs counter-defeater or basis; not_applicable needs reason)
@@ -566,23 +522,19 @@ export function verifyArgumentGraph(
       });
     }
 
-    // If option explicitly specifies acknowledgedDefeaterIds, every standing explicit defeater on it/its claims must be included
-    if (opt.acknowledgedDefeaterIds) {
-      const ack = new Set(opt.acknowledgedDefeaterIds);
-      const standingExplicit = [...evalOpt.activeRebuttingDefeaterIds, ...evalOpt.activeUndercuttingDefeaterIds].filter(
-        (id) => !id.startsWith("__"),
-      );
-      for (const did of standingExplicit) {
-        if (!ack.has(did)) {
-          faults.push({
-            check: "graph_defeaters_carried",
-            code: "standing_defeater_unacknowledged",
-            severity: "error",
-            optionId: opt.id,
-            defeaterId: did,
-            details: { declaredVerdict: opt.declaredVerdict },
-          });
-        }
+    // Every standing defeater the graph lists must be named by the conclusion it bears on. Leaving the field out is not a pass.
+    if (opt.declaredVerdict !== "not_recommended") {
+      const ack = new Set(opt.acknowledgedDefeaterIds ?? []);
+      for (const did of evalOpt.standingDefeaterIds) {
+        if (ack.has(did)) continue;
+        faults.push({
+          check: "graph_defeaters_carried",
+          code: "standing_defeater_unacknowledged",
+          severity: "error",
+          optionId: opt.id,
+          defeaterId: did,
+          details: { declaredVerdict: opt.declaredVerdict },
+        });
       }
     }
   }
@@ -600,14 +552,16 @@ export function verifyArgumentGraph(
         defeaterId: issue.nodeId,
         details: issue.details,
       });
-    } else if (issue.code === "dangling_reference" && issue.details.field === "defeaters.targetId") {
+    } else if (issue.code === "dangling_reference" && String(issue.details.field).startsWith("defeaters.")) {
       faults.push({
         check: "chained_defeaters",
-        code: "dangling_defeater_target",
+        code: issue.details.field === "defeaters.targetId" ? "dangling_defeater_target" : "dangling_defeater_basis",
         severity: "error",
         defeaterId: issue.nodeId,
         details: issue.details,
       });
+    } else if (issue.code === "override_cycle") {
+      faults.push({ check: "chained_defeaters", code: "chart_fact_override_cycle", severity: "error", details: issue.details });
     }
   }
 
@@ -670,6 +624,14 @@ export function verifyArgumentGraph(
         gateId: issue.nodeId,
         details: issue.details,
       });
+    } else if (issue.code === "dangling_reference" && String(issue.details.field).startsWith("safetyGates.")) {
+      faults.push({
+        check: "ordered_safety_gates",
+        code: "gate_reference_missing",
+        severity: "error",
+        gateId: issue.nodeId,
+        details: issue.details,
+      });
     }
   }
 
@@ -678,7 +640,7 @@ export function verifyArgumentGraph(
     const evalOpt = evaluation.options[opt.id];
     if (!evalOpt) continue;
     if (
-      evalOpt.blockingGateIds.length > 0 &&
+      (evalOpt.blockingGateIds.length > 0 || evalOpt.failedGateIds.length > 0) &&
       (opt.declaredVerdict === "recommended" || opt.declaredVerdict === "recommended_with_caveats")
     ) {
       faults.push({
@@ -689,6 +651,7 @@ export function verifyArgumentGraph(
         details: {
           declaredVerdict: opt.declaredVerdict,
           blockingGateIds: evalOpt.blockingGateIds,
+          failedGateIds: evalOpt.failedGateIds,
         },
       });
     }
@@ -698,17 +661,17 @@ export function verifyArgumentGraph(
   if (input.patient_factors?.length) {
     const regimenDrugs = input.regimen?.length
       ? expandRegimen(input.regimen).drugs
-      : expandRegimen(graph.options.flatMap((o) => o.drugs)).drugs;
+      : expandRegimen(graph.options.filter((o) => o.declaredVerdict !== "not_recommended").flatMap((o) => o.drugs)).drugs;
     const { checks } = safetyFor(regimenDrugs, input.patient_factors);
     const graphGates = graph.safetyGates ?? [];
     for (const c of checks) {
       const gateId = String(c.row.gate);
       const gateDrugs: string[] = c.row.drugs ?? [];
+      // Some other gate on the same drug does not cover this one: it has to be this gate, by id or by what it does.
       const coveredInGraph = graphGates.some(
         (g) =>
           g.id.toLowerCase().includes(gateId.toLowerCase()) ||
-          gateId.toLowerCase().includes(g.id.toLowerCase()) ||
-          gateDrugs.some((d) => g.drug.toLowerCase().includes(d.toLowerCase())),
+          (expandRegimen([g.drug]).drugs.some((d) => gateDrugs.includes(d)) && c.addressed.test(`${g.id} ${g.action}`)),
       );
       if (!coveredInGraph) {
         faults.push({
@@ -748,6 +711,25 @@ export function verifyArgumentGraph(
     }
   }
 
+  // A trial entry rule nobody could check is an unknown too.
+  for (const tf of graph.trialFits ?? []) {
+    if (tf.relation !== "unknown_pending" || pivotByChartFact.has(tf.chartFactId)) continue;
+    if (graph.chartFacts.find((c) => c.id === tf.chartFactId)?.nonPivotalReason?.trim()) continue;
+    faults.push({
+      check: "pivot_unknowns",
+      code: "unlinked_unknown_trial_rule",
+      severity: "error",
+      nodeId: tf.id,
+      optionId: tf.optionId,
+      details: { trial: tf.trial, criterion: tf.criterion, chartFactId: tf.chartFactId },
+    });
+  }
+
+  const branch = (s: string | undefined) => {
+    const words = String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    return /^(?:tbd|unknown|unclear|n a|na|none|nil|pending|to be determined|not known|not sure|depends)?$/.test(words) ? "" : words;
+  };
+
   for (const pv of pivots) {
     if (pv.changesPreferredOption === false) {
       if (!pv.nonPivotalReason?.trim()) {
@@ -762,8 +744,8 @@ export function verifyArgumentGraph(
       continue;
     }
 
-    const pos = pv.ifPositive?.trim() ?? "";
-    const neg = pv.ifNegative?.trim() ?? "";
+    const pos = branch(pv.ifPositive);
+    const neg = branch(pv.ifNegative);
     if (!pos || !neg) {
       faults.push({
         check: "pivot_unknowns",
@@ -772,7 +754,7 @@ export function verifyArgumentGraph(
         pivotId: pv.id,
         details: { unknownFact: pv.unknownFact, hasIfPositive: Boolean(pos), hasIfNegative: Boolean(neg) },
       });
-    } else if (pos.toLowerCase() === neg.toLowerCase()) {
+    } else if (pos === neg) {
       faults.push({
         check: "pivot_unknowns",
         code: "identical_pivot_branches",
@@ -788,6 +770,18 @@ export function verifyArgumentGraph(
         code: "pivot_missing_affected_options",
         severity: "error",
         pivotId: pv.id,
+        details: { unknownFact: pv.unknownFact },
+      });
+    }
+
+    for (const optId of pv.affectedOptionIds) {
+      if (graph.options.some((o) => o.id === optId)) continue;
+      faults.push({
+        check: "pivot_unknowns",
+        code: "pivot_affects_missing_option",
+        severity: "error",
+        pivotId: pv.id,
+        optionId: optId,
         details: { unknownFact: pv.unknownFact },
       });
     }
@@ -871,6 +865,7 @@ export function verifyArgumentGraph(
           conclusionStrength: evalOpt.effectiveConclusionStrength,
           weakestPremiseStrength: evalOpt.weakestPremiseStrength,
           neededClaimIds: opt.neededClaimIds ?? opt.supportingClaimIds,
+          claimsWithNoStatedStrength: (opt.neededClaimIds ?? opt.supportingClaimIds).filter((cid) => claimMap.has(cid) && !claimMap.get(cid)!.strength),
           claimEffectiveStrengths: Object.fromEntries(
             (opt.neededClaimIds ?? opt.supportingClaimIds)
               .filter((cid) => claimMap.has(cid))

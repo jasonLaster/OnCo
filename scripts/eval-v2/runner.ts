@@ -43,6 +43,7 @@ import {
   findBlockedHostInToolCalls,
   formalConfigSha,
   mentionsBlockedHost,
+  oncoRepliesIn,
   preflight,
   type ArmConfig,
   type ArmId,
@@ -340,6 +341,9 @@ export async function writeFormalAnswer(
   protocolText: string | null,
   c: Case,
 ): Promise<FormalRunLedger> {
+  if ((protocolText === null ? null : sha256(protocolText)) !== config.protocolSha256) {
+    throw new Error(`${config.arm}: the protocol text is not the one its config was frozen with`);
+  }
   const attempts: Attempt[] = [];
   const leakedGraphFields = new Set<string>();
   for (let attempt = 1; attempt <= config.budget.maxRetries + 1; attempt++) {
@@ -361,9 +365,9 @@ export async function writeFormalAnswer(
       runDir,
     );
     let { status, error, outputText } = reply as { status: Attempt["status"]; error: string | null; outputText: string | null };
-    if (config.arm === "evidence_only" || config.arm === "evidence_plus_review") {
-      for (const msg of checkNoGraphFieldsForArm(config.arm, reply.transcript ?? "")) {
-        leakedGraphFields.add(msg);
+    if (config.arm !== "evidence_plus_formal") {
+      for (const served of oncoRepliesIn(reply.transcript ?? reply.rawOutput)) {
+        for (const msg of checkNoGraphFieldsForArm(config.arm, served)) leakedGraphFields.add(msg);
       }
     }
     if (status === "ok") {
@@ -389,7 +393,7 @@ export async function writeFormalAnswer(
     configSha: formalConfigSha(config),
     model: config.model,
     attempts,
-    ...(leakedGraphFields.size ? { leakedGraphFields: [...leakedGraphFields].sort() } : {}),
+    leakedGraphFields: [...leakedGraphFields].sort(),
   };
 }
 

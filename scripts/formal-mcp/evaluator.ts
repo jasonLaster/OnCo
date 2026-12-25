@@ -36,6 +36,11 @@ export function minStrength(a: EvidenceStrength, b: EvidenceStrength): EvidenceS
   return RANK_TO_STRENGTH[Math.min(STRENGTH_RANK[a], STRENGTH_RANK[b])];
 }
 
+/** One standing limit weakens evidence by one grade. It never lifts it, and it never wipes out usable evidence. */
+export function lowerOneGrade(s: EvidenceStrength): EvidenceStrength {
+  return s === "strong" ? "moderate" : s === "moderate" ? "weak" : s;
+}
+
 export function verdictImpliedStrength(verdict: OptionVerdict): EvidenceStrength {
   switch (verdict) {
     case "recommended":
@@ -86,6 +91,10 @@ export interface EvaluatedOption {
   supersededSupportingClaimIds: string[];
   activeRebuttingDefeaterIds: string[];
   activeUndercuttingDefeaterIds: string[];
+  /** Listed defeaters that still stand against this option, its supporting claims or any premise under them. */
+  standingDefeaterIds: string[];
+  /** Gates that rule the option out: a failed gate, or a contraindication nobody has cleared. */
+  failedGateIds: string[];
   blockingGateIds: string[];
   blockingPivotIds: string[];
 }
@@ -166,10 +175,27 @@ function detectCycles(edges: Map<string, string[]>): string[][] {
   return cycles;
 }
 
+/** The claims given and every premise beneath them. */
+export function premiseClosure(graph: ArgumentGraphInput, claimIds: readonly string[]): Set<string> {
+  const premisesOf = new Map(graph.claims.map((c) => [c.id, c.premises ?? []]));
+  const seen = new Set<string>();
+  const queue = [...claimIds];
+  while (queue.length) {
+    const id = queue.pop()!;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    queue.push(...(premisesOf.get(id) ?? []));
+  }
+  return seen;
+}
+
 export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluation {
   const structuralIssues: StructuralIssue[] = [];
 
   const chartFactIds = new Set(graph.chartFacts.map((c) => c.id));
+  const unresolvedFactIds = new Set(
+    graph.chartFacts.filter((c) => c.category === "pending_test" || c.category === "failed_test" || c.category === "unknown").map((c) => c.id),
+  );
   const claimMap = new Map(graph.claims.map((c) => [c.id, c]));
   const optionMap = new Map(graph.options.map((o) => [o.id, o]));
   const explicitDefeaters = graph.defeaters ?? [];
@@ -272,6 +298,13 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
           details: { reason: "chart_fact_overridden", satisfiedByChartFactId: g.satisfiedByChartFactId },
         });
         initial = "open";
+      } else if (unresolvedFactIds.has(g.satisfiedByChartFactId)) {
+        structuralIssues.push({
+          code: "gate_unsatisfied_citation",
+          nodeId: g.id,
+          details: { reason: "chart_fact_has_no_result", satisfiedByChartFactId: g.satisfiedByChartFactId },
+        });
+        initial = "open";
       }
     }
     gateStates[g.id] = {
@@ -302,7 +335,7 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
         }
       }
 
-      // Same-option ordered prerequisites: any lower-order gate that failed or is an open/blocked first-dose/contraindication blocks g
+      // Same-option ordered prerequisites: any lower-order gate that failed or is an open first-dose test, contraindication or drug interaction blocks g
       if (g.order !== undefined) {
         for (const peer of gatesByOption.get(g.optionId) ?? []) {
           if (peer.id === g.id || peer.order === undefined || peer.order >= g.order) continue;
@@ -311,7 +344,7 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
             peerState.computedStatus === "failed" ||
             peerState.computedStatus === "blocked" ||
             (peerState.computedStatus === "open" &&
-              (peer.gateKind === "before_first_dose_test" || peer.gateKind === "contraindication"));
+              (peer.gateKind === "before_first_dose_test" || peer.gateKind === "contraindication" || peer.gateKind === "drug_interaction"));
           if (peerBlocks) blockers.add(peer.id);
         }
       }
@@ -354,7 +387,7 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
   // Synthesize structural defeaters from conflicts, exploratory/secondary claims, trialFits, gates
   interface InternalDefeater {
     id: string;
-    kind: "rebutting" | "undercutting";
+    kind: DefeaterNode["kind"];
     targetKind: "claim" | "option" | "defeater";
     targetId: string;
     basisClaimId?: string;
@@ -376,6 +409,12 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
         nodeId: d.id,
         details: { field: "defeaters.targetId", targetKind: d.targetKind, targetId: d.targetId },
       });
+    }
+    for (const [field, id, known] of [
+      ["defeaters.basisClaimId", d.basisClaimId, claimMap],
+      ["defeaters.basisChartFactId", d.basisChartFactId, chartFactIds],
+    ] as const) {
+      if (id && !known.has(id)) structuralIssues.push({ code: "dangling_reference", nodeId: d.id, details: { field, targetId: id } });
     }
     const isNotApplicable = d.status === "not_applicable" && Boolean(d.statusReason?.trim());
     allDefeaters.set(d.id, {
@@ -522,11 +561,15 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
         }
       }
 
+      // A defeater cannot stand before the claim it rests on does, or the answer would depend on the order of the lists.
+      const basisId = node.startsWith("defeater:") ? allDefeaters.get(node.slice("defeater:".length))?.basisClaimId : undefined;
+      const basisHolds = !basisId || !claimMap.has(basisId) || labels.get(`claim:${basisId}`) === "IN";
+
       const attackers = [...(attackersOf.get(node) ?? [])];
       if (attackers.some((a) => labels.get(a) === "IN")) {
         labels.set(node, "OUT");
         changed = true;
-      } else if (attackers.every((a) => labels.get(a) === "OUT")) {
+      } else if (basisHolds && attackers.every((a) => labels.get(a) === "OUT")) {
         labels.set(node, "IN");
         changed = true;
       }
@@ -563,7 +606,7 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
   for (const c of graph.claims) claimActiveUndercutters[c.id] = [];
   for (const d of allDefeaters.values()) {
     if (d.notApplicable) continue;
-    if (d.targetKind === "claim" && d.kind === "undercutting" && labels.get(`defeater:${d.id}`) === "IN") {
+    if (d.targetKind === "claim" && d.kind !== "rebutting" && labels.get(`defeater:${d.id}`) === "IN") {
       if (claimActiveUndercutters[d.targetId]) {
         claimActiveUndercutters[d.targetId].push(d.id);
       }
@@ -602,17 +645,18 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
       return "insufficient";
     }
 
-    let eff: EvidenceStrength = c.strength ?? "strong";
+    // Evidence with no stated strength supports nothing until the writer grades it. A claim that only combines premises
+    // may leave it out and takes the strength of its weakest premise.
+    let eff: EvidenceStrength = c.strength ?? (c.premises?.length ? "strong" : "insufficient");
     if (standing === "UNDEC") eff = minStrength(eff, "weak");
-    if ((claimActiveUndercutters[claimId] ?? []).length > 0) {
-      eff = minStrength(eff, "weak");
-    }
+    const undercutters = claimActiveUndercutters[claimId] ?? [];
+    // An exploratory subgroup, a secondary source or an unresolved conflict is weak evidence at best. A listed limit costs one grade.
+    if (undercutters.some((id) => id.startsWith("__synth:"))) eff = minStrength(eff, "weak");
+    if (undercutters.some((id) => !id.startsWith("__synth:"))) eff = lowerOneGrade(eff);
 
     visiting.add(claimId);
     for (const pId of c.premises ?? []) {
-      if (claimMap.has(pId)) {
-        eff = minStrength(eff, computeClaimStrength(pId, visiting));
-      }
+      eff = minStrength(eff, computeClaimStrength(pId, visiting));
     }
     visiting.delete(claimId);
 
@@ -628,7 +672,9 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
   const optionStandings: Record<string, OptionStanding> = {};
   const optionsOut: Record<string, EvaluatedOption> = {};
 
+  const explicitIds = new Set(explicitDefeaters.map((d) => d.id));
   for (const opt of graph.options) {
+    const underlying = premiseClosure(graph, opt.supportingClaimIds);
     const activeSupportingClaimIds: string[] = [];
     const supersededSupportingClaimIds: string[] = [];
     for (const cid of opt.supportingClaimIds) {
@@ -659,8 +705,10 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
       else activeUndercuttingDefeaterIds.push(d.id);
     }
 
-    // Carry claim-level undercutting defeaters from active supporting claims
-    for (const cid of activeSupportingClaimIds) {
+    const optionUndercut = activeUndercuttingDefeaterIds.length > 0;
+
+    // Carry undercutting defeaters from active supporting claims and from every premise under them
+    for (const cid of premiseClosure(graph, activeSupportingClaimIds)) {
       for (const did of claimActiveUndercutters[cid] ?? []) {
         if (!activeUndercuttingDefeaterIds.includes(did)) {
           activeUndercuttingDefeaterIds.push(did);
@@ -668,11 +716,18 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
       }
     }
 
+    const standingDefeaterIds = [...allDefeaters.values()]
+      .filter((d) => explicitIds.has(d.id) && !d.notApplicable && labels.get(`defeater:${d.id}`) === "IN")
+      .filter((d) => (d.targetKind === "option" && d.targetId === opt.id) || (d.targetKind === "claim" && underlying.has(d.targetId)))
+      .map((d) => d.id);
+
     // Safety gates on this option
+    const failedGateIds: string[] = [];
     const blockingGateIds: string[] = [];
     for (const g of gatesByOption.get(opt.id) ?? []) {
       const gs = gateStates[g.id];
       if (gs.computedStatus === "failed" || (g.gateKind === "contraindication" && gs.computedStatus === "open")) {
+        failedGateIds.push(g.id);
         activeRebuttingDefeaterIds.push(`__gate:${g.id}`);
       } else if (
         (gs.computedStatus === "open" || gs.computedStatus === "blocked") &&
@@ -715,12 +770,15 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
       for (const cid of neededIds) {
         weakest = minStrength(weakest, claimEffectiveStrengths[cid] ?? "insufficient");
       }
-      if (activeUndercuttingDefeaterIds.length > 0) {
-        weakest = minStrength(weakest, "weak");
-      }
+      // Limits on claims are already in their strengths. A limit on the option itself costs one grade here.
+      if (optionUndercut) weakest = lowerOneGrade(weakest);
     }
 
-    const effectiveConclusionStrength = opt.conclusionStrength ?? verdictImpliedStrength(opt.declaredVerdict);
+    // An unqualified "recommended" is at least a moderate conclusion, whatever label is attached to it.
+    let effectiveConclusionStrength = opt.conclusionStrength ?? verdictImpliedStrength(opt.declaredVerdict);
+    if (opt.declaredVerdict === "recommended" && STRENGTH_RANK[effectiveConclusionStrength] < STRENGTH_RANK.moderate) {
+      effectiveConclusionStrength = "moderate";
+    }
 
     optionStandings[opt.id] = standing;
     optionsOut[opt.id] = {
@@ -734,6 +792,8 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
       supersededSupportingClaimIds,
       activeRebuttingDefeaterIds,
       activeUndercuttingDefeaterIds,
+      standingDefeaterIds,
+      failedGateIds,
       blockingGateIds,
       blockingPivotIds,
     };

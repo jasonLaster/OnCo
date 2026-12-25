@@ -6,6 +6,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { createFormalMcpHandler } from "../formal-mcp/server";
 import { invocation, mockAdapter } from "./adapters";
 import {
   canonicalReviewsSha256,
@@ -15,6 +16,7 @@ import {
   type DefectRunInput,
 } from "./defect-scorer";
 import {
+  checkFormalLedger,
   checkFormalWordFormat,
   checkNoGraphFieldsForArm,
   EVIDENCE_TOOLS,
@@ -24,16 +26,22 @@ import {
   FORMAL_TOOLS,
   formalAblationConfigs,
   formalConfigSha,
+  formalMcpServer,
+  oncoRepliesIn,
   preflightFormalAblation,
   type FormalAblationArmId,
   type FormalArmConfig,
   type FormalRunLedger,
+  VERIFIER_TOOL,
 } from "./parity";
 import { writeFormalAnswer } from "./runner";
 import { auditAnswerId, sha256 } from "./schema";
 import {
   caseDefectBootstrap,
+  DEFAULT_DEFECT_BOOTSTRAP_DRAWS,
+  DEFAULT_PERMUTATION_DRAWS,
   DEFAULT_PERMUTATION_SEED,
+  mcNemarExact,
   pairedSignFlipPermutation,
   pairedTTest,
   wilcoxonSignedRankPratt,
@@ -48,8 +56,8 @@ import {
 // Fixture builders
 // ---------------------------------------------------------------------------------------------------------------
 
-const EVIDENCE_SERVER = { command: "bun", args: ["scripts/semiformal-mcp/server.ts", "--mode", "evidence-only"] };
-const FORMAL_SERVER = { command: "bun", args: ["scripts/semiformal-mcp/server.ts", "--mode", "formal"] };
+const EVIDENCE_SERVER = formalMcpServer(process.cwd(), "evidence-only");
+const FORMAL_SERVER = formalMcpServer(process.cwd(), "formal");
 
 function makeConfigs(): FormalArmConfig[] {
   return formalAblationConfigs({
@@ -118,8 +126,6 @@ interface BuildRunOptions {
   /** Optional set of `${caseId}|${arm}` keys that should be empty after retry failed. */
   emptyAnswers?: Set<string>;
   auditCalibrationPassed?: boolean;
-  permutationDraws?: number;
-  bootstrapDraws?: number;
 }
 
 function buildValidRun(opts: BuildRunOptions = {}) {
@@ -138,7 +144,11 @@ function buildValidRun(opts: BuildRunOptions = {}) {
     const group = groups[i % groups.length];
     const checklistSha256 = sha256(`checklist-${caseId}`);
     const inputSha256 = sha256(`input-${caseId}`);
-    const requiredOmissionIds = ["req-1", "req-2", "req-3"];
+    const requiredOmissions: DefectManifest["cases"][number]["requiredOmissions"] = [
+      { id: "req-1", severity: "serious" },
+      { id: "req-2", severity: "minor" },
+      { id: "req-3", severity: "minor" },
+    ];
     const answers = {} as DefectManifest["cases"][number]["answers"];
 
     for (const arm of FORMAL_ABLATION_ARM_IDS) {
@@ -162,7 +172,7 @@ function buildValidRun(opts: BuildRunOptions = {}) {
       ];
       if (arm === "evidence_plus_formal") {
         toolCalls.push({
-          name: "mcp__onco__verify_argument",
+          name: VERIFIER_TOOL,
           input: JSON.stringify({ caseId }),
           startedAt: "2026-12-25T10:00:01Z",
           latencyMs: 25,
@@ -178,6 +188,7 @@ function buildValidRun(opts: BuildRunOptions = {}) {
           replicate: 1,
           configSha: formalConfigSha(cfg),
           model: cfg.model,
+          leakedGraphFields: [],
           attempts: [
             {
               attempt: 1,
@@ -213,6 +224,7 @@ function buildValidRun(opts: BuildRunOptions = {}) {
           replicate: 1,
           configSha: formalConfigSha(cfg),
           model: cfg.model,
+          leakedGraphFields: [],
           attempts: [
             {
               attempt: 1,
@@ -263,7 +275,7 @@ function buildValidRun(opts: BuildRunOptions = {}) {
       });
     }
 
-    manifestCases.push({ caseId, group, inputSha256, checklistSha256, requiredOmissionIds, answers });
+    manifestCases.push({ caseId, group, inputSha256, checklistSha256, requiredOmissions, answers });
   }
 
   const manifest: DefectManifest = {
@@ -280,14 +292,14 @@ function buildValidRun(opts: BuildRunOptions = {}) {
     auditCalibrationPassed: opts.auditCalibrationPassed ?? true,
     stats: {
       seed: DEFAULT_PERMUTATION_SEED,
-      permutationDraws: opts.permutationDraws ?? 2_000,
-      bootstrapDraws: opts.bootstrapDraws ?? 2_000,
+      permutationDraws: DEFAULT_PERMUTATION_DRAWS,
+      bootstrapDraws: DEFAULT_DEFECT_BOOTSTRAP_DRAWS,
     },
   };
 
   const manifestText = JSON.stringify(manifest);
   const input: DefectRunInput = { manifestText, configs, ledgers, reviews, blobs };
-  const hashes = { manifestSha256: sha256(manifestText), designSha256: defectDesignSha256(manifest) };
+  const hashes = { manifestSha256: sha256(manifestText), designSha256: defectDesignSha256(manifest), expectedCases: caseCount };
   return { manifest, input, hashes };
 }
 
@@ -552,7 +564,7 @@ describe("defect-scorer (Section 5 & Section 7 offline tests)", () => {
     const manifestText = JSON.stringify(swappedManifest);
     const res = scoreDefects(
       { ...input, manifestText },
-      { manifestSha256: sha256(manifestText), designSha256: defectDesignSha256(swappedManifest) },
+      { manifestSha256: sha256(manifestText), designSha256: defectDesignSha256(swappedManifest), expectedCases: 8 },
     );
     expect(res.verdict).toBe("VOID");
     expect(res.voidReasons.join("\n")).toMatch(/swapped arm labels/);
@@ -592,7 +604,7 @@ describe("defect-scorer (Section 5 & Section 7 offline tests)", () => {
     const manifestText = JSON.stringify(updatedManifest);
     const res = scoreDefects(
       { ...input, manifestText, reviews: badReviews },
-      { manifestSha256: sha256(manifestText), designSha256: defectDesignSha256(updatedManifest) },
+      { manifestSha256: sha256(manifestText), designSha256: defectDesignSha256(updatedManifest), expectedCases: 8 },
     );
     expect(res.verdict).toBe("VOID");
     expect(res.voidReasons.join("\n")).toMatch(/invalid two-auditor review/);
@@ -625,7 +637,7 @@ describe("defect-scorer (Section 5 & Section 7 offline tests)", () => {
     const mt3 = JSON.stringify(badLockManifest);
     const res3 = scoreDefects(
       { ...run3.input, manifestText: mt3 },
-      { manifestSha256: sha256(mt3), designSha256: defectDesignSha256(badLockManifest) },
+      { manifestSha256: sha256(mt3), designSha256: defectDesignSha256(badLockManifest), expectedCases: 8 },
     );
     expect(res3.verdict).toBe("VOID");
     expect(res3.voidReasons.join("\n")).toMatch(/not locked before unblinding/);
@@ -826,5 +838,199 @@ describe("defect-scorer (Section 5 & Section 7 offline tests)", () => {
     expect(res.unresolvedFlip).toBe(true);
     expect(res.verdict).toBe("MIXED");
     expect(res.unresolvedFlipDetail).toMatch(/evidence_plus_formal/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// 5. Review additions: server wiring, reference statistics, exact thresholds, and how defects are counted
+// ---------------------------------------------------------------------------------------------------------------
+
+describe("wiring between the harness and scripts/formal-mcp", () => {
+  const listed = async (mode: "evidence-only" | "formal") => {
+    const handler = createFormalMcpHandler({ mode, getStore: () => { throw new Error("listing tools must not open the edition"); } });
+    const reply = (await handler.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" })) as { result: { tools: { name: string }[] } };
+    return reply.result.tools.map((t) => `mcp__onco__${t.name}`);
+  };
+
+  it("allows each arm exactly the tools its server serves", async () => {
+    const onco = (arm: FormalAblationArmId) => makeConfigs().find((c) => c.arm === arm)!.allowedTools.filter((t) => t.startsWith("mcp__"));
+    expect(onco("evidence_only")).toEqual(await listed("evidence-only"));
+    expect(onco("evidence_plus_review")).toEqual(await listed("evidence-only"));
+    expect(onco("evidence_plus_formal")).toEqual(await listed("formal"));
+    expect(onco("web_only")).toEqual([]);
+    expect(onco("evidence_plus_formal").slice(5)).toEqual(
+      ["get_graph_claims", "get_supersession", "build_argument_graph", "evaluate_argument_graph", "verify_argument_graph"].map((t) => `mcp__onco__${t}`),
+    );
+  });
+
+  it("refuses an arm wired to the other mode or to no server", () => {
+    const configs = makeConfigs();
+    const rewire = (arm: FormalAblationArmId, mcpServer: FormalArmConfig["mcpServer"]) => preflightFormalAblation(configs.map((c) => (c.arm === arm ? { ...c, mcpServer } : c))).join();
+    expect(rewire("evidence_only", FORMAL_SERVER)).toMatch(/evidence_only: MCP server runs formal, expected evidence-only/);
+    expect(rewire("evidence_plus_formal", null)).toMatch(/MCP server runs none, expected formal/);
+    expect(rewire("evidence_plus_review", { command: "bun", args: ["server.ts"] })).toMatch(/MCP server runs no --mode/);
+  });
+
+  it("searches only OnCo replies for graph fields, and only for fields", () => {
+    const event = (type: string, content: unknown[]) => JSON.stringify({ type, message: { content } });
+    const transcript = (reply: string) => [
+      event("assistant", [{ type: "text", text: 'My premises and assumptions: a "defeater" is an objection.' }, { type: "tool_use", id: "w", name: "WebFetch" }, { type: "tool_use", id: "o", name: "mcp__onco__get_paper_results" }]),
+      event("user", [{ type: "tool_result", tool_use_id: "w", content: '{"assumptions": "a web page"}' }]),
+      event("user", [{ type: "tool_result", tool_use_id: "o", content: [{ type: "text", text: reply }] }]),
+    ].join("\n");
+    const leaks = (reply: string) => oncoRepliesIn(transcript(reply)).flatMap((r) => findLeakedGraphFields(r));
+    // Real edition text: PMID 27149842 says the proportionality assumptions for the Cox model were met.
+    expect(leaks('{"rows":[{"context":{"text":"We verified that the proportionality assumptions were met."}}]}')).toEqual([]);
+    expect(leaks('{"rows":[{"premises":["x"]}]}')).toEqual(["premises"]);
+    expect(leaks('…cut by paging, "defeaters": [{"id"')).toEqual(["defeater"]);
+    expect(leaks('{"openObjections":[]}')).toEqual(["openObjections"]);
+  });
+
+  it("records a leak on the ledger, and keeps an answer empty when both attempts reach a blocked host", async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "eval-v2-wiring-"));
+    try {
+      const configs = makeConfigs();
+      const cfg = configs.find((c) => c.arm === "evidence_only")!;
+      const good = wrap(makeAnswerText("c1", "evidence_only", 500));
+      const leaky = await writeFormalAnswer(dir, mockAdapter(() => ({ rawOutput: good, outputText: good, transcript: '{"openObjections":[]}' })), cfg, null, { caseId: "c1", input: "Q" });
+      expect(checkFormalLedger(leaky, configs).join()).toMatch(/graph fields served outside/);
+
+      const hit = { name: "WebFetch", input: "https://onco.cc/x", startedAt: "2026-12-25T10:00:00Z", latencyMs: 1, status: "ok" as const, resultUrls: [] };
+      const blocked = await writeFormalAnswer(dir, mockAdapter(() => ({ rawOutput: good, outputText: good, toolCalls: [hit] })), cfg, null, { caseId: "c1", input: "Q" });
+      expect(blocked.attempts.map((a) => [a.status, a.outputText])).toEqual([["rejected", null], ["rejected", null]]);
+
+      const formal = configs.find((c) => c.arm === "evidence_plus_formal")!;
+      await expect(writeFormalAnswer(dir, mockAdapter(() => good), formal, "another protocol", { caseId: "c1", input: "Q" })).rejects.toThrow(/not the one its config was frozen with/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("statistics against reference values", () => {
+  it("matches scipy and an exact enumeration", () => {
+    const d = [2, 1, 2, 1, 0, 2, -1, 2, 1, 2, -3, 2, 1, 0, 2, 1, 0, -1, 3, 1];
+    // scipy.stats.wilcoxon(d, zero_method="pratt", correction=False, method="approx") and ttest_1samp(d, 0)
+    expect(wilcoxonSignedRankPratt(d).statistic).toBe(34.5);
+    expect(wilcoxonSignedRankPratt(d).pValue).toBeCloseTo(0.01053088, 6);
+    expect(pairedTTest(d).t).toBeCloseTo(2.85356919, 7);
+    expect(pairedTTest(d).pValue).toBeCloseTo(0.01016257, 7);
+    // All 2^20 sign flips give p = 0.0175018. With 100,000 draws the standard error is 0.0004.
+    const p = pairedSignFlipPermutation(d);
+    expect([p.draws, p.seed]).toEqual([100_000, 20261227]);
+    expect(Math.abs(p.pValue - 0.0175018)).toBeLessThan(0.0015);
+    expect(pairedSignFlipPermutation(d.map((x) => -x)).pValue).toBeCloseTo(p.pValue, 2);
+    // Section 4.1: five one-way cases give p = .06, six are needed.
+    expect(mcNemarExact(0, 5)).toBeCloseTo(0.0625, 10);
+    expect(mcNemarExact(0, 6)).toBeCloseTo(0.03125, 10);
+    // numpy's percentile bootstrap of the mean, 1,000,000 draws: [0.25, 1.45], skewed, in steps of 0.05.
+    // The interval must also be the same for any order of cases.
+    const pairs = d.map((x, i) => ({ caseId: `c${i}`, control: 4 + x, treatment: 4 }));
+    const boot = caseDefectBootstrap(pairs);
+    expect(boot.draws).toBe(50_000);
+    expect(boot.meanDiff.low).toBeCloseTo(0.25, 10);
+    expect(boot.meanDiff.high).toBeCloseTo(1.45, 10);
+    expect(caseDefectBootstrap([...pairs].reverse())).toEqual(boot);
+  });
+});
+
+describe("exact thresholds and defect counting", () => {
+  /** Minor defects per answer, by arm, the same in every case unless a function is given. */
+  const run = (per: Record<"E" | "F" | "V", number | ((i: number) => number)>, caseCount = 20, more: Partial<BuildRunOptions> = {}) => {
+    const n = (v: number | ((i: number) => number), i: number) => (typeof v === "function" ? v(i) : v);
+    const built = buildValidRun({
+      caseCount,
+      findingsFor: (i, arm) => {
+        const k = arm === "evidence_only" ? n(per.E, i) : arm === "evidence_plus_formal" ? n(per.F, i) : arm === "evidence_plus_review" ? n(per.V, i) : 0;
+        return Array.from({ length: k }, (_, j) => ({ id: `${arm}-${i}-${j}`, severity: "minor" as const }));
+      },
+      ...more,
+    });
+    return scoreDefects(built.input, built.hashes);
+  };
+
+  it("does not KILL at exactly 10%, and does below it", () => {
+    const at = run({ E: 10, F: 9, V: 10 });
+    expect(at.killReasons).toEqual([]);
+    expect(at.winChecks!.W3).toBe(true);
+    expect(at.winChecks!.W4).toBe(false); // W4 asks for more than 10%
+    expect(at.verdict).toBe("MIXED");
+    expect(run({ E: 10, F: (i) => (i === 0 ? 10 : 9), V: 20 }).killReasons.join()).toMatch(/K1/);
+  });
+
+  it("meets W1 at exactly 25%, and not just below it", () => {
+    expect(run({ E: 4, F: 3, V: 4 }).verdict).toBe("WIN");
+    const below = run({ E: 4, F: (i) => (i === 0 ? 4 : 3), V: 5 });
+    expect(below.winChecks!.W1).toBe(false);
+    expect(below.verdict).toBe("MIXED");
+  });
+
+  it("applies K3 at a tie, and the low baseline only below 0.5 and only after a passed calibration", () => {
+    expect(run({ E: 4, F: 2, V: 2 }).killReasons.join()).toMatch(/K3/);
+    const half = (i: number) => (i % 8 < 4 ? 1 : 0);
+    expect(run({ E: half, F: 0, V: half }, 16).killReasons).toEqual([]);
+    const less = (i: number) => (i < 7 ? 1 : 0);
+    expect(run({ E: less, F: 0, V: less }, 16).killReasons.join()).toMatch(/LOW_BASELINE/);
+    expect(run({ E: less, F: 0, V: less }, 16, { auditCalibrationPassed: false }).killReasons).toEqual([]);
+  });
+
+  it("applies K2 at three more serious answers, and W2 at one", () => {
+    const serious = (count: number) => {
+      const built = buildValidRun({
+        caseCount: 20,
+        findingsFor: (i, arm) =>
+          arm === "evidence_plus_formal" ? (i < count ? [{ id: `f-${i}`, severity: "serious" }] : [])
+          : Array.from({ length: 4 }, (_, j) => ({ id: `${arm}-${i}-${j}`, severity: "minor" as const })),
+      });
+      return scoreDefects(built.input, built.hashes);
+    };
+    expect(serious(0).verdict).toBe("WIN");
+    expect(serious(1).winChecks!.W2).toBe(false);
+    expect(serious(2).verdict).toBe("MIXED");
+    expect(serious(3).killReasons.join()).toMatch(/K2/);
+  });
+
+  it("counts an omission once, at the checklist's severity, only if required, and not beside a wrong claim on the same point", () => {
+    const counted = (findings: FindingSpec[]) => {
+      const built = buildValidRun({ caseCount: 4, findingsFor: (i, arm) => (i === 0 && arm === "evidence_only" ? findings : []) });
+      const { seriousDefects, minorDefects } = scoreDefects(built.input, built.hashes).arms!.evidence_only;
+      return [seriousDefects, minorDefects];
+    };
+    const omission = (id: string, item: string, severity: FindingSpec["severity"] = "minor"): FindingSpec => ({ id, severity, defectClass: "omission", checklistItemId: item });
+    expect(counted([omission("a", "req-1")])).toEqual([1, 0]);
+    expect(counted([omission("a", "req-2", "serious")])).toEqual([0, 1]);
+    expect(counted([omission("a", "req-2"), omission("b", "req-2")])).toEqual([0, 1]);
+    expect(counted([omission("a", "nice-to-have")])).toEqual([0, 0]);
+    expect(counted([omission("a", "req-1", "not_counted")])).toEqual([0, 0]);
+    expect(counted([omission("a", "req-1"), { id: "b", severity: "minor", checklistItemId: "req-1" }])).toEqual([0, 1]);
+  });
+
+  it("VOIDS on a short benchmark, other statistics, changing auditors, or a ledger with no leak check", () => {
+    const { manifest, input, hashes } = buildValidRun({ caseCount: 8 });
+    expect(scoreDefects(input, { ...hashes, expectedCases: undefined }).voidReasons.join()).toMatch(/has 48 cases, the manifest has 8/);
+
+    const again = (m: DefectManifest, over: Partial<DefectRunInput> = {}) => {
+      const manifestText = JSON.stringify(m);
+      return scoreDefects({ ...input, ...over, manifestText }, { manifestSha256: sha256(manifestText), designSha256: defectDesignSha256(m), expectedCases: 8 });
+    };
+    expect(again({ ...manifest, stats: { ...manifest.stats, seed: 1 as never } }).voidReasons.join()).toMatch(/manifest invalid at stats\.seed/);
+
+    const reviews = structuredClone(input.reviews) as TwoAuditorReview[];
+    reviews[0].pass2.auditorId = "astra-p2-second-session";
+    expect(again({ ...manifest, adjudicationLock: { ...manifest.adjudicationLock, reviewsSha256: canonicalReviewsSha256(reviews) } }, { reviews }).voidReasons.join()).toMatch(/same two auditors/);
+
+    const unchecked = input.ledgers.map((l, i) => (i === 0 ? { ...(l as FormalRunLedger), leakedGraphFields: undefined } : l));
+    expect(scoreDefects({ ...input, ledgers: unchecked }, hashes).voidReasons.join()).toMatch(/leakedGraphFields/);
+  });
+
+  it("counts verifier runs under the tool's real name and flags a treatment that skipped it", () => {
+    const { input, hashes } = buildValidRun({ caseCount: 48, findingsFor: (_i, arm) => (arm === "evidence_only" ? [{ id: "e", severity: "minor" }] : []) });
+    expect(scoreDefects(input, hashes)).toMatchObject({ verifierRuns: 48, workflowUnreliable: false });
+    let dropped = 0;
+    const ledgers = (structuredClone(input.ledgers) as FormalRunLedger[]).map((l) => {
+      if (l.arm === "evidence_plus_formal" && dropped++ < 5) l.attempts[0].toolCalls = l.attempts[0].toolCalls.filter((t) => t.name !== VERIFIER_TOOL);
+      return l;
+    });
+    expect(scoreDefects({ ...input, ledgers }, hashes)).toMatchObject({ verifierRuns: 43, workflowUnreliable: true });
   });
 });

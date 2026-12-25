@@ -372,6 +372,9 @@ export function validateTwoAuditorReview(
     for (const aid of f.raisedBy) {
       if (!passAuditors.has(aid)) add(`${where}: raisedBy ${aid} is not pass1 or pass2 auditor`);
     }
+    for (const pass of [r.pass1, r.pass2]) {
+      if (pass.findingIds.includes(f.id) !== f.raisedBy.includes(pass.auditorId)) add(`${where}: raisedBy disagrees with the findings of pass ${pass.pass}`);
+    }
     if (f.defectClass === "omission") {
       if (f.answerQuote !== null) add(`${where}: omission must have null answerQuote`);
       if (!f.checklistItemId) add(`${where}: omission must reference a checklistItemId`);
@@ -386,6 +389,10 @@ export function validateTwoAuditorReview(
 
     const voterIds = f.votes.map((v) => v.voterId);
     if (new Set(voterIds).size !== 2) add(`${where}: needs votes from two distinct voters`);
+    if (f.votes[0].provider === f.votes[1].provider) add(`${where}: the two votes must come from different providers`);
+    for (const id of [...voterIds, ...(f.arbitration ? [f.arbitration.arbiterId] : [])]) {
+      if (passAuditors.has(id)) add(`${where}: ${id} audited this answer, so a fresh session has to vote or arbitrate`);
+    }
     if (f.arbitration && voterIds.includes(f.arbitration.arbiterId)) {
       add(`${where}: arbiter ${f.arbitration.arbiterId} must not be one of the two voters`);
     }

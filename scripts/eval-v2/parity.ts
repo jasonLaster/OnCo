@@ -9,6 +9,7 @@
  */
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { EVIDENCE_TOOLS as SERVED_EVIDENCE_TOOLS, FORMAL_TOOLS as SERVED_FORMAL_TOOLS } from "../formal-mcp/graph-schema";
 
 export const ARM_IDS = ["web", "web+skill", "web+tools", "full"] as const;
 export type ArmId = (typeof ARM_IDS)[number];
@@ -37,27 +38,21 @@ export type McpServerCommand = {
   env?: Record<string, string>;
 };
 
+/** The stdio command for one side of the server split. The path is absolute because each call runs in its own empty directory. */
+export function formalMcpServer(repoRoot: string, mode: Exclude<McpServerMode, "none">, logPath?: string): McpServerCommand {
+  return { command: "bun", args: [`${repoRoot}/scripts/formal-mcp/server.ts`, "--mode", mode, ...(logPath ? ["--log", logPath] : [])] };
+}
+
 export const WEB_TOOLS = ["WebSearch", "WebFetch"] as const;
 export const ONCO_TOOLS = [
   "mcp__onco__get_clinical_dossier",
   "mcp__onco__check_trial_fit_and_safety",
   "mcp__onco__verify_argument",
 ] as const;
-export const EVIDENCE_TOOLS = [
-  "mcp__onco__get_clinical_dossier",
-  "mcp__onco__check_trial_fit_and_safety",
-  "mcp__onco__search_entities",
-  "mcp__onco__get_entity",
-  "mcp__onco__get_paper_results",
-] as const;
-export const FORMAL_TOOLS = [
-  "mcp__onco__search_claims",
-  "mcp__onco__get_claim",
-  "mcp__onco__search_decisions",
-  "mcp__onco__get_decision",
-  "mcp__onco__get_supersession",
-  "mcp__onco__verify_argument",
-] as const;
+// Read from the server's own descriptors, so the allowlist cannot drift from what `scripts/formal-mcp/server.ts` serves.
+export const EVIDENCE_TOOLS = SERVED_EVIDENCE_TOOLS.map((t) => `mcp__onco__${t.name}` as const);
+export const FORMAL_TOOLS = SERVED_FORMAL_TOOLS.map((t) => `mcp__onco__${t.name}` as const);
+export const VERIFIER_TOOL = "mcp__onco__verify_argument_graph" satisfies (typeof FORMAL_TOOLS)[number];
 export const ALL_ONCO_TOOLS = [...new Set([...ONCO_TOOLS, ...EVIDENCE_TOOLS, ...FORMAL_TOOLS])] as const;
 
 const FORMAL_ARM_SPEC: Record<FormalAblationArmId, { mcpMode: McpServerMode; tools: readonly string[]; hasProtocol: boolean }> = {
@@ -380,65 +375,54 @@ export function findBlockedHostInToolCalls(
   return null;
 }
 
-const FORBIDDEN_FIELD_PATTERNS: readonly [string, RegExp][] = FORBIDDEN_GRAPH_FIELDS.map((f) => [
-  f,
-  f === "defeater" ? /\bdefeaters?\b/i : new RegExp(`\\b${f}\\b`, "i"),
-]);
-
 /**
- * Inspect a tool reply (parsed JSON or raw string) for graph fields that must never be served to
- * `evidence_only` or `evidence_plus_review` (`openObjections`, `defeater`, `premises`, `assumptions`, `verify_argument`).
+ * Inspect one tool reply (parsed JSON or raw string) for graph fields that must never be served to `evidence_only` or
+ * `evidence_plus_review`. Only field names and tool names count. Papers write "assumptions" and "premises" in ordinary
+ * sentences, and evidence replies quote papers, so a plain word search would void honest runs.
  */
 export function findLeakedGraphFields(payload: unknown): string[] {
-  const found = new Set<string>();
-  const checkKey = (key: string) => {
-    const lower = key.toLowerCase();
-    for (const field of FORBIDDEN_GRAPH_FIELDS) {
-      if (lower === field.toLowerCase() || (field === "defeater" && lower === "defeaters")) {
-        found.add(field);
-      }
+  const text = typeof payload === "string" ? payload : (JSON.stringify(payload) ?? "");
+  return FORBIDDEN_GRAPH_FIELDS.filter((field) =>
+    field === "openObjections" || field === "verify_argument"
+      ? new RegExp(field, "i").test(text)
+      // A key, at any depth of JSON escaping, whole or cut by paging.
+      : new RegExp(`\\\\*"${field}s?\\\\*"\\s*:`, "i").test(text),
+  ).sort();
+}
+
+/**
+ * The OnCo tool replies in a writer's transcript. The rest of a transcript is the model's own prose and web pages, which
+ * may say anything. A transcript with no readable events is returned whole, so an unknown format is still searched.
+ */
+export function oncoRepliesIn(transcript: string): string[] {
+  const events = transcript.split("\n").flatMap((line) => {
+    try {
+      const e: unknown = JSON.parse(line);
+      return e && typeof e === "object" ? [e as Record<string, unknown>] : [];
+    } catch {
+      return [];
     }
-  };
-  const walk = (value: unknown): void => {
-    if (value === null || value === undefined) return;
-    if (typeof value === "string") {
-      const trimmed = value.trim();
-      if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
-        try {
-          walk(JSON.parse(trimmed));
-          return;
-        } catch {
-          // fall through to text scan
-        }
-      }
-      for (const [field, re] of FORBIDDEN_FIELD_PATTERNS) {
-        if (re.test(value)) found.add(field);
-      }
-      return;
+  });
+  if (!events.some((e) => typeof e.type === "string")) return [transcript];
+  const replies: string[] = [];
+  const oncoCalls = new Set<unknown>();
+  for (const e of events) {
+    const content = (e.message as { content?: unknown } | undefined)?.content;
+    for (const part of Array.isArray(content) ? (content as Record<string, unknown>[]) : []) {
+      if (part.type === "tool_use" && String(part.name).startsWith("mcp__onco__")) oncoCalls.add(part.id);
+      if (part.type === "tool_result" && oncoCalls.has(part.tool_use_id)) replies.push(JSON.stringify(part.content));
     }
-    if (Array.isArray(value)) {
-      for (const item of value) walk(item);
-      return;
+    // Gemini and Codex report a tool's reply in an event of its own. Search those whole.
+    if (!content && /tool_result|item\.completed/.test(String(e.type)) && !/agent_message|reasoning|web_search/.test(String((e.item as { type?: unknown } | undefined)?.type))) {
+      replies.push(JSON.stringify(e));
     }
-    if (typeof value === "object") {
-      for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-        checkKey(k);
-        if (typeof v === "string") {
-          if (/\bopenObjections\b/.test(v)) found.add("openObjections");
-          if (/\bverify_argument\b/.test(v)) found.add("verify_argument");
-        } else {
-          walk(v);
-        }
-      }
-    }
-  };
-  walk(payload);
-  return [...found].sort();
+  }
+  return replies;
 }
 
 /** Assert that a reply served to a non-formal arm contains zero graph fields. */
 export function checkNoGraphFieldsForArm(arm: FormalAblationArmId, reply: unknown): string[] {
-  if (arm !== "evidence_only" && arm !== "evidence_plus_review") return [];
+  if (arm === "evidence_plus_formal") return [];
   const leaked = findLeakedGraphFields(reply);
   return leaked.length ? [`${arm}: graph field(s) leaked in evidence reply: ${leaked.join(", ")}`] : [];
 }
@@ -484,6 +468,10 @@ export function preflightFormalAblation(configs: FormalArmConfig[]): string[] {
     if (extra.length) problems.push(`${c.arm}: tools outside the allowlist: ${extra.join(", ")}`);
     if (missing.length) problems.push(`${c.arm}: missing tools: ${missing.join(", ")}`);
     if (c.mcpMode !== spec.mcpMode) problems.push(`${c.arm}: expected mcpMode ${spec.mcpMode}, got ${c.mcpMode}`);
+    // An arm wired to the wrong mode would hand the control the graph, or the treatment nothing. The arm's allowlist would not say so.
+    const at = c.mcpServer?.args.indexOf("--mode") ?? -1;
+    const served = c.mcpServer ? (at >= 0 ? c.mcpServer.args[at + 1] : "no --mode") : "none";
+    if (served !== spec.mcpMode) problems.push(`${c.arm}: MCP server runs ${served}, expected ${spec.mcpMode}`);
     if (spec.hasProtocol !== Boolean(c.protocolSha256)) {
       problems.push(`${c.arm}: protocolSha256 ${spec.hasProtocol ? "missing" : "must not be present"}`);
     }
@@ -514,8 +502,8 @@ export const FormalRunLedger = z.strictObject({
   configSha: z.string().regex(/^[0-9a-f]{64}$/),
   model: z.string().min(1),
   attempts: z.array(Attempt).min(1),
-  /** Optional graph-field audit record: any leaked graph fields seen in MCP replies for this run. */
-  leakedGraphFields: z.array(z.string()).optional(),
+  /** Graph fields seen in OnCo replies for this run. Always written, empty when there were none, so a skipped check shows. */
+  leakedGraphFields: z.array(z.string()),
 });
 export type FormalRunLedger = z.infer<typeof FormalRunLedger>;
 
@@ -532,7 +520,7 @@ export function checkFormalLedger(input: unknown, configs: FormalArmConfig[]): s
   if (run.model !== config.model) add(`model ${run.model} is not ${config.model}`);
   const b = config.budget;
   if (run.attempts.length > b.maxRetries + 1) add(`${run.attempts.length} attempts exceed ${b.maxRetries} retries`);
-  if ((run.arm === "evidence_only" || run.arm === "evidence_plus_review") && run.leakedGraphFields?.length) {
+  if (run.arm !== "evidence_plus_formal" && run.leakedGraphFields.length) {
     add(`graph fields served outside evidence_plus_formal: ${run.leakedGraphFields.join(", ")}`);
   }
   run.attempts.forEach((a, i) => {

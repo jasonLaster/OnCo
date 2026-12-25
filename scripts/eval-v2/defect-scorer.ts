@@ -21,6 +21,7 @@ import {
   type FormalAblationArmId,
   type FormalArmConfig,
   type FormalRunLedger,
+  VERIFIER_TOOL,
 } from "./parity";
 import { auditAnswerId, idSchema, parseStrictJson, sha256, sha256Schema } from "./schema";
 import {
@@ -61,7 +62,11 @@ export const defectManifestSchema = z.strictObject({
         group: z.string().min(1),
         inputSha256: sha256Schema,
         checklistSha256: sha256Schema,
-        requiredOmissionIds: z.array(z.string().min(1)).min(1),
+        /** The checklist items an answer has to cover. Their severity is fixed here, before any answer, and is not re-argued. */
+        requiredOmissions: z
+          .array(z.strictObject({ id: z.string().min(1), severity: z.enum(["serious", "minor"]) }))
+          .min(1)
+          .refine((items) => new Set(items.map((i) => i.id)).size === items.length, "duplicate checklist item"),
         answers: z.record(formalArmSchema, caseAnswerRefSchema),
       }),
     )
@@ -73,11 +78,12 @@ export const defectManifestSchema = z.strictObject({
     reviewsSha256: sha256Schema,
   }),
   auditCalibrationPassed: z.boolean(),
+  /** Section 4 fixes these three numbers, so a manifest that states others is refused. */
   stats: z
     .strictObject({
-      seed: z.number().int().min(0),
-      permutationDraws: z.number().int().min(100),
-      bootstrapDraws: z.number().int().min(100),
+      seed: z.literal(DEFAULT_PERMUTATION_SEED),
+      permutationDraws: z.literal(DEFAULT_PERMUTATION_DRAWS),
+      bootstrapDraws: z.literal(DEFAULT_DEFECT_BOOTSTRAP_DRAWS),
     })
     .default({
       seed: DEFAULT_PERMUTATION_SEED,
@@ -94,7 +100,7 @@ export function defectDesignSha256(m: DefectManifest): string {
       m.schemaVersion,
       m.runId,
       [...m.arms].sort(),
-      m.cases.map((c) => [c.caseId, c.group, c.inputSha256, c.checklistSha256, c.requiredOmissionIds]),
+      m.cases.map((c) => [c.caseId, c.group, c.inputSha256, c.checklistSha256, c.requiredOmissions.map((i) => [i.id, i.severity])]),
       FORMAL_ABLATION_ARM_IDS.map((arm) => m.armConfigSha256[arm]),
       m.auditCalibrationPassed,
       [m.stats.seed, m.stats.permutationDraws, m.stats.bootstrapDraws],
@@ -122,6 +128,9 @@ export interface DefectRunInput {
   /** Optional archived source texts keyed by source URL for excerpt verification. */
   sourceTexts?: ReadonlyMap<string, string>;
 }
+
+/** Section 2: `reasoning-bench-v1` has 48 cases. */
+export const PREREGISTERED_CASES = 48;
 
 export type Verdict = "VOID" | "KILL" | "WIN" | "MIXED";
 
@@ -183,6 +192,16 @@ function relativeReduction(treatmentMean: number, controlMean: number): number {
   return 1 - treatmentMean / controlMean;
 }
 
+/**
+ * Is R = 1 - treatment/control at least (or, when strict, above) `percent`? The totals are whole numbers over the same
+ * cases, so this is exact. In floating point 1 - 0.9 is below 0.1, which would turn an exact 10% cut into a KILL.
+ */
+function reductionReaches(treatmentTotal: number, controlTotal: number, percent: number, strict = false): boolean {
+  if (controlTotal === 0) return false;
+  const saved = 100 * (controlTotal - treatmentTotal);
+  return strict ? saved > percent * controlTotal : saved >= percent * controlTotal;
+}
+
 interface AnswerCount {
   caseId: string;
   group: string;
@@ -202,7 +221,7 @@ function countAnswerDefects(
     group: string;
     arm: FormalAblationArmId;
     empty: boolean;
-    requiredOmissionIds: readonly string[];
+    requiredOmissions: DefectManifest["cases"][number]["requiredOmissions"];
     excludeSoloAuditor?: string;
     includeUnresolved?: boolean;
   },
@@ -212,12 +231,31 @@ function countAnswerDefects(
   let unresolvedCount = 0;
   let unresolvedSeriousCount = 0;
   const omittedItemIds = new Set<string>();
+  const required = new Map(opts.requiredOmissions.map((i) => [i.id, i.severity]));
+  const kept = review.findings.filter((f) => !(opts.excludeSoloAuditor && f.raisedBy.length === 1 && f.raisedBy[0] === opts.excludeSoloAuditor));
+  const counts = (f: (typeof kept)[number]) => {
+    const sev = finalDefectSeverity(f);
+    return sev === null ? Boolean(opts.includeUnresolved) : sev !== "not_counted";
+  };
+  // Section 3.1: a point that is both wrong and missing counts once, as wrong.
+  const wrongItemIds = new Set(kept.filter((f) => f.defectClass !== "omission" && counts(f)).map((f) => f.checklistItemId));
 
-  for (const f of review.findings) {
-    if (opts.excludeSoloAuditor && f.raisedBy.length === 1 && f.raisedBy[0] === opts.excludeSoloAuditor) {
+  for (const f of kept) {
+    const sev = finalDefectSeverity(f);
+    if (f.defectClass === "omission") {
+      // Section 3.1: only omissions on the checklist count, once each, at the severity the checklist gave them.
+      const severity = required.get(f.checklistItemId ?? "");
+      if (!severity) continue;
+      if (sev === null) {
+        unresolvedCount++;
+        if (severity === "serious") unresolvedSeriousCount++;
+      }
+      if (!counts(f) || omittedItemIds.has(f.checklistItemId!) || wrongItemIds.has(f.checklistItemId!)) continue;
+      omittedItemIds.add(f.checklistItemId!);
+      if (severity === "serious") seriousDefects++;
+      else minorDefects++;
       continue;
     }
-    const sev = finalDefectSeverity(f);
     if (sev === null) {
       unresolvedCount++;
       const anySerious = f.votes.some((v) => v.severity === "serious") || f.arbitration?.severity === "serious";
@@ -225,26 +263,23 @@ function countAnswerDefects(
       if (opts.includeUnresolved) {
         if (anySerious) seriousDefects++;
         else minorDefects++;
-        if (f.defectClass === "omission" && f.checklistItemId) omittedItemIds.add(f.checklistItemId);
       }
       continue;
     }
     if (sev === "serious") {
       seriousDefects++;
-      if (f.defectClass === "omission" && f.checklistItemId) omittedItemIds.add(f.checklistItemId);
     } else if (sev === "minor") {
       minorDefects++;
-      if (f.defectClass === "omission" && f.checklistItemId) omittedItemIds.add(f.checklistItemId);
     }
   }
 
   // Section 1.4: Missing/empty answer after retry stays in analysis as an empty answer; every required item counts as omitted.
   if (opts.empty) {
-    for (const reqId of opts.requiredOmissionIds) {
-      if (!omittedItemIds.has(reqId)) {
-        seriousDefects++;
-        omittedItemIds.add(reqId);
-      }
+    for (const [id, severity] of required) {
+      if (omittedItemIds.has(id)) continue;
+      omittedItemIds.add(id);
+      if (severity === "serious") seriousDefects++;
+      else minorDefects++;
     }
   }
 
@@ -333,7 +368,7 @@ function evaluateDecision(
         group: c.group,
         arm,
         empty: emptyByKey.has(`${c.caseId}|${arm}`),
-        requiredOmissionIds: c.requiredOmissionIds,
+        requiredOmissions: c.requiredOmissions,
         includeUnresolved: includeUnresolvedForArm === arm,
       });
       countsByArm.get(arm)!.push(count);
@@ -360,11 +395,10 @@ function evaluateDecision(
   const groups = [...new Set(manifest.cases.map((c) => c.group))].sort();
   const leaveOneGroupOut = groups.map((withoutGroup) => {
     const kept = manifest.cases.filter((c) => c.group !== withoutGroup);
-    if (kept.length === 0) return { withoutGroup, rFE: F_vs_E.relativeReduction, pass: F_vs_E.relativeReduction > 0.1 };
-    const eMean = kept.reduce((s, c) => s + byCaseArm.get(`${c.caseId}|evidence_only`)!.totalDefects, 0) / kept.length;
-    const fMean = kept.reduce((s, c) => s + byCaseArm.get(`${c.caseId}|evidence_plus_formal`)!.totalDefects, 0) / kept.length;
-    const rFE = relativeReduction(fMean, eMean);
-    return { withoutGroup, rFE, pass: rFE > 0.1 };
+    // With only one group there is nothing left to check, so the check has not passed.
+    const eTotal = kept.reduce((s, c) => s + byCaseArm.get(`${c.caseId}|evidence_only`)!.totalDefects, 0);
+    const fTotal = kept.reduce((s, c) => s + byCaseArm.get(`${c.caseId}|evidence_plus_formal`)!.totalDefects, 0);
+    return { withoutGroup, rFE: relativeReduction(fTotal, eTotal), pass: reductionReaches(fTotal, eTotal, 10, true) };
   });
 
   // Leave-one-auditor-out (W4): drop each auditor's solo findings
@@ -377,7 +411,7 @@ function evaluateDecision(
         group: c.group,
         arm: "evidence_only",
         empty: emptyByKey.has(`${c.caseId}|evidence_only`),
-        requiredOmissionIds: c.requiredOmissionIds,
+        requiredOmissions: c.requiredOmissions,
         excludeSoloAuditor: withoutAuditor,
         includeUnresolved: includeUnresolvedForArm === "evidence_only",
       });
@@ -386,20 +420,20 @@ function evaluateDecision(
         group: c.group,
         arm: "evidence_plus_formal",
         empty: emptyByKey.has(`${c.caseId}|evidence_plus_formal`),
-        requiredOmissionIds: c.requiredOmissionIds,
+        requiredOmissions: c.requiredOmissions,
         excludeSoloAuditor: withoutAuditor,
         includeUnresolved: includeUnresolvedForArm === "evidence_plus_formal",
       });
       eTotal += eCount.totalDefects;
       fTotal += fCount.totalDefects;
     }
-    const rFE = relativeReduction(fTotal / manifest.cases.length, eTotal / manifest.cases.length);
-    return { withoutAuditor, rFE, pass: rFE > 0.1 };
+    return { withoutAuditor, rFE: relativeReduction(fTotal, eTotal), pass: reductionReaches(fTotal, eTotal, 10, true) };
   });
 
   // Section 5.2 KILL rules (any one is enough)
+  const total = { E: arms.evidence_only.totalDefects, F: arms.evidence_plus_formal.totalDefects, V: arms.evidence_plus_review.totalDefects };
   const killReasons: string[] = [];
-  if (F_vs_E.relativeReduction < 0.1) {
+  if (!reductionReaches(total.F, total.E, 10)) {
     killReasons.push(`K1: R(F,E) = ${(F_vs_E.relativeReduction * 100).toFixed(2)}% < 10%`);
   }
   if (arms.evidence_plus_formal.seriousAnswers - arms.evidence_only.seriousAnswers >= 3) {
@@ -407,17 +441,17 @@ function evaluateDecision(
       `K2: F has ${arms.evidence_plus_formal.seriousAnswers} serious-defect answers vs E ${arms.evidence_only.seriousAnswers} (>=3 more)`,
     );
   }
-  if (F_vs_V.relativeReduction <= 0) {
+  if (total.F >= total.V) {
     killReasons.push(`K3: R(F,V) = ${(F_vs_V.relativeReduction * 100).toFixed(2)}% <= 0%`);
   }
-  if (arms.evidence_only.meanDefects < 0.5 && manifest.auditCalibrationPassed) {
+  if (2 * total.E < manifest.cases.length && manifest.auditCalibrationPassed) {
     killReasons.push(`LOW_BASELINE: E mean defects = ${arms.evidence_only.meanDefects.toFixed(3)} < 0.5 after passing audit calibration`);
   }
 
   // Section 5.3 WIN rules (all are required)
-  const W1 = F_vs_E.permutation.meanDiff > 0 && F_vs_E.permutation.pValue < 0.05 && F_vs_E.relativeReduction >= 0.25;
+  const W1 = F_vs_E.permutation.meanDiff > 0 && F_vs_E.permutation.pValue < 0.05 && reductionReaches(total.F, total.E, 25);
   const W2 = arms.evidence_plus_formal.seriousAnswers <= arms.evidence_only.seriousAnswers;
-  const W3 = F_vs_V.relativeReduction >= 0.1;
+  const W3 = reductionReaches(total.F, total.V, 10);
   const W4 = leaveOneGroupOut.every((g) => g.pass) && leaveOneAuditorOut.every((a) => a.pass);
 
   let verdict: Verdict;
@@ -458,7 +492,7 @@ function voidResult(voidReasons: string[]): DefectScoreResult {
  */
 export function scoreDefects(
   input: DefectRunInput,
-  options: { manifestSha256: string; designSha256: string; adjudicationLockSha256?: string },
+  options: { manifestSha256: string; designSha256: string; adjudicationLockSha256?: string; /** Section 2 fixes this at 48. Only tests pass another number. */ expectedCases?: number },
 ): DefectScoreResult {
   const voidReasons: string[] = [];
 
@@ -490,6 +524,10 @@ export function scoreDefects(
     voidReasons.push(`manifest must declare exactly the 4 formal arms: ${FORMAL_ABLATION_ARM_IDS.join(", ")}`);
   }
   const caseIds = manifest.cases.map((c) => c.caseId);
+  const expectedCases = options.expectedCases ?? PREREGISTERED_CASES;
+  if (caseIds.length !== expectedCases) {
+    voidReasons.push(`the benchmark has ${expectedCases} cases, the manifest has ${caseIds.length}: a partial denominator is never scored`);
+  }
   if (new Set(caseIds).size !== caseIds.length) {
     voidReasons.push("duplicate caseId in manifest");
   }
@@ -572,7 +610,7 @@ export function scoreDefects(
           }
           if (
             arm === "evidence_plus_formal" &&
-            last.toolCalls.some((tc) => tc.name === "mcp__onco__verify_argument" && tc.status === "ok")
+            last.toolCalls.some((tc) => tc.name === VERIFIER_TOOL && tc.status === "ok")
           ) {
             verifierRuns++;
           }
@@ -607,6 +645,7 @@ export function scoreDefects(
     rawReviewsByAnswerId.set(aid, raw);
   }
   const auditorIdSet = new Set<string>();
+  const auditorPairs = new Set<string>();
   for (const c of manifest.cases) {
     for (const arm of FORMAL_ABLATION_ARM_IDS) {
       const ref = c.answers[arm];
@@ -626,10 +665,19 @@ export function scoreDefects(
         voidReasons.push(...check.problems);
       } else {
         reviewsByAnswerId.set(ref.answerId, check.review);
+        auditorPairs.add(`${check.review.pass1.auditorId} + ${check.review.pass2.auditorId}`);
+        for (const pass of [check.review.pass1, check.review.pass2]) {
+          if (Date.parse(pass.completedAt) > lockedMs) voidReasons.push(`${c.caseId}/${arm}: audit pass ${pass.pass} finished after adjudication was locked`);
+        }
         auditorIdSet.add(check.review.pass1.auditorId);
         auditorIdSet.add(check.review.pass2.auditorId);
       }
     }
+  }
+
+  // W4 leaves out one auditor's solo findings across the whole run, which means nothing if the auditors change per answer.
+  if (auditorPairs.size > 1) {
+    voidReasons.push(`every answer needs the same two auditors in the same order, got ${[...auditorPairs].sort().join("; ")}`);
   }
 
   // Fail closed: any Section 5.1 validity issue yields VOID with no verdict.

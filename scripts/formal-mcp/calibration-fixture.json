@@ -1,0 +1,619 @@
+{
+ "seq": 89,
+ "entities": [
+  {
+   "id": "paper-mosaic-oxaliplatin-adjuvant-colon-nejm-2004",
+   "kind": "paper",
+   "name": "Oxaliplatin, fluorouracil, and leucovorin as adjuvant treatment for colon cancer (MOSAIC)",
+   "pmid": "15175436",
+   "year": 2004
+  },
+  {
+   "id": "paper-andre-mosaic-6-year-os-jco-2009",
+   "kind": "paper",
+   "name": "Improved overall survival with oxaliplatin, fluorouracil, and leucovorin as adjuvant treatment in stage II or III colon cancer in the MOSAIC trial",
+   "pmid": "19451431",
+   "year": 2009
+  },
+  {
+   "id": "paper-bcc-mosterd-5y",
+   "kind": "paper",
+   "name": "Surgical excision versus Mohs' micrographic surgery for primary and recurrent basal-cell carcinoma of the face: a prospective randomised controlled trial with 5-years' follow-up",
+   "pmid": "19010733",
+   "year": 2008
+  },
+  {
+   "id": "paper-bcc-van-loo-10y",
+   "kind": "paper",
+   "name": "Surgical excision versus Mohs' micrographic surgery for basal cell carcinoma of the face: A randomised clinical trial with 10 year follow-up",
+   "pmid": "25262378",
+   "year": 2014
+  },
+  {
+   "id": "paper-aza-001-fenaux-lancet-oncol-2009",
+   "kind": "paper",
+   "name": "AZA-001: azacitidine versus conventional care in higher-risk myelodysplastic syndromes",
+   "pmid": "19230772",
+   "year": 2009
+  },
+  {
+   "id": "paper-keynote-054-eggermont-jco-2020",
+   "kind": "paper",
+   "name": "Longer Follow-Up Confirms Recurrence-Free Survival Benefit of Adjuvant Pembrolizumab in High-Risk Stage III Melanoma: Updated Results From the EORTC 1325-MG/KEYNOTE-054 Trial",
+   "pmid": "32946353",
+   "year": 2020
+  }
+ ],
+ "paperResults": {
+  "15175436": [
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "mosaic-dfs-hr-itt-2004",
+    "timeOrigin": "not-stated",
+    "cohort": "mosaic-itt",
+    "endpoint": "Disease-free survival",
+    "endpointType": "clinical",
+    "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+    "groupBasis": "assigned-treatment",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.002,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "abstract",
+     "text": "After a median follow-up of 37.9 months, 237 patients in the group given FL plus oxaliplatin had had a cancer-related event, as compared with 293 patients in the FL group (21.1 percent vs. 26.1 percent; hazard ratio for recurrence, 0.77; P=0.002)."
+    },
+    "group": "FL plus oxaliplatin",
+    "referenceGroup": "Fluorouracil and leucovorin (FL)",
+    "estimate": 0.77
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "mosaic-grade3-neuropathy-on-treatment-2004",
+    "cohort": "mosaic-itt",
+    "endpoint": "Grade 3 sensory neuropathy",
+    "endpointType": "safety",
+    "population": "Patients given FL plus oxaliplatin in MOSAIC",
+    "groupBasis": "assigned-treatment",
+    "source": {
+     "section": "abstract",
+     "text": "In the group given FL plus oxaliplatin, the incidence of febrile neutropenia was 1.8 percent, the incidence of gastrointestinal adverse effects was low, and the incidence of grade 3 sensory neuropathy was 12.4 percent during treatment, decreasing to 1.1 percent at one year of follow-up."
+    },
+    "assessment": "During treatment",
+    "adverseEventGrade": {
+     "minimum": 3,
+     "maximum": 3
+    },
+    "groups": [
+     {
+      "group": "FL plus oxaliplatin",
+      "percent": 12.4
+     }
+    ]
+   }
+  ],
+  "19010733": [
+   {
+    "kind": "landmark-rate",
+    "id": "bcc-mohs-primary-5y",
+    "timeOrigin": "surgery",
+    "cohort": "bcc-mohs-primary",
+    "endpoint": "Recurrence",
+    "population": "High-risk primary facial BCC",
+    "analysisUnit": "tumours",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "hypothesisTest": {
+     "pValue": 0.397,
+     "relation": "equal",
+     "test": "log-rank"
+    },
+    "nEvents": 11,
+    "source": {
+     "section": "abstract",
+     "text": "Of the 11 recurrences that occurred in patients with pBCC, seven (4.1%) occurred in patients treated with surgical excision and four (2.5%) occurred in patients treated with MMS (log-rank test chi(2) 0.718, p=0.397)."
+    },
+    "context": {
+     "location": "Abstract",
+     "text": "Of the 397 pBCCs that were treated, 127 pBCCs in 113 patients were lost to follow-up."
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "cumulative-incidence",
+    "groups": [
+     {
+      "group": "Mohs surgery",
+      "percent": 2.5
+     },
+     {
+      "group": "Excision",
+      "percent": 4.1
+     }
+    ]
+   }
+  ],
+  "19230772": [
+   {
+    "kind": "median-time-to-event",
+    "id": "p126-aza-os-median",
+    "timeOrigin": "randomization",
+    "cohort": "mds-aza-001",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "population": "AZA-001 participants with higher-risk myelodysplastic syndromes",
+    "groupBasis": "assigned-treatment",
+    "analysis": "primary",
+    "analysisSet": "intention-to-treat",
+    "hypothesisTest": {
+     "pValue": 0.0001,
+     "test": "stratified log-rank"
+    },
+    "followUp": {
+     "statistic": "median",
+     "value": 21.1,
+     "unit": "months"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4086808/",
+     "text": "After a median follow-up of 21·1 months (IQR 15·1–26·9), median Kaplan-Meier overall survival was 24·5 months (9·9–not reached) in the azacitidine group compared with 15 months (5·6–24·1) in the conventional care group, a difference of 9·4 months (stratified log-rank p=0·0001; figure 3)."
+    },
+    "context": {
+     "location": "Methods",
+     "text": "Overall survival was defined as the time from randomisation to death from any cause. Patients who remained alive were censored at the time of last follow-up."
+    },
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Azacitidine",
+      "median": 24.5
+     },
+     {
+      "group": "Conventional care",
+      "median": 15
+     }
+    ]
+   }
+  ],
+  "19451431": [
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "mosaic-dfs-hr-itt-2009",
+    "timeOrigin": "not-stated",
+    "cohort": "mosaic-itt",
+    "supersedes": "mosaic-dfs-hr-itt-2004",
+    "endpoint": "Disease-free survival",
+    "endpointType": "clinical",
+    "population": "2,246 patients after curative resection of stage II or III colon cancer, randomized to fluorouracil and leucovorin with or without oxaliplatin for six months",
+    "groupBasis": "assigned-treatment",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.003,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "abstract",
+     "text": "Five-year DFS rates were 73.3% and 67.4% in the FOLFOX4 and LV5FU2 groups, respectively (hazard ratio [HR] = 0.80; 95% CI, 0.68 to 0.93; P = .003)."
+    },
+    "group": "FOLFOX4 (LV5FU2 plus oxaliplatin)",
+    "referenceGroup": "LV5FU2 (bolus plus infusional fluorouracil and leucovorin)",
+    "estimate": 0.8,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.68,
+     "upper": 0.93
+    }
+   }
+  ],
+  "25262378": [
+   {
+    "kind": "landmark-rate",
+    "id": "bcc-mohs-primary-10y",
+    "timeOrigin": "surgery",
+    "cohort": "bcc-mohs-primary",
+    "supersedes": "bcc-mohs-primary-5y",
+    "endpoint": "Recurrence",
+    "population": "High-risk primary facial BCC",
+    "analysisUnit": "tumours",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "hypothesisTest": {
+     "pValue": 0.1,
+     "relation": "equal",
+     "test": "log-rank"
+    },
+    "source": {
+     "section": "abstract",
+     "text": "For primary BCC, the 10-year cumulative probabilities of recurrence were 4.4% after MMS and 12.2% after SE (Log-rank test χ(2) 2.704, p=0.100)."
+    },
+    "context": {
+     "location": "Abstract",
+     "text": "408 facial, high risk (diameter at least 1cm, H-zone location or aggressive histological subtype) primary BCCs (pBCCs) and 204 facial recurrent BCCs (rBCCs) were randomly allocated to treatment with either SE or MMS between 5th October 1999 and 27th February 2002."
+    },
+    "landmark": {
+     "value": 10,
+     "unit": "years"
+    },
+    "estimand": "cumulative-incidence",
+    "groups": [
+     {
+      "group": "Mohs surgery",
+      "percent": 4.4
+     },
+     {
+      "group": "Excision",
+      "percent": 12.2
+     }
+    ]
+   }
+  ],
+  "32946353": [
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "32946353-pdl1-positive-hr",
+    "timeOrigin": "randomization",
+    "cohort": "keynote-054-itt",
+    "endpoint": "Recurrence-free survival",
+    "endpointDefinition": "First local, regional or distant recurrence or death from any cause, measured from random assignment.",
+    "endpointType": "clinical",
+    "population": "KEYNOTE-054, completely resected high-risk stage III cutaneous melanoma, PD-L1-positive tumours",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "PD-L1-positive tumours",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "keynote-054-itt"
+    },
+    "analysis": "co-primary",
+    "analysisSet": "intention-to-treat",
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than",
+     "test": "Log-rank test stratified by stage at random assignment"
+    },
+    "nAnalysed": 853,
+    "followUp": {
+     "statistic": "median",
+     "value": 36.6,
+     "unit": "months"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results, RFS according to tumor PD-L1 expression",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7676886/",
+     "text": "In the 853 patients with PD-L1–positive tumors, the 3-year RFS rate was 65.3% (95% CI, 60.5% to 69.7%) in the pembrolizumab group and 46.4% (95% CI, 41.5% to 51.1%) in the placebo group (HR stratified by stage, 0.57; 99% CI, 0.43 to 0.74; P < .001; Fig 2B)."
+    },
+    "context": {
+     "location": "Results and Patients and Methods",
+     "text": "The median follow-up was 36.6 months (interquartile range [IQR], 35.0-40.2 months) overall…RFS was defined as the time from random assignment until the date of first recurrence (local, regional, or distant metastasis) or death as a result of any cause.…Membranous PD-L1 expression in tumor and tumor-associated immune cells was assessed by an immunohistochemistry assay and scored on a scale of 0-5; a score ≥ 2 (staining on > 1% of cells) was considered PD-L1 positive."
+    },
+    "group": "Pembrolizumab",
+    "referenceGroup": "Placebo",
+    "model": {
+     "type": "cox",
+     "stratifiedBy": [
+      "Stage at random assignment"
+     ]
+    },
+    "estimate": 0.57,
+    "confidenceInterval": {
+     "levelPercent": 99,
+     "lower": 0.43,
+     "upper": 0.74
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "32946353-pdl1-negative-hr",
+    "timeOrigin": "randomization",
+    "cohort": "keynote-054-itt",
+    "endpoint": "Recurrence-free survival",
+    "endpointDefinition": "First local, regional or distant recurrence or death from any cause, measured from random assignment.",
+    "endpointType": "clinical",
+    "population": "KEYNOTE-054, completely resected high-risk stage III cutaneous melanoma, PD-L1-negative tumours",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "PD-L1-negative tumours",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "keynote-054-itt"
+    },
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 116,
+    "followUp": {
+     "statistic": "median",
+     "value": 36.6,
+     "unit": "months"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results, RFS according to tumor PD-L1 expression",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7676886/",
+     "text": "Pembrolizumab was also consistently effective in the 116 patients with PD-L1–negative tumors, with the 3-year RFS rate being 56.9% (95% CI, 43.2% to 68.4%) in the pembrolizumab group and 33.3% (95% CI, 20.4% to 46.6%) in the placebo group (HR stratified by stage, 0.45; 99% CI, 0.23 to 0.90; Fig 2C), and in those with an undetermined tumor PD-L1 expression (Fig 3)."
+    },
+    "context": {
+     "location": "Results and Patients and Methods",
+     "text": "The median follow-up was 36.6 months (interquartile range [IQR], 35.0-40.2 months) overall…RFS was defined as the time from random assignment until the date of first recurrence (local, regional, or distant metastasis) or death as a result of any cause."
+    },
+    "group": "Pembrolizumab",
+    "referenceGroup": "Placebo",
+    "model": {
+     "type": "cox",
+     "stratifiedBy": [
+      "Stage at random assignment"
+     ]
+    },
+    "estimate": 0.45,
+    "confidenceInterval": {
+     "levelPercent": 99,
+     "lower": 0.23,
+     "upper": 0.9
+    }
+   }
+  ]
+ },
+ "graph": {
+  "slices": [
+   [
+    "colon-adjuvant",
+    {
+     "claims": [
+      {
+       "id": "colon-oxaliplatin-dfs-stage2-3",
+       "statement": "Adding oxaliplatin to fluorouracil and leucovorin improved disease-free survival in stage II and III colon cancer together in MOSAIC (hazard ratio 0.80, 95% CI 0.68 to 0.93; 5-year disease-free survival 73.3% against 67.4%), first reported at 3 years as 78.2% against 72.9% (hazard ratio 0.77).",
+       "kind": "effect",
+       "situation": {
+        "cancer": "colorectal",
+        "primarySite": [
+         "colon"
+        ],
+        "phase": [
+         "adjuvant-after-primary-surgery"
+        ],
+        "clinicalStage": [
+         "II",
+         "III"
+        ]
+       },
+       "intervention": [
+        "oxaliplatin"
+       ],
+       "evidence": [
+        {
+         "result": "mosaic-dfs-hr-itt-2009",
+         "direction": "supports"
+        },
+        {
+         "result": "mosaic-dfs-5y-itt-2009",
+         "direction": "supports"
+        },
+        {
+         "result": "mosaic-dfs-3y-itt-2004",
+         "direction": "supports"
+        },
+        {
+         "result": "mosaic-dfs-hr-itt-2004",
+         "direction": "supports"
+        },
+        {
+         "result": "mosaic-dfs-hr-dmmr-2015",
+         "direction": "disputes"
+        }
+       ]
+      }
+     ],
+     "defeaters": [
+      {
+       "id": "colon-mosaic-card-uses-2004-stage2-3-on-stage3-card",
+       "target": {
+        "claim": "colon-oxaliplatin-dfs-stage2-3"
+       },
+       "kind": "undermining",
+       "statement": "The stage III colon card (colon-stage3-capox) quotes MOSAIC's 2004 3-year disease-free survival (78.2% against 72.9%, hazard ratio 0.77), which is the whole-trial estimate combining stage II and stage III rather than stage III alone, and is superseded by MOSAIC's 2009 5-year disease-free survival (73.3% against 67.4%, hazard ratio 0.80) and 2015 10-year stage III overall survival (67.1% against 59.0%, hazard ratio 0.80).",
+       "basis": {
+        "result": "mosaic-dfs-hr-itt-2009"
+       },
+       "status": "open"
+      }
+     ]
+    }
+   ],
+   [
+    "bcc-treatment",
+    {
+     "claims": [
+      {
+       "id": "bcc-mohs-primary",
+       "statement": "For high-risk primary facial BCC, ten-year recurrence was 4.4% with Mohs and 12.2% with excision, a statistically uncertain difference.",
+       "kind": "effect",
+       "situation": {
+        "cancer": "basal-cell-carcinoma",
+        "bccSite": [
+         "face"
+        ],
+        "bccPresentation": [
+         "primary"
+        ],
+        "bccRisk": [
+         "high"
+        ]
+       },
+       "evidence": [
+        {
+         "result": "bcc-mohs-primary-10y",
+         "direction": "supports"
+        },
+        {
+         "result": "bcc-mohs-primary-5y",
+         "direction": "supports"
+        },
+        {
+         "result": "bcc-review-mohs-3y-rates",
+         "direction": "supports"
+        },
+        {
+         "result": "bcc-review-mohs-5y-rates",
+         "direction": "supports"
+        },
+        {
+         "result": "bcc-review-mohs-3y-rr",
+         "direction": "supports"
+        },
+        {
+         "result": "bcc-review-mohs-5y-rr",
+         "direction": "supports"
+        }
+       ]
+      }
+     ],
+     "defeaters": [
+      {
+       "id": "bcc-mohs-primary-attrition",
+       "target": {
+        "claim": "bcc-mohs-primary"
+       },
+       "kind": "undermining",
+       "status": "residual",
+       "statement": "Mosterd reports loss to follow-up for 127 of 397 treated primary tumours. The review's available-case rates and the surgical paper's estimates should remain separate.",
+       "basis": {
+        "result": "bcc-mohs-primary-5y"
+       }
+      }
+     ]
+    }
+   ],
+   [
+    "melanoma-io",
+    {
+     "claims": [
+      {
+       "id": "32946353-pdl1-positive-hr-claim",
+       "statement": "Among 853 people with resected stage III PD-L1-positive melanoma in KEYNOTE-054, the hazard ratio for recurrence or death with pembrolizumab versus placebo was 0.57 (99% confidence interval 0.43 to 0.74).",
+       "kind": "effect",
+       "situation": {
+        "cancer": "melanoma",
+        "clinicalStage": [
+         "III"
+        ],
+        "melanomaPrimary": [
+         "cutaneous"
+        ],
+        "phase": [
+         "adjuvant-after-primary-surgery"
+        ]
+       },
+       "intervention": [
+        "pembrolizumab"
+       ],
+       "evidence": [
+        {
+         "result": "32946353-pdl1-positive-hr",
+         "direction": "supports"
+        }
+       ]
+      },
+      {
+       "id": "32946353-pdl1-negative-hr-claim",
+       "statement": "Among 116 people with resected stage III PD-L1-negative melanoma in KEYNOTE-054, the hazard ratio for recurrence or death with pembrolizumab versus placebo was 0.45 (99% confidence interval 0.23 to 0.90).",
+       "kind": "effect",
+       "situation": {
+        "cancer": "melanoma",
+        "clinicalStage": [
+         "III"
+        ],
+        "melanomaPrimary": [
+         "cutaneous"
+        ],
+        "phase": [
+         "adjuvant-after-primary-surgery"
+        ]
+       },
+       "intervention": [
+        "pembrolizumab"
+       ],
+       "evidence": [
+        {
+         "result": "32946353-pdl1-negative-hr",
+         "direction": "supports"
+        }
+       ]
+      }
+     ],
+     "defeaters": [
+      {
+       "id": "32946353-pdl1-positive-hr-claim-limit",
+       "target": {
+        "claim": "32946353-pdl1-positive-hr-claim"
+       },
+       "basis": {
+        "result": "32946353-pdl1-positive-hr"
+       },
+       "kind": "undercutting",
+       "status": "residual",
+       "statement": "This co-primary comparison included only people whose tumours tested positive for PD-L1. It does not show whether PD-L1 predicts benefit."
+      },
+      {
+       "id": "32946353-pdl1-negative-hr-claim-limit",
+       "target": {
+        "claim": "32946353-pdl1-negative-hr-claim"
+       },
+       "basis": {
+        "result": "32946353-pdl1-negative-hr"
+       },
+       "kind": "undercutting",
+       "status": "residual",
+       "statement": "This smaller subgroup was outside the two co-primary comparisons. Its estimate is less precise and cannot establish a difference by PD-L1 status."
+      }
+     ]
+    }
+   ],
+   [
+    "aml-mds-treatment",
+    {
+     "claims": [
+      {
+       "id": "p126-aza-os-median-claim",
+       "statement": "Median overall survival was 24.5 months with azacitidine and 15 months with conventional care.",
+       "kind": "effect",
+       "situation": {
+        "cancer": "mds-higher-risk"
+       },
+       "intervention": [
+        "azacitidine"
+       ],
+       "evidence": [
+        {
+         "result": "p126-aza-os-median",
+         "direction": "supports"
+        }
+       ]
+      }
+     ],
+     "defeaters": [
+      {
+       "id": "p126-aza-os-median-claim-limit",
+       "target": {
+        "claim": "p126-aza-os-median-claim"
+       },
+       "basis": {
+        "result": "p126-aza-os-median"
+       },
+       "kind": "undercutting",
+       "status": "residual",
+       "statement": "Investigators chose a conventional option before randomisation. The pooled comparison cannot establish the same benefit against each option separately."
+      }
+     ]
+    }
+   ]
+  ]
+ }
+}

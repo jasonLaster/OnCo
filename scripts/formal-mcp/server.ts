@@ -40,6 +40,9 @@ export interface FormalMcpOptions {
   logPath?: string;
 }
 
+/** PREREGISTRATION.md section 1.2: the verifier runs at most three times for a case. One server process serves one case. */
+export const MAX_VERIFY_CALLS = 3;
+
 const PAGED_TOOLS = new Set(["get_entity", "get_paper_results"]);
 
 function formatZodError(err: { issues?: Array<{ path: PropertyKey[]; message: string }> }): string {
@@ -57,6 +60,7 @@ export function createFormalMcpHandler({ mode, getStore, today, logPath }: Forma
   const allowedNames = new Set<string>(exposedTools.map((t) => t.name));
 
   let sessionGraph: ArgumentGraphInput | undefined;
+  let verifyCalls = 0;
 
   async function callTool(name: string, rawArgs: unknown): Promise<{ text: string; kind: "evidence" | "formal" }> {
     if (!allowedNames.has(name)) {
@@ -169,6 +173,10 @@ export function createFormalMcpHandler({ mode, getStore, today, logPath }: Forma
         if (!target) {
           throw new ToolError("No session graph found. Call build_argument_graph first or pass graph inline.");
         }
+        if (verifyCalls >= MAX_VERIFY_CALLS) {
+          throw new ToolError(`verify_argument_graph has already run ${MAX_VERIFY_CALLS} times, which is the limit.`);
+        }
+        verifyCalls++;
         out = verifyArgumentGraph(store, target, {
           regimen: parsed.data.regimen,
           patient_factors: parsed.data.patient_factors,

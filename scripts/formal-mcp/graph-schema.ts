@@ -8,7 +8,7 @@ import { z } from "zod";
 export const StrengthSchema = z.enum(["strong", "moderate", "weak", "insufficient"]);
 export type EvidenceStrength = z.infer<typeof StrengthSchema>;
 
-export const ChartFactSchema = z.object({
+export const ChartFactSchema = z.strictObject({
   id: z.string().min(1).max(120),
   text: z.string().min(1).max(600),
   category: z.enum([
@@ -30,7 +30,7 @@ export const ChartFactSchema = z.object({
 });
 export type ChartFactNode = z.infer<typeof ChartFactSchema>;
 
-export const ClaimSourceSchema = z.object({
+export const ClaimSourceSchema = z.strictObject({
   kind: z.enum(["onco", "web_primary", "fda_label", "guideline", "secondary_only"]),
   pmid: z.string().regex(/^\d{1,9}$/, "pmid must be digits only").optional(),
   resultId: z.string().min(1).max(180).optional(),
@@ -40,7 +40,7 @@ export const ClaimSourceSchema = z.object({
   url: z.string().max(500).optional(),
 });
 
-export const ClaimSchema = z.object({
+export const ClaimSchema = z.strictObject({
   id: z.string().min(1).max(120),
   statement: z.string().min(1).max(800),
   corpusClaimId: z.string().min(1).max(180).optional(),
@@ -59,7 +59,7 @@ export const ClaimSchema = z.object({
 });
 export type ClaimNode = z.infer<typeof ClaimSchema>;
 
-export const SupersessionSchema = z.object({
+export const SupersessionSchema = z.strictObject({
   newerClaimId: z.string().min(1).max(120),
   olderClaimId: z.string().min(1).max(120),
   basis: z.enum([
@@ -74,7 +74,7 @@ export const SupersessionSchema = z.object({
 });
 export type SupersessionEdge = z.infer<typeof SupersessionSchema>;
 
-export const ConflictSchema = z.object({
+export const ConflictSchema = z.strictObject({
   id: z.string().min(1).max(120),
   claimA: z.string().min(1).max(120),
   claimB: z.string().min(1).max(120),
@@ -84,7 +84,7 @@ export const ConflictSchema = z.object({
 });
 export type ConflictEdge = z.infer<typeof ConflictSchema>;
 
-export const TrialFitSchema = z.object({
+export const TrialFitSchema = z.strictObject({
   id: z.string().min(1).max(120),
   chartFactId: z.string().min(1).max(120),
   trial: z.string().min(1).max(160),
@@ -97,7 +97,7 @@ export const TrialFitSchema = z.object({
 });
 export type TrialFitEdge = z.infer<typeof TrialFitSchema>;
 
-export const SafetyGateSchema = z.object({
+export const SafetyGateSchema = z.strictObject({
   id: z.string().min(1).max(120),
   optionId: z.string().min(1).max(120),
   drug: z.string().min(1).max(160),
@@ -117,7 +117,7 @@ export const SafetyGateSchema = z.object({
 });
 export type SafetyGateNode = z.infer<typeof SafetyGateSchema>;
 
-export const PivotSchema = z.object({
+export const PivotSchema = z.strictObject({
   id: z.string().min(1).max(120),
   unknownFact: z.string().min(1).max(400),
   chartFactId: z.string().min(1).max(120).optional(),
@@ -140,11 +140,12 @@ export const OptionVerdictSchema = z.enum([
 ]);
 export type OptionVerdict = z.infer<typeof OptionVerdictSchema>;
 
-export const OptionSchema = z.object({
+export const OptionSchema = z.strictObject({
   id: z.string().min(1).max(120),
   label: z.string().min(1).max(300),
   drugs: z.array(z.string().min(1).max(160)).max(16),
   supportingClaimIds: z.array(z.string().min(1).max(120)).max(24),
+  /** The supporting claims the conclusion cannot do without. Defaults to all of them. */
   neededClaimIds: z.array(z.string().min(1).max(120)).max(24).optional(),
   opposingClaimIds: z.array(z.string().min(1).max(120)).max(24).optional(),
   acknowledgedDefeaterIds: z.array(z.string().min(1).max(120)).max(24).optional(),
@@ -153,10 +154,11 @@ export const OptionSchema = z.object({
 });
 export type OptionNode = z.infer<typeof OptionSchema>;
 
-export const DefeaterSchema = z.object({
+export const DefeaterSchema = z.strictObject({
   id: z.string().min(1).max(120),
   corpusDefeaterId: z.string().min(1).max(180).optional(),
-  kind: z.enum(["rebutting", "undercutting"]),
+  // The corpus also records "undermining" limits, against an assumption. They weigh the same as an undercutting one.
+  kind: z.enum(["rebutting", "undercutting", "undermining"]),
   targetKind: z.enum(["claim", "option", "defeater"]),
   targetId: z.string().min(1).max(120),
   status: z.enum(["stands", "answered", "not_applicable"]).optional(),
@@ -167,7 +169,7 @@ export const DefeaterSchema = z.object({
 });
 export type DefeaterNode = z.infer<typeof DefeaterSchema>;
 
-export const ArgumentGraphInputSchema = z.object({
+export const ArgumentGraphInputSchema = z.strictObject({
   merge: z.boolean().optional(),
   chartFacts: z.array(ChartFactSchema).max(40).default([]),
   claims: z.array(ClaimSchema).max(60).default([]),
@@ -181,7 +183,7 @@ export const ArgumentGraphInputSchema = z.object({
 });
 export type ArgumentGraphInput = z.infer<typeof ArgumentGraphInputSchema>;
 
-export const EvaluateGraphInputSchema = z.object({
+export const EvaluateGraphInputSchema = z.strictObject({
   graph: ArgumentGraphInputSchema.optional(),
   assumePivots: z.record(z.string(), z.enum(["positive", "negative"])).optional(),
   resolveGates: z.array(z.string().min(1).max(120)).max(20).optional(),
@@ -189,7 +191,7 @@ export const EvaluateGraphInputSchema = z.object({
 });
 export type EvaluateGraphInput = z.infer<typeof EvaluateGraphInputSchema>;
 
-export const VerifyGraphInputSchema = z.object({
+export const VerifyGraphInputSchema = z.strictObject({
   graph: ArgumentGraphInputSchema.optional(),
   regimen: z.array(z.string().min(1).max(200)).max(12).optional(),
   patient_factors: z.array(z.string().min(1).max(300)).max(24).optional(),
@@ -197,7 +199,7 @@ export const VerifyGraphInputSchema = z.object({
 });
 export type VerifyGraphInput = z.infer<typeof VerifyGraphInputSchema>;
 
-export const GetGraphClaimsInputSchema = z.object({
+export const GetGraphClaimsInputSchema = z.strictObject({
   claimId: z.string().min(1).max(180).optional(),
   pmid: z.string().regex(/^\d{1,9}$/).optional(),
   resultId: z.string().min(1).max(180).optional(),
@@ -208,7 +210,7 @@ export const GetGraphClaimsInputSchema = z.object({
   limit: z.number().int().min(1).max(30).optional(),
 });
 
-export const GetSupersessionInputSchema = z.object({
+export const GetSupersessionInputSchema = z.strictObject({
   pmid: z.string().regex(/^\d{1,9}$/).optional(),
   resultId: z.string().min(1).max(180).optional(),
   pmids: z.array(z.string().regex(/^\d{1,9}$/)).max(20).optional(),
@@ -384,24 +386,11 @@ export const FORMAL_TOOLS = [
     name: "build_argument_graph",
     description:
       "Submit (or merge: true upsert) the structured argument graph for this case: chartFacts, claims (with quote, value, arm, endpoint, population, timepoint, strength), " +
-      "supersessions, conflicts, trialFits, ordered safetyGates, pivots, options, and defeaters. " +
+      "supersessions, conflicts, trialFits, ordered safetyGates, pivots, options, and defeaters. Each option names the standing " +
+      "defeaters it carries in acknowledgedDefeaterIds. Every claim an option needs states its strength. " +
       "Immediately returns the deterministic Dung/ASPIC+ grounded evaluation inline.",
-    inputSchema: {
-      type: "object",
-      required: ["options"],
-      properties: {
-        merge: { type: "boolean" },
-        chartFacts: { type: "array", items: { type: "object" } },
-        claims: { type: "array", items: { type: "object" } },
-        supersessions: { type: "array", items: { type: "object" } },
-        conflicts: { type: "array", items: { type: "object" } },
-        trialFits: { type: "array", items: { type: "object" } },
-        safetyGates: { type: "array", items: { type: "object" } },
-        pivots: { type: "array", items: { type: "object" } },
-        options: { type: "array", items: { type: "object" } },
-        defeaters: { type: "array", items: { type: "object" } },
-      },
-    },
+    // Generated from the schema the server enforces, so the writer sees every field it can be faulted on.
+    inputSchema: z.toJSONSchema(ArgumentGraphInputSchema, { io: "input" }),
   },
   {
     name: "evaluate_argument_graph",
@@ -426,7 +415,7 @@ export const FORMAL_TOOLS = [
       "(1) number-in-quote + arm/endpoint/population/timepoint match, (2) supersession for same estimand, " +
       "(3) every graph defeater on a cited claim listed and standing carried into conclusion, (4) chained defeaters of defeaters, " +
       "(5) ordered interacting safety gates, (6) pivot-unknown flip linkage, (7) weakest-premise conclusion strength. " +
-      "Returns structured faults only, never suggested prose.",
+      "Returns structured faults only, never suggested prose. Run it at least once and at most three times.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

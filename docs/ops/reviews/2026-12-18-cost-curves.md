@@ -2580,3 +2580,21 @@ search fallbacks. The last completed CI runs on main failed.
 - Fork CI on `fork/main`: all green on `ec576d78a8` (`CI` `51769187004`, `Deploy Convex` `51769187137`, `Secret scan` `51769187042`, `Argument certificate` `51769187068`) after Editions 80–86 and local-path rejection landed.
 - Live site (`onco.jlast.io` and `/ops`): HTTP 200, build `3e186b9013` (ancestor of `fork/main` `ec576d78a8`, 0 Explorer changes since), hosted Convex overview ok (Edition 86, synced 2:18 AM PT, 39,539 claims, 121,105 paper results, 248,164 evidence rows, 77 decision models), `searchClaims` ok (171 KB), `searchEntities` ok (14.4 KB), AI search 0 of 5 fallbacks (2.2–4.1 s, `google/gemini-2.5-flash`; HPV no wrong endpoint).
 - Local `main` (`db67a81c6f`) is 103 commits behind `fork/main` (`ec576d78a8`), 0 ahead (31 new commits since 8:55 PM PT); asked the continual improvement manager to fast-forward local `main` and pick up this delta.
+
+## Delta, Fri 25 Dec 8:55 AM PT
+
+| Curve, last full hour (7 AM PT) | Value | Median, previous 24 hours (23 active) | 2:55 AM PT run (1 AM PT) |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 0.051 | 0.064 | 0.022 |
+| Failed jobs $ | 0.009 | 0.012 | 0.008 |
+| CPU used % | 113 | 108 | 93 |
+| Jobs over memory request % | 0 | 0 | 0 |
+| Mean job wall seconds | 41 | 49 | 48 |
+| Full-suite runs | 0 | 0 | 0 |
+
+- Hourly check: 0 of 8 active metrics regressed (all ok; cleared the 1 AM PT failed-share regression, now 18.0% vs 18.5% median; `$0.0039/job` vs `$0.0046/job`); tokens per verified result insufficient (0 active hours in last 24). Today's traced Modal spend (Fri 25 Dec PT) is `$0.25` across complete hours 12 AM–7 AM PT (`$0.31` including partial 8 AM PT, 87 jobs) against the `$8` hold / `$10` cap.
+- Daily view (trailing 3 days vs 7-day median), unchanged: failed-job share (`44.4%` vs `29.6%`), validate p90 (`81.0 s` vs `33.7 s`), and known-failure share (`17.2%` vs `11.2%`) all regressed 2+ runs running; uncached/output tokens per verified result insufficient (no new ledger runs in trailing 3 days). Largest Modal opportunity remains stopping failed-job waste (`$15.44/wk` upper bound, 39% of dollars; `$2.53/3d` repeating known same-base failures), alongside reasoning-eval graph-copy speed (`fb-daaba4d30a1bb6865a1b2734`, awaiting owner).
+- Convex spend (`scripts/convex-spend.ts --no-ci --check`, exit 0): estimated database I/O ticked up to `363 GB`, `$63` on demand of `$120` limit (was `359 GB` / `$62` at 2:55 AM PT); Fri 25 Dec PT non-CI payload downloads `2.1 GB` (`publish 0.8 GB`, `local 1.2 GB`).
+- Fork CI on `fork/main`: `ff730b38dd` green (`CI`, `Deploy Convex`, `Secret scan`); `43611fa472` (Edition 89) passed `Deploy Convex`, `Secret scan`, and `Argument certificate`, with `CI` in progress.
+- Live site (`onco.jlast.io` and `/ops`): HTTP 200, build `ff730b38dd` (ancestor of `fork/main` `43611fa472`, 0 Explorer changes since), hosted Convex overview ok (Edition 89, synced 8:42 AM PT, 39,642 claims, 121,105 paper results, 248,267 evidence rows, 77 decision models), `searchClaims` ok (71.6 KB), `searchEntities` ok (6.1 KB), AI search 0 of 5 fallbacks (1.9–4.3 s, `google/gemini-2.5-flash`; HPV no wrong endpoint).
+- Local `main` (`db67a81c6f`) is 122 commits behind `fork/main` (`43611fa472`), 0 ahead (19 new commits since 2:55 AM PT); asked the continual improvement manager to fast-forward local `main` and pick up this delta.

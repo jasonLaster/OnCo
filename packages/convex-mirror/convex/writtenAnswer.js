@@ -15,7 +15,6 @@ import { admit, dayOf, LIMITS, monthOf, REFUSAL_TEXT, switchedOn, visitorKey } f
 import { createLiveAsk, LiveError, writeAnswer } from "../../../src/lib/written-answer/live";
 import { createSourceReader, politeFetch } from "../../../src/lib/written-answer/sources";
 
-const DEADLINE_MS = 8.5 * 60_000;
 const reserveRef = makeFunctionReference("writtenAnswer:reserve");
 const settleRef = makeFunctionReference("writtenAnswer:settle");
 const spendRef = makeFunctionReference("writtenAnswer:spend");
@@ -101,7 +100,7 @@ const STEP_TEXT = {
   trim: "Shortening it", repair: "Fixing what the citation check could not confirm",
 };
 const FAILURE_TEXT = {
-  budget: "This question needed more research than one answer is allowed, so it was stopped.",
+  budget: "This question needed more time or research than one answer is allowed, so it was stopped.",
   refused: "The model declined to answer this question.",
   incomplete: "The answer was not finished, so it is not shown.",
   unavailable: "The answer could not be written this time.",
@@ -133,6 +132,7 @@ export const writtenAnswer = httpAction(async (ctx, request) => {
   const send = (event, data) => out.write(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)).catch(() => {});
 
   const work = async () => {
+    const started = Date.now();
     let usd = 0;
     let shown = false;
     const beat = setInterval(() => void send("beat", {}), 15_000);
@@ -142,7 +142,7 @@ export const writtenAnswer = httpAction(async (ctx, request) => {
       const read = createSourceReader(politeFetch);
       const { ask } = createLiveAsk({
         stream: (request, opts) => client.messages.stream(request, opts), model: process.env.WRITTEN_ANSWER_MODEL || "anthropic/claude-opus-5.6",
-        read, fetchText: politeFetch, signal: AbortSignal.timeout(DEADLINE_MS), onSpend: n => { usd = n; },
+        read, fetchText: politeFetch, signal: AbortSignal.timeout(LIMITS.deadlineMs), elapsed: () => Date.now() - started, onSpend: n => { usd = n; },
       });
       const onStep = step => void send("step", { text: STEP_TEXT[step] ?? "Working" });
       const answer = await writeAnswer(asked.question, { ask, read, onStep });

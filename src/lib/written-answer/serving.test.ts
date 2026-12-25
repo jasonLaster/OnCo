@@ -102,6 +102,19 @@ describe("written answer: the paid calls", () => {
     expect((await createLiveAsk({ stream, model: "m", read, fetchText, stopUsd }).ask(request)).text).toBe("Done");
     expect(bodies.map(b => b.tool_choice?.type)).toEqual([undefined, "none"]);
   });
+  it("ends inside five minutes: writes up, then skips checks, and keeps the answer when a check is cut off", async () => {
+    expect(LIMITS.deadlineMs).toBeLessThan(290_000);
+    const { stream, bodies } = scripted([
+      { stop_reason: "tool_use", usage, content: [{ type: "tool_use", id: "t1", name: "read_page", input: {} }] },
+      { stop_reason: "end_turn", usage, content: [{ type: "text", text: "Done" }] },
+    ]);
+    const late = createLiveAsk({ stream, model: "m", read, fetchText, elapsed: () => LIMITS.researchMs + 1 });
+    expect((await late.ask(request)).text).toBe("Done");
+    expect(bodies.map(b => b.tool_choice?.type)).toEqual([undefined, "none"]);
+    await expect(createLiveAsk({ stream, model: "m", read, fetchText, elapsed: () => LIMITS.checksMs + 1 }).ask({ ...request, web: false })).rejects.toMatchObject({ code: "budget" });
+    await expect(createLiveAsk({ stream: scripted([]).stream, model: "m", read, fetchText, signal: AbortSignal.abort() }).ask(request)).rejects.toMatchObject({ code: "budget" });
+    expect(bodies).toHaveLength(2);
+  });
   it("charges a broken or unpriced call in full", async () => {
     const broken = createLiveAsk({ stream: scripted([]).stream, model: "m", read, fetchText });
     await expect(broken.ask(request)).rejects.toThrow("connection lost");

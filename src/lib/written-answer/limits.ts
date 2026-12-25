@@ -13,7 +13,14 @@ export const LIMITS = {
   stopUsd: 2,
   visitorPerDay: 3,
   running: 3,
-  /** After this long a run cannot still be going: the platform stops actions at ten minutes. */
+  /**
+   * Some HTTP callers of Convex give up after five minutes, so a run ends inside that: it stops researching and writes,
+   * then starts no further check, then drops whatever is still going and keeps the answer it has.
+   */
+  researchMs: 150_000,
+  checksMs: 220_000,
+  deadlineMs: 265_000,
+  /** After this long a run cannot still be going. */
   staleMs: 12 * 60_000,
 } as const;
 

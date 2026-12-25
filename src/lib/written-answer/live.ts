@@ -27,17 +27,18 @@ const SEARCHES = 5;
 export const worstCase = (chars: number, web: boolean) =>
   ((chars / 3) * PRICE.cacheWrite + MAX_TOKENS * PRICE.output + (web ? 60_000 * PRICE.cacheWrite : 0)) / 1e6 + (web ? SEARCHES * PRICE.search : 0);
 
-export function createLiveAsk(o: { stream: StreamMessage; model: string; read: SourceReader; fetchText: FetchText; signal?: AbortSignal; onSpend?: (usd: number) => void; stopUsd?: number }) {
+export function createLiveAsk(o: { stream: StreamMessage; model: string; read: SourceReader; fetchText: FetchText; signal?: AbortSignal; elapsed?: () => number; onSpend?: (usd: number) => void; stopUsd?: number }) {
   const spent = { usd: 0, calls: 0 };
   const charge = (usd: number) => { spent.usd += usd; spent.calls++; o.onSpend?.(spent.usd); };
   const ask: Ask = async ({ system, prompt, web }) => {
-    const before = spent.usd;
+    const before = spent.usd, elapsed = o.elapsed ?? (() => 0);
+    if (!web && elapsed() > LIMITS.checksMs) throw new LiveError("budget", "No time is left for another check.");
     const messages: { role: "user" | "assistant"; content: unknown }[] = [{ role: "user", content: prompt }];
     const tools = web ? [{ type: "web_search_20250305", name: "web_search", max_uses: SEARCHES }, READ_PAGE_TOOL] : undefined;
     for (let turn = 0; ; turn++) {
       const chars = system.length + JSON.stringify(messages).length, stop = o.stopUsd ?? LIMITS.stopUsd;
-      // No money or turns left for more research: write from what has been found rather than lose the answer.
-      const last = turn >= MAX_TURNS - 2 || (turn > 0 && spent.usd + worstCase(chars, true) > stop);
+      // No money, turns or time left for more research: write from what has been found rather than lose the answer.
+      const last = turn >= MAX_TURNS - 2 || (turn > 0 && (spent.usd + worstCase(chars, true) > stop || elapsed() > LIMITS.researchMs));
       const max = worstCase(chars, web && !last);
       if (spent.usd + max > stop) throw new LiveError("budget", "This answer reached its spending limit.");
       let r: Message;
@@ -49,6 +50,7 @@ export function createLiveAsk(o: { stream: StreamMessage; model: string; read: S
       } catch (e) {
         // A call that broke off may still be billed.
         charge(max);
+        if (o.signal?.aborted) throw new LiveError("budget", "This answer ran out of time.");
         throw e;
       }
       charge(costOf(r.usage) ?? max);

@@ -59,7 +59,7 @@ const empiricalRow: ClaimRow = {
       id: "p66-cbc-withdrawal-no-control",
       kind: "undercutting",
       status: "open",
-      statement: "This estimate has no control group. The abstract describes 585 as randomised.",
+      statement: "This estimate has no control group.",
     },
   ],
   evidenceItems: [
@@ -378,6 +378,26 @@ describe("scannable claim cards", () => {
     expect(out).not.toContain("No control group");
     expect(out).not.toContain("disabled");
     expect(out).toContain("No article of its own: this claim is reasoned from 2 premises and logged searches.");
+  });
+  it("keeps bundled multi-sentence -no-control defeaters counted as open objections (Audit 07 S4)", () => {
+    const row: ClaimRow = {
+      ...empiricalRow,
+      hasConflict: false,
+      substantiveOpenDefeatersCount: undefined,
+      defeaters: [
+        {
+          id: "p62-mibg-all-no-control",
+          kind: "undercutting",
+          status: "open",
+          statement:
+            "This estimate has no control group. Investigators attributed a fatal case of acute myeloid leukaemia and a fatal case of myelodysplastic syndrome to late radiation toxicity.",
+        },
+      ],
+    };
+    const out = renderToStaticMarkup(<ClaimCard row={row} facets={facets} onFilter={() => {}} />);
+    expect(out).toContain("No control group");
+    expect(out).toContain("1 open defeater");
+    expect(out).not.toContain("Design limitation");
   });
   it("uses plain labels for inference and source quotes", () => {
     const row: ClaimRow = {

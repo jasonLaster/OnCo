@@ -52,6 +52,51 @@ describe("note and defeater de-duplication", () => {
       singleArm: false,
     });
   });
+
+  it("never demotes undermining defeaters or bundled multi-sentence objections (Audit 07 S4)", () => {
+    // Pure design-only notes still classify as design-only.
+    expect(isDesignDefeater({ kind: "undercutting", status: "open", statement: "Single-arm study with no control group." })).toBe(true);
+    expect(isDesignDefeater({ kind: "undercutting", status: "open", statement: "No concurrent control group." })).toBe(true);
+    expect(isDesignDefeater({ kind: "undercutting", status: "open", statement: "Uncontrolled single-arm trial." })).toBe(true);
+
+    // Non-open or undermining/rebutting defeaters are never demoted.
+    expect(isDesignDefeater({ kind: "undermining", status: "open", statement: "Single-arm study with no control group." })).toBe(false);
+    expect(isDesignDefeater({ kind: "rebutting", status: "open", statement: "No control group." })).toBe(false);
+    expect(isDesignDefeater({ kind: "undercutting", status: "resolved", statement: "No control group." })).toBe(false);
+
+    // Audit 07 S4 bundled objections (verbatim corpus statements) must remain substantive open objections.
+    const auditExamples = [
+      {
+        id: "34389273-dlt-rchop-claim-no-control",
+        kind: "undercutting",
+        status: "open",
+        statement:
+          "No concurrent control arm in this single-arm or safety run-in study. Small, open-label, non-randomised safety run-in without a control arm or stated median follow-up; the subsequent randomised phase 3 CHRONOS-4 trial missed its primary progression-free survival endpoint with higher serious and fatal toxicity, and copanlisib was later withdrawn.",
+      },
+      {
+        id: "p62-mibg-all-no-control",
+        kind: "undercutting",
+        status: "open",
+        statement:
+          "There was no control group for the MIBG study. Investigators attributed a fatal case of acute myeloid leukaemia and a fatal case of myelodysplastic syndrome to late radiation toxicity.",
+      },
+      {
+        id: "33683917-safety-g3plus-neutropenia-no-control",
+        kind: "undermining",
+        status: "open",
+        statement:
+          "There was no concurrent control arm in UNITY-NHL. The intent-to-treat population pooled marginal zone, follicular, and small lymphocytic lymphoma, and United States accelerated approvals of umbralisib were later withdrawn over safety concerns.",
+      },
+    ];
+    for (const d of auditExamples) {
+      expect(isDesignDefeater(d), d.id).toBe(false);
+    }
+    const row = {
+      defeaters: auditExamples,
+      evidenceItems: [{ inference: "single-arm" }],
+    } as unknown as ClaimRow;
+    expect(openDefeaters(row)).toMatchObject({ substantive: 3, singleArm: true, design: [] });
+  });
 });
 
 describe("chips", () => {

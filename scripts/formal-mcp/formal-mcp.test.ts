@@ -382,7 +382,7 @@ describe("verify_argument_graph: strict 7 formal checks", () => {
     expect(res.faults).toEqual([]);
     // Ensure NO prose-linter fields or suggested prose exist in output
     const keys = Object.keys(res);
-    expect(keys).toEqual(["status", "faultCount", "checks", "faults", "evaluation"]);
+    expect(keys).toEqual(["status", "faultCount", "checks", "faults", "notCovered", "evaluation"]);
     expect(res).not.toHaveProperty("toResolve");
     expect(res).not.toHaveProperty("howToPatch");
     expect(res).not.toHaveProperty("emergencyWording");
@@ -920,15 +920,22 @@ describe("server limits found in review", () => {
     expect(resPembro.checks.ordered_safety_gates.passed).toBe(false);
     expect(resPembro.faults.some((f) => f.code === "missing_triggered_safety_gate")).toBe(true);
 
-    // 3. Omitting BOTH patient_factors and chartFacts on a safety-gated drug flags missing_patient_factors_for_safety_check
+    // 3. With neither patient_factors nor chartFacts, the chart-triggered gates are reported as not covered, which is not a fault
     const gEmptyFacts: ArgumentGraphInput = {
       chartFacts: [],
       claims: [{ id: "c1", statement: "Pembrolizumab benefit", source: { kind: "web_primary" }, strength: "strong" }],
       options: [{ id: "o1", label: "Pembrolizumab", drugs: ["pembrolizumab"], supportingClaimIds: ["c1"], declaredVerdict: "recommended" }],
     };
     const resEmpty = verifyArgumentGraph(store, gEmptyFacts);
-    expect(resEmpty.checks.ordered_safety_gates.passed).toBe(false);
-    expect(resEmpty.faults.some((f) => f.code === "missing_patient_factors_for_safety_check")).toBe(true);
+    expect(resEmpty.faults).toEqual([]);
+    expect(resEmpty.notCovered).toEqual([
+      { check: "ordered_safety_gates", code: "missing_patient_factors_for_safety_check", details: { drugs: ["pembrolizumab"] } },
+    ]);
+    expect(resPembro.notCovered).toEqual([]);
+
+    // 4. Naming only part of the regimen cannot hide a drug the graph recommends
+    const hidden = verifyArgumentGraph(store, gCap, { regimen: ["pembrolizumab"], patient_factors: ["Stage III colon cancer"] });
+    expect(hidden.faults.some((f) => f.gateId === "dpyd-before-fluoropyrimidine")).toBe(true);
   });
 });
 
@@ -1250,5 +1257,80 @@ describe("VC1 root-cause fixes", () => {
 
     const lauraIds = store.getGraphClaims({ resultId: "wave9h-laura-pfs-12m" }).openObjections.map((d) => d.id);
     expect(lauraIds).toContain("siii-laura-variant");
+  });
+});
+
+describe("review fixes to the VC1 changes", () => {
+  const web = (id: string, statement: string, over: object = {}) => ({ id, statement, source: { kind: "web_primary" as const }, strength: "strong" as const, ...over });
+  const option = (over: object = {}) => ({ id: "o1", label: "Opt", drugs: ["osimertinib"], supportingClaimIds: ["c1"], declaredVerdict: "recommended" as const, conclusionStrength: "strong" as const, ...over });
+
+  it("does not let a pending test answer an objection, inline or as a counter", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const graph = (category: "biomarker" | "pending_test"): ArgumentGraphInput => ({
+      chartFacts: [{ id: "f1", text: "Repeat EGFR sequencing", category, nonPivotalReason: "Same plan either way." }],
+      claims: [web("c1", "Benefit was shown.")],
+      defeaters: [{ id: "d1", kind: "undercutting", targetKind: "claim", targetId: "c1", status: "answered", statusReason: "Sequencing settles it.", basisChartFactId: "f1", statement: "Variant unclear." }],
+      options: [option()],
+    });
+    const stands = (g: ArgumentGraphInput) => verifyArgumentGraph(store, g).faults.some((f) => f.code === "defeater_declared_answered_but_stands");
+    expect(stands(graph("biomarker"))).toBe(false);
+    expect(stands(graph("pending_test"))).toBe(true);
+    for (const category of ["biomarker", "pending_test"] as const) {
+      const g = graph(category);
+      delete g.defeaters![0].basisChartFactId;
+      g.defeaters!.push({ id: "d2", kind: "undercutting", targetKind: "defeater", targetId: "d1", status: "stands", basisChartFactId: "f1", statement: "Sequencing settles it." });
+      expect(stands(g), category).toBe(category === "pending_test");
+    }
+  });
+
+  it("caps an exploratory claim that states no strength and leans on strong premises", () => {
+    const evaluation = evaluateArgumentGraph({
+      chartFacts: [],
+      claims: [web("p", "Whole-trial benefit."), web("c1", "Benefit in this subgroup.", { strength: undefined, premises: ["p"], subgroupStatus: "exploratory" })],
+      options: [option()],
+    });
+    expect(evaluation.claimEffectiveStrengths.c1).toBe("weak");
+  });
+
+  it("does not read a verb, a negated gene list or an inclusive entry rule as a different population", () => {
+    const data = makeFixtureData();
+    const add = (id: string, population: string) =>
+      data.paperResults["38819973"].push({ id, endpoint: "Progression-free survival", population, estimate: 0.55, source: { text: "PFS HR 0.55." } });
+    add("verb", "Patients with NSCLC who met the entry criteria");
+    add("negated", "Patients with NSCLC without sensitizing EGFR or ALK alterations");
+    add("wildtype", "Patients with NSCLC, EGFR/ALK wild-type");
+    add("inclusive", "Patients with NSCLC with or without brain metastases");
+    add("met-gene", "Patients with MET exon 14 skipping NSCLC");
+    const store = createEditionStoreFromData(data);
+    const mismatch = (resultId: string, population: string) =>
+      verifyArgumentGraph(store, {
+        chartFacts: [],
+        claims: [web("c1", "PFS HR 0.55.", { source: { kind: "onco", pmid: "38819973", resultId }, value: "0.55", quote: "PFS HR 0.55.", population })],
+        options: [option()],
+      }).faults.some((f) => f.code === "population_mismatch");
+    expect(mismatch("verb", "KRAS-mutated NSCLC")).toBe(false);
+    expect(mismatch("negated", "KRAS-mutated NSCLC")).toBe(false);
+    expect(mismatch("wildtype", "KRAS-mutated NSCLC")).toBe(false);
+    expect(mismatch("inclusive", "NSCLC with stable brain metastases")).toBe(false);
+    expect(mismatch("met-gene", "KRAS-mutated NSCLC")).toBe(true);
+  });
+
+  it("does not hold one subgroup's wide interval against a claim about the whole trial", () => {
+    const data = makeFixtureData();
+    const row = (id: string, lower: number, upper: number) => ({
+      id, kind: "relative-effect", measure: "hazard-ratio", endpoint: "Overall survival", estimate: 0.7,
+      confidenceInterval: { levelPercent: 95, lower, upper }, source: { text: `OS HR 0.70 (${lower}-${upper}).` },
+    });
+    data.paperResults["99000077"] = [row("wide", 0.4, 1.2), row("whole", 0.6, 0.8)];
+    const store = createEditionStoreFromData(data);
+    const graded = (resultId?: string) =>
+      verifyArgumentGraph(store, {
+        chartFacts: [],
+        claims: [web("c1", "Survival improved.", { source: { kind: "onco", pmid: "99000077", resultId }, endpoint: "Overall survival" })],
+        options: [option()],
+      }).faults.some((f) => f.code === "inconclusive_ci_graded_strong");
+    expect(graded()).toBe(false);
+    expect(graded("whole")).toBe(false);
+    expect(graded("wide")).toBe(true);
   });
 });

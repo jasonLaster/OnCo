@@ -46,6 +46,8 @@ export interface VerificationResult {
   faultCount: number;
   checks: Record<FormalCheckName, { passed: boolean; faultCount: number }>;
   faults: VerificationFault[];
+  /** Points the verifier had nothing to check against (Section 1.2: it says "not covered"). Not faults, and not a pass on that point. */
+  notCovered: { check: FormalCheckName; code: string; details: Record<string, unknown> }[];
   evaluation: GraphEvaluation;
 }
 
@@ -234,18 +236,25 @@ const DRIVER_GENES = [
   "her2", "erbb2", "brca1", "brca2", "brca", "esr1", "pik3ca", "idh1", "idh2", "flt3", "npm1",
 ];
 
+const GENE_LIST = `(?:${DRIVER_GENES.join("|")})`;
+/** "no known EGFR or ALK", "without sensitizing EGFR/ALK": the negation covers every gene in the list. */
+const NEGATED_BEFORE = new RegExp(
+  `\\b(?:no|without|negative for|lacking|non|absent)[- ]+(?:(?:known|sensiti[sz]ing|activating|actionable|targetable|detectable|documented|classical|common)\\s+)*(?:${GENE_LIST}[^.;a-z0-9]*(?:(?:or|and|nor)\\s+)?)*$`,
+);
+/** "EGFR/ALK wild-type", "EGFR and ALK negative". */
+const NEGATED_AFTER = new RegExp(`^(?:\\s*(?:/|,|or|and|nor)+\\s*${GENE_LIST})*[- ]*(?:negative|wild[- ]?type|wt\\b|unmutated)`);
+
 function extractPositiveDrivers(raw: string): Set<string> {
   const out = new Set<string>();
   const norm = raw.toLowerCase().replace(/[‐-―]/g, "-");
   for (const gene of DRIVER_GENES) {
     const re = new RegExp(`\\b${gene}\\b`, "g");
     for (const m of norm.matchAll(re)) {
-      const before = norm.slice(Math.max(0, m.index - 24), m.index);
-      const after = norm.slice(m.index + gene.length, m.index + gene.length + 24);
-      const negated =
-        /\b(?:no|without|negative|lacking|non|absent)\s+(?:known\s+)?(?:[a-z0-9/-]+\s+(?:or|and)\s+)?$/i.test(before) ||
-        /^[- ]?(?:negative|wild[- ]?type|wt\b|unmutated)/i.test(after);
-      if (negated) continue;
+      const before = norm.slice(Math.max(0, m.index - 80), m.index);
+      const after = norm.slice(m.index + gene.length, m.index + gene.length + 60);
+      // "Patients who met the entry criteria" is a verb, not the MET gene.
+      if (gene === "met" && !/^[- ]*(?:ex(?:on)?\b|amplif|mutat|alter|skipping|overexpress|positive|fusion|\+)/.test(after)) continue;
+      if (NEGATED_BEFORE.test(before) || NEGATED_AFTER.test(after)) continue;
       const canonical = gene === "erbb2" ? "her2" : gene.startsWith("brca") ? "brca" : gene.startsWith("idh") ? "idh" : gene;
       out.add(canonical);
     }
@@ -256,6 +265,8 @@ function extractPositiveDrivers(raw: string): Set<string> {
 function brainMetContradict(a: string, b: string): boolean {
   const hasBrain = (s: string) => /\b(?:brain|cns|intracranial)\s+(?:metastas|lesion|involvement|disease)/i.test(s);
   if (!hasBrain(a) || !hasBrain(b)) return false;
+  // "With or without brain metastases" includes everyone, so it contradicts nothing.
+  if (/\bwith (?:or|and) without\b/i.test(`${a} . ${b}`)) return false;
   const activeRe = /\b(?:active|untreated|symptomatic|progressing|progressive)\b/i;
   const stableRe = /\b(?:stable|treated|asymptomatic|controlled)\b/i;
   const noneRe = /\b(?:no|without|absent)\s+(?:baseline\s+)?(?:brain|cns|intracranial)\s+(?:metastas|lesion|involvement|disease)/i;
@@ -494,6 +505,7 @@ export function verifyArgumentGraph(
 ): VerificationResult {
   const evaluation = evaluateArgumentGraph(graph);
   const faults: VerificationFault[] = [];
+  const notCovered: VerificationResult["notCovered"] = [];
 
   const claimMap = new Map(graph.claims.map((c) => [c.id, c]));
   const defeaters = graph.defeaters ?? [];
@@ -822,9 +834,11 @@ export function verifyArgumentGraph(
     .filter((f) => !overriddenFactIds.has(f.id))
     .map((f) => f.text);
   const effectiveFactors = [...new Set([...(input.patient_factors ?? []), ...graphChartTexts])];
-  const regimenDrugs = input.regimen?.length
-    ? expandRegimen(input.regimen).drugs
-    : expandRegimen(graph.options.filter((o) => o.declaredVerdict !== "not_recommended").flatMap((o) => o.drugs)).drugs;
+  // The live options always count: naming a partial regimen must not hide the other drugs the graph recommends.
+  const regimenDrugs = expandRegimen([
+    ...(input.regimen ?? []),
+    ...graph.options.filter((o) => o.declaredVerdict !== "not_recommended").flatMap((o) => o.drugs),
+  ]).drugs;
 
   if (regimenDrugs.length > 0) {
     const { checks } = safetyFor(regimenDrugs, effectiveFactors);
@@ -849,8 +863,8 @@ export function verifyArgumentGraph(
       }
     }
 
-    // If neither patient_factors nor chartFacts were provided, chart-triggered safety gates on safety-gated drugs
-    // cannot be evaluated; flag this so omitting patient_factors cannot silently bypass chart-dependent checks.
+    // With neither patient_factors nor chartFacts, chart-triggered gates cannot be evaluated. That is a gap in what was
+    // checked, not a fault in the argument: as a fault it fired on 38 of the 50 sound items in the independent calibration.
     if (effectiveFactors.length === 0) {
       const gatedDrugs = regimenDrugs.filter(
         (d) =>
@@ -858,10 +872,9 @@ export function verifyArgumentGraph(
           LABEL_RULE_GATES.some((r: { drugs: string[] }) => r.drugs.includes(d)),
       );
       if (gatedDrugs.length > 0) {
-        faults.push({
+        notCovered.push({
           check: "ordered_safety_gates",
           code: "missing_patient_factors_for_safety_check",
-          severity: "error",
           details: { drugs: gatedDrugs },
         });
       }
@@ -1059,21 +1072,24 @@ export function verifyArgumentGraph(
     const stmtAndQuote = `${claim.statement} ${claim.quote ?? ""}`;
     if (NON_INFERIORITY_RE.test(stmtAndQuote)) return null;
 
-    for (const row of rows) {
-      if (NON_INFERIORITY_RE.test(String(row.source?.text ?? ""))) continue;
+    const ratios = rows.filter((row) => {
       const isRatio = row.kind === "relative-effect" || RATIO_MEASURES.has(String(row.measure ?? "").toLowerCase());
       const ci = row.confidenceInterval;
-      if (isRatio && ci && typeof ci.lower === "number" && typeof ci.upper === "number") {
-        if (ci.lower <= 1.0 && ci.upper >= 1.0) {
-          return {
-            lower: ci.lower,
-            upper: ci.upper,
-            resultId: row.id ? String(row.id) : null,
-            isPostHoc: String(row.analysis ?? "").toLowerCase() === "post-hoc",
-          };
-        }
-      }
+      return isRatio && ci && typeof ci.lower === "number" && typeof ci.upper === "number" && !NON_INFERIORITY_RE.test(String(row.source?.text ?? ""));
+    });
+    const crosses = (row: EditionRow) => row.confidenceInterval.lower <= 1.0 && row.confidenceInterval.upper >= 1.0;
+    // A claim that names no result can match several rows of its paper. One subgroup that crosses 1 says nothing about
+    // the whole-trial result, so only a claim whose every candidate crosses is inconclusive.
+    if (ratios.length && ratios.every(crosses)) {
+      const row = ratios[0];
+      return {
+        lower: row.confidenceInterval.lower,
+        upper: row.confidenceInterval.upper,
+        resultId: row.id ? String(row.id) : null,
+        isPostHoc: String(row.analysis ?? "").toLowerCase() === "post-hoc",
+      };
     }
+    if (ratios.length) return null;
 
     // Fallback: parse CI immediately following claim.value in quote for ratio estimates (e.g. web claims)
     if (claim.quote && claim.value && /\b(?:hr|hazard\s+ratio|odds\s+ratio|relative\s+risk|risk\s+ratio)\b/i.test(stmtAndQuote)) {
@@ -1171,6 +1187,7 @@ export function verifyArgumentGraph(
     faultCount: faults.length,
     checks,
     faults,
+    notCovered,
     evaluation,
   };
 }

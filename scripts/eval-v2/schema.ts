@@ -201,6 +201,12 @@ export function designSha256(m: Manifest): string {
 /** The id reviewers see for an answer. It does not name the arm. */
 export const auditAnswerId = (runId: string, caseId: string, arm: string) => sha256(`${runId}|${caseId}|${arm}`).slice(0, 16);
 
+/**
+ * The formal ablation's blind id. The run id, case ids and arm names are all public, so an unsalted hash of them could
+ * be undone with four guesses. The salt is random per run and stays in the arm-key file until adjudication is locked.
+ */
+export const saltedAnswerId = (salt: string, runId: string, caseId: string, arm: string) => sha256(`${salt}|${runId}|${caseId}|${arm}`).slice(0, 16);
+
 /** JSON.parse keeps the last of two equal keys, which would hide a contradictory answer. */
 function assertNoDuplicateKeys(json: string): void {
   const stack: (Set<string> | null)[] = [];

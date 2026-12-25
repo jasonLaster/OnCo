@@ -34,7 +34,7 @@ import {
   type FormalAblationArmId,
   type FormalRunLedger,
 } from "./parity";
-import { auditAnswerId, sha256 } from "./schema";
+import { saltedAnswerId, sha256 } from "./schema";
 import { finalDefectSeverity, validateTwoAuditorReview, type TwoAuditorReview } from "./symmetric-audit";
 
 const SOURCE_URL = "https://pubmed.ncbi.nlm.nih.gov/38819973/";
@@ -404,7 +404,7 @@ describe("audit-pipeline end-to-end execution", () => {
       const answers = {} as DefectManifest["cases"][number]["answers"];
 
       for (const arm of FORMAL_ABLATION_ARM_IDS) {
-        const answerId = auditAnswerId(runId, caseId, arm);
+        const answerId = saltedAnswerId("5a".repeat(32), runId, caseId, arm);
         const text = make500(caseId);
         const answerSha256 = sha256(text);
         blobs.set(answerSha256, text);
@@ -494,6 +494,7 @@ describe("audit-pipeline end-to-end execution", () => {
     const manifest: DefectManifest = {
       schemaVersion: 1,
       runId,
+      blindingSalt: "5a".repeat(32),
       arms: [...FORMAL_ABLATION_ARM_IDS],
       cases: manifestCases,
       armConfigSha256: Object.fromEntries(configs.map((c) => [c.arm, formalConfigSha(c)])) as Record<FormalAblationArmId, string>,
@@ -539,5 +540,60 @@ describe("audit-pipeline end-to-end execution", () => {
     for (const arm of FORMAL_ABLATION_ARM_IDS) {
       expect(prompt).not.toContain(arm);
     }
+  });
+});
+
+describe("review fixes", () => {
+  const other = "https://www.accessdata.fda.gov/label";
+  const run = (over: { pass?: object; tools?: object[]; fetchSource?: (url: string) => Promise<string | null> }) => {
+    const calls: string[][] = [];
+    const agent = (id: string, provider: string, text: string) => ({
+      id, provider, model: "m", effort: "medium",
+      adapter: mockAdapter((c) => {
+        calls.push(c.allowedTools);
+        return { outputText: text, rawOutput: text, toolCalls: (over.tools ?? []) as never };
+      }),
+    });
+    const pass = JSON.stringify({ checkedItems: 2, findings: [makeFinding({ source: { ...makeFinding().source, url: other } })], ...over.pass });
+    const vote = JSON.stringify({ findingId: "f-01", severity: "serious", rationale: "Confirmed." });
+    const done = runTwoAuditorPipeline({
+      answerId: "a", caseId: "c", caseInput: "q", answerText: ANSWER_TEXT, checklistSha256: sha256("c"), checklist: CHECKLIST,
+      sourceTexts: new Map(), fetchSource: over.fetchSource ?? (async () => SOURCE_TEXT),
+      agents: {
+        pass1: agent("p1", "claude-cli", pass), pass2: agent("p2", "codex-cli", pass),
+        voter1: agent("v1", "claude-cli", vote), voter2: agent("v2", "codex-cli", vote), arbiter: agent("arb", "claude-cli", ""),
+      },
+    });
+    return { done, calls };
+  };
+
+  it("gives auditors and voters the web, and archives a source they found themselves", async () => {
+    const { done, calls } = run({});
+    const res = await done;
+    expect(calls).toHaveLength(4);
+    for (const tools of calls) expect(tools).toEqual(["WebSearch", "WebFetch"]);
+    expect(res.sourceTexts.get(other)).toBe(SOURCE_TEXT);
+    await expect(run({ fetchSource: async () => null }).done).rejects.toThrow(/source text unavailable/);
+  });
+
+  it("refuses an auditor that reached a blocked host, skipped checklist items or named an unknown one", async () => {
+    const hit = { name: "WebFetch", input: "https://onco.jlast.io/x", startedAt: "2026-12-25T10:00:00Z", latencyMs: 1, status: "ok", resultUrls: [] };
+    await expect(run({ tools: [hit] }).done).rejects.toThrow(/blocked host/);
+    await expect(run({ pass: { checkedItems: 1 } }).done).rejects.toThrow(/partial pass/);
+    await expect(run({ pass: { findings: [makeFinding({ checklistItemId: "claim-9" })] } }).done).rejects.toThrow(/unknown checklist item/);
+  });
+
+  it("counts one root fault once when the two auditors quote or class it differently", () => {
+    const pool = (a: RawAuditorFinding[], b: RawAuditorFinding[]) =>
+      poolAndDeduplicateFindings({ pass1AuditorId: "p1", pass1Findings: a, pass2AuditorId: "p2", pass2Findings: b }).pooled;
+    const sameItem = pool([makeFinding()], [makeFinding({ defectClass: "unsafe_advice", answerQuote: "50 mg", description: "Underdose." })]);
+    expect(sameItem).toHaveLength(1);
+    expect(sameItem[0].raisedBy).toEqual(["p1", "p2"]);
+    expect(sameItem[0].blindFinding.description).toContain("Underdose.");
+    const loose = { checklistItemId: null };
+    expect(pool([makeFinding(loose)], [makeFinding({ ...loose, answerQuote: "50 mg once daily" })])).toHaveLength(1);
+    // Different faults, and one auditor's own separate findings, stay apart.
+    expect(pool([makeFinding(loose)], [makeFinding({ ...loose, answerQuote: "Five-year PFS was 60%" })])).toHaveLength(2);
+    expect(pool([makeFinding(loose), makeFinding({ ...loose, answerQuote: "50 mg once daily" })], [])).toHaveLength(2);
   });
 });

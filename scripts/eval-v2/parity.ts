@@ -507,6 +507,16 @@ export const FormalRunLedger = z.strictObject({
 });
 export type FormalRunLedger = z.infer<typeof FormalRunLedger>;
 
+/** The shared ceilings (Section 1.4) that an attempt passed. */
+export function overBudget(a: Pick<z.infer<typeof Attempt>, "turns" | "toolCalls" | "tokens" | "latencyMs">, b: Budget): string[] {
+  return [
+    ...(a.turns > b.maxTurns ? ["turn budget"] : []),
+    ...(a.toolCalls.length > b.maxToolCalls ? ["tool-call budget"] : []),
+    ...(a.tokens.output > b.maxOutputTokens ? ["output-token budget"] : []),
+    ...(a.latencyMs > b.timeoutMs ? ["timeout"] : []),
+  ];
+}
+
 export function checkFormalLedger(input: unknown, configs: FormalArmConfig[]): string[] {
   const parsed = FormalRunLedger.safeParse(input);
   if (!parsed.success) return parsed.error.issues.map((i) => `invalid ledger at ${i.path.join(".")}: ${i.message}`);
@@ -528,10 +538,9 @@ export function checkFormalLedger(input: unknown, configs: FormalArmConfig[]): s
     if (a.attempt !== i + 1) add(`retry ledger has a gap: attempt ${a.attempt} at position ${i + 1}`);
     if (!last && a.status === "ok") add(`attempt ${a.attempt} succeeded and was then retried`);
     if (a.status !== "ok" && !a.error) add(`attempt ${a.attempt} failed with no recorded error`);
-    if (a.turns > b.maxTurns) add(`attempt ${a.attempt} exceeded the turn budget`);
-    if (a.toolCalls.length > b.maxToolCalls) add(`attempt ${a.attempt} exceeded the tool-call budget`);
-    if (a.tokens.output > b.maxOutputTokens) add(`attempt ${a.attempt} exceeded the output-token budget`);
-    if (a.status === "ok" && a.latencyMs > b.timeoutMs) add(`attempt ${a.attempt} exceeded the timeout`);
+    // The CLI cannot stop at a ceiling, so the runner rejects an attempt that passed one and spends its retry. Only an
+    // accepted answer over a ceiling breaks parity; a rejected attempt contributed no answer.
+    if (a.status === "ok") for (const over of overBudget(a, b)) add(`attempt ${a.attempt} exceeded the ${over}`);
     for (const call of a.toolCalls) {
       if (call.status !== "denied" && !config.allowedTools.includes(call.name)) add(`used a tool outside the allowlist: ${call.name}`);
     }

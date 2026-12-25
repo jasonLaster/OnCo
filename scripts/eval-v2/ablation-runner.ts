@@ -11,11 +11,13 @@
  *   - 1 mechanical format-repair turn per arm + <=50-word within-case spread repair
  *   - After-the-fact blocked-host URL check (void + 1 retry) + tool-reply graph-field leak check
  *   - Missing answer after retry stays empty (`""`) per Section 1.4
- *   - Blind answer ID assignment + separate restricted arm-key file (mode 0o600, never logged)
+ *   - Salted blind answer IDs. The packet for auditors goes in its own directory, away from the arm-named ledgers;
+ *     the salt and the arm key go in a restricted file (mode 0o600, never logged)
+ *   - One set of ceilings per attempt, shared by the draft, the review rounds and the repairs
  *   - `--dry-run` / dependency-injected `Adapter` for 100% offline testing with zero LLM calls
  */
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash, randomBytes } from "node:crypto";
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
@@ -49,6 +51,7 @@ import {
   formalConfigSha,
   formalMcpServer,
   oncoRepliesIn,
+  overBudget,
   preflightFormalAblation,
   VERIFIER_TOOL,
   type FormalAblationArmId,
@@ -57,7 +60,7 @@ import {
 } from "./parity";
 import { startBlockingProxy, verifyProxy } from "./proxy";
 import { parseCases, type Case } from "./runner";
-import { auditAnswerId, sha256 } from "./schema";
+import { saltedAnswerId, sha256 } from "./schema";
 
 // ---------------------------------------------------------------------------------------------------------------
 // Preregistered constants (PREREGISTRATION.md Sections 1 & 1.4)
@@ -67,6 +70,8 @@ export const DEFAULT_ABLATION_MODEL = "claude-opus-5-6";
 export const DEFAULT_ABLATION_EFFORT = "medium";
 export const DEFAULT_INTERLEAVE_SEED = 20261227;
 export const ARM3_MAX_REVIEW_ROUNDS = 3;
+/** No further step starts with less than this left of the attempt: it would only time out and lose a finished draft. */
+const MIN_STEP_MS = 120_000;
 
 /** Verbatim Arm-3 self-review instruction (PREREGISTRATION.md Section 1.4). */
 export const ARM3_SELF_REVIEW_PROMPT =
@@ -118,7 +123,7 @@ const EXTRA_FORBIDDEN_NAMES = [
 ];
 
 const GRAPH_TOOL_SELF_REFERENCE =
-  /\b(?:argument\s+graph|formal\s+verifier|openObjections|mcp\s+server|tool\s+call|defeater\s+graph|verification\s+tool)\b/i;
+  /\b(?:argument\s+graph|formal\s+verifier|openObjections|mcp\s+server|tool\s+call|defeaters?|verifiers?|verification\s+tool)\b/i;
 
 /** Detects forbidden product, tool, or argument-graph mentions inside `<final_answer>`. */
 export function findForbiddenToolOrGraphMention(text: string): string | null {
@@ -297,14 +302,17 @@ export async function runSingleArmForCase(opts: RunSingleArmOptions): Promise<Ar
       scanLeakedGraphFields(config.arm, r, leakedGraphFields);
     };
 
-    // 1. Initial draft
+    /** What is left of this attempt's time. Every step draws on it, so review rounds buy no extra time. */
+    const remaining = () => ({ ...config.budget, timeoutMs: Math.max(1, config.budget.timeoutMs - totalLatencyMs) });
+
+    // 1. Initial draft. Arm 3 drafts exactly like the control: its one instruction comes afterwards.
     const initialReply = await safeAdapterCall(adapter, {
       role: "writer",
       prompt: `${config.basePrompt}\n\n${caseItem.input}`,
       model: config.model,
       effort: config.effort,
       allowedTools: [...config.allowedTools],
-      skill: config.protocolSha256 ? protocolText : null,
+      skill: config.arm === "evidence_plus_review" ? null : protocolText,
       mcpMode: config.mcpMode,
       mcpServer: config.mcpServer,
       budget: config.budget,
@@ -333,18 +341,20 @@ export async function runSingleArmForCase(opts: RunSingleArmOptions): Promise<Ar
         if (
           totalTurns >= config.budget.maxTurns ||
           allToolCalls.length >= config.budget.maxToolCalls ||
-          totalTokens.output >= config.budget.maxOutputTokens
+          totalTokens.output >= config.budget.maxOutputTokens ||
+          remaining().timeoutMs < MIN_STEP_MS
         ) {
           break;
         }
         const reviewPrompt = [
           ARM3_SELF_REVIEW_PROMPT,
           "",
+          // Each round is a fresh session. Without the shared writing rules it would revise to rules no other arm lost.
+          config.basePrompt,
+          "",
           `=== Case ===\n${caseItem.input}`,
           "",
           `=== Current Draft (Review Round ${round}/${maxReviewRounds}) ===\n${prevDraft}`,
-          "",
-          FINAL_ANSWER_INSTRUCTION,
         ].join("\n");
 
         const reviewReply = await safeAdapterCall(adapter, {
@@ -353,10 +363,10 @@ export async function runSingleArmForCase(opts: RunSingleArmOptions): Promise<Ar
           model: config.model,
           effort: config.effort,
           allowedTools: [...config.allowedTools],
-          skill: protocolText,
+          skill: null,
           mcpMode: config.mcpMode,
           mcpServer: config.mcpServer,
-          budget: config.budget,
+          budget: remaining(),
           ref: { caseId: caseItem.caseId, arm: config.arm, attempt: attemptNum },
         });
         recordReply(reviewReply);
@@ -372,8 +382,13 @@ export async function runSingleArmForCase(opts: RunSingleArmOptions): Promise<Ar
           error = `blocked host reached in review round ${round} through ${blocked.tool}: ${blocked.host}`;
           break;
         }
-        attemptReviewRounds++;
         const nextText = reviewReply.outputText ?? "";
+        if (!nextText.trim()) {
+          status = "rejected";
+          error = `arm 3 review round ${round} returned no text`;
+          break;
+        }
+        attemptReviewRounds++;
         currentOutputText = nextText;
         if (nextText.trim() === prevDraft.trim()) {
           // Model converged with no further edits
@@ -397,7 +412,7 @@ export async function runSingleArmForCase(opts: RunSingleArmOptions): Promise<Ar
           skill: null,
           mcpMode: "none",
           mcpServer: null,
-          budget: config.budget,
+          budget: remaining(),
           ref: { caseId: caseItem.caseId, arm: config.arm, attempt: attemptNum },
         });
         recordReply(repairReply);
@@ -419,6 +434,16 @@ export async function runSingleArmForCase(opts: RunSingleArmOptions): Promise<Ar
             }
           }
         }
+      }
+      // Section 1.4: every run needs a successful search, and no answer may come from beyond the shared ceilings.
+      if (status === "ok" && !allToolCalls.some((c) => c.name === "WebSearch" && c.status === "ok")) {
+        status = "rejected";
+        error = "no successful web search";
+      }
+      const over = overBudget({ turns: totalTurns, toolCalls: allToolCalls, tokens: totalTokens, latencyMs: totalLatencyMs }, config.budget);
+      if (status === "ok" && over.length) {
+        status = "rejected";
+        error = `exceeded the ${over.join(", ")}`;
       }
       if (status === "ok" && fmt.ok) {
         finalAnswerText = fmt.text;
@@ -522,6 +547,9 @@ export async function repairCaseWordSpread(
     }
 
     const cfg = configsByArm.get(chosen.arm)!;
+    const finalAttempt = chosen.outcome.ledger.attempts.at(-1)!;
+    const timeLeft = cfg.budget.timeoutMs - finalAttempt.latencyMs;
+    if (timeLeft < MIN_STEP_MS || finalAttempt.turns >= cfg.budget.maxTurns) continue;
     const reply = await safeAdapterCall(adapter, {
       role: "writer",
       prompt: buildSpreadRepairPrompt(chosen.outcome.wordCount, targetMin, targetMax, chosen.outcome.answerText),
@@ -531,12 +559,19 @@ export async function repairCaseWordSpread(
       skill: null,
       mcpMode: "none",
       mcpServer: null,
-      budget: cfg.budget,
+      budget: { ...cfg.budget, timeoutMs: timeLeft },
       ref: { caseId: chosen.outcome.ledger.caseId, arm: chosen.arm, attempt: chosen.outcome.ledger.attempts.length },
     });
 
     if (reply.transcript) chosen.outcome.transcripts.push(reply.transcript);
-    const finalAttempt = chosen.outcome.ledger.attempts.at(-1)!;
+    // A repair that would push a finished answer over a ceiling is dropped, or it would void the answer it was fixing.
+    const spent = {
+      turns: finalAttempt.turns + reply.turns,
+      tokens: addTokens(finalAttempt.tokens, reply.tokens),
+      latencyMs: finalAttempt.latencyMs + reply.latencyMs,
+      toolCalls: [...finalAttempt.toolCalls, ...reply.toolCalls],
+    };
+    if (overBudget(spent, cfg.budget).length) continue;
     finalAttempt.turns += reply.turns;
     finalAttempt.tokens = addTokens(finalAttempt.tokens, reply.tokens);
     finalAttempt.latencyMs += reply.latencyMs;
@@ -545,7 +580,8 @@ export async function repairCaseWordSpread(
 
     if (reply.status === "ok" && reply.outputText) {
       const fmt = checkMechanicalFormat(reply.outputText, cfg.formatConstraints);
-      if (fmt.ok) {
+      const spreadWith = (words: number) => Math.max(othersMax, words) - Math.min(othersMin, words);
+      if (fmt.ok && spreadWith(fmt.words) <= spread) {
         finalAttempt.outputText = reply.outputText;
         chosen.outcome.answerText = fmt.text;
         chosen.outcome.wordCount = fmt.words;
@@ -580,6 +616,8 @@ export interface ArmKeyFile {
   runId: string;
   createdAt: string;
   seed: number;
+  /** Secret until adjudication is locked, then copied into the defect manifest as `blindingSalt`. */
+  blindingSalt: string;
   entries: ArmKeyEntry[];
 }
 
@@ -594,6 +632,8 @@ export interface AblationRunOptions {
   repoRoot?: string;
   /** Restricted path for the unblinding arm-key file (mode 0o600). Defaults to `<outDir>.arm-key.json`. */
   armKeyPath?: string;
+  /** Directory for the auditors' packet, the only output they may be given. Defaults to `<outDir>.blind`. */
+  blindDir?: string;
   model?: string;
   effort?: string;
   seed?: number;
@@ -610,6 +650,7 @@ export interface AblationRunResult {
   runId: string;
   outDir: string;
   armKeyPath: string;
+  blindDir: string;
   configs: FormalArmConfig[];
   ledgers: FormalRunLedger[];
   blindAnswers: BlindAnswerRecord[];
@@ -678,6 +719,17 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   const seed = opts.seed ?? DEFAULT_INTERLEAVE_SEED;
   const outDir = path.resolve(opts.outDir);
   const armKeyPath = path.resolve(opts.armKeyPath ?? `${outDir}.arm-key.json`);
+  const blindDir = path.resolve(opts.blindDir ?? `${outDir}.blind`);
+  const inside = (child: string, parent: string) => child === parent || child.startsWith(parent + path.sep);
+  if (inside(armKeyPath, blindDir) || inside(outDir, blindDir) || inside(blindDir, outDir)) {
+    throw new Error("the blind packet needs a directory of its own, apart from the arm key and the arm-named ledgers");
+  }
+  for (const dir of [outDir, blindDir]) {
+    if (existsSync(dir) && readdirSync(dir).length > 0) throw new Error(`${dir} is not empty: a run is never resumed or overwritten`);
+  }
+  if (existsSync(armKeyPath)) throw new Error(`${armKeyPath} already exists: refusing to overwrite an arm key`);
+  // Section 1.4 fixes arm 3's one instruction, so no other text may stand in for it.
+  if (opts.reviewProtocolText.trim() !== ARM3_SELF_REVIEW_PROMPT) throw new Error("the review protocol is not the preregistered instruction");
 
   if (opts.cases.length === 0) {
     throw new Error("ablation runner requires at least 1 case");
@@ -695,7 +747,7 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
     effort,
     basePrompt: fullBasePrompt,
     formalProtocolSha256: sha256(opts.formalProtocolText),
-    reviewProtocolSha256: sha256(opts.reviewProtocolText),
+    reviewProtocolSha256: sha256(ARM3_SELF_REVIEW_PROMPT),
     evidenceServer,
     formalServer,
   });
@@ -709,7 +761,7 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   const protocolByArm: Record<FormalAblationArmId, string | null> = {
     evidence_only: null,
     evidence_plus_formal: opts.formalProtocolText,
-    evidence_plus_review: opts.reviewProtocolText,
+    evidence_plus_review: ARM3_SELF_REVIEW_PROMPT,
     web_only: null,
   };
 
@@ -738,6 +790,18 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
 
   mkdirSync(path.join(outDir, "ledgers"), { recursive: true });
   mkdirSync(path.join(outDir, "blobs"), { recursive: true });
+  mkdirSync(path.join(outDir, "transcripts"), { recursive: true });
+  chmodSync(outDir, 0o700); // ledgers name the arm
+  mkdirSync(blindDir, { recursive: true });
+  // Written before the first call, so a crash cannot lose the salt behind ids already in use.
+  const blindingSalt = randomBytes(32).toString("hex");
+  const writeArmKey = (entries: ArmKeyEntry[], flag: "wx" | "w"): ArmKeyFile => {
+    const key: ArmKeyFile = { runId: opts.runId, createdAt: new Date().toISOString(), seed, blindingSalt, entries };
+    writeFileSync(armKeyPath, JSON.stringify(key, null, 2), { mode: 0o600, flag });
+    return key;
+  };
+  mkdirSync(path.dirname(armKeyPath), { recursive: true });
+  writeArmKey([], "wx");
   writeFileSync(path.join(outDir, "configs.json"), JSON.stringify(configs, null, 2));
 
   const ledgers: FormalRunLedger[] = [];
@@ -783,10 +847,13 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
           JSON.stringify(outcome.ledger, null, 2),
         );
 
+        // The provider's full event streams: the only record of what each tool actually served.
+        writeFileSync(path.join(outDir, "transcripts", `${caseItem.caseId}__${arm}__1.jsonl`), outcome.transcripts.join("\n"));
+
         const answerSha256 = sha256(outcome.answerText);
         writeFileSync(path.join(outDir, "blobs", `${answerSha256}.txt`), outcome.answerText);
 
-        const answerId = auditAnswerId(opts.runId, caseItem.caseId, arm);
+        const answerId = saltedAnswerId(blindingSalt, opts.runId, caseItem.caseId, arm);
         blindAnswers.push({
           answerId,
           caseId: caseItem.caseId,
@@ -831,17 +898,8 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   blindAnswers.sort((a, b) => a.answerId.localeCompare(b.answerId));
   armKeyEntries.sort((a, b) => a.answerId.localeCompare(b.answerId));
 
-  const armKey: ArmKeyFile = {
-    runId: opts.runId,
-    createdAt: new Date().toISOString(),
-    seed,
-    entries: armKeyEntries,
-  };
-
-  // Write blind answers inside run dir; write restricted arm-key file separately (mode 0o600, never logged)
-  writeFileSync(path.join(outDir, "blind-answers.json"), JSON.stringify(blindAnswers, null, 2));
-  mkdirSync(path.dirname(armKeyPath), { recursive: true });
-  writeFileSync(armKeyPath, JSON.stringify(armKey, null, 2), { mode: 0o600 });
+  writeFileSync(path.join(blindDir, "blind-answers.json"), JSON.stringify(blindAnswers, null, 2));
+  const armKey = writeArmKey(armKeyEntries, "w");
 
   const caseIds = opts.cases.map((c) => c.caseId);
   const parityProblems = checkFormalRuns(ledgers, configs, caseIds, 1);
@@ -867,6 +925,7 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
     runId: opts.runId,
     outDir,
     armKeyPath,
+    blindDir,
     configs,
     ledgers,
     blindAnswers,
@@ -897,6 +956,7 @@ if (isMain) {
       out: { type: "string" },
       "run-id": { type: "string" },
       "arm-key": { type: "string" },
+      "blind-dir": { type: "string" },
       "base-prompt": { type: "string" },
       "formal-protocol": { type: "string" },
       "review-protocol": { type: "string" },
@@ -909,27 +969,34 @@ if (isMain) {
   if (!values.cases || !values.notes || !values.out || !values["run-id"]) {
     console.error(
       "Usage: ablation-runner.ts --run-id <id> --cases <cases.json> --notes <notes.json> --out <run-dir> " +
-        "[--arm-key <path>] [--base-prompt <file>] [--formal-protocol <file>] [--review-protocol <file>] [--seed <n>] [--proxy <url>] [--dry-run]",
+        "[--arm-key <path>] [--blind-dir <dir>] [--base-prompt <file>] [--formal-protocol <file>] [--review-protocol <file>] [--seed <n>] [--proxy <url>] [--dry-run]",
     );
     process.exit(2);
   }
 
-  const readOrDefault = (filePath: string | undefined, fallback: string) =>
-    filePath && existsSync(filePath) ? readFileSync(filePath, "utf8") : fallback;
+  // A mistyped path must stop the run, not swap in a placeholder. Only a dry run may go without its prompt files.
+  const readOrDefault = (filePath: string | undefined, fallback: string) => {
+    if (filePath) return readFileSync(filePath, "utf8");
+    if (!values["dry-run"]) throw new Error("a live run needs --base-prompt and --formal-protocol");
+    return fallback;
+  };
+  const seed = values.seed === undefined ? DEFAULT_INTERLEAVE_SEED : Number(values.seed);
+  if (!Number.isSafeInteger(seed)) throw new Error(`--seed ${values.seed} is not a whole number`);
 
   const cases = parseCases(readFileSync(values.cases, "utf8"), readFileSync(values.notes, "utf8"));
   const result = await runFormalAblation({
     runId: values["run-id"],
     outDir: values.out,
     armKeyPath: values["arm-key"],
+    blindDir: values["blind-dir"],
     cases,
     basePrompt: readOrDefault(values["base-prompt"], "Answer the patient or carer question in plain English."),
     formalProtocolText: readOrDefault(
       values["formal-protocol"],
       "Map chart facts, build the structured argument graph, run verify_argument_graph, and fix all faults before writing.",
     ),
-    reviewProtocolText: readOrDefault(values["review-protocol"], ARM3_SELF_REVIEW_PROMPT),
-    seed: values.seed ? Number(values.seed) : DEFAULT_INTERLEAVE_SEED,
+    reviewProtocolText: values["review-protocol"] ? readFileSync(values["review-protocol"], "utf8") : ARM3_SELF_REVIEW_PROMPT,
+    seed,
     proxyUrl: values.proxy,
     dryRun: Boolean(values["dry-run"]),
   });
@@ -940,6 +1007,7 @@ if (isMain) {
       {
         runId: result.runId,
         outDir: result.outDir,
+        blindDir: result.blindDir,
         cases: cases.length,
         blindAnswers: result.blindAnswers.length,
         emptyCountsByArm: result.emptyCountsByArm,

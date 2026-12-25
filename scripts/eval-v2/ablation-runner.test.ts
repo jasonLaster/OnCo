@@ -2,7 +2,7 @@
  * Offline unit tests for the 4-arm Formal-Reasoning Ablation runner (`ablation-runner.ts`).
  * Zero LLM calls, zero network calls, zero hosted Convex reads.
  */
-import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -16,6 +16,7 @@ import {
 } from "./ablation-runner";
 import { FORMAL_ABLATION_ARM_IDS, FORMAL_ABLATION_BUDGET, VERIFIER_TOOL, type FormalAblationArmId } from "./parity";
 import type { Case } from "./runner";
+import { auditAnswerId, saltedAnswerId } from "./schema";
 
 const tempDirs: string[] = [];
 function makeTempDir(prefix: string): string {
@@ -111,7 +112,7 @@ describe("ablation-runner", () => {
     }
 
     // Verify blind-answers.json has no arm names anywhere
-    const blindRaw = readFileSync(path.join(outDir, "blind-answers.json"), "utf8");
+    const blindRaw = readFileSync(path.join(res.blindDir, "blind-answers.json"), "utf8");
     for (const arm of FORMAL_ABLATION_ARM_IDS) {
       expect(blindRaw).not.toContain(arm);
     }
@@ -249,7 +250,7 @@ describe("ablation-runner", () => {
     };
 
     const adapter = mockAdapter((call: Call) => {
-      const arm = call.ref.arm!;
+      const arm = call.ref.arm as FormalAblationArmId;
       if (call.prompt.includes("within-case length spread limit")) {
         spreadRepairedArms.push(arm);
         const adjusted = wrap(makeProse(500, "Spread-adjusted clinical answer."));
@@ -389,5 +390,72 @@ describe("ablation-runner", () => {
     const eLedger = res.ledgers.find((l) => l.arm === "evidence_only")!;
     expect(eLedger.leakedGraphFields.length).toBeGreaterThan(0);
     expect(res.parityProblems.some((p) => p.includes("graph fields served outside evidence_plus_formal"))).toBe(true);
+  });
+});
+
+describe("review fixes", () => {
+  const options = (dir: string, over: object = {}) => ({
+    runId: "r", outDir: path.join(dir, "run"), cases: makeCases(1), basePrompt: "Shared writing rules.",
+    formalProtocolText: "Formal protocol.", reviewProtocolText: ARM3_SELF_REVIEW_PROMPT, dryRun: true, ...over,
+  });
+  const reply = (call: Call, over: object = {}) => ({
+    toolCalls: [okWebSearch(call.ref.caseId)], rawOutput: wrap(makeProse(500)), outputText: wrap(makeProse(500)), ...over,
+  });
+
+  it("makes blind ids that public facts cannot undo, and keeps arm names out of the auditors' directory", async () => {
+    const dir = makeTempDir("ablation-blind-");
+    const res = await runFormalAblation(options(dir));
+    expect(res.armKey.blindingSalt).toMatch(/^[0-9a-f]{64}$/);
+    for (const e of res.armKey.entries) {
+      expect(e.answerId).not.toBe(auditAnswerId("r", e.caseId, e.arm));
+      expect(e.answerId).toBe(saltedAnswerId(res.armKey.blindingSalt, "r", e.caseId, e.arm));
+    }
+    expect(readdirSync(res.blindDir)).toEqual(["blind-answers.json"]);
+    for (const name of readdirSync(res.outDir)) {
+      expect(readFileSync(path.join(res.blindDir, "blind-answers.json"), "utf8")).not.toContain(res.armKey.blindingSalt);
+      if (name.endsWith(".json")) expect(readFileSync(path.join(res.outDir, name), "utf8")).not.toContain(res.armKey.blindingSalt);
+    }
+  });
+
+  it("never overwrites a run or its key, nests the packet with the key, or takes another review instruction", async () => {
+    const dir = makeTempDir("ablation-again-");
+    const res = await runFormalAblation(options(dir));
+    await expect(runFormalAblation(options(dir))).rejects.toThrow(/never resumed or overwritten/);
+    await expect(runFormalAblation(options(dir, { outDir: path.join(dir, "b"), armKeyPath: res.armKeyPath }))).rejects.toThrow(/refusing to overwrite/);
+    await expect(runFormalAblation(options(dir, { outDir: path.join(dir, "c"), blindDir: path.join(dir, "c", "blind") }))).rejects.toThrow(/directory of its own/);
+    await expect(runFormalAblation(options(dir, { outDir: path.join(dir, "d"), reviewProtocolText: "Try harder." }))).rejects.toThrow(/preregistered instruction/);
+  });
+
+  it("drafts arm 3 like the control, then reviews under the shared rules on what is left of one time budget", async () => {
+    const calls: Call[] = [];
+    let round = 0;
+    const res = await runFormalAblation(options(makeTempDir("ablation-time-"), {
+      dryRun: false,
+      adapter: mockAdapter((call) => {
+        if (call.ref.arm === "evidence_plus_review") calls.push(call);
+        const text = wrap(makeProse(500, `Draft ${round++}.`));
+        return reply(call, { latencyMs: 500_000, rawOutput: text, outputText: text });
+      }),
+    }));
+    expect(calls[0].skill).toBeNull();
+    expect(calls[0].prompt).not.toContain(ARM3_SELF_REVIEW_PROMPT);
+    // 500 s of drafting and 500 s of review leave 200 s; one more round ends the attempt over its ceiling, so it is retried.
+    expect(calls.slice(1, 3).map((c) => c.budget.timeoutMs)).toEqual([700_000, 200_000]);
+    for (const c of calls.slice(1, 3)) expect(c.prompt).toContain("Shared writing rules.");
+    const ledger = res.ledgers.find((l) => l.arm === "evidence_plus_review")!;
+    expect(ledger.attempts.map((a) => a.error)).toEqual(["exceeded the timeout", "exceeded the timeout"]);
+    // A rejected attempt is an empty answer, not a parity failure that would void the other 191.
+    expect(res.parityProblems).toEqual([]);
+  });
+
+  it("retries an answer written without a successful web search", async () => {
+    const res = await runFormalAblation(options(makeTempDir("ablation-search-"), {
+      dryRun: false,
+      adapter: mockAdapter((call) => reply(call, call.ref.arm === "web_only" && call.ref.attempt === 1 ? { toolCalls: [] } : {})),
+    }));
+    const web = res.ledgers.find((l) => l.arm === "web_only")!;
+    expect(web.attempts.map((a) => a.status)).toEqual(["rejected", "ok"]);
+    expect(web.attempts[0].error).toBe("no successful web search");
+    expect(res.parityProblems).toEqual([]);
   });
 });

@@ -398,6 +398,10 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
 
   const allDefeaters = new Map<string, InternalDefeater>();
   const explicitIds = new Set(explicitDefeaters.map((d) => d.id));
+  // A test nobody has a result for can raise an objection, but it cannot answer one.
+  const unknownFactIds = new Set(
+    graph.chartFacts.filter((f) => f.category === "pending_test" || f.category === "failed_test" || f.category === "unknown").map((f) => f.id),
+  );
 
   for (const d of explicitDefeaters) {
     // Check target existence
@@ -447,7 +451,7 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
             premiseClosure(graph, [d.targetId]).has(d.basisClaimId!) ||
             premiseClosure(graph, [d.basisClaimId!]).has(d.targetId))
         );
-      const hasValidFact = Boolean(d.basisChartFactId && chartFactIds.has(d.basisChartFactId));
+      const hasValidFact = Boolean(d.basisChartFactId && chartFactIds.has(d.basisChartFactId) && !unknownFactIds.has(d.basisChartFactId));
       if (claimNonCircular || hasValidFact) {
         allDefeaters.set(`__synth:answer:${d.id}`, {
           id: `__synth:answer:${d.id}`,
@@ -582,10 +586,10 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
   // Fixed-point grounded labeling
   const labels = new Map<string, NodeLabel>();
 
-  // Pre-mark defeaters whose basisChartFactId is overridden as OUT
+  // Pre-mark defeaters whose basisChartFactId is overridden, and answers that rest on an unknown, as OUT
   for (const d of allDefeaters.values()) {
     if (d.notApplicable) continue;
-    if (d.basisChartFactId && overriddenChartFacts.has(d.basisChartFactId)) {
+    if (d.basisChartFactId && (overriddenChartFacts.has(d.basisChartFactId) || (d.targetKind === "defeater" && unknownFactIds.has(d.basisChartFactId)))) {
       labels.set(`defeater:${d.id}`, "OUT");
     }
   }
@@ -700,9 +704,9 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
     if (undercutters.some((id) => id.startsWith("__synth:secondary:") || id.startsWith("__synth:conflict:"))) {
       eff = minStrength(eff, "weak");
     }
-    // An exploratory subgroup cannot be "strong"; downgrade if left as "strong", but don't double-penalize
+    // An exploratory subgroup cannot be "strong", stated or taken from its premises; downgrade it, but don't double-penalize
     // an already-conservative "moderate" or "weak" strength stated by the writer.
-    if (undercutters.some((id) => id.startsWith("__synth:exploratory:")) && c.strength === "strong") {
+    if (undercutters.some((id) => id.startsWith("__synth:exploratory:")) && eff === "strong") {
       eff = minStrength(eff, "weak");
     }
     if (undercutters.some((id) => !id.startsWith("__synth:"))) eff = lowerOneGrade(eff);

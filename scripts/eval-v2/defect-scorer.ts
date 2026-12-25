@@ -25,7 +25,7 @@ import {
   type FormalRunLedger,
   VERIFIER_TOOL,
 } from "./parity";
-import { auditAnswerId, idSchema, parseStrictJson, sha256, sha256Schema } from "./schema";
+import { idSchema, parseStrictJson, saltedAnswerId, sha256, sha256Schema } from "./schema";
 import {
   caseDefectBootstrap,
   DEFAULT_DEFECT_BOOTSTRAP_DRAWS,
@@ -56,6 +56,8 @@ const caseAnswerRefSchema = z.strictObject({
 export const defectManifestSchema = z.strictObject({
   schemaVersion: z.literal(1),
   runId: idSchema,
+  /** From the arm-key file, opened only after adjudication is locked. Every blind id has to be derivable from it. */
+  blindingSalt: sha256Schema,
   arms: z.array(formalArmSchema).length(4),
   cases: z
     .array(
@@ -537,7 +539,7 @@ export function scoreDefects(
   for (const c of manifest.cases) {
     for (const arm of FORMAL_ABLATION_ARM_IDS) {
       const ref = c.answers[arm];
-      const expectedId = auditAnswerId(manifest.runId, c.caseId, arm);
+      const expectedId = saltedAnswerId(manifest.blindingSalt, manifest.runId, c.caseId, arm);
       if (ref.answerId !== expectedId) {
         voidReasons.push(`${c.caseId}/${arm}: answerId ${ref.answerId} does not match expected blind id ${expectedId} (possible swapped arm labels)`);
       }

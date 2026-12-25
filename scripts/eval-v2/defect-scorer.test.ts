@@ -35,7 +35,7 @@ import {
   VERIFIER_TOOL,
 } from "./parity";
 import { writeFormalAnswer } from "./runner";
-import { auditAnswerId, sha256 } from "./schema";
+import { saltedAnswerId, sha256 } from "./schema";
 import {
   caseDefectBootstrap,
   DEFAULT_DEFECT_BOOTSTRAP_DRAWS,
@@ -155,7 +155,7 @@ function buildValidRun(opts: BuildRunOptions = {}) {
 
     for (const arm of FORMAL_ABLATION_ARM_IDS) {
       const isEmpty = opts.emptyAnswers?.has(`${caseId}|${arm}`) ?? false;
-      const answerId = auditAnswerId(runId, caseId, arm);
+      const answerId = saltedAnswerId("5a".repeat(32), runId, caseId, arm);
       const text = isEmpty ? "" : makeAnswerText(caseId, arm, opts.wordsFor ? opts.wordsFor(i, arm) : 500);
       const answerSha256 = sha256(text);
       blobs.set(answerSha256, text);
@@ -283,6 +283,7 @@ function buildValidRun(opts: BuildRunOptions = {}) {
   const manifest: DefectManifest = {
     schemaVersion: 1,
     runId,
+    blindingSalt: "5a".repeat(32),
     arms: [...FORMAL_ABLATION_ARM_IDS],
     cases: manifestCases,
     armConfigSha256: Object.fromEntries(configs.map((c) => [c.arm, formalConfigSha(c)])) as DefectManifest["armConfigSha256"],

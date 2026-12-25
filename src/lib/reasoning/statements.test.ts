@@ -519,7 +519,9 @@ describe("probe 10: the regulatory chain", () => {
     expect(allergy.evidence[0]!.quote!.text).toContain("native forms of L-asparaginase");
     expect(registry.claimsById.get("all-reg-us-rylaze")!.evidence[0]!.quote!.text).toContain("E. coli -derived asparaginase");
     expect(byId.get("fda-oncaspar-label-2026-11-27")!.affectedClaims).toEqual([
-      "all-reg-us-pegaspargase-first", "all-reg-us-pegaspargase-allergy",
+      "all-pegaspargase-contra-thrombosis-pancreatitis-hepatic",
+      "all-reg-us-pegaspargase-allergy",
+      "all-reg-us-pegaspargase-first",
     ]);
   });
 

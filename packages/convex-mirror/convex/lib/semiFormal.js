@@ -436,9 +436,8 @@ export async function verifyArgument(db, args, today) {
   const maxWords = args.max_words ?? 550;
   const toResolve = [
     ...(coverage.uncovered.length ? [coverage.uncovered.length + " uncoveredChartFacts: say what each means for this person's choice, with the matching result if there is one, or say plainly that it was not studied or you could not find it."] : []),
-    ...(omittedBoxed.length ? ["omittedBoxedWarnings: add one short line for each drug the answer recommends or the person is booked for. A drug the answer advises against, or names only as a comparison, needs none."] : []),
+    ...(omittedBoxed.length ? ["omittedBoxedWarnings: work the danger and its warning symptom into the text, briefly, for each drug the answer recommends or the person is booked for. A drug the answer advises against, or names only as a comparison, needs none."] : []),
     ...(omitted.length ? [omitted.length + " omittedSafetyGates: add each to the answer in a few plain words, or drop the drug."] : []),
-    ...(omittedRoutine.length ? ["omittedRoutineSteps: for each drug the answer recommends, join these into one line of checks before the first dose and one line of symptoms that need urgent help. Skip drugs it only compares."] : []),
     ...(commands.length ? ["treatmentCommands: turn each into a clear recommendation to take to the care team, such as \"Call your oncologist today and ask to hold pembrolizumab until the result is back\"."] : []),
     ...(preference.length ? ["preferenceWording: a preference must not rest on an exploratory subgroup or on different results from separate trials. Give the reason that does hold, such as a chart fact, label or guideline, or say the evidence does not separate the options."] : []),
     ...(unverifiedIds.length ? ["unverifiedIds: open each source now and confirm the exact number, or delete it and cite the trial, journal and year."] : []),
@@ -457,6 +456,7 @@ export async function verifyArgument(db, args, today) {
     uncoveredChartFacts: coverage.uncovered, coveredChartFacts: coverage.covered,
     ...(coverage.notCheckable.length ? { chartFactsNotCheckable: coverage.notCheckable } : {}),
     omittedBoxedWarnings: omittedBoxed,
+    // For reference only. Pushing these into every answer made it dense and buried the decision.
     omittedRoutineSteps: omittedRoutine, treatmentCommands: commands, preferenceWording: preference,
     omittedSafetyGates: omitted, addressedSafetyGates: covered.map(c => c.gate),
     unverifiedIds, verifiedIds, ...(webVerified.length ? { seenOnWebOnly: webVerified } : {}),
@@ -466,5 +466,7 @@ export async function verifyArgument(db, args, today) {
     ...(unrecognised.length ? { regimenNotRecognised: unrecognised } : {}), ...(trialsNotFound.length ? { trialsNotFound } : {}),
     pivotUnknown: args.pivot_unknown, coverageWarning: COVERAGE_WARNING,
     limits: "These checks match drugs, words, identifiers and numbers. A covered fact is only a fact the draft mentions. They cannot tell whether a figure fits this person or whether the advice is right. No clinical verdict.",
+    howToPatch: "Fix errors, then add only what could change the choice or keep this person safe, as a sentence where it reads naturally. No new sections or checklists.",
+    finalReply: "Your final reply must start directly with the patient-facing answer. No process notes, such as \"I've checked the trials\" or \"Here is the answer\".",
   };
 }

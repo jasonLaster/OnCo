@@ -136,6 +136,12 @@ describe("regimen-wide safety", () => {
     expect(await run(["chemoradiation finished 2 weeks ago"])).toMatch(/After recent definitive platinum chemoradiation, grade 1 .* grade 2 or higher means stopping for good/);
     expect(await run(["stage IV, no radiation"])).not.toContain("ild-stop-after-chemoradiation");
   });
+  it("ends by asking for the answer alone, and never pushes routine steps into it", async () => {
+    const out = await verify({ regimen: ["osimertinib"], draft_answer: "Ask your team." });
+    expect(Object.keys(out).at(-1)).toBe("finalReply");
+    expect(out.finalReply).toContain("start directly with the patient-facing answer");
+    expect(out.toResolve.join(" ")).not.toContain("omittedRoutineSteps");
+  });
   it("flags orders and preferences that rest on a subgroup, not safe advice", async () => {
     const run = (draft_answer: string) => verify({ regimen: ["pembrolizumab"], draft_answer });
     expect((await run("**Don't start pembrolizumab tomorrow.** Wait.")).treatmentCommands).toHaveLength(1);

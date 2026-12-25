@@ -278,9 +278,15 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
     expect(band(["capecitabine"], ["crcl-under-30"])).toEqual(["capecitabine-renal:hold:capecitabine"]);
     expect(band(["capecitabine"], ["crcl-30-to-59", "crcl-under-30"])).toEqual(["capecitabine-renal:warning:capecitabine"]);
     expect(band(["capecitabine"], ["crcl-60-or-higher", "crcl-under-30"])).toEqual([]);
-    // Vorasidenib's row is "40 mL/min or lower": the 30 to 59 band straddles it and proves nothing.
-    expect(band(["vorasidenib"], ["crcl-30-to-59"])).toEqual([]);
-    expect(band(["vorasidenib"], ["crcl-under-30"])).toEqual(["vorasidenib-renal:warning:vorasidenib"]);
+    // Rules whose cut overlaps 30 to 59 warn on that band (Audit 01 S3); <30-only rules stay silent on 30 to 59.
+    for (const drug of ["vorasidenib", "olaparib", "etoposide", "eribulin", "pluvicto"]) {
+      expect(band([drug], ["crcl-30-to-59"]), drug).toEqual([`${drug}-renal:warning:${drug}`]);
+      expect(band([drug], ["crcl-under-30"]), drug).toEqual([`${drug}-renal:warning:${drug}`]);
+    }
+    for (const drug of ["mitotane", "oxaliplatin", "brentuximab-vedotin"]) {
+      expect(band([drug], ["crcl-30-to-59"]), drug).toEqual([]);
+      expect(band([drug], ["crcl-under-30"]), drug).toHaveLength(1);
+    }
   });
 
   it("a measurement takes precedence over a stated band on the same quantity", () => {

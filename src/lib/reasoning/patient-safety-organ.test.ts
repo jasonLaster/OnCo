@@ -68,6 +68,24 @@ describe("renal limits", () => {
     expect(crcl("pemetrexed", 44)[0].severity).toBe("hold");
     expect(crcl("pemetrexed", 45)).toEqual([]);
   });
+
+  it("warns on a stated 30 to 59 band when a drug's renal cut straddles that band, and keeps <30-only drugs silent (Audit 01 S3)", () => {
+    for (const id of ["olaparib", "etoposide", "eribulin", "vorasidenib", "pluvicto"]) {
+      const { full, lite } = screenRows(id, { renalFunction: ["crcl-30-to-59"] });
+      expect(full, id).toMatchObject([{ gate: `${id}-renal`, dimension: "renalFunction", severity: "warning", drugs: [id] }]);
+      expect(lite, id).toMatchObject([{ gate: `${id}-renal`, dimension: "renalFunction", severity: "warning", drugs: [id] }]);
+      expect(full[0].detail, id).toMatch(/may apply within 30 to 59 mL\/min: measure the clearance before starting/);
+      // A measured clearance resolves the straddling band: above the cut clears, at/below warns without "may apply".
+      const belowCut = screenRows(id, { renalFunction: ["crcl-30-to-59"] }, { creatinineClearanceMlMin: 35 });
+      expect(belowCut.full, id).toMatchObject([{ gate: `${id}-renal`, severity: "warning", drugs: [id] }]);
+      expect(belowCut.full[0].detail, id).not.toMatch(/may apply/);
+      expect(screen(id, { renalFunction: ["crcl-30-to-59"] }, { creatinineClearanceMlMin: 55 }), id).toEqual([]);
+    }
+    for (const id of ["oxaliplatin", "brentuximab-vedotin", "mitotane", "pralatrexate", "lenvatinib"]) {
+      expect(screen(id, { renalFunction: ["crcl-30-to-59"] }), id).toEqual([]);
+      expect(screen(id, { renalFunction: ["crcl-under-30"] }), id).toHaveLength(1);
+    }
+  });
 });
 
 describe("hepatic limits", () => {

@@ -404,6 +404,9 @@ export const FERTILITY_IMPAIRING: Readonly<Record<string, string>> = {
   hydroxyurea: "Azoospermia or oligospermia, sometimes reversible, has been observed in men.",
   procarbazine: "5.5 Infertility Male and female reproductive function and fertility may be impaired in patients treated with MATULANE.",
   temozolomide: "Limited data from male patients show changes in sperm parameters during treatment with TEMODAR; however, no information is available on the duration or reversibility of these changes.",
+  // Audit 10 S1: transplant conditioning agents whose DailyMed labels (Busulfex, Evomela) report impaired fertility in treated people.
+  busulfan: "Ovarian suppression and amenorrhea commonly occur in premenopausal women undergoing chronic, low-dose busulfan therapy for chronic myelogenous leukemia.",
+  melphalan: "Melphalan-based chemotherapy regimens have been reported to cause suppression of ovarian function in premenopausal women, resulting in persistent amenorrhea in approximately 9% of patients.",
 };
 
 /**

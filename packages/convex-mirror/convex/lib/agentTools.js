@@ -61,7 +61,7 @@ const CHECK_TOOLS = [
   },
   {
     name: "verify_argument",
-    description: "Run on your finished draft before you answer. Reports what the draft LEFT OUT (key chart facts it never deals with, safety steps this chart triggers, trial exclusions that meet the chart), " +
+    description: "Run on your finished draft before you answer. Reports what the draft LEFT OUT (key chart facts it never deals with, boxed warnings, safety steps this chart triggers, trial exclusions that meet the chart), " +
       "every PMID or NCT number OnCo cannot confirm, figures it cannot find, negative claims to confirm and trials whose newest report may be out of date. Fix each item, then answer.",
     inputSchema: { type: "object", additionalProperties: false, required: ["draft_answer", "key_chart_facts", "regimen", "patient_factors"], properties: {
       draft_answer: str("The full draft, exactly as you plan to send it.", { maxLength: 9000 }),

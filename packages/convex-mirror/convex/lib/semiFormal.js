@@ -8,6 +8,7 @@
 // DB: findTrials(text) -> trials; trial(id) -> trial|null; trialByNct(nct) -> trial|null; paper(pmid) -> paper|null;
 //     papersOfTrial(trial) -> papers; findPapers({text, drug, cancer}) -> papers; results(pmid) -> rows;
 //     objections(pmids, rows) -> [{id, claim, statement, result}]
+import { boxedFor, boxedNotRead } from "./boxed.js";
 import { chartFactCoverage } from "./chartFacts.js";
 import { classifyTrialMatch, normalizeEntityName, TRIAL_MATCH_TIER } from "./entitySearch.js";
 import { LABEL_RULE_GATES } from "./labelRuleGates.js";
@@ -180,6 +181,7 @@ export function safetyFor(drugs, chart) {
     // "Baseline lipids normal" is not a reason to raise a lipid warning.
     const reasons = reason ? matching(reason).filter(f => !/\bnormal\b/i.test(f)).slice(0, 3) : [];
     if (gate.priority === "must" && !ALWAYS_RAISE.has(gate.id) && !reasons.length) {
+      if (gate.id.endsWith("-boxed")) continue; // boxedFor always reports these
       routine.push({ gate: gate.id, drugs: hit, action: gate.action });
       continue;
     }
@@ -325,6 +327,9 @@ export async function checkTrialFitAndSafety(db, args) {
     regimen: expanded,
     ...(unrecognised.length ? { regimenNotRecognised: unrecognised } : {}),
     drugsWithNoCheckHere: notReviewed(drugs),
+    ...(boxedNotRead(drugs).length ? { boxedWarningNotRead: boxedNotRead(drugs) } : {}),
+    boxedWarnings: boxedFor(drugs, factors).map(({ missing: _missing, ...b }) => b),
+    boxedNote: "Fatal or boxed label warnings, always worth one short line for each drug the answer recommends or the person is booked for. Join drugs that share a warning. Give the symptom and the action, not a list of side effects.",
     safetyChecks: checks.map(c => c.row),
     alsoAsk: alsoAsk.map(({ row }) => ({ gate: row.gate, drugs: row.drugs, action: row.action })),
     routineLabelSteps: routine, routineNote: "Label steps for everyone on these drugs. Nothing in this chart singles them out. Leave them out unless the person asked about side effects or preparation.",
@@ -359,6 +364,10 @@ export async function verifyArgument(db, args, today) {
     if (c.addressed.test(draft) || omitted.some(o => o.gate === c.row.gate)) continue;
     omitted.push({ ...c.row, note: "The draft names this drug but `regimen` did not. If it is planned, address this. If it is past treatment, list it in prior_drugs." });
   }
+
+  // Boxed warnings: every drug in the regimen, whatever the chart says.
+  const boxed = boxedFor(drugs, factors, draft);
+  const omittedBoxed = boxed.filter(b => b.missing.length).map(b => ({ drug: b.drug, notMentioned: b.missing, line: b.line, quotes: b.quotes, url: b.url }));
 
   // Identifiers.
   const ids = citedIds(draft + " " + (args.sourced_figures ?? []).map(f => "PMID " + f.pmid).join(" "));
@@ -413,6 +422,7 @@ export async function verifyArgument(db, args, today) {
   const maxWords = args.max_words ?? 550;
   const toResolve = [
     ...(coverage.uncovered.length ? [coverage.uncovered.length + " uncoveredChartFacts: say what each means for this person's choice, with the matching result if there is one, or say plainly that it was not studied or you could not find it."] : []),
+    ...(omittedBoxed.length ? ["omittedBoxedWarnings: add one short line for each drug the answer recommends or the person is booked for. A drug the answer advises against, or names only as a comparison, needs none."] : []),
     ...(omitted.length ? [omitted.length + " omittedSafetyGates: add each to the answer in a few plain words, or drop the drug."] : []),
     ...(unverifiedIds.length ? ["unverifiedIds: open each source now and confirm the exact number, or delete it and cite the trial, journal and year."] : []),
     ...(omittedTrialRules.length ? ["omittedTrialRules: say whether this person would have been in the trial."] : []),
@@ -428,6 +438,7 @@ export async function verifyArgument(db, args, today) {
     toResolve,
     uncoveredChartFacts: coverage.uncovered, coveredChartFacts: coverage.covered,
     ...(coverage.notCheckable.length ? { chartFactsNotCheckable: coverage.notCheckable } : {}),
+    omittedBoxedWarnings: omittedBoxed,
     omittedSafetyGates: omitted, addressedSafetyGates: covered.map(c => c.gate),
     unverifiedIds, verifiedIds, ...(webVerified.length ? { seenOnWebOnly: webVerified } : {}),
     omittedTrialRules, negativeClaims: negative, categoricalWording: categorical, figureChecks,

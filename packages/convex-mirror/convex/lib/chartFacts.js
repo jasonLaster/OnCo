@@ -33,6 +33,12 @@ const MARKERS = /\b(EGFR|ALK|ROS1|RET|MET|BRAF|KRAS|NRAS|NTRK\d?|HER2|ERBB2|FGFR
 const MARKER_WORDS = {
   TP53: /\b(tp53|17p)/i, DEL17P: /\b(17p|tp53)/i, BRCA: /\bbrca/i, BRCA1: /\bbrca/i, BRCA2: /\bbrca/i, MMR: /\bd?p?mmr\b|\bmsi|mismatch/i, MSI: /\bmsi|\bd?p?mmr\b|microsatellite/i, ERBB2: /\b(erbb2|her2)/i, HER2: /\b(erbb2|her2)/i,
 };
+// Everyday medicines a person already takes. An answer should name each one that is a key fact, or its plain class name.
+const MEDICINES = [
+  [/\b\w+statin\b/gi, "statin"], [/\b\w{3,}(?:pril|sartan)\b/gi, "blood pressure (medicine|drug|pill|tablet)"], [/\b\w{3,}(?:olol|dipine)\b/gi, "blood pressure (medicine|drug|pill|tablet)|beta.?blocker"],
+  [/\b\w+gliflozin\b/gi, "sglt2"], [/\bmetformin\b/gi, ""], [/\b(?:aspirin|clopidogrel|ticagrelor|prasugrel)\b/gi, "antiplatelet"], [/\b(?:warfarin|\w+xaban|dabigatran|enoxaparin)\b/gi, "blood.?thinner|anticoag"],
+  [/\b\w+(?:prazole)\b/gi, "acid (reducer|medicine|blocker)|proton.?pump"], [/\b(?:\w+conazole|clarithromycin|rifampin|phenytoin|carbamazepine|amiodarone|digoxin|levothyroxine)\b/gi, ""],
+];
 const NOISE = new Set("with without from that this than have been were patients patient disease cancer stage years year prior after before male female diagnosed newly noted report date status positive negative history current plan treatment therapy started completed".split(" "));
 const stem = w => w.slice(0, 6);
 const contentWords = s => [...new Set(String(s).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3 && !/^\d+$/.test(w) && !NOISE.has(w)))];
@@ -55,6 +61,10 @@ export function missingFrom(fact, draft) {
   for (const d of drugsInText(fact)) {
     known++;
     if (!said.has(d)) missing.push(d);
+  }
+  for (const [re, said] of MEDICINES) for (const m of new Set((String(fact).match(re) ?? []).map(x => x.toLowerCase()))) {
+    known++;
+    if (!new RegExp("\\b(" + m + (said ? "|" + said : "") + ")", "i").test(draft)) missing.push(m);
   }
   if (known) return missing;
   const want = contentWords(fact);

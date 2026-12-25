@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { checkArgs, TOOLS } from "../../packages/convex-mirror/convex/lib/agentTools.js";
+import { BOXED_TOPICS, boxedNotRead } from "../../packages/convex-mirror/convex/lib/boxed.js";
+import { BOXED_WARNINGS } from "../../packages/convex-mirror/convex/lib/boxedWarnings.js";
 import { chartFactCoverage } from "../../packages/convex-mirror/convex/lib/chartFacts.js";
 import { drugsInText, expandRegimen } from "../../packages/convex-mirror/convex/lib/regimens.js";
 import { SAFETY_GATES } from "../../packages/convex-mirror/convex/lib/safetyGates.js";
@@ -137,6 +139,35 @@ describe("regimen-wide safety", () => {
   });
   it("the generated label rules match the reasoning engine's", () => {
     expect(readFileSync(new URL("../../packages/convex-mirror/convex/lib/labelRuleGates.js", import.meta.url), "utf8")).toBe(render());
+  });
+});
+
+describe("boxed warnings", () => {
+  const missing = async (regimen: string[], draft_answer = "Ask your team.", patient_factors: string[] = []) =>
+    Object.fromEntries((await verify({ regimen, draft_answer, patient_factors })).omittedBoxedWarnings.map((b: { drug: string; notMentioned: string[] }) => [b.drug, b.notMentioned]));
+  it("are raised with nothing in the chart to trigger them", async () => {
+    expect(await missing(["enfortumab vedotin"])).toEqual({ "enfortumab-vedotin": ["severe skin reactions"] });
+    expect(await missing(["Enhertu"])).toEqual({ "trastuzumab-deruxtecan": ["lung inflammation or damage"] });
+    expect((await missing(["teclistamab"])).teclistamab).toEqual(["cytokine release syndrome", "serious nerve or brain effects"]);
+    expect((await missing(["pazopanib"])).pazopanib).toEqual(["severe liver damage"]);
+    expect((await missing(["ponatinib"])).ponatinib).toEqual(expect.arrayContaining(["blocked arteries, heart attack and stroke", "severe liver damage"]));
+    expect((await missing(["Hepzato"]))["melphalan-hepatic"]).toContain("bleeding, liver injury and clots around the liver procedure");
+    const fit = await checkTrialFitAndSafety(db, { regimen: ["Padcev"], patient_factors: [], trials: [] });
+    expect(fit.boxedWarnings[0]).toMatchObject({ drug: "enfortumab-vedotin", quotes: [expect.stringContaining("Stevens-Johnson")] });
+    expect(JSON.stringify(fit.routineLabelSteps)).not.toContain("boxed");
+  });
+  it("clear once the draft says them in plain words, and wait for the chart only when they must", async () => {
+    expect(await missing(["Padcev"], "Get same-day help for a blistering rash.")).toEqual({});
+    expect(await missing(["Enhertu"], "Report a new cough the same day.", ["34 year old woman"])).toEqual({ "trastuzumab-deruxtecan": ["harm to an unborn baby"] });
+    expect(await missing(["capecitabine"], "Ask for DPYD testing.", ["takes warfarin"])).toEqual({ capecitabine: ["bleeding when taken with warfarin"] });
+  });
+  it("has wording for every topic and admits which labels were not read", () => {
+    for (const b of Object.values(BOXED_WARNINGS)) for (const w of b.warnings) expect(BOXED_TOPICS).toHaveProperty(w.topic);
+    expect(boxedNotRead(["cytarabine", "asciminib", "ponatinib"])).toEqual(["cytarabine"]);
+  });
+  it("counts each everyday medicine as a chart fact", () => {
+    expect(chartFactCoverage(["aspirin, atorvastatin 40 mg, BP 148/90"], "Control your blood pressure and keep taking aspirin.").uncovered[0].notMentioned).toEqual(["atorvastatin"]);
+    expect(chartFactCoverage(["atorvastatin 40 mg"], "Ask a pharmacist about your statin.").uncovered).toEqual([]);
   });
 });
 

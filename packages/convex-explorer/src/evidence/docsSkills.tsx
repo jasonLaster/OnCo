@@ -202,7 +202,7 @@ export function SkillMcpDoc() {
             <tr>
               <td><code>check_trial_fit_and_safety</code></td>
               <td><code>regimen*</code>, <code>patient_factors*</code>, <code>trials</code>, <code>prior_drugs</code></td>
-              <td>US label safety steps this chart triggers, routine label steps listed apart, and trial entry rules that touch the patient&rsquo;s facts. It never decides eligibility or safety.</td>
+              <td>Boxed warnings for every drug, US label safety steps this chart triggers, routine label steps listed apart, and trial entry rules that touch the patient&rsquo;s facts. It never decides eligibility or safety.</td>
             </tr>
             <tr>
               <td><code>verify_argument</code></td>

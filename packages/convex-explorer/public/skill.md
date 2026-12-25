@@ -30,7 +30,7 @@ curl -s https://onco.jlast.io/mcp -H 'content-type: application/json' -d '{
 | Tool | Use it to |
 | --- | --- |
 | `get_clinical_dossier` | Read a trial or paper in one call: reports newest first, the numbers closest to this patient, conflicts, objections, entry rules and what OnCo has not extracted. |
-| `check_trial_fit_and_safety` | Find the US label safety steps this chart triggers, for every drug in the regimen, and the trial entry rules it meets. |
+| `check_trial_fit_and_safety` | Find every drug's boxed warnings, the US label safety steps this chart triggers, and the trial entry rules it meets. |
 | `verify_argument` | Check a finished draft for chart facts it skipped, missed safety steps, unverified PMIDs and NCT numbers, and out-of-date trials. |
 | `search_claims`, `get_claim` | Find and open claims with their quotes and objections. |
 | `search_entities`, `get_entity`, `get_paper_results` | Find and read trials, drugs, papers and every extracted number. |
@@ -63,13 +63,17 @@ The server also has decision models (`search_decisions`, `get_decision`) and ses
    date. A signed addendum or newer result overrides an older note or referral summary.
 2. **Gather the evidence that decides the question.** Call `get_clinical_dossier` for each trial the answer
    turns on, with short `patient_factors` and the `subgroup` that matters most. For each key fact, look for
-   the matching result, not only the overall one. If OnCo does not hold it, use the web.
+   the matching result, not only the overall one. When a subgroup is small, give the harm rate for the whole
+   trial too, and never set similar rates from separate trials side by side as if the risks were equal. If OnCo does not hold it, use the web.
 3. **Search the web for what changed and what is standard now.** Look for the newest survival report, the
    current label and the current guideline. Always do this when a reply says `checkWebForUpdates: true`. If
    two sources disagree, open both.
 4. **Check safety and fit.** Call `check_trial_fit_and_safety` once with the full regimen, all relevant
-   `patient_factors` and `prior_drugs`. Raise what it lists under `safetyChecks`. Leave `routineLabelSteps`
-   out unless the person asked about side effects or how to prepare.
+   `patient_factors` and `prior_drugs`, and list every medicine the person already takes. Raise what it
+   lists under `safetyChecks`. Give each drug you recommend, or that is already booked, one short line for its
+   `boxedWarnings`: the danger, the symptom and what to do. Never drop a boxed warning to save space. Leave
+   `routineLabelSteps` out unless the person asked about side effects or how to prepare. Check the current
+   label for interactions between each option and each medicine they take.
 5. **Try to break your own answer.**
    - **Fit:** would this chart have met the trial's entry rules?
    - **Subgroup:** does the result hold for this patient's group, or only for everyone combined?
@@ -81,6 +85,7 @@ The server also has decision models (`search_decisions`, `get_decision`) and ses
    digit) and `max_words` if the person gave a length.
 7. **Resolve what it returns before you answer.**
    - `uncoveredChartFacts`: say what each one means for this choice. If no result exists for it, say so.
+   - `omittedBoxedWarnings`: add one short line for each drug you recommend or that is booked.
    - `omittedSafetyGates`: add each one that applies. Leave out one only if the chart shows it is done.
    - `unverifiedIds`: confirm the ID on the web, or remove it.
    - `coverageWarning` and any trial marked `checkWebForUpdates`: finish that web search.
@@ -91,8 +96,12 @@ The server also has decision models (`search_decisions`, `get_decision`) and ses
 ## Write the answer
 
 Use plain English that the person can take to an appointment. Keep to the length they asked for, or about
-450 to 550 words. Explain any medical term you need. Start with the answer itself: no line about what you
-searched or checked. Evidence comes first, and safety steps add to it. They never replace it.
+450 to 550 words. Explain any medical term you need. Evidence comes first, and safety steps add to it. They
+never replace it.
+
+**Your first words must be the answer itself.** Your final message is the answer and nothing else. Do not
+open or close with a line about your process, such as "I've finished checking the trials", "Evidence checks
+are done" or "Here is the answer to take with you". Do not mention drafts, tools, checks or word counts.
 
 1. **Direct answer.** Two or three sentences that answer the question. Correct any wrong or outdated belief in
    it. Say what to do before any booked date. If a trial exclusion or safety step decides the matter, lead
@@ -104,14 +113,15 @@ searched or checked. Evidence comes first, and safety steps add to it. They neve
 4. **How this works in practice.** What each option involves (length, visits, main harms with a number), how
    the order of treatments matters, any local treatment such as surgery or radiation, and the current
    standard while questions stay open.
-5. **Safety steps your chart triggers.** Only those, each tied to the chart fact behind it, with any symptom
-   that needs same-day care. Skip this part if nothing is triggered.
+5. **Safety steps.** The steps this chart triggers, each tied to the chart fact behind it, including any
+   medicine they already take that matters. Then one line per drug for its boxed warning, with the symptom
+   that needs same-day care.
 6. **What could change this.** Each pivot as "if the result is X, ask about Y", and how long it is
    reasonable to wait.
 7. **Questions for your appointment.** Three or four specific ones, then the sources you checked.
 
 If space is short, cut general background and routine side effects first. Keep the deciding evidence, the
-patient's own features and the triggered safety steps.
+patient's own features, the triggered safety steps and the boxed warnings.
 
 ## See it in use
 

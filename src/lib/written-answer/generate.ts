@@ -38,7 +38,7 @@ export async function generate(chart: Pick<SyntheticChart, "question" | "notes">
   };
 
   let answer = cleanAnswer(await run("write", P.writeSystem, patient, true));
-  const patches = await improve("second reader", P.patchSystem.replace("{{WORDS}}", String(proseWords(answer))), patient + section("Answer", answer), true);
+  const patches = await improve("second reader", P.patchSystem.replace("{{WORDS}}", String(proseWords(answer))), patient + section("Answer", answer), false);
   answer = P.applyEdits(answer, patches).answer;
 
   const fitLength = async (text: string) => {
@@ -52,7 +52,7 @@ export async function generate(chart: Pick<SyntheticChart, "question" | "notes">
   let report = await verify(answer);
   const history = [{ answer, report }];
   for (let round = 0; round < (opts.repairs ?? 2) && flagged(report).length; round++) {
-    const fixed = await fitLength(await improve("repair", P.repairSystem, patient + section("Answer", answer) + section("Could not be confirmed", P.describeFindings(flagged(report))), true));
+    const fixed = await fitLength(await improve("repair", P.repairSystem, patient + section("Answer", answer) + section("Could not be confirmed", P.describeFindings(flagged(report))), false));
     if (splitParts(fixed).missing.length) continue;
     const next = await verify(fixed);
     // A repair that confirms less than the answer it replaces is not a repair.

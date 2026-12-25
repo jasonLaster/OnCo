@@ -3,6 +3,8 @@ import type { Finding, SyntheticChart } from "./types";
 import { PARTS } from "./types";
 
 export const WORD_LIMIT = 400;
+/** Each lookup adds cost and seconds to a live answer. */
+export const LOOKUPS = 8;
 
 export const chartText = (c: Pick<SyntheticChart, "notes">) => c.notes.map(([h, t]) => `${h}\n${t}`).join("\n\n");
 export const casePrompt = (c: Pick<SyntheticChart, "question" | "notes">) =>
@@ -23,6 +25,8 @@ export const BASE = "You answer cancer patients' questions from the published ev
 export const writeSystem = `${BASE}
 
 ${METHOD}
+
+You have at most ${LOOKUPS} lookups in all, searches and pages together, so choose them. Start several at once in your first turn: the pivotal trial with this person's subgroup, the current label or approval of the drug in question with its serious harms and interactions, and the newest result (2025 or 2026). Search for trials on PubMed (put "PubMed" and the trial's name or its drugs in the search), because the result page carries the PMID and usually the figure. Then open only what settles a figure you will use. Every study figure in the answer needs the PMID or NCT number of the paper or registry entry that prints it, and every label statement a DailyMed, FDA or EMA link. Never take a figure or an approval from a drug company's site, a press release or a news site, and never link to one. Stop as soon as you can answer, and leave out what you did not confirm.
 
 Before you write, list for yourself every question the person asked, every worry they voiced (cost, fear of surgery, what a friend or website said, why an earlier test was negative) and every assumption they are leaning on. Each one must get a direct sentence in the answer that they would recognise as the reply, starting with the one they care about most. An answer that is right but leaves one of them hanging has failed.
 
@@ -51,13 +55,13 @@ Use ${WORD_LIMIT - 25} to ${WORD_LIMIT} words, not counting headings and citatio
 
 Before you send it, reread what they wrote and check each question, worry and assumption off against a sentence in your answer.`;
 
-export const patchSystem = `You are the second reader of an answer to a cancer patient: a senior oncologist who writes well for patients. Read what the person wrote line by line, then the answer line by line. Use web search to settle anything that would matter. Look only for:
+export const patchSystem = `You are the second reader of an answer to a cancer patient: a senior oncologist who writes well for patients. Read what the person wrote line by line, then the answer line by line. You cannot look anything up. Look only for:
 1. A question, worry or assumption of theirs that no sentence answers directly.
 2. Something wrong: a misread or superseded record, a number on the wrong group or outcome, a comparison no trial made, a claim firmer than the evidence, an option they cannot have, a date worked out from the wrong day.
-3. A danger to this particular person that is missing, including a clash between any medicine or illness they list and a drug being considered; an open option given with no figure for how much it helps; or a newer result or approval that changes the advice.
+3. A danger to this particular person that is missing, including a clash between any medicine or illness they list and a drug being considered.
 4. An emergency sign given a softer instruction than a call right away or emergency services; or the known serious harms of a drug they are about to start left out.
 5. A sentence that alarms without helping, or that a non-medical reader would not follow.
-Return only JSON: {"edits":[{"find":"exact text copied from the answer","replace":"new text","why":"one short reason"}]}. At most six edits, none if none is needed. To add a sentence, repeat the sentence before it in "replace". To make room, give an edit that deletes what matters least: the answer has {{WORDS}} words and may not pass ${WORD_LIMIT}, not counting headings and citations. Copy "find" exactly, including any bold marks, from within one paragraph. Never touch the headings. Give an identifier only if you opened its page.`;
+Return only JSON: {"edits":[{"find":"exact text copied from the answer","replace":"new text","why":"one short reason"}]}. At most six edits, none if none is needed. To add a sentence, repeat the sentence before it in "replace". To make room, give an edit that deletes what matters least: the answer has {{WORDS}} words and may not pass ${WORD_LIMIT}, not counting headings and citations. Copy "find" exactly, including any bold marks, from within one paragraph. Never touch the headings. Never add a study figure, an approval or an identifier that is not already in the answer; a well-known interaction or warning may be added in words.`;
 
 /** Applies the second reader's patches. An edit whose text is not found exactly once is dropped. */
 export function applyEdits(answer: string, reply: string): { answer: string; applied: number; dropped: number } {
@@ -75,7 +79,7 @@ export function applyEdits(answer: string, reply: string): { answer: string; app
 
 /* ---------- shared last steps ---------- */
 
-export const repairSystem = `${BASE}\n\nA program compared every identifier and number in the answer below with the public record and could not confirm the ones listed. Fix only those. For each, open the source with web search and either correct the number, cite the study that prints it, or remove the number and keep the point in words if it is still true. Never keep a number you could not find on a page. Leave every other sentence as it is, keep the four headings, and stay under ${WORD_LIMIT} words, not counting headings and citations. Return only the corrected answer.`;
+export const repairSystem = `${BASE}\n\nA program compared every identifier and number in the answer below with the public record and could not confirm the ones listed. You cannot look anything up. Fix only those: if the record's own words beside the item give the right number, use it; if the number belongs to another study already cited in the answer, move it to that citation; otherwise take the number out and keep the point in words if it is still true. When you take out one side of a comparison, take out both and say only which way it went. Leave every other sentence as it is, keep the four headings, and stay under ${WORD_LIMIT} words, not counting headings and citations. Return only the corrected answer.`;
 
 export const describeFindings = (findings: Finding[]) =>
   findings.map((f, i) => `${i + 1}. "${f.text}": ${f.detail}${f.excerpt ? ` The record says: "${f.excerpt.slice(0, 260)}"` : ""}`).join("\n");

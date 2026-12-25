@@ -17,7 +17,7 @@
  *   - `--dry-run` / dependency-injected `Adapter` for 100% offline testing with zero LLM calls
  */
 import { createHash, randomBytes } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
@@ -38,6 +38,7 @@ import {
   wordCount,
 } from "./blinding";
 import {
+  checkFormalLedger,
   checkFormalRuns,
   checkFormalWordFormat,
   checkNoGraphFieldsForArm,
@@ -69,9 +70,13 @@ import { saltedAnswerId, sha256 } from "./schema";
 export const DEFAULT_ABLATION_MODEL = "claude-opus-5-6";
 export const DEFAULT_ABLATION_EFFORT = "medium";
 export const DEFAULT_INTERLEAVE_SEED = 20261227;
+export const DEFAULT_ABLATION_CONCURRENCY = 2;
+export const MAX_ABLATION_CONCURRENCY = 3;
 export const ARM3_MAX_REVIEW_ROUNDS = 3;
 /** No further step starts with less than this left of the attempt: it would only time out and lose a finished draft. */
 const MIN_STEP_MS = 120_000;
+
+const GRAPH_RETRIEVAL_TOOLS = new Set<string>(["mcp__onco__get_graph_claims", "mcp__onco__get_supersession"]);
 
 /** Verbatim Arm-3 self-review instruction (PREREGISTRATION.md Section 1.4). */
 export const ARM3_SELF_REVIEW_PROMPT =
@@ -644,6 +649,10 @@ export interface AblationRunOptions {
   dryRun?: boolean;
   /** Blocking proxy URL when running live CLI calls. */
   proxyUrl?: string;
+  /** Max number of cases to execute concurrently (default 2, max 3). Within each case, the 4 arms run in seeded order. */
+  concurrency?: number;
+  /** When true, resume an existing run directory by skipping completed valid case×arm artifacts without overwriting them. */
+  resume?: boolean;
 }
 
 export interface AblationRunResult {
@@ -661,6 +670,122 @@ export interface AblationRunResult {
   arm3ReviewCounts: Record<string, number>;
   parityProblems: string[];
   formatProblems: string[];
+  resumedCount: number;
+}
+
+interface ArmCheckpoint {
+  caseId: string;
+  arm: FormalAblationArmId;
+  answerSha256: string;
+  wordCount: number;
+  empty: boolean;
+  reviewRoundsCompleted: number;
+  formatRepairUsed: boolean;
+  spreadRepairUsed: boolean;
+  spreadChecked: boolean;
+}
+
+function atomicWriteText(filePath: string, content: string, mode?: number): void {
+  mkdirSync(path.dirname(filePath), { recursive: true });
+  const tmpPath = `${filePath}.tmp.${process.pid}.${randomBytes(4).toString("hex")}`;
+  writeFileSync(tmpPath, content, mode !== undefined ? { encoding: "utf8", mode } : "utf8");
+  if (mode !== undefined) chmodSync(tmpPath, mode);
+  renameSync(tmpPath, filePath);
+}
+
+function validateAblationConcurrency(concurrency: number): number {
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > MAX_ABLATION_CONCURRENCY) {
+    throw new Error(`--concurrency must be an integer between 1 and ${MAX_ABLATION_CONCURRENCY}, got ${concurrency}`);
+  }
+  return concurrency;
+}
+
+async function runCasesWithConcurrency<T>(
+  items: readonly T[],
+  concurrency: number,
+  worker: (item: T) => Promise<void>,
+): Promise<void> {
+  const limit = Math.min(validateAblationConcurrency(concurrency), Math.max(1, items.length));
+  let nextIdx = 0;
+  const loop = async () => {
+    while (true) {
+      const i = nextIdx++;
+      if (i >= items.length) return;
+      await worker(items[i]);
+    }
+  };
+  await Promise.all(Array.from({ length: limit }, () => loop()));
+}
+
+function loadValidCompletedArm(
+  outDir: string,
+  caseId: string,
+  arm: FormalAblationArmId,
+  configs: FormalArmConfig[],
+): { outcome: ArmRunOutcome; spreadChecked: boolean } | null {
+  const ledgerPath = path.join(outDir, "ledgers", `${caseId}__${arm}__1.json`);
+  if (!existsSync(ledgerPath)) return null;
+  let ledger: FormalRunLedger;
+  try {
+    ledger = JSON.parse(readFileSync(ledgerPath, "utf8")) as FormalRunLedger;
+  } catch {
+    return null;
+  }
+  if (ledger.caseId !== caseId || ledger.arm !== arm) return null;
+  if (checkFormalLedger(ledger, configs).length > 0) return null;
+
+  const cpPath = path.join(outDir, "checkpoints", `${caseId}__${arm}__1.json`);
+  let cp: Partial<ArmCheckpoint> | null = null;
+  if (existsSync(cpPath)) {
+    try {
+      cp = JSON.parse(readFileSync(cpPath, "utf8")) as Partial<ArmCheckpoint>;
+    } catch {
+      cp = null;
+    }
+  }
+
+  const finalAttempt = ledger.attempts.at(-1)!;
+  const empty = finalAttempt.status !== "ok";
+  let answerText = "";
+  let words = 0;
+
+  if (!empty) {
+    if (typeof cp?.answerSha256 === "string") {
+      const blobPath = path.join(outDir, "blobs", `${cp.answerSha256}.txt`);
+      if (existsSync(blobPath)) {
+        const blobText = readFileSync(blobPath, "utf8");
+        if (sha256(blobText) === cp.answerSha256) {
+          answerText = blobText;
+          words = wordCount(blobText);
+        }
+      }
+    }
+    if (!answerText) {
+      const cfg = configs.find((c) => c.arm === arm)!;
+      const fmt = checkMechanicalFormat(finalAttempt.outputText ?? "", cfg.formatConstraints);
+      if (!fmt.ok) return null;
+      answerText = fmt.text;
+      words = fmt.words;
+    }
+  }
+
+  const transcriptPath = path.join(outDir, "transcripts", `${caseId}__${arm}__1.jsonl`);
+  const transcriptText = existsSync(transcriptPath) ? readFileSync(transcriptPath, "utf8") : "";
+  const transcripts = transcriptText ? [transcriptText] : [];
+
+  return {
+    outcome: {
+      ledger,
+      answerText,
+      empty,
+      wordCount: words,
+      reviewRoundsCompleted: typeof cp?.reviewRoundsCompleted === "number" ? cp.reviewRoundsCompleted : 0,
+      formatRepairUsed: Boolean(cp?.formatRepairUsed),
+      spreadRepairUsed: Boolean(cp?.spreadRepairUsed),
+      transcripts,
+    },
+    spreadChecked: Boolean(cp?.spreadChecked),
+  };
 }
 
 /** Deterministic offline dry-run adapter that produces valid 500-word answers and simulates tool traces. */
@@ -717,6 +842,8 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   const model = opts.model ?? DEFAULT_ABLATION_MODEL;
   const effort = opts.effort ?? DEFAULT_ABLATION_EFFORT;
   const seed = opts.seed ?? DEFAULT_INTERLEAVE_SEED;
+  const concurrency = validateAblationConcurrency(opts.concurrency ?? DEFAULT_ABLATION_CONCURRENCY);
+  const resume = Boolean(opts.resume);
   const outDir = path.resolve(opts.outDir);
   const armKeyPath = path.resolve(opts.armKeyPath ?? `${outDir}.arm-key.json`);
   const blindDir = path.resolve(opts.blindDir ?? `${outDir}.blind`);
@@ -724,10 +851,12 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   if (inside(armKeyPath, blindDir) || inside(outDir, blindDir) || inside(blindDir, outDir)) {
     throw new Error("the blind packet needs a directory of its own, apart from the arm key and the arm-named ledgers");
   }
-  for (const dir of [outDir, blindDir]) {
-    if (existsSync(dir) && readdirSync(dir).length > 0) throw new Error(`${dir} is not empty: a run is never resumed or overwritten`);
+  if (!resume) {
+    for (const dir of [outDir, blindDir]) {
+      if (existsSync(dir) && readdirSync(dir).length > 0) throw new Error(`${dir} is not empty: a run is never resumed or overwritten`);
+    }
+    if (existsSync(armKeyPath)) throw new Error(`${armKeyPath} already exists: refusing to overwrite an arm key`);
   }
-  if (existsSync(armKeyPath)) throw new Error(`${armKeyPath} already exists: refusing to overwrite an arm key`);
   // Section 1.4 fixes arm 3's one instruction, so no other text may stand in for it.
   if (opts.reviewProtocolText.trim() !== ARM3_SELF_REVIEW_PROMPT) throw new Error("the review protocol is not the preregistered instruction");
 
@@ -765,6 +894,18 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
     web_only: null,
   };
 
+  // Validate existing configs.json when resuming so a drifted config cannot mix with prior ledgers
+  const existingConfigsPath = path.join(outDir, "configs.json");
+  if (resume && existsSync(existingConfigsPath)) {
+    const prevConfigs = JSON.parse(readFileSync(existingConfigsPath, "utf8")) as FormalArmConfig[];
+    const prevShas = new Map(prevConfigs.map((c) => [c.arm, formalConfigSha(c)]));
+    for (const cfg of configs) {
+      if (prevShas.get(cfg.arm) !== formalConfigSha(cfg)) {
+        throw new Error(`cannot --resume ${outDir}: config for arm ${cfg.arm} does not match configs.json`);
+      }
+    }
+  }
+
   let adapter: Adapter;
   let proxyToClose: (() => Promise<void>) | null = null;
   if (opts.adapter) {
@@ -791,23 +932,122 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   mkdirSync(path.join(outDir, "ledgers"), { recursive: true });
   mkdirSync(path.join(outDir, "blobs"), { recursive: true });
   mkdirSync(path.join(outDir, "transcripts"), { recursive: true });
+  mkdirSync(path.join(outDir, "checkpoints"), { recursive: true });
   chmodSync(outDir, 0o700); // ledgers name the arm
   mkdirSync(blindDir, { recursive: true });
+  mkdirSync(path.dirname(armKeyPath), { recursive: true });
+
   // Written before the first call, so a crash cannot lose the salt behind ids already in use.
-  const blindingSalt = randomBytes(32).toString("hex");
-  const writeArmKey = (entries: ArmKeyEntry[], flag: "wx" | "w"): ArmKeyFile => {
+  // On --resume, reuse the exact blindingSalt from armKeyPath so blinded answer IDs stay identical.
+  let blindingSalt: string;
+  if (resume && existsSync(armKeyPath)) {
+    const existingKey = JSON.parse(readFileSync(armKeyPath, "utf8")) as Partial<ArmKeyFile>;
+    if (
+      existingKey.runId !== opts.runId ||
+      existingKey.seed !== seed ||
+      typeof existingKey.blindingSalt !== "string" ||
+      !/^[0-9a-f]{64}$/.test(existingKey.blindingSalt)
+    ) {
+      throw new Error(`cannot --resume: ${armKeyPath} does not match runId=${opts.runId}, seed=${seed}, or has an invalid blindingSalt`);
+    }
+    blindingSalt = existingKey.blindingSalt;
+  } else if (resume && existsSync(existingConfigsPath)) {
+    throw new Error(`cannot --resume ${outDir}: ${armKeyPath} is missing (blindingSalt cannot be regenerated)`);
+  } else {
+    blindingSalt = randomBytes(32).toString("hex");
+  }
+
+  const writeArmKey = (entries: ArmKeyEntry[], exclusive: boolean): ArmKeyFile => {
     const key: ArmKeyFile = { runId: opts.runId, createdAt: new Date().toISOString(), seed, blindingSalt, entries };
-    writeFileSync(armKeyPath, JSON.stringify(key, null, 2), { mode: 0o600, flag });
+    if (exclusive) {
+      writeFileSync(armKeyPath, JSON.stringify(key, null, 2), { mode: 0o600, flag: "wx" });
+    } else {
+      atomicWriteText(armKeyPath, JSON.stringify(key, null, 2), 0o600);
+    }
     return key;
   };
-  mkdirSync(path.dirname(armKeyPath), { recursive: true });
-  writeArmKey([], "wx");
-  writeFileSync(path.join(outDir, "configs.json"), JSON.stringify(configs, null, 2));
+  if (!existsSync(armKeyPath)) {
+    writeArmKey([], true);
+  }
+  if (!existsSync(existingConfigsPath)) {
+    atomicWriteText(existingConfigsPath, JSON.stringify(configs, null, 2));
+  }
+
+  const persistArmArtifacts = (caseId: string, arm: FormalAblationArmId, outcome: ArmRunOutcome, spreadChecked: boolean) => {
+    const answerSha256 = sha256(outcome.answerText);
+    atomicWriteText(path.join(outDir, "blobs", `${answerSha256}.txt`), outcome.answerText);
+    // The provider's full event streams: the only record of what each tool actually served.
+    atomicWriteText(path.join(outDir, "transcripts", `${caseId}__${arm}__1.jsonl`), outcome.transcripts.join("\n"));
+    atomicWriteText(path.join(outDir, "ledgers", `${caseId}__${arm}__1.json`), JSON.stringify(outcome.ledger, null, 2));
+    const cp: ArmCheckpoint = {
+      caseId,
+      arm,
+      answerSha256,
+      wordCount: outcome.wordCount,
+      empty: outcome.empty,
+      reviewRoundsCompleted: outcome.reviewRoundsCompleted,
+      formatRepairUsed: outcome.formatRepairUsed,
+      spreadRepairUsed: outcome.spreadRepairUsed,
+      spreadChecked,
+    };
+    atomicWriteText(path.join(outDir, "checkpoints", `${caseId}__${arm}__1.json`), JSON.stringify(cp, null, 2));
+  };
+
+  const outcomesByCase = new Map<string, Record<FormalAblationArmId, ArmRunOutcome>>();
+  const interleaveOrder: Record<string, FormalAblationArmId[]> = {};
+  let resumedCount = 0;
+
+  try {
+    // Run up to `concurrency` cases concurrently; within each case the 4 arms run in their seeded random order
+    // so all 4 arms of a case stay close together in time.
+    await runCasesWithConcurrency(opts.cases, concurrency, async (caseItem) => {
+      const order = interleaveArmsForCase(caseItem.caseId, seed);
+      interleaveOrder[caseItem.caseId] = order;
+
+      const caseOutcomes = {} as Record<FormalAblationArmId, ArmRunOutcome>;
+      let allResumedAndSpreadChecked = true;
+
+      for (const arm of order) {
+        if (resume) {
+          const loaded = loadValidCompletedArm(outDir, caseItem.caseId, arm, configs);
+          if (loaded) {
+            caseOutcomes[arm] = loaded.outcome;
+            resumedCount++;
+            if (!loaded.spreadChecked) allResumedAndSpreadChecked = false;
+            continue;
+          }
+        }
+        allResumedAndSpreadChecked = false;
+        const cfg = configsByArm.get(arm)!;
+        const outcome = await runSingleArmForCase({
+          adapter,
+          config: cfg,
+          protocolText: protocolByArm[arm],
+          caseItem,
+          maxReviewRounds: opts.maxReviewRounds,
+        });
+        caseOutcomes[arm] = outcome;
+        // Atomic per-answer write immediately upon arm completion for crash-safe resume
+        persistArmArtifacts(caseItem.caseId, arm, outcome, false);
+      }
+
+      // Within-case <=50-word spread repair (asks the arm furthest from 500 words to adjust)
+      if (!allResumedAndSpreadChecked) {
+        await repairCaseWordSpread(caseOutcomes, configsByArm, adapter);
+        for (const arm of FORMAL_ABLATION_ARM_IDS) {
+          persistArmArtifacts(caseItem.caseId, arm, caseOutcomes[arm], true);
+        }
+      }
+
+      outcomesByCase.set(caseItem.caseId, caseOutcomes);
+    });
+  } finally {
+    if (proxyToClose) await proxyToClose();
+  }
 
   const ledgers: FormalRunLedger[] = [];
   const blindAnswers: BlindAnswerRecord[] = [];
   const armKeyEntries: ArmKeyEntry[] = [];
-  const interleaveOrder: Record<string, FormalAblationArmId[]> = {};
   const emptyCountsByArm: Record<FormalAblationArmId, number> = {
     evidence_only: 0,
     evidence_plus_formal: 0,
@@ -818,88 +1058,58 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   const formatProblems: string[] = [];
   let verifierRuns = 0;
 
-  try {
-    for (const caseItem of opts.cases) {
-      const order = interleaveArmsForCase(caseItem.caseId, seed);
-      interleaveOrder[caseItem.caseId] = order;
+  for (const caseItem of opts.cases) {
+    const caseOutcomes = outcomesByCase.get(caseItem.caseId)!;
+    const nonEmptyForFormat: Record<string, string> = {};
+    for (const arm of FORMAL_ABLATION_ARM_IDS) {
+      const outcome = caseOutcomes[arm];
+      ledgers.push(outcome.ledger);
 
-      const caseOutcomes = {} as Record<FormalAblationArmId, ArmRunOutcome>;
-      for (const arm of order) {
-        const cfg = configsByArm.get(arm)!;
-        caseOutcomes[arm] = await runSingleArmForCase({
-          adapter,
-          config: cfg,
-          protocolText: protocolByArm[arm],
-          caseItem,
-          maxReviewRounds: opts.maxReviewRounds,
-        });
+      const answerSha256 = sha256(outcome.answerText);
+      const answerId = saltedAnswerId(blindingSalt, opts.runId, caseItem.caseId, arm);
+      blindAnswers.push({
+        answerId,
+        caseId: caseItem.caseId,
+        answerSha256,
+        wordCount: outcome.wordCount,
+        empty: outcome.empty,
+        text: outcome.answerText,
+      });
+      armKeyEntries.push({
+        answerId,
+        caseId: caseItem.caseId,
+        arm,
+        answerSha256,
+        empty: outcome.empty,
+      });
+
+      if (outcome.empty) {
+        emptyCountsByArm[arm]++;
+      } else {
+        nonEmptyForFormat[arm] = outcome.answerText;
       }
-
-      // Within-case <=50-word spread repair (asks the arm furthest from 500 words to adjust)
-      await repairCaseWordSpread(caseOutcomes, configsByArm, adapter);
-
-      const nonEmptyForFormat: Record<string, string> = {};
-      for (const arm of FORMAL_ABLATION_ARM_IDS) {
-        const outcome = caseOutcomes[arm];
-        ledgers.push(outcome.ledger);
-        writeFileSync(
-          path.join(outDir, "ledgers", `${caseItem.caseId}__${arm}__1.json`),
-          JSON.stringify(outcome.ledger, null, 2),
-        );
-
-        // The provider's full event streams: the only record of what each tool actually served.
-        writeFileSync(path.join(outDir, "transcripts", `${caseItem.caseId}__${arm}__1.jsonl`), outcome.transcripts.join("\n"));
-
-        const answerSha256 = sha256(outcome.answerText);
-        writeFileSync(path.join(outDir, "blobs", `${answerSha256}.txt`), outcome.answerText);
-
-        const answerId = saltedAnswerId(blindingSalt, opts.runId, caseItem.caseId, arm);
-        blindAnswers.push({
-          answerId,
-          caseId: caseItem.caseId,
-          answerSha256,
-          wordCount: outcome.wordCount,
-          empty: outcome.empty,
-          text: outcome.answerText,
-        });
-        armKeyEntries.push({
-          answerId,
-          caseId: caseItem.caseId,
-          arm,
-          answerSha256,
-          empty: outcome.empty,
-        });
-
-        if (outcome.empty) {
-          emptyCountsByArm[arm]++;
-        } else {
-          nonEmptyForFormat[arm] = outcome.answerText;
-        }
-        if (arm === "evidence_plus_review") {
-          arm3ReviewCounts[caseItem.caseId] = outcome.reviewRoundsCompleted;
-        }
-        if (arm === "evidence_plus_formal") {
-          const last = outcome.ledger.attempts.at(-1);
-          if (last?.status === "ok" && last.toolCalls.some((tc) => tc.name === VERIFIER_TOOL && tc.status === "ok")) {
-            verifierRuns++;
-          }
-        }
+      if (arm === "evidence_plus_review") {
+        arm3ReviewCounts[caseItem.caseId] = outcome.reviewRoundsCompleted;
       }
-
-      if (Object.keys(nonEmptyForFormat).length > 0) {
-        formatProblems.push(...checkFormalWordFormat(caseItem.caseId, nonEmptyForFormat, FORMAL_ABLATION_FORMAT));
+      if (arm === "evidence_plus_formal") {
+        const last = outcome.ledger.attempts.at(-1);
+        if (last?.status === "ok" && last.toolCalls.some((tc) => tc.name === VERIFIER_TOOL && tc.status === "ok")) {
+          verifierRuns++;
+        }
       }
     }
-  } finally {
-    if (proxyToClose) await proxyToClose();
+
+    if (Object.keys(nonEmptyForFormat).length > 0) {
+      formatProblems.push(...checkFormalWordFormat(caseItem.caseId, nonEmptyForFormat, FORMAL_ABLATION_FORMAT));
+    }
   }
 
   // Sort blind answers strictly by blind answerId (zero arm identity)
   blindAnswers.sort((a, b) => a.answerId.localeCompare(b.answerId));
   armKeyEntries.sort((a, b) => a.answerId.localeCompare(b.answerId));
 
-  writeFileSync(path.join(blindDir, "blind-answers.json"), JSON.stringify(blindAnswers, null, 2));
-  const armKey = writeArmKey(armKeyEntries, "w");
+  atomicWriteText(path.join(blindDir, "blind-answers.json"), JSON.stringify(blindAnswers, null, 2));
+  const armKey = writeArmKey(armKeyEntries, false);
 
   const caseIds = opts.cases.map((c) => c.caseId);
   const parityProblems = checkFormalRuns(ledgers, configs, caseIds, 1);
@@ -910,6 +1120,8 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
     effort,
     budget: FORMAL_ABLATION_BUDGET,
     seed,
+    concurrency,
+    resumedCount,
     cases: caseIds.length,
     totalAnswers: blindAnswers.length,
     emptyCountsByArm,
@@ -919,7 +1131,7 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
     parityProblems,
     formatProblems,
   };
-  writeFileSync(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2));
+  atomicWriteText(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2));
 
   return {
     runId: opts.runId,
@@ -936,6 +1148,367 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
     arm3ReviewCounts,
     parityProblems,
     formatProblems,
+    resumedCount,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Dev-12 Readiness Gate Checker (PREREGISTRATION.md Section 1.3)
+// ---------------------------------------------------------------------------------------------------------------
+
+export interface NumericSummary {
+  min: number;
+  median: number;
+  mean: number;
+  max: number;
+}
+
+export interface ArmReadinessMetrics {
+  runs: number;
+  okRuns: number;
+  emptyRuns: number;
+  capHits: number;
+  turns: NumericSummary;
+  toolCalls: NumericSummary;
+  outputTokens: NumericSummary & { total: number };
+  inputTokens: NumericSummary & { total: number };
+  wallTimeMs: NumericSummary;
+  wordCount: NumericSummary;
+}
+
+export interface ReadinessGateReport {
+  runDir: string;
+  totalCases: number;
+  passed: boolean;
+  checks: {
+    formalVerifierCompleted: { passed: boolean; actual: number; required: number; failingCaseIds: string[] };
+    formalGraphRetrieval: { passed: boolean; actual: number; required: number; retrievedCaseIds: string[] };
+    capHitsPerArm: {
+      passed: boolean;
+      maxAllowedPerArm: number;
+      byArm: Record<FormalAblationArmId, number>;
+      failingArms: FormalAblationArmId[];
+    };
+    arm3ReviewPerformed: { passed: boolean; actual: number; required: number; failingCaseIds: string[] };
+    wordSpreadCompliance: {
+      passed: boolean;
+      compliantCases: number;
+      totalCases: number;
+      maxObservedSpread: number;
+      formatProblems: string[];
+    };
+  };
+  metricsByArm: Record<FormalAblationArmId, ArmReadinessMetrics>;
+  failures: string[];
+}
+
+function summarizeNumbers(values: number[]): NumericSummary {
+  if (values.length === 0) return { min: 0, median: 0, mean: 0, max: 0 };
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+  const mean = sorted.reduce((s, v) => s + v, 0) / sorted.length;
+  return { min: sorted[0], median, mean: Math.round(mean * 100) / 100, max: sorted[sorted.length - 1] };
+}
+
+function isParseableJsonObject(raw: string): boolean {
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Boolean(parsed && typeof parsed === "object" && !Array.isArray(parsed));
+  } catch {
+    return false;
+  }
+}
+
+function attemptHitCap(a: Attempt, budget = FORMAL_ABLATION_BUDGET): boolean {
+  if (a.status === "timeout") return true;
+  if (a.turns >= budget.maxTurns) return true;
+  if (a.toolCalls.length >= budget.maxToolCalls) return true;
+  if (a.latencyMs >= budget.timeoutMs) return true;
+  if (a.error && /exceeded the (?:turn budget|tool-call budget|timeout)/i.test(a.error)) return true;
+  return false;
+}
+
+function transcriptRetrievedGraphObject(transcript: string): boolean {
+  const events = transcript.split("\n").flatMap((line) => {
+    try {
+      const e: unknown = JSON.parse(line);
+      return e && typeof e === "object" ? [e as Record<string, unknown>] : [];
+    } catch {
+      return [];
+    }
+  });
+  const graphCallIds = new Set<unknown>();
+  for (const e of events) {
+    const content = (e.message as { content?: unknown } | undefined)?.content;
+    for (const part of Array.isArray(content) ? (content as Record<string, unknown>[]) : []) {
+      if (part.type === "tool_use" && GRAPH_RETRIEVAL_TOOLS.has(String(part.name))) {
+        graphCallIds.add(part.id);
+      }
+      if (part.type === "tool_result" && graphCallIds.has(part.tool_use_id) && !part.is_error) {
+        const text = typeof part.content === "string" ? part.content : JSON.stringify(part.content ?? "");
+        // Explicit covered: false means the graph held nothing on the point.
+        if (/"covered"\s*:\s*false\b/i.test(text) || /not covered/i.test(text)) continue;
+        if (/"covered"\s*:\s*true\b/i.test(text) || /"(?:claims|links|supersessions|defeaters|openObjections)"\s*:\s*\[\s*\{/i.test(text)) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Automatically checks all 5 PREREGISTRATION.md Section 1.3 dev-12 readiness gate lines on a run directory:
+ *   1. 100% (12/12) of `evidence_plus_formal` runs have a parseable argument and a completed verifier call.
+ *   2. >= 8/12 `evidence_plus_formal` runs retrieve >= 1 relevant graph object.
+ *   3. <= 1/12 runs per arm hit turn, call, or time caps.
+ *   4. 100% (12/12) `evidence_plus_review` runs visibly perform the review pass.
+ *   5. Reports actual turns, tool calls, tokens, wall time, and word-spread compliance by arm.
+ */
+export function checkReadinessGate(runDir: string): ReadinessGateReport {
+  const dir = path.resolve(runDir);
+  const ledgersDir = path.join(dir, "ledgers");
+  if (!existsSync(ledgersDir)) {
+    throw new Error(`readiness gate: ledgers directory not found at ${ledgersDir}`);
+  }
+
+  const ledgerFiles = readdirSync(ledgersDir).filter((f) => f.endsWith(".json") && !f.includes(".tmp.")).sort();
+  if (ledgerFiles.length === 0) {
+    throw new Error(`readiness gate: no ledger files found in ${ledgersDir}`);
+  }
+
+  const ledgers: FormalRunLedger[] = ledgerFiles.map((f) => JSON.parse(readFileSync(path.join(ledgersDir, f), "utf8")) as FormalRunLedger);
+  const configsPath = path.join(dir, "configs.json");
+  const configs: FormalArmConfig[] = existsSync(configsPath)
+    ? (JSON.parse(readFileSync(configsPath, "utf8")) as FormalArmConfig[])
+    : [];
+  const budgetByArm = new Map(configs.map((c) => [c.arm, c.budget]));
+
+  const summaryPath = path.join(dir, "summary.json");
+  const summaryJson = existsSync(summaryPath)
+    ? (JSON.parse(readFileSync(summaryPath, "utf8")) as { arm3ReviewCounts?: Record<string, number> })
+    : {};
+
+  const caseIds = [...new Set(ledgers.map((l) => l.caseId))].sort();
+  const totalCases = caseIds.length;
+  const requiredGraphRetrievals = totalCases === 12 ? 8 : Math.ceil(totalCases * (8 / 12));
+  const maxCapHitsPerArm = totalCases <= 12 ? 1 : Math.floor(totalCases / 12);
+
+  const ledgerByKey = new Map(ledgers.map((l) => [`${l.caseId}|${l.arm}`, l]));
+  const loadCheckpoint = (caseId: string, arm: FormalAblationArmId): Partial<ArmCheckpoint> | null => {
+    const p = path.join(dir, "checkpoints", `${caseId}__${arm}__1.json`);
+    if (!existsSync(p)) return null;
+    try {
+      return JSON.parse(readFileSync(p, "utf8")) as Partial<ArmCheckpoint>;
+    } catch {
+      return null;
+    }
+  };
+  const loadAnswerText = (caseId: string, arm: FormalAblationArmId, ledger: FormalRunLedger): string => {
+    const finalAttempt = ledger.attempts.at(-1)!;
+    if (finalAttempt.status !== "ok") return "";
+    const cp = loadCheckpoint(caseId, arm);
+    if (typeof cp?.answerSha256 === "string") {
+      const blobPath = path.join(dir, "blobs", `${cp.answerSha256}.txt`);
+      if (existsSync(blobPath)) return readFileSync(blobPath, "utf8");
+    }
+    const extracted = extractFinalAnswer(finalAttempt.outputText ?? "");
+    return extracted.ok ? normalizeFormat(extracted.answer).text : "";
+  };
+
+  // Line 1 & Line 2: evidence_plus_formal verifier + graph retrieval
+  const formalVerifierFailing: string[] = [];
+  const formalGraphRetrieved: string[] = [];
+  for (const caseId of caseIds) {
+    const l = ledgerByKey.get(`${caseId}|evidence_plus_formal`);
+    const finalAttempt = l?.attempts.at(-1);
+    const hasCompletedVerifier = Boolean(
+      finalAttempt?.status === "ok" &&
+        finalAttempt.toolCalls.some((tc) => tc.name === VERIFIER_TOOL && tc.status === "ok" && isParseableJsonObject(tc.input)),
+    );
+    const buildCalls = finalAttempt?.toolCalls.filter((tc) => tc.name === "mcp__onco__build_argument_graph") ?? [];
+    const buildParseable = buildCalls.length === 0 || buildCalls.some((tc) => tc.status === "ok" && isParseableJsonObject(tc.input));
+    if (!hasCompletedVerifier || !buildParseable) {
+      formalVerifierFailing.push(caseId);
+    }
+
+    const transcriptPath = path.join(dir, "transcripts", `${caseId}__evidence_plus_formal__1.jsonl`);
+    const transcript = existsSync(transcriptPath) ? readFileSync(transcriptPath, "utf8").trim() : "";
+    let retrieved = false;
+    if (transcript) {
+      retrieved = transcriptRetrievedGraphObject(transcript);
+    } else if (finalAttempt?.status === "ok") {
+      retrieved = finalAttempt.toolCalls.some((tc) => GRAPH_RETRIEVAL_TOOLS.has(tc.name) && tc.status === "ok");
+    }
+    if (retrieved) formalGraphRetrieved.push(caseId);
+  }
+
+  // Line 3 & Line 5: cap hits and metrics by arm
+  const capHitsByArm: Record<FormalAblationArmId, number> = {
+    evidence_only: 0,
+    evidence_plus_formal: 0,
+    evidence_plus_review: 0,
+    web_only: 0,
+  };
+  const metricsByArm = {} as Record<FormalAblationArmId, ArmReadinessMetrics>;
+
+  for (const arm of FORMAL_ABLATION_ARM_IDS) {
+    const budget = budgetByArm.get(arm) ?? FORMAL_ABLATION_BUDGET;
+    const armLedgers = caseIds.map((c) => ledgerByKey.get(`${c}|${arm}`)).filter((x): x is FormalRunLedger => Boolean(x));
+    const turnsArr: number[] = [];
+    const callsArr: number[] = [];
+    const outTokArr: number[] = [];
+    const inTokArr: number[] = [];
+    const timeArr: number[] = [];
+    const wordArr: number[] = [];
+    let okRuns = 0;
+    let emptyRuns = 0;
+    let capHits = 0;
+
+    for (const l of armLedgers) {
+      const finalAttempt = l.attempts.at(-1)!;
+      if (finalAttempt.status === "ok") {
+        okRuns++;
+        const text = loadAnswerText(l.caseId, arm, l);
+        wordArr.push(wordCount(text));
+      } else {
+        emptyRuns++;
+      }
+      if (l.attempts.some((a) => attemptHitCap(a, budget))) {
+        capHits++;
+      }
+      const totalTurns = l.attempts.reduce((s, a) => s + a.turns, 0);
+      const totalCalls = l.attempts.reduce((s, a) => s + a.toolCalls.length, 0);
+      const totalOut = l.attempts.reduce((s, a) => s + a.tokens.output, 0);
+      const totalIn = l.attempts.reduce((s, a) => s + a.tokens.input, 0);
+      const totalMs = l.attempts.reduce((s, a) => s + a.latencyMs, 0);
+      turnsArr.push(totalTurns);
+      callsArr.push(totalCalls);
+      outTokArr.push(totalOut);
+      inTokArr.push(totalIn);
+      timeArr.push(totalMs);
+    }
+
+    capHitsByArm[arm] = capHits;
+    metricsByArm[arm] = {
+      runs: armLedgers.length,
+      okRuns,
+      emptyRuns,
+      capHits,
+      turns: summarizeNumbers(turnsArr),
+      toolCalls: summarizeNumbers(callsArr),
+      outputTokens: { ...summarizeNumbers(outTokArr), total: outTokArr.reduce((s, v) => s + v, 0) },
+      inputTokens: { ...summarizeNumbers(inTokArr), total: inTokArr.reduce((s, v) => s + v, 0) },
+      wallTimeMs: summarizeNumbers(timeArr),
+      wordCount: summarizeNumbers(wordArr),
+    };
+  }
+
+  const failingCapArms = FORMAL_ABLATION_ARM_IDS.filter((arm) => capHitsByArm[arm] > maxCapHitsPerArm);
+
+  // Line 4: 100% of evidence_plus_review runs visibly perform the review pass
+  const arm3Failing: string[] = [];
+  for (const caseId of caseIds) {
+    const l = ledgerByKey.get(`${caseId}|evidence_plus_review`);
+    const finalAttempt = l?.attempts.at(-1);
+    const cp = loadCheckpoint(caseId, "evidence_plus_review");
+    const cpRounds = typeof cp?.reviewRoundsCompleted === "number" ? cp.reviewRoundsCompleted : null;
+    const summaryRounds = typeof summaryJson.arm3ReviewCounts?.[caseId] === "number" ? summaryJson.arm3ReviewCounts[caseId] : null;
+    const rounds = cpRounds ?? summaryRounds;
+    const visiblyReviewed =
+      finalAttempt?.status === "ok" &&
+      (rounds !== null ? rounds >= 1 : finalAttempt.rawOutput.includes("---STEP---"));
+    if (!visiblyReviewed) arm3Failing.push(caseId);
+  }
+
+  // Line 5 (word-spread compliance across all cases)
+  const formatProblems: string[] = [];
+  let compliantCases = 0;
+  let maxObservedSpread = 0;
+  for (const caseId of caseIds) {
+    const nonEmpty: Record<string, string> = {};
+    const counts: number[] = [];
+    for (const arm of FORMAL_ABLATION_ARM_IDS) {
+      const l = ledgerByKey.get(`${caseId}|${arm}`);
+      if (!l) continue;
+      const text = loadAnswerText(caseId, arm, l);
+      if (text) {
+        nonEmpty[arm] = text;
+        counts.push(wordCount(text));
+      }
+    }
+    if (counts.length >= 2) {
+      const spread = Math.max(...counts) - Math.min(...counts);
+      if (spread > maxObservedSpread) maxObservedSpread = spread;
+    }
+    const probs = Object.keys(nonEmpty).length > 0 ? checkFormalWordFormat(caseId, nonEmpty, FORMAL_ABLATION_FORMAT) : [];
+    if (probs.length === 0) compliantCases++;
+    else formatProblems.push(...probs);
+  }
+
+  const line1Passed = formalVerifierFailing.length === 0;
+  const line2Passed = formalGraphRetrieved.length >= requiredGraphRetrievals;
+  const line3Passed = failingCapArms.length === 0;
+  const line4Passed = arm3Failing.length === 0;
+  const line5Passed = formatProblems.length === 0;
+
+  const failures: string[] = [];
+  if (!line1Passed) {
+    failures.push(`line 1 (verifier completed): ${totalCases - formalVerifierFailing.length}/${totalCases} passed (failing: ${formalVerifierFailing.join(", ")})`);
+  }
+  if (!line2Passed) {
+    failures.push(`line 2 (graph retrieval): ${formalGraphRetrieved.length}/${totalCases} retrieved a graph object (required >= ${requiredGraphRetrievals})`);
+  }
+  if (!line3Passed) {
+    failures.push(`line 3 (cap hits): arms exceeding <= ${maxCapHitsPerArm} cap hits: ${failingCapArms.map((a) => `${a}=${capHitsByArm[a]}`).join(", ")}`);
+  }
+  if (!line4Passed) {
+    failures.push(`line 4 (arm 3 review pass): ${totalCases - arm3Failing.length}/${totalCases} performed review (failing: ${arm3Failing.join(", ")})`);
+  }
+  if (!line5Passed) {
+    failures.push(`line 5 (word-spread compliance): ${formatProblems.length} format/spread problems (max spread ${maxObservedSpread})`);
+  }
+
+  return {
+    runDir: dir,
+    totalCases,
+    passed: failures.length === 0,
+    checks: {
+      formalVerifierCompleted: {
+        passed: line1Passed,
+        actual: totalCases - formalVerifierFailing.length,
+        required: totalCases,
+        failingCaseIds: formalVerifierFailing,
+      },
+      formalGraphRetrieval: {
+        passed: line2Passed,
+        actual: formalGraphRetrieved.length,
+        required: requiredGraphRetrievals,
+        retrievedCaseIds: formalGraphRetrieved,
+      },
+      capHitsPerArm: {
+        passed: line3Passed,
+        maxAllowedPerArm: maxCapHitsPerArm,
+        byArm: capHitsByArm,
+        failingArms: failingCapArms,
+      },
+      arm3ReviewPerformed: {
+        passed: line4Passed,
+        actual: totalCases - arm3Failing.length,
+        required: totalCases,
+        failingCaseIds: arm3Failing,
+      },
+      wordSpreadCompliance: {
+        passed: line5Passed,
+        compliantCases,
+        totalCases,
+        maxObservedSpread,
+        formatProblems,
+      },
+    },
+    metricsByArm,
+    failures,
   };
 }
 
@@ -961,15 +1534,30 @@ if (isMain) {
       "formal-protocol": { type: "string" },
       "review-protocol": { type: "string" },
       seed: { type: "string" },
+      concurrency: { type: "string", default: String(DEFAULT_ABLATION_CONCURRENCY) },
+      resume: { type: "boolean", default: false },
+      "check-readiness": { type: "boolean", default: false },
       proxy: { type: "string" },
       "dry-run": { type: "boolean", default: false },
     },
   });
 
+  if (values["check-readiness"]) {
+    if (!values.out) {
+      console.error("Usage: ablation-runner.ts --check-readiness --out <run-dir>");
+      process.exit(2);
+    }
+    const report = checkReadinessGate(values.out);
+    console.log(JSON.stringify(report, null, 2));
+    process.exit(report.passed ? 0 : 1);
+  }
+
   if (!values.cases || !values.notes || !values.out || !values["run-id"]) {
     console.error(
       "Usage: ablation-runner.ts --run-id <id> --cases <cases.json> --notes <notes.json> --out <run-dir> " +
-        "[--arm-key <path>] [--blind-dir <dir>] [--base-prompt <file>] [--formal-protocol <file>] [--review-protocol <file>] [--seed <n>] [--proxy <url>] [--dry-run]",
+        "[--arm-key <path>] [--blind-dir <dir>] [--base-prompt <file>] [--formal-protocol <file>] [--review-protocol <file>] " +
+        "[--seed <n>] [--concurrency 1..3] [--resume] [--proxy <url>] [--dry-run]\n" +
+        "       ablation-runner.ts --check-readiness --out <run-dir>",
     );
     process.exit(2);
   }
@@ -982,6 +1570,7 @@ if (isMain) {
   };
   const seed = values.seed === undefined ? DEFAULT_INTERLEAVE_SEED : Number(values.seed);
   if (!Number.isSafeInteger(seed)) throw new Error(`--seed ${values.seed} is not a whole number`);
+  const concurrency = validateAblationConcurrency(Number(values.concurrency));
 
   const cases = parseCases(readFileSync(values.cases, "utf8"), readFileSync(values.notes, "utf8"));
   const result = await runFormalAblation({
@@ -997,6 +1586,8 @@ if (isMain) {
     ),
     reviewProtocolText: values["review-protocol"] ? readFileSync(values["review-protocol"], "utf8") : ARM3_SELF_REVIEW_PROMPT,
     seed,
+    concurrency,
+    resume: Boolean(values.resume),
     proxyUrl: values.proxy,
     dryRun: Boolean(values["dry-run"]),
   });
@@ -1010,6 +1601,7 @@ if (isMain) {
         blindDir: result.blindDir,
         cases: cases.length,
         blindAnswers: result.blindAnswers.length,
+        resumedCount: result.resumedCount,
         emptyCountsByArm: result.emptyCountsByArm,
         verifierRuns: result.verifierRuns,
         parityProblems: result.parityProblems.length,

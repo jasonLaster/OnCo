@@ -2,13 +2,14 @@
  * Offline unit tests for the 4-arm Formal-Reasoning Ablation runner (`ablation-runner.ts`).
  * Zero LLM calls, zero network calls, zero hosted Convex reads.
  */
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { mockAdapter, type Call, type ToolCall } from "./adapters";
 import {
   ARM3_SELF_REVIEW_PROMPT,
+  checkReadinessGate,
   DEFAULT_ABLATION_EFFORT,
   DEFAULT_ABLATION_MODEL,
   interleaveArmsForCase,
@@ -457,5 +458,345 @@ describe("review fixes", () => {
     expect(web.attempts.map((a) => a.status)).toEqual(["rejected", "ok"]);
     expect(web.attempts[0].error).toBe("no successful web search");
     expect(res.parityProblems).toEqual([]);
+  });
+});
+
+describe("bounded concurrency, crash-safe resume, and dev-12 readiness gate", () => {
+  it("runs cases with bounded concurrency while preserving seeded per-case arm order and rejecting invalid limits", async () => {
+    const dir = makeTempDir("ablation-conc-");
+    await expect(
+      runFormalAblation({
+        runId: "bad-conc",
+        outDir: path.join(dir, "bad0"),
+        cases: makeCases(2),
+        basePrompt: "Base.",
+        formalProtocolText: "Formal.",
+        reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+        dryRun: true,
+        concurrency: 0,
+      }),
+    ).rejects.toThrow(/--concurrency/);
+    await expect(
+      runFormalAblation({
+        runId: "bad-conc",
+        outDir: path.join(dir, "bad4"),
+        cases: makeCases(2),
+        basePrompt: "Base.",
+        formalProtocolText: "Formal.",
+        reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+        dryRun: true,
+        concurrency: 4,
+      }),
+    ).rejects.toThrow(/--concurrency/);
+
+    let active = 0;
+    let maxActive = 0;
+    const armOrderSeen: Record<string, FormalAblationArmId[]> = {};
+
+    const adapter = {
+      provider: "mock",
+      async run(call: Call) {
+        active++;
+        maxActive = Math.max(maxActive, active);
+        const arm = call.ref.arm as FormalAblationArmId;
+        if (!call.prompt.startsWith(ARM3_SELF_REVIEW_PROMPT) && !call.prompt.startsWith("Mechanical format fault only")) {
+          (armOrderSeen[call.ref.caseId] ??= []).push(arm);
+        }
+        await new Promise((r) => setTimeout(r, 10));
+        active--;
+        const text = wrap(makeProse(500, `Answer for ${call.ref.caseId}.`));
+        return {
+          status: "ok" as const,
+          error: null,
+          turns: 2,
+          tokens: { input: 100, cacheRead: 0, cacheWrite: 0, output: 600 },
+          toolCalls: [
+            okWebSearch(call.ref.caseId),
+            ...(arm === "evidence_plus_formal"
+              ? [{ name: VERIFIER_TOOL, input: "{}", startedAt: "2026-12-25T10:00:01.000Z", latencyMs: 5, status: "ok" as const, resultUrls: [] }]
+              : []),
+          ],
+          rawOutput: text,
+          outputText: text,
+          latencyMs: 10,
+        };
+      },
+    };
+
+    const res = await runFormalAblation({
+      runId: "conc-run",
+      outDir: path.join(dir, "run"),
+      cases: makeCases(4),
+      basePrompt: "Base prompt.",
+      formalProtocolText: "Formal protocol.",
+      reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+      adapter,
+      concurrency: 2,
+    });
+
+    expect(res.parityProblems).toEqual([]);
+    expect(res.formatProblems).toEqual([]);
+    expect(maxActive).toBe(2);
+    for (const c of makeCases(4)) {
+      expect(armOrderSeen[c.caseId]).toEqual(interleaveArmsForCase(c.caseId));
+    }
+  });
+
+  it("resumes crash-safely by skipping completed valid answers, repairing missing/corrupt ones, and preserving blindingSalt", async () => {
+    const dir = makeTempDir("ablation-resume-");
+    const outDir = path.join(dir, "run");
+    const armKeyPath = path.join(dir, "run.arm-key.json");
+    const cases = makeCases(2);
+
+    // 1. Run a complete baseline
+    const first = await runFormalAblation({
+      runId: "resume-test",
+      outDir,
+      armKeyPath,
+      cases,
+      basePrompt: "Base prompt.",
+      formalProtocolText: "Formal protocol.",
+      reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+      dryRun: true,
+      concurrency: 2,
+    });
+    const originalSalt = first.armKey.blindingSalt;
+
+    // 2. Without --resume, refuses to overwrite
+    await expect(
+      runFormalAblation({
+        runId: "resume-test",
+        outDir,
+        armKeyPath,
+        cases,
+        basePrompt: "Base prompt.",
+        formalProtocolText: "Formal protocol.",
+        reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+        dryRun: true,
+      }),
+    ).rejects.toThrow(/never resumed or overwritten/);
+
+    // 3. Simulate crash: delete dev-02/web_only ledger and corrupt dev-01/evidence_only ledger
+    rmSync(path.join(outDir, "ledgers", "dev-02__web_only__1.json"));
+    writeFileSync(path.join(outDir, "ledgers", "dev-01__evidence_only__1.json"), "{truncated json", "utf8");
+
+    const callsOnResume: string[] = [];
+    const resumeAdapter = mockAdapter((call: Call) => {
+      callsOnResume.push(`${call.ref.caseId}:${call.ref.arm}`);
+      const arm = call.ref.arm as FormalAblationArmId;
+      const text = wrap(makeProse(500, `Resumed answer for ${call.ref.caseId}.`));
+      return {
+        status: "ok",
+        turns: 2,
+        toolCalls: [
+          okWebSearch(call.ref.caseId),
+          ...(arm === "evidence_plus_formal"
+            ? [{ name: VERIFIER_TOOL, input: "{}", startedAt: "2026-12-25T10:00:01.000Z", latencyMs: 5, status: "ok" as const, resultUrls: [] }]
+            : []),
+        ],
+        rawOutput: text,
+        outputText: text,
+      };
+    });
+
+    const resumed = await runFormalAblation({
+      runId: "resume-test",
+      outDir,
+      armKeyPath,
+      cases,
+      basePrompt: "Base prompt.",
+      formalProtocolText: "Formal protocol.",
+      reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+      adapter: resumeAdapter,
+      concurrency: 2,
+      resume: true,
+    });
+
+    expect(resumed.parityProblems).toEqual([]);
+    expect(resumed.formatProblems).toEqual([]);
+    expect(resumed.resumedCount).toBe(6);
+    expect(callsOnResume.sort()).toEqual(["dev-01:evidence_only", "dev-02:web_only"]);
+    expect(resumed.armKey.blindingSalt).toBe(originalSalt);
+    // Blind answer IDs stay identical because blindingSalt was preserved
+    expect(resumed.blindAnswers.map((a) => a.answerId)).toEqual(first.blindAnswers.map((a) => a.answerId));
+    // blindingSalt never leaks into blindDir or outDir
+    expect(readFileSync(path.join(resumed.blindDir, "blind-answers.json"), "utf8")).not.toContain(originalSalt);
+    expect(readFileSync(path.join(outDir, "summary.json"), "utf8")).not.toContain(originalSalt);
+
+    // 4. Resuming an already-complete run makes ZERO adapter calls
+    const zeroCalls: Call[] = [];
+    const secondResume = await runFormalAblation({
+      runId: "resume-test",
+      outDir,
+      armKeyPath,
+      cases,
+      basePrompt: "Base prompt.",
+      formalProtocolText: "Formal protocol.",
+      reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+      adapter: mockAdapter((call) => {
+        zeroCalls.push(call);
+        return { status: "error", error: "should not be called" };
+      }),
+      resume: true,
+    });
+    expect(zeroCalls).toHaveLength(0);
+    expect(secondResume.resumedCount).toBe(8);
+  });
+
+  it("checks all 5 dev-12 readiness gate lines (pass and fail cases)", async () => {
+    const dir = makeTempDir("ablation-gate-");
+    const cases = makeCases(12);
+
+    const makeDev12Adapter = (opts: {
+      graphRetrievedCases: number;
+      skipVerifierCase?: string;
+      capHitCases?: { arm: FormalAblationArmId; caseIds: string[] };
+      skipArm3ReviewCase?: string;
+      wideSpreadCase?: string;
+    }) => {
+      let roundCounter = 0;
+      return mockAdapter((call: Call) => {
+        const arm = call.ref.arm as FormalAblationArmId;
+        const caseIdx = Number(call.ref.caseId.replace("dev-", ""));
+        const isReview = arm === "evidence_plus_review" && call.prompt.startsWith(ARM3_SELF_REVIEW_PROMPT);
+        const isSpreadRepair = call.prompt.includes("within-case length spread limit");
+
+        if (opts.skipArm3ReviewCase === call.ref.caseId && isReview) {
+          // Return identical text on round 1 -> actually still completes 1 round; to simulate 0 review rounds,
+          // exhaust turns on initial draft below.
+        }
+
+        const hitCap = Boolean(opts.capHitCases && opts.capHitCases.arm === arm && opts.capHitCases.caseIds.includes(call.ref.caseId));
+        if (hitCap) {
+          return { status: "timeout", error: "timed out after 1200000 ms", turns: 10, toolCalls: [okWebSearch(call.ref.caseId)], latencyMs: 1_200_001 };
+        }
+
+        const words =
+          opts.wideSpreadCase === call.ref.caseId
+            ? arm === "evidence_only" ? 450 : arm === "web_only" ? 550 : 500
+            : 500;
+        const text = wrap(makeProse(words, `Dev12 ${call.ref.caseId} ${isReview ? `rev-${roundCounter++}` : "draft"}.`));
+
+        const toolCalls: ToolCall[] = isSpreadRepair
+          ? []
+          : [
+              okWebSearch(call.ref.caseId),
+              ...(arm === "evidence_plus_formal"
+                ? [
+                    {
+                      name: "mcp__onco__get_graph_claims",
+                      input: JSON.stringify({ query: call.ref.caseId }),
+                      startedAt: "2026-12-25T10:00:00.500Z",
+                      latencyMs: 5,
+                      status: "ok" as const,
+                      resultUrls: [],
+                    },
+                    ...(opts.skipVerifierCase === call.ref.caseId
+                      ? []
+                      : [
+                          {
+                            name: VERIFIER_TOOL,
+                            input: JSON.stringify({ graph: { claims: [] } }),
+                            startedAt: "2026-12-25T10:00:01.000Z",
+                            latencyMs: 5,
+                            status: "ok" as const,
+                            resultUrls: [],
+                          },
+                        ]),
+                  ]
+                : []),
+            ];
+
+        const retrieved = caseIdx <= opts.graphRetrievedCases;
+        const transcript =
+          arm === "evidence_plus_formal" && !isSpreadRepair
+            ? [
+                JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", id: "g1", name: "mcp__onco__get_graph_claims", input: {} }] } }),
+                JSON.stringify({
+                  type: "user",
+                  message: {
+                    content: [
+                      {
+                        type: "tool_result",
+                        tool_use_id: "g1",
+                        content: retrieved ? '{"covered":true,"claims":[{"id":"c1"}]}' : '{"covered":false,"claims":[]}',
+                      },
+                    ],
+                  },
+                }),
+              ].join("\n")
+            : undefined;
+
+        // If wideSpreadCase is set, keep the original word count on spread repair so spread stays > 50
+        const replyText = text;
+        const turns = opts.skipArm3ReviewCase === call.ref.caseId && arm === "evidence_plus_review" ? FORMAL_ABLATION_BUDGET.maxTurns : 2;
+
+        return {
+          status: "ok",
+          turns,
+          tokens: { input: 300, cacheRead: 0, cacheWrite: 0, output: 700 },
+          toolCalls,
+          rawOutput: replyText,
+          outputText: replyText,
+          latencyMs: 1000,
+          transcript,
+        };
+      });
+    };
+
+    // Pass case: 12/12 verifier, 9/12 graph retrieval, 0 cap hits, 12/12 arm 3 review, 12/12 spread compliant
+    const passOut = path.join(dir, "pass-run");
+    await runFormalAblation({
+      runId: "dev12-pass",
+      outDir: passOut,
+      cases,
+      basePrompt: "Base prompt.",
+      formalProtocolText: "Formal protocol.",
+      reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+      adapter: makeDev12Adapter({ graphRetrievedCases: 9 }),
+      concurrency: 3,
+    });
+    const passGate = checkReadinessGate(passOut);
+    expect(passGate.passed).toBe(true);
+    expect(passGate.totalCases).toBe(12);
+    expect(passGate.checks.formalVerifierCompleted).toEqual({ passed: true, actual: 12, required: 12, failingCaseIds: [] });
+    expect(passGate.checks.formalGraphRetrieval.passed).toBe(true);
+    expect(passGate.checks.formalGraphRetrieval.actual).toBe(9);
+    expect(passGate.checks.capHitsPerArm.passed).toBe(true);
+    expect(passGate.checks.arm3ReviewPerformed).toEqual({ passed: true, actual: 12, required: 12, failingCaseIds: [] });
+    expect(passGate.checks.wordSpreadCompliance.passed).toBe(true);
+    expect(passGate.metricsByArm.evidence_plus_formal.turns.median).toBeGreaterThan(0);
+    expect(passGate.metricsByArm.evidence_plus_formal.outputTokens.total).toBeGreaterThan(0);
+
+    // Fail case: fails lines 1, 2, 3, 4, and 5 simultaneously
+    const failOut = path.join(dir, "fail-run");
+    await runFormalAblation({
+      runId: "dev12-fail",
+      outDir: failOut,
+      cases,
+      basePrompt: "Base prompt.",
+      formalProtocolText: "Formal protocol.",
+      reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
+      adapter: makeDev12Adapter({
+        graphRetrievedCases: 7, // < 8/12 -> line 2 fails
+        skipVerifierCase: "dev-01", // 11/12 -> line 1 fails
+        capHitCases: { arm: "web_only", caseIds: ["dev-02", "dev-03"] }, // 2/12 -> line 3 fails
+        skipArm3ReviewCase: "dev-04", // 0 review rounds -> line 4 fails
+        wideSpreadCase: "dev-05", // > 50 word spread -> line 5 fails
+      }),
+      concurrency: 3,
+    });
+    const failGate = checkReadinessGate(failOut);
+    expect(failGate.passed).toBe(false);
+    expect(failGate.checks.formalVerifierCompleted.passed).toBe(false);
+    expect(failGate.checks.formalVerifierCompleted.failingCaseIds).toEqual(["dev-01"]);
+    expect(failGate.checks.formalGraphRetrieval.passed).toBe(false);
+    expect(failGate.checks.formalGraphRetrieval.actual).toBe(7);
+    expect(failGate.checks.capHitsPerArm.passed).toBe(false);
+    expect(failGate.checks.capHitsPerArm.failingArms).toContain("web_only");
+    expect(failGate.checks.arm3ReviewPerformed.passed).toBe(false);
+    expect(failGate.checks.arm3ReviewPerformed.failingCaseIds).toEqual(["dev-04"]);
+    expect(failGate.checks.wordSpreadCompliance.passed).toBe(false);
+    expect(failGate.failures.length).toBeGreaterThanOrEqual(5);
   });
 });

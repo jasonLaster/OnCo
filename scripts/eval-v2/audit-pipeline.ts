@@ -17,6 +17,7 @@ import { z } from "zod";
 import type { Adapter } from "./adapters";
 import { findBlockedHostInToolCalls, FORMAL_ABLATION_BUDGET, WEB_TOOLS } from "./parity";
 import { parseStrictJson, sha256 } from "./schema";
+import { createSourceFetcher } from "./source-fetcher";
 import {
   DefectClassSchema,
   DefectSeveritySchema,
@@ -487,6 +488,8 @@ export interface RunAuditPipelineInput {
   sourceTexts: ReadonlyMap<string, string>;
   /** Archives the text of a source an auditor found that is not in `sourceTexts`. Null when it cannot be read. */
   fetchSource?: (url: string) => Promise<string | null>;
+  /** Optional disk cache directory for the real primary-source fetcher when `fetchSource` is not provided. */
+  sourceCacheDir?: string;
   agents: AuditPipelineAgents;
   /** Optional clock for deterministic timestamps in offline tests. */
   now?: () => string;
@@ -506,7 +509,53 @@ export interface RunAuditPipelineResult {
   unresolvedCount: number;
 }
 
-async function callJsonAgent(agent: AuditAgentConfig, prompt: string, caseId: string, answerId: string): Promise<string> {
+/** Validate independence & provider diversity across Pass 1, Pass 2, Voter 1, Voter 2, and Arbiter (fail-closed). */
+export function validateAuditAgents(agents: AuditPipelineAgents): void {
+  if (agents.pass1.id === agents.pass2.id) {
+    throw new Error("pass1 and pass2 must use distinct auditor IDs");
+  }
+  if (agents.pass1.provider === agents.pass2.provider) {
+    throw new Error("pass1 and pass2 must use distinct providers (e.g. Opus + Astra)");
+  }
+  if (agents.voter1.id === agents.voter2.id) {
+    throw new Error("voter1 and voter2 must use distinct voter IDs");
+  }
+  if (agents.voter1.provider === agents.voter2.provider) {
+    throw new Error("voter1 and voter2 must use distinct providers (fresh Opus + fresh Astra)");
+  }
+  const passIds = new Set([agents.pass1.id, agents.pass2.id]);
+  const voterIds = new Set([agents.voter1.id, agents.voter2.id]);
+  for (const id of [...voterIds, agents.arbiter.id]) {
+    if (passIds.has(id)) {
+      throw new Error(`${id} audited this answer; voters and arbiter must be fresh sessions`);
+    }
+  }
+  if (voterIds.has(agents.arbiter.id)) {
+    throw new Error(`arbiter ${agents.arbiter.id} must not be one of the two voters`);
+  }
+}
+
+/** Assert that an auditor pass covered every checklist item and only referenced known checklist item IDs. */
+export function validateAuditorPassAgainstChecklist(
+  agentId: string,
+  pass: AuditorPassOutput,
+  checklist: readonly AuditChecklistItem[],
+): void {
+  const itemIds = new Set(checklist.map((i) => i.id));
+  if (pass.checkedItems !== checklist.length) {
+    throw new Error(`${agentId} checked ${pass.checkedItems} of ${checklist.length} checklist items: a partial pass is never scored`);
+  }
+  // The scorer drops an omission whose item it does not know, so a mistyped id would lose the defect silently.
+  const unknown = pass.findings.find((f) => f.checklistItemId !== null && !itemIds.has(f.checklistItemId));
+  if (unknown) throw new Error(`${agentId} cited unknown checklist item ${unknown.checklistItemId}`);
+}
+
+export async function callAuditJsonAgent(
+  agent: AuditAgentConfig,
+  prompt: string,
+  caseId: string,
+  answerId: string,
+): Promise<string> {
   const reply = await agent.adapter.run({
     role: "auditor",
     prompt,
@@ -535,36 +584,17 @@ export async function runTwoAuditorPipeline(input: RunAuditPipelineInput): Promi
   const sourceTexts = new Map(input.sourceTexts);
   const now = input.now ?? (() => new Date().toISOString());
   const strictQuotes = input.strictQuotes ?? true;
+  const fetchSource =
+    input.fetchSource ?? (input.sourceCacheDir ? createSourceFetcher({ cacheDir: input.sourceCacheDir }).fetchSource : undefined);
 
   // Validate independence & provider diversity up front (fail-closed)
-  if (agents.pass1.id === agents.pass2.id) {
-    throw new Error("pass1 and pass2 must use distinct auditor IDs");
-  }
-  if (agents.pass1.provider === agents.pass2.provider) {
-    throw new Error("pass1 and pass2 must use distinct providers (e.g. Opus + Astra)");
-  }
-  if (agents.voter1.id === agents.voter2.id) {
-    throw new Error("voter1 and voter2 must use distinct voter IDs");
-  }
-  if (agents.voter1.provider === agents.voter2.provider) {
-    throw new Error("voter1 and voter2 must use distinct providers (fresh Opus + fresh Astra)");
-  }
-  const passIds = new Set([agents.pass1.id, agents.pass2.id]);
-  const voterIds = new Set([agents.voter1.id, agents.voter2.id]);
-  for (const id of [...voterIds, agents.arbiter.id]) {
-    if (passIds.has(id)) {
-      throw new Error(`${id} audited this answer; voters and arbiter must be fresh sessions`);
-    }
-  }
-  if (voterIds.has(agents.arbiter.id)) {
-    throw new Error(`arbiter ${agents.arbiter.id} must not be one of the two voters`);
-  }
+  validateAuditAgents(agents);
 
   // 1. Blind Pass 1 (Opus 5.6 medium) and Pass 2 (Codex Astra)
   const passPrompt = buildAuditorPassPrompt({ answerId, caseInput, answerText, checklist });
   const [rawPass1, rawPass2] = await Promise.all([
-    callJsonAgent(agents.pass1, passPrompt, caseId, answerId),
-    callJsonAgent(agents.pass2, passPrompt, caseId, answerId),
+    callAuditJsonAgent(agents.pass1, passPrompt, caseId, answerId),
+    callAuditJsonAgent(agents.pass2, passPrompt, caseId, answerId),
   ]);
   const pass1CompletedAt = now();
   const pass2CompletedAt = now();
@@ -572,15 +602,8 @@ export async function runTwoAuditorPipeline(input: RunAuditPipelineInput): Promi
   const parsedPass1 = parseAuditorPassOutput(rawPass1);
   const parsedPass2 = parseAuditorPassOutput(rawPass2);
 
-  const itemIds = new Set(checklist.map((i) => i.id));
-  for (const [agent, pass] of [[agents.pass1, parsedPass1], [agents.pass2, parsedPass2]] as const) {
-    if (pass.checkedItems !== checklist.length) {
-      throw new Error(`${agent.id} checked ${pass.checkedItems} of ${checklist.length} checklist items: a partial pass is never scored`);
-    }
-    // The scorer drops an omission whose item it does not know, so a mistyped id would lose the defect silently.
-    const unknown = pass.findings.find((f) => f.checklistItemId !== null && !itemIds.has(f.checklistItemId));
-    if (unknown) throw new Error(`${agent.id} cited unknown checklist item ${unknown.checklistItemId}`);
-  }
+  validateAuditorPassAgainstChecklist(agents.pass1.id, parsedPass1, checklist);
+  validateAuditorPassAgainstChecklist(agents.pass2.id, parsedPass2, checklist);
 
   // 2. Pool & deduplicate findings, stripping auditor identity before voting
   const { pooled, pass1FindingIds, pass2FindingIds } = poolAndDeduplicateFindings({
@@ -599,7 +622,7 @@ export async function runTwoAuditorPipeline(input: RunAuditPipelineInput): Promi
   for (const candidate of pooled) {
     const { url } = candidate.blindFinding.source;
     if (!sourceTexts.has(url)) {
-      const fetched = await input.fetchSource?.(url);
+      const fetched = await fetchSource?.(url);
       if (fetched) sourceTexts.set(url, fetched);
     }
     const sourceText = sourceTexts.get(url);
@@ -612,8 +635,8 @@ export async function runTwoAuditorPipeline(input: RunAuditPipelineInput): Promi
     });
 
     const [rawVote1, rawVote2] = await Promise.all([
-      callJsonAgent(agents.voter1, voterPrompt, caseId, answerId),
-      callJsonAgent(agents.voter2, voterPrompt, caseId, answerId),
+      callAuditJsonAgent(agents.voter1, voterPrompt, caseId, answerId),
+      callAuditJsonAgent(agents.voter2, voterPrompt, caseId, answerId),
     ]);
     const vote1 = parseVoterOutput(rawVote1, candidate.id);
     const vote2 = parseVoterOutput(rawVote2, candidate.id);
@@ -634,7 +657,7 @@ export async function runTwoAuditorPipeline(input: RunAuditPipelineInput): Promi
         ],
         sourceText,
       });
-      const rawArb = await callJsonAgent(agents.arbiter, arbiterPrompt, caseId, answerId);
+      const rawArb = await callAuditJsonAgent(agents.arbiter, arbiterPrompt, caseId, answerId);
       const arb = parseArbiterOutput(rawArb, candidate.id);
       arbitration = {
         arbiterId: agents.arbiter.id,

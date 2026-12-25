@@ -166,7 +166,8 @@ test("the evidence checks read through internal records, not whole entity pages"
   assert.deepEqual(found.trials.map(t => t.id), ["laura"]);
   assert.equal(found.results[0].estimate, 0.16);
   assert.equal(found.openObjections[0].id, "d");
-  const checked = JSON.parse((await call(ctx, "verify_argument", { draft_answer: "LAURA (PMID 1000001, PMID 7654321).", regimen: ["FOLFOX"], patient_factors: [], trials: ["LAURA"] })).text);
+  const checked = JSON.parse((await call(ctx, "verify_argument", { draft_answer: "LAURA (PMID 1000001, PMID 7654321).", regimen: ["FOLFOX"], patient_factors: [], key_chart_facts: ["EGFR exon 19 deletion"], trials: ["LAURA"] })).text);
+  assert.deepEqual(checked.uncoveredChartFacts, [{ fact: "EGFR exon 19 deletion", notMentioned: ["EGFR"] }]);
   assert.deepEqual(checked.unverifiedIds, ["PMID 7654321"]);
   assert.ok(checked.omittedSafetyGates.some(g => g.gate === "dpyd-before-fluoropyrimidine"));
   assert.ok(!seen.some(n => n.includes("getEntity")));

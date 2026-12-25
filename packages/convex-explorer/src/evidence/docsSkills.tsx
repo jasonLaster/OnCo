@@ -202,12 +202,12 @@ export function SkillMcpDoc() {
             <tr>
               <td><code>check_trial_fit_and_safety</code></td>
               <td><code>regimen*</code>, <code>patient_factors*</code>, <code>trials</code>, <code>prior_drugs</code></td>
-              <td>US label safety steps for every drug in the regimen, and trial entry rules that touch the patient&rsquo;s facts. It never decides eligibility or safety.</td>
+              <td>US label safety steps this chart triggers, routine label steps listed apart, and trial entry rules that touch the patient&rsquo;s facts. It never decides eligibility or safety.</td>
             </tr>
             <tr>
               <td><code>verify_argument</code></td>
-              <td><code>draft_answer*</code>, <code>regimen*</code>, <code>patient_factors*</code>, <code>trials</code>, <code>prior_drugs</code>, <code>sourced_figures</code>, <code>web_verified_ids</code>, <code>pivot_unknown</code></td>
-              <td>What a finished draft left out or could not support: missed safety steps, unverified PMIDs and NCT numbers, unmatched figures and trials to recheck on the web.</td>
+              <td><code>draft_answer*</code>, <code>key_chart_facts*</code>, <code>regimen*</code>, <code>patient_factors*</code>, <code>max_words</code>, <code>trials</code>, <code>prior_drugs</code>, <code>sourced_figures</code>, <code>web_verified_ids</code>, <code>pivot_unknown</code></td>
+              <td>What a finished draft left out or could not support: chart facts it skipped, missed safety steps, unverified PMIDs and NCT numbers, unmatched figures and trials to recheck on the web.</td>
             </tr>
             <tr>
               <td><code>search_claims</code></td>

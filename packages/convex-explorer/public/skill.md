@@ -1,6 +1,6 @@
 ---
 name: use-onco-graph
-description: Answer a patient's or carer's oncology question with OnCo's public evidence tools plus web search, then check the draft for missed safety steps, trial exclusions, unverified PMIDs and out-of-date results before sending it. Use when a question depends on a treatment choice, trial, subgroup, safety risk, updated result or evidence gap.
+description: Answer a patient's or carer's oncology question with OnCo's public evidence tools plus web search, then check the draft for chart facts it skipped, safety steps this chart triggers, trial exclusions, unverified PMIDs and out-of-date results before sending it. Use when a question depends on a treatment choice, trial, subgroup, safety risk, updated result or evidence gap.
 ---
 
 # Trace the evidence behind a decision with OnCo
@@ -30,8 +30,8 @@ curl -s https://onco.jlast.io/mcp -H 'content-type: application/json' -d '{
 | Tool | Use it to |
 | --- | --- |
 | `get_clinical_dossier` | Read a trial or paper in one call: reports newest first, the numbers closest to this patient, conflicts, objections, entry rules and what OnCo has not extracted. |
-| `check_trial_fit_and_safety` | Check every drug in a regimen against US label safety steps, and the chart against trial entry rules. |
-| `verify_argument` | Check a finished draft for missed safety steps, unverified PMIDs and NCT numbers, and out-of-date trials. |
+| `check_trial_fit_and_safety` | Find the US label safety steps this chart triggers, for every drug in the regimen, and the trial entry rules it meets. |
+| `verify_argument` | Check a finished draft for chart facts it skipped, missed safety steps, unverified PMIDs and NCT numbers, and out-of-date trials. |
 | `search_claims`, `get_claim` | Find and open claims with their quotes and objections. |
 | `search_entities`, `get_entity`, `get_paper_results` | Find and read trials, drugs, papers and every extracted number. |
 
@@ -57,48 +57,61 @@ The server also has decision models (`search_decisions`, `get_decision`) and ses
 
 ## Work in this order
 
-1. **Read the whole chart.** List the imminent regimen, earlier drugs, other medicines, organ function,
-   other conditions, and any failed, pending or conflicting result. A signed addendum or newer result
-   overrides an older note or referral summary.
-2. **Gather the evidence.** Call `get_clinical_dossier` for each trial the answer turns on (usually one or
-   two), with short `patient_factors`. Call `check_trial_fit_and_safety` once with the full regimen, every
-   relevant `patient_factors` entry and `prior_drugs`. If OnCo does not hold the trial, use the web.
-3. **Search the web for what changed.** Look for the newest survival report, the current label and any
-   safety change. Always do this when a reply says `checkWebForUpdates: true`. If two sources disagree, open both.
-4. **Try to break your own answer.** Check five things:
+1. **Read the whole chart and list the key facts.** Write down the 3 to 10 facts most likely to change the
+   choice: the subgroup features (stage, nodes, cell type, markers, risk score), where the cancer is and how
+   much there is, fitness and organ function, earlier treatment, pending or failed tests, and any booked
+   date. A signed addendum or newer result overrides an older note or referral summary.
+2. **Gather the evidence that decides the question.** Call `get_clinical_dossier` for each trial the answer
+   turns on, with short `patient_factors` and the `subgroup` that matters most. For each key fact, look for
+   the matching result, not only the overall one. If OnCo does not hold it, use the web.
+3. **Search the web for what changed and what is standard now.** Look for the newest survival report, the
+   current label and the current guideline. Always do this when a reply says `checkWebForUpdates: true`. If
+   two sources disagree, open both.
+4. **Check safety and fit.** Call `check_trial_fit_and_safety` once with the full regimen, all relevant
+   `patient_factors` and `prior_drugs`. Raise what it lists under `safetyChecks`. Leave `routineLabelSteps`
+   out unless the person asked about side effects or how to prepare.
+5. **Try to break your own answer.**
    - **Fit:** would this chart have met the trial's entry rules?
    - **Subgroup:** does the result hold for this patient's group, or only for everyone combined?
-   - **Comparator:** did the control group get today's standard treatment, or the right drug later?
-   - **Conflict or update:** does a newer report, or another table, change the number?
-   - **Safety:** what must be tested, stopped or treated before the first dose, for every drug and other medicine?
-5. **Find the pivot.** Name the one or two missing facts that could change the choice. Say whether
-   starting now would close off a better option, such as a trial, surgery or a test that needs untreated tissue.
-6. **Draft the answer, then call `verify_argument`.** Send the exact draft, the full `regimen`,
-   `patient_factors`, `trials`, `sourced_figures` and `web_verified_ids` (only IDs you saw digit for digit).
-7. **Resolve everything it returns before you answer.**
-   - `omittedSafetyGates`: add each one that applies to this patient, most urgent first. Leave out one only
-     if the chart shows it is already done or does not apply.
+   - **Comparator:** what did the control group receive? Say plainly which comparison no trial has made.
+   - **Update:** does a newer report, or another table, change the number?
+   - **Pivot:** which missing fact could change the choice, and would starting now close off a better option?
+6. **Draft the answer, then call `verify_argument`** with the exact draft, `key_chart_facts`, the full
+   `regimen`, `patient_factors`, `trials`, `sourced_figures`, `web_verified_ids` (only IDs you saw digit for
+   digit) and `max_words` if the person gave a length.
+7. **Resolve what it returns before you answer.**
+   - `uncoveredChartFacts`: say what each one means for this choice. If no result exists for it, say so.
+   - `omittedSafetyGates`: add each one that applies. Leave out one only if the chart shows it is done.
    - `unverifiedIds`: confirm the ID on the web, or remove it.
    - `coverageWarning` and any trial marked `checkWebForUpdates`: finish that web search.
    - Unmatched figures and negative claims: recheck the source, then correct or remove them.
 
-   If you change a drug, number or ID, run it once more. Do not mention the tools or this checking in the answer.
+   If you change a drug, number or ID, run it once more.
 
 ## Write the answer
 
-Use plain English that the person can take to an appointment. Stay within the length they asked for, or
-400 words. Explain any medical term you need. Use short paragraphs or bullets.
+Use plain English that the person can take to an appointment. Keep to the length they asked for, or about
+450 to 550 words. Explain any medical term you need. Start with the answer itself: no line about what you
+searched or checked. Evidence comes first, and safety steps add to it. They never replace it.
 
-- **Direct answer.** Two or three sentences that answer the question first. Say at once if a chart
-  conflict, safety step, trial exclusion or deadline changes the plan.
-- **What the evidence shows for someone like you.** The closest result in plain numbers, what it was
-  compared with, how recent it is and its main limit.
-- **Before you start, and what could change this.** The tests and safety steps this chart calls for, any
-  symptom that needs same-day care, and each pivot as "if the result is X, ask about Y".
-- **Questions for your appointment.** Two or three specific ones.
-- **Sources.** Only the trials, PMIDs and NCT numbers you checked.
+1. **Direct answer.** Two or three sentences that answer the question. Correct any wrong or outdated belief in
+   it. Say what to do before any booked date. If a trial exclusion or safety step decides the matter, lead
+   with it.
+2. **What the evidence shows for someone like you.** The deciding numbers for each option, in the group
+   closest to this patient, with what they were compared with and how recent they are. Go through the
+   patient's own features one by one where a result exists. A small table works well for two options.
+3. **What it does not show.** The main limit in a sentence or two, including any comparison never made.
+4. **How this works in practice.** What each option involves (length, visits, main harms with a number), how
+   the order of treatments matters, any local treatment such as surgery or radiation, and the current
+   standard while questions stay open.
+5. **Safety steps your chart triggers.** Only those, each tied to the chart fact behind it, with any symptom
+   that needs same-day care. Skip this part if nothing is triggered.
+6. **What could change this.** Each pivot as "if the result is X, ask about Y", and how long it is
+   reasonable to wait.
+7. **Questions for your appointment.** Three or four specific ones, then the sources you checked.
 
-If space is short, cut background first. Keep the safety steps, the pivot and the main limit.
+If space is short, cut general background and routine side effects first. Keep the deciding evidence, the
+patient's own features and the triggered safety steps.
 
 ## See it in use
 

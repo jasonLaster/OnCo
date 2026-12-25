@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { checkArgs, TOOLS } from "../../packages/convex-mirror/convex/lib/agentTools.js";
+import { chartFactCoverage } from "../../packages/convex-mirror/convex/lib/chartFacts.js";
 import { drugsInText, expandRegimen } from "../../packages/convex-mirror/convex/lib/regimens.js";
 import { SAFETY_GATES } from "../../packages/convex-mirror/convex/lib/safetyGates.js";
 import { checkTrialFitAndSafety, citedIds, freshness, getClinicalDossier, verifyArgument } from "../../packages/convex-mirror/convex/lib/semiFormal.js";
@@ -30,7 +31,7 @@ const db = editionDb({
   graph: { slices: [] },
 });
 const dossier = (args: object, on = db) => getClinicalDossier(on, args, TODAY);
-const verify = (args: object, on = db) => verifyArgument(on, { regimen: ["osimertinib"], patient_factors: [], draft_answer: "Draft.", ...args }, TODAY);
+const verify = (args: object, on = db) => verifyArgument(on, { regimen: ["osimertinib"], patient_factors: [], key_chart_facts: ["ECOG 1"], draft_answer: "Draft.", ...args }, TODAY);
 const gates = (rows: { gate: string }[]) => rows.map(r => r.gate);
 
 describe("trial identity", () => {
@@ -98,10 +99,22 @@ describe("regimen-wide safety", () => {
   it("covers ketoacidosis, arterial events, hepatitis B and ejection fraction", async () => {
     const missing = async (regimen: string[], patient_factors: string[] = []) => gates((await verify({ regimen, patient_factors, draft_answer: "Ask your team." })).omittedSafetyGates);
     expect(await missing(["capivasertib"], ["HbA1c 7.9%, type 2 diabetes"])).toEqual(expect.arrayContaining(["ketoacidosis-urgent", "glucose-before-start", "glucose-hold-threshold", "hba1c-trial-gap"]));
-    expect(await missing(["alpelisib"])).toContain("ketoacidosis-urgent");
+    expect(await missing(["alpelisib"], ["empagliflozin"])).toContain("ketoacidosis-urgent");
     expect(await missing(["ponatinib"], ["NSTEMI with stent 22 months ago"])).toEqual(expect.arrayContaining(["arterial-events-boxed", "ponatinib-arterial-occlusive-event"]));
     expect(await missing(["venetoclax plus obinutuzumab"])).toEqual(expect.arrayContaining(["hbv-screen", "tls-prophylaxis"]));
-    expect(await missing(["Enhertu"])).toContain("lvef-baseline");
+    expect(await missing(["Enhertu"], ["prior doxorubicin 240 mg/m2"])).toContain("lvef-baseline");
+  });
+  it("keeps label steps for everyone apart from the ones this chart triggers", async () => {
+    const run = (regimen: string[], patient_factors: string[]) => checkTrialFitAndSafety(db, { regimen, patient_factors, trials: [] });
+    const plain = await run(["lorlatinib", "alectinib"], ["two brain metastases", "baseline lipids normal", "no diabetes"]);
+    expect(gates(plain.safetyChecks)).toEqual(["cns-effects"]);
+    expect(gates(plain.routineLabelSteps)).toEqual(expect.arrayContaining(["lipids-baseline", "qt-ecg-baseline"]));
+    expect(gates((await run(["lorlatinib"], ["LDL 190 on atorvastatin"])).safetyChecks)).toContain("lipids-baseline");
+    expect(gates((await run(["pemetrexed"], ["EGFR/ALK negative"])).safetyChecks)).not.toContain("kidney-threshold");
+    expect(gates((await run(["pemetrexed"], ["eGFR 38 mL/min"])).safetyChecks)).toContain("kidney-threshold");
+    // A step that can prevent a death at the first dose is raised whatever the chart says.
+    expect(gates((await run(["mFOLFIRINOX"], [])).safetyChecks)).toContain("dpyd-before-fluoropyrimidine");
+    expect(gates((await verify({ regimen: ["alectinib"], draft_answer: "Ask your team." })).omittedSafetyGates)).toEqual([]);
   });
   it("needs an affirmed chart fact, never an unnamed exposure or a denied history", async () => {
     const run = (patient_factors: string[]) => checkTrialFitAndSafety(db, { regimen: ["ponatinib"], patient_factors, trials: [] });
@@ -124,6 +137,41 @@ describe("regimen-wide safety", () => {
   });
   it("the generated label rules match the reasoning engine's", () => {
     expect(readFileSync(new URL("../../packages/convex-mirror/convex/lib/labelRuleGates.js", import.meta.url), "utf8")).toBe(render());
+  });
+});
+
+describe("chart fact coverage", () => {
+  it("names the facts a draft never deals with", async () => {
+    const v = await verify({
+      key_chart_facts: ["PD-L1 TPS 20%", "cT2bN2 squamous", "two 6 mm brain metastases", "ECOG 1, bilirubin 0.8", "infusion booked tomorrow"],
+      draft_answer: "Ask before the infusion. Lorlatinib kept brain tumors under control. You are fit enough for treatment.",
+    });
+    expect(v.uncoveredChartFacts).toEqual([
+      { fact: "PD-L1 TPS 20%", notMentioned: ["PD-L1"] }, { fact: "cT2bN2 squamous", notMentioned: ["lymph nodes", "cell type"] },
+      { fact: "ECOG 1, bilirubin 0.8", notMentioned: ["liver function"] },
+    ]);
+    expect(v.toResolve[0]).toContain("uncoveredChartFacts");
+  });
+  it.each([
+    ["Liver-only disease, four lesions", "Your cancer is only in the liver, so ask about surgery."],
+    ["RCB-II residual disease", "Some cancer was left after chemotherapy."],
+    ["IPI 2, GCB subtype", "People with an IPI score of 2 and the GCB type saw little gain."],
+    ["del(17p) in 28% of nuclei", "Your 17p change matters."],
+    ["NGS pending 7-10 days", "Wait for the results."],
+    ["DNA-only panel, insufficient cellularity", "Ask for a new biopsy with RNA testing."],
+    ["prior everolimus pneumonitis", "Everolimus inflamed your lungs: this is pneumonitis."],
+  ])("accepts plain words for %s", (fact, draft) => {
+    expect(chartFactCoverage([fact], draft).uncovered).toEqual([]);
+    expect(chartFactCoverage([fact], "Talk to your team.").uncovered).toHaveLength(1);
+  });
+  it("does not read ordinary words as gene names, and says when it cannot check", () => {
+    expect(chartFactCoverage(["bone mets, three spots"], "Three bone spots.").uncovered).toEqual([]);
+    expect(chartFactCoverage(["61 M"], "Hello.").notCheckable).toEqual(["61 M"]);
+  });
+  it("uses the length the person asked for, not a fixed one", async () => {
+    const long = "word ".repeat(500);
+    expect((await verify({ draft_answer: long })).toResolve.join()).not.toContain("words");
+    expect((await verify({ draft_answer: long, max_words: 400 })).toResolve.join()).toContain("over the 400 asked for");
   });
 });
 
@@ -152,9 +200,10 @@ describe("arguments", () => {
   it("lists the three tools first and refuses unknown or missing fields", () => {
     expect(TOOLS.slice(0, 3).map((t: { name: string }) => t.name)).toEqual(["get_clinical_dossier", "check_trial_fit_and_safety", "verify_argument"]);
     expect(() => checkArgs("get_clinical_dossier", {})).toThrow(/trial or pmid/);
-    expect(() => checkArgs("verify_argument", { regimen: ["x"], patient_factors: [] })).toThrow(/draft_answer/);
+    expect(() => checkArgs("verify_argument", { key_chart_facts: ["a"], regimen: ["x"], patient_factors: [] })).toThrow(/draft_answer/);
+    expect(() => checkArgs("verify_argument", { draft_answer: "d", regimen: ["x"], patient_factors: [] })).toThrow(/key_chart_facts/);
     expect(() => checkArgs("check_trial_fit_and_safety", { regimen: [], patient_factors: [] })).toThrow(/regimen/);
-    expect(() => checkArgs("verify_argument", { draft_answer: "d", regimen: ["x"], patient_factors: [], sourced_figures: [{ pmid: "1", value: "39.1 months" }] })).toThrow(/bare number/);
+    expect(() => checkArgs("verify_argument", { draft_answer: "d", key_chart_facts: ["a"], regimen: ["x"], patient_factors: [], sourced_figures: [{ pmid: "1", value: "39.1 months" }] })).toThrow(/bare number/);
   });
 });
 

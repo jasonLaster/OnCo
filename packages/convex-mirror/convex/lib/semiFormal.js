@@ -8,6 +8,7 @@
 // DB: findTrials(text) -> trials; trial(id) -> trial|null; trialByNct(nct) -> trial|null; paper(pmid) -> paper|null;
 //     papersOfTrial(trial) -> papers; findPapers({text, drug, cancer}) -> papers; results(pmid) -> rows;
 //     objections(pmids, rows) -> [{id, claim, statement, result}]
+import { chartFactCoverage } from "./chartFacts.js";
 import { classifyTrialMatch, normalizeEntityName, TRIAL_MATCH_TIER } from "./entitySearch.js";
 import { LABEL_RULE_GATES } from "./labelRuleGates.js";
 import { drugsInText, expandRegimen } from "./regimens.js";
@@ -122,7 +123,7 @@ const TOPICS = {
   "disease volume": /\b(low|high)[- ]volume\b|chaarted/i,
 };
 
-/** "No history of stroke" must not trigger a stroke rule. */
+/** "No history of stroke" must not trigger a stroke rule, and the EGFR gene must not trigger an eGFR kidney rule. */
 export const affirmed = fact => String(fact).replace(/\b(no|without|denies|negative for|never had)\b(?! longer)[^.;,]*/gi, " ");
 const topicsOf = text => Object.keys(TOPICS).filter(name => TOPICS[name].test(text));
 
@@ -145,19 +146,47 @@ function matchRules(trial, factors, limit = 8) {
 
 // ---------- safety ----------
 
-/** Safety checks each drug in the regimen brings, split by whether they always apply or need something in the chart. */
+// A step that can prevent a death at the first dose, or decides whether the drug can be used at all, is always raised.
+const ALWAYS_RAISE = new Set(["dpyd-before-fluoropyrimidine", "hbv-screen", "tls-prophylaxis", "hla-a0201-test", "arterial-events-boxed"]);
+// Every other step that applies to all users of a drug is raised only when the chart gives this person a reason.
+const CHART_REASON = {
+  "ketoacidosis-urgent": /diabet|hba1c|glucose|insulin|metformin|gliflozin/i, "glucose-before-start": /diabet|hba1c|glucose|insulin|metformin|gliflozin/i,
+  "lvef-baseline": /heart|cardi|infarct|\bmi\b|nstemi|stemi|stent|coronary|lvef|ejection|doxorubicin|epirubicin|anthracycline/i,
+  "ild-boxed": /pneumonitis|\bild\b|interstitial|fibro(sis|tic)|thoracic radi|chemoradi|copd|emphysema/i,
+  "severe-skin-boxed": /rash|dermat|eczema|psoria|stevens/i, "qt-ecg-baseline": /\bqtc?\b|arrhythm|syncope|bradycard|atrial|heart|cardi|hypokal/i,
+  "immune-baseline-labs": /autoimmun|thyroid|transplant|colitis|crohn|lupus|rheumatoid|pneumonitis|hepatitis|steroid|prednis/i,
+  "lipids-baseline": /lipid|cholesterol|triglycerid|\bldl\b|statin/i, "cyp3a-inducer-contraindication": /rifamp|carbamazepine|phenytoin|phenobarbital|john.?s wort|enzalutamide|apalutamide/i,
+  "liver-tests-baseline": /liver (disease|impair|function)|hepat|cirrhos|bilirubin|\balt\b|\bast\b/i, "blood-pressure-potassium": /hypertens|blood pressure|potassium|hypokal|heart/i,
+  "oral-exam-calcium": /dental|tooth|teeth|\bjaw|hypocalc|crcl|renal|kidney/i, "eye-exam-baseline": /\beyes?\b|vision|cataract|glaucoma|cornea|retin|contact lens/i,
+  "vitamin-supplement": /b12|folate|folic|anaemi|anemi/i, "kidney-minerals": /renal|kidney|crcl|creatinine|magnes|hearing|neuropath/i,
+  "clot-prevention": /thrombo|embol|\bdvt\b|\bpe\b|clot|anticoag/i, "blood-type-screen": /transfus|anaemi|anemi/i, "ras-test": /\b[kn]?ras\b/i,
+  "perfusion-procedure-boxed": /bleed|anticoag|varices|thrombo|platelet|cirrhos/i,
+};
+
+/**
+ * Safety steps for a regimen. `checks` are the ones to raise: triggered by this chart, or able to prevent a death at
+ * the first dose. `routine` are label steps for everyone on the drug, with nothing in this chart to single them out.
+ */
 export function safetyFor(drugs, chart) {
-  const matching = re => chart.filter(f => re.test(affirmed(f)));
+  const matching = re => chart.filter(f => re.test(affirmed(f).replace(/\bEGFR\b(?!\s*[:=]?\s*\d+ ?(mL|$))/g, " ")));
   const checks = [];
   const alsoAsk = [];
+  const routine = [];
   for (const gate of SAFETY_GATES) {
     const hit = drugs.filter(d => gate.drugs[d]);
     if (!hit.length) continue;
     const trigger = gate.trigger ? new RegExp(gate.trigger, "i") : null;
+    const reason = CHART_REASON[gate.id];
+    // "Baseline lipids normal" is not a reason to raise a lipid warning.
+    const reasons = reason ? matching(reason).filter(f => !/\bnormal\b/i.test(f)).slice(0, 3) : [];
+    if (gate.priority === "must" && !ALWAYS_RAISE.has(gate.id) && !reasons.length) {
+      routine.push({ gate: gate.id, drugs: hit, action: gate.action });
+      continue;
+    }
     if (gate.priority === "triggered" && !matching(trigger).length) continue;
     const row = {
       gate: gate.id, drugs: hit, phase: gate.phase, action: gate.action,
-      ...(trigger ? { because: matching(trigger).slice(0, 3) } : {}),
+      ...(trigger ? { because: matching(trigger).slice(0, 3) } : reasons.length ? { because: reasons } : {}),
       label: hit.slice(0, 2).map(d => ({ drug: d, section: gate.drugs[d].section, quote: gate.drugs[d].quote, url: setidUrl(gate.drugs[d].setid), effective: gate.drugs[d].effective })),
     };
     (gate.priority === "also" ? alsoAsk : checks).push({ row, addressed: new RegExp(gate.addressed, "i") });
@@ -173,7 +202,7 @@ export function safetyFor(drugs, chart) {
       addressed: new RegExp(rule.addressed, "i"),
     });
   }
-  return { checks, alsoAsk };
+  return { checks, alsoAsk, routine };
 }
 const REVIEWED = new Set([...SAFETY_GATES.flatMap(g => Object.keys(g.drugs)), ...LABEL_RULE_GATES.flatMap(r => r.drugs)]);
 const SUPPORTIVE = new Set(["leucovorin", "prednisone", "dexamethasone"]);
@@ -284,7 +313,7 @@ function regimenView(args) {
 export async function checkTrialFitAndSafety(db, args) {
   const factors = args.patient_factors;
   const { drugs, expanded, unrecognised } = regimenView(args);
-  const { checks, alsoAsk } = safetyFor(drugs, factors);
+  const { checks, alsoAsk, routine } = safetyFor(drugs, factors);
   const trials = [];
   const trialsNotFound = [];
   for (const name of args.trials ?? []) {
@@ -298,6 +327,7 @@ export async function checkTrialFitAndSafety(db, args) {
     drugsWithNoCheckHere: notReviewed(drugs),
     safetyChecks: checks.map(c => c.row),
     alsoAsk: alsoAsk.map(({ row }) => ({ gate: row.gate, drugs: row.drugs, action: row.action })),
+    routineLabelSteps: routine, routineNote: "Label steps for everyone on these drugs. Nothing in this chart singles them out. Leave them out unless the person asked about side effects or preparation.",
     trialRules: trials.map(t => { const m = matchRules(t, factors, 10); return { trial: t.name, nct: t.nct, rulesHeld: m.total, matched: m.matched, ...(m.more ? { moreMatches: m.more } : {}) }; }),
     ...(trialsNotFound.length ? { trialsNotFound } : {}),
   };
@@ -373,12 +403,16 @@ export async function verifyArgument(db, args, today) {
       : { ...f, status: "not_found_in_onco", next: "Open the abstract or paper and confirm the number, arm and population, or drop it." });
   }
 
+  const coverage = chartFactCoverage(args.key_chart_facts, draft);
+
   const lines = sentences(draft);
   const negative = lines.filter(s => NEGATIVE.test(s)).slice(0, 5).map(s => clip(s, 240));
   const categorical = lines.filter(s => CATEGORICAL.test(s)).slice(0, 4).map(s => clip(s, 240));
   const wordCount = draft.trim().split(/\s+/).length;
   const stale = fresh.filter(f => f.checkWebForUpdates);
+  const maxWords = args.max_words ?? 550;
   const toResolve = [
+    ...(coverage.uncovered.length ? [coverage.uncovered.length + " uncoveredChartFacts: say what each means for this person's choice, with the matching result if there is one, or say plainly that it was not studied or you could not find it."] : []),
     ...(omitted.length ? [omitted.length + " omittedSafetyGates: add each to the answer in a few plain words, or drop the drug."] : []),
     ...(unverifiedIds.length ? ["unverifiedIds: open each source now and confirm the exact number, or delete it and cite the trial, journal and year."] : []),
     ...(omittedTrialRules.length ? ["omittedTrialRules: say whether this person would have been in the trial."] : []),
@@ -387,11 +421,13 @@ export async function verifyArgument(db, args, today) {
     ...(stale.length ? ["checkWebForUpdates: search for a newer report of " + stale.map(f => f.trial).join(", ") + "."] : []),
     ...(categorical.length ? ["categoricalWording: soften unless a label contraindication or trial rule says exactly this."] : []),
     ...(unrecognised.length ? ["regimenNotRecognised: check these labels yourself."] : []),
-    ...(wordCount > 400 ? ["The draft is " + wordCount + " words. Trim to 400 by cutting background, never a safety check."] : []),
+    ...(wordCount > maxWords * 1.1 ? ["The draft is " + wordCount + " words, over the " + maxWords + " asked for. Cut general background and routine safety text first. Keep the deciding evidence and the chart facts."] : []),
   ];
   return {
     status: toResolve.length ? "resolve_before_answering" : "nothing_missing_in_these_checks",
     toResolve,
+    uncoveredChartFacts: coverage.uncovered, coveredChartFacts: coverage.covered,
+    ...(coverage.notCheckable.length ? { chartFactsNotCheckable: coverage.notCheckable } : {}),
     omittedSafetyGates: omitted, addressedSafetyGates: covered.map(c => c.gate),
     unverifiedIds, verifiedIds, ...(webVerified.length ? { seenOnWebOnly: webVerified } : {}),
     omittedTrialRules, negativeClaims: negative, categoricalWording: categorical, figureChecks,
@@ -399,6 +435,6 @@ export async function verifyArgument(db, args, today) {
     regimen: expanded, drugsWithNoCheckHere: notReviewed(uniq([...drugs, ...mentioned])),
     ...(unrecognised.length ? { regimenNotRecognised: unrecognised } : {}), ...(trialsNotFound.length ? { trialsNotFound } : {}),
     pivotUnknown: args.pivot_unknown, coverageWarning: COVERAGE_WARNING,
-    limits: "These checks match drugs, words, identifiers and numbers. They cannot tell whether a figure fits this person or whether the advice is right. No clinical verdict.",
+    limits: "These checks match drugs, words, identifiers and numbers. A covered fact is only a fact the draft mentions. They cannot tell whether a figure fits this person or whether the advice is right. No clinical verdict.",
   };
 }

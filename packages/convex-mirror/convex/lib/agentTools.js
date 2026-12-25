@@ -61,10 +61,13 @@ const CHECK_TOOLS = [
   },
   {
     name: "verify_argument",
-    description: "Run on your finished draft before you answer. Reports what the draft LEFT OUT (safety steps for any drug in the regimen, trial exclusions that meet the chart), " +
+    description: "Run on your finished draft before you answer. Reports what the draft LEFT OUT (key chart facts it never deals with, safety steps this chart triggers, trial exclusions that meet the chart), " +
       "every PMID or NCT number OnCo cannot confirm, figures it cannot find, negative claims to confirm and trials whose newest report may be out of date. Fix each item, then answer.",
-    inputSchema: { type: "object", additionalProperties: false, required: ["draft_answer", "regimen", "patient_factors"], properties: {
-      draft_answer: str("The full draft, exactly as you plan to send it.", { maxLength: 9000 }), regimen: regimenArg, patient_factors: factors, trials: trialNames, prior_drugs: priorDrugs,
+    inputSchema: { type: "object", additionalProperties: false, required: ["draft_answer", "key_chart_facts", "regimen", "patient_factors"], properties: {
+      draft_answer: str("The full draft, exactly as you plan to send it.", { maxLength: 9000 }),
+      key_chart_facts: { type: "array", minItems: 1, maxItems: 12, items: { type: "string", maxLength: 200 }, description: "The 3 to 10 facts in the question and chart most likely to change the choice, one per item, as written. Include subgroup features, where the cancer is, pending or failed tests, fitness and any booked date." },
+      max_words: { type: "integer", minimum: 50, maximum: 2000, description: "The length the person asked for. Default 550." },
+      regimen: regimenArg, patient_factors: factors, trials: trialNames, prior_drugs: priorDrugs,
       sourced_figures: { type: "array", maxItems: 12, description: "Key numbers in the draft and the paper each came from.", items: { type: "object", additionalProperties: false, required: ["pmid", "value"],
         properties: { pmid: str("PubMed id digits."), value: str("The number as printed, e.g. 39.1.", { maxLength: 20 }), claim: str("What the number is.", { maxLength: 200 }) } } },
       web_verified_ids: { type: "array", items: { type: "string", maxLength: 20 }, maxItems: 20, description: "PMIDs or NCT numbers you saw digit for digit in a web result this session." },
@@ -242,6 +245,7 @@ export function checkArgs(name, raw) {
       if (!Array.isArray(figures) || figures.length > 12) throw new ToolError("sourced_figures must list at most 12 figures");
       return {
         ...checkFitArgs(args), draft_answer: text(args.draft_answer, "draft_answer", 9000),
+        key_chart_facts: textList(args.key_chart_facts, "key_chart_facts", 12, 200, 1), max_words: int(args.max_words, "max_words", 50, 2000, 550),
         sourced_figures: figures.map((f, i) => {
           if (!f || typeof f !== "object" || Array.isArray(f)) throw new ToolError("sourced_figures[" + i + "] must be an object");
           for (const key of Object.keys(f)) if (!["pmid", "value", "claim"].includes(key)) throw new ToolError("Unknown argument: sourced_figures[" + i + "]." + key);

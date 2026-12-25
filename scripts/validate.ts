@@ -36,6 +36,22 @@ async function main() {
     console.error(`Invalid interaction data (src/data/interactions.ts):\n${interactions.map((x) => `  ${x}`).join("\n")}`);
     process.exit(1);
   }
+  const localPathRe = /(?:^|[^:/])(?:\/Users\/[A-Za-z0-9._-]+\/|\/var\/folders\/|\/private\/tmp\/|[A-Za-z]:\\Users\\)/;
+  const localPathHits: string[] = [];
+  const scanForLocalPaths = (value: unknown, where: string) => {
+    if (typeof value === "string") {
+      if (localPathRe.test(value)) localPathHits.push(`${where}: ${value.slice(0, 120)}`);
+    } else if (Array.isArray(value)) {
+      for (let i = 0; i < value.length; i++) scanForLocalPaths(value[i], `${where}[${i}]`);
+    } else if (value && typeof value === "object") {
+      for (const [k, v] of Object.entries(value)) scanForLocalPaths(v, `${where}.${k}`);
+    }
+  };
+  for (const entity of g.entities) scanForLocalPaths(entity, `entity:${entity.id}`);
+  if (localPathHits.length) {
+    console.error(`Local filesystem paths found in published records (${localPathHits.length}):\n${localPathHits.slice(0, 20).map((x) => `  ${x}`).join("\n")}`);
+    process.exit(1);
+  }
   console.log(`OK — ${g.entities.length} entities (${counts})`);
 }
 

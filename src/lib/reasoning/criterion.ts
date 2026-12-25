@@ -37,8 +37,12 @@ export const CriterionSchema: z.ZodType<Criterion> = z.lazy(() => z.union([
 ]));
 export const ReachSchema = z.union([z.strictObject({ kind: z.literal("all") }),
   z.strictObject({ kind: z.enum(["arm","cohort","part","stated-group"]), text: exact })]);
+export const isLocalFilesystemPath = (value: string): boolean =>
+  /^(?:\/Users\/|\/home\/|\/var\/folders\/|\/private\/tmp\/|\/tmp\/|[A-Za-z]:\\)/.test(value.trim());
+
 export const SourceSchema = z.union([
-  z.strictObject({ kind: z.enum(["registry","paper","protocol","label"]), ref: word, path: word,
+  z.strictObject({ kind: z.enum(["registry","paper","protocol","label"]), ref: word,
+    path: word.refine(p => !isLocalFilesystemPath(p), "Source path must not be a local filesystem path"),
     quote: exact, quoteSha256: z.string().regex(/^[a-f0-9]{64}$/) }),
   z.strictObject({ kind: z.literal("authored-judgement"), note: exact }),
 ]);

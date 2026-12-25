@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "vitest";
-import { evaluateRule, factKey, hasNegatedUnless, loadRules, RuleSchema, type Atom, type Criterion, type Patient, type Rule } from "./criterion";
+import { evaluateRule, factKey, hasNegatedUnless, isLocalFilesystemPath, loadRules, RuleSchema, SourceSchema, type Atom, type Criterion, type Patient, type Rule } from "./criterion";
 import { registryRules, tps } from "./criterion.fixtures";
 
 const n = { atom: "number", quantity: "x", unit: "mm", min: 2 } satisfies Atom;
@@ -97,4 +97,24 @@ test("hasNegatedUnless forbids unless under an odd number of nots and unless{not
   expect(run(correct, neither)).toBe("met");
   // Demonstrate the bug hasNegatedUnless guards against: not{unless} turns the exception into an exclusion.
   expect(run(inverted, onlyException)).toBe("not-met");
+});
+
+test("SourceSchema rejects local filesystem paths", () => {
+  const quote = "Patients must have ECOG 0-1.";
+  const quoteSha256 = createHash("sha256").update(quote).digest("hex");
+  for (const bad of [
+    "/Users/example/onco-evals/trial-specs/crown.json",
+    "/home/example/data.json",
+    "/var/folders/xx/tmp.json",
+    "/private/tmp/a.json",
+    "/tmp/a.json",
+    "C:\\Users\\example\\crown.json",
+  ]) {
+    expect(isLocalFilesystemPath(bad)).toBe(true);
+    expect(SourceSchema.safeParse({ kind: "registry", ref: "NCT00000001", path: bad, quote, quoteSha256 }).success).toBe(false);
+  }
+  for (const ok of ["eligibilityCriteria", "eligibility", "[p12]", "claim:bsurg-margin"]) {
+    expect(isLocalFilesystemPath(ok)).toBe(false);
+    expect(SourceSchema.safeParse({ kind: "registry", ref: "NCT00000001", path: ok, quote, quoteSha256 }).success).toBe(true);
+  }
 });

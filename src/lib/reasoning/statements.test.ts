@@ -483,6 +483,7 @@ describe("probe 10: the regulatory chain", () => {
       "fda-asparlas-label-2026-12-02", "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-turalio-label-2026-12-04", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
       "fda-talquetamab-myeloma-2026-12-10",
       "fda-teclistamab-monotherapy-2026-12-10",
+      "fda-pemetrexed-label-2026-12-11",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
     expect(replay.transitions.find(t => t.recordId === "fda-zepzelca-relapse-withdrawn-2026-09-30")).toMatchObject({ kind: "withdrawn", certainty: "certain", precision: "day", date: "2026-09-30", to: "withdrawn" });

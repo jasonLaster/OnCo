@@ -186,6 +186,10 @@ describe("boxed warnings", () => {
     expect(await missing(["Enhertu"], "Report a new cough the same day.", ["34 year old woman"])).toEqual({ "trastuzumab-deruxtecan": ["harm to an unborn baby"] });
     expect(await missing(["capecitabine"], "Ask for DPYD testing.", ["takes warfarin"])).toEqual({ capecitabine: ["bleeding when taken with warfarin"] });
   });
+  it("keeps ivosidenib's blood cancer warning out of a bile duct cancer answer", async () => {
+    expect(JSON.stringify(await missing(["ivosidenib"]))).toContain("differentiation syndrome");
+    expect(JSON.stringify(await missing(["ivosidenib"], "Ask your team.", ["IDH1-mutated cholangiocarcinoma"]))).not.toContain("differentiation syndrome");
+  });
   it("has wording for every topic and admits which labels were not read", () => {
     for (const b of Object.values(BOXED_WARNINGS)) for (const w of b.warnings) expect(BOXED_TOPICS).toHaveProperty(w.topic);
     expect(boxedNotRead(["cytarabine", "asciminib", "ponatinib"])).toEqual(["cytarabine"]);

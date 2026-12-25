@@ -3,7 +3,8 @@
 // they cannot apply to everyone: harm in pregnancy, and bleeding with warfarin.
 import { BOXED_WARNINGS, NO_BOXED_WARNING } from "./boxedWarnings.js";
 
-// topic: [plain name, what to do, words that show an answer covers it, chart fact it waits for]
+// topic: [plain name, what to do, words that show an answer covers it, chart fact it waits for, chart fact that rules it
+// out]. Ivosidenib's boxed warning is for people with AML or MDS, so a bile duct cancer in the chart drops it.
 const TOPICS = {
   skin: ["severe skin reactions", "get same-day help for a spreading or blistering rash, peeling, or mouth or eye sores", /stevens|\bsjs\b|\bten\b|rash|blister|peeling|skin (reaction|toxic|damage|problem)/i],
   lung: ["lung inflammation or damage", "report new cough or breathlessness the same day", /pneumonitis|\bild\b|interstitial|lung (inflam|scar|damage|toxic|problem)|breathless|short(ness)? of breath|new cough/i],
@@ -21,7 +22,7 @@ const TOPICS = {
   dpd: ["fatal reactions in people who cannot break the drug down", "ask for DPYD testing before the first dose", /dpyd|\bdpd\b|dihydropyrimidine/i],
   "low-counts": ["very low blood counts and fatal infection", "treat a fever as an emergency", /fever|neutropen|low (white|blood)|blood counts?|infection/i],
   bowel: ["severe diarrhea or bowel damage", "call early for diarrhea that does not settle", /diarrh|colitis|perforat/i],
-  differentiation: ["differentiation syndrome", "get same-day help for fever, breathlessness or swelling", /differentiation/i],
+  differentiation: ["differentiation syndrome", "get same-day help for fever, breathlessness or swelling", /differentiation/i, null, /cholangio|bile duct|glioma|chondrosarcoma/i],
   eyes: ["serious eye damage", "have eye exams and report blurred vision or eye pain", /\beyes?\b|vision|ocular|cornea/i],
   "bladder-kidney": ["kidney or bladder damage", "have kidney blood tests and report blood in the urine", /kidney|renal|bladder|creatinine|urine/i],
   pregnancy: ["harm to an unborn baby", "use reliable contraception and test for pregnancy first", /pregnan|contracep|unborn/i, /pregnan|fertil|childbearing|breastfeed|\b(1[2-9]|2\d|3\d|4\d)[ -]?(f\b|y(ears?)?[ -]?o(ld)?[ -]*(f\b|female|woman))/i],
@@ -34,7 +35,7 @@ const READ = new Set([...Object.keys(BOXED_WARNINGS), ...NO_BOXED_WARNING]);
 export function boxedFor(drugs, factors = [], draft = "") {
   return drugs.filter(d => BOXED_WARNINGS[d]).map(drug => {
     const label = BOXED_WARNINGS[drug];
-    const warnings = label.warnings.filter(w => { const chart = TOPICS[w.topic][3]; return !chart || factors.some(f => chart.test(f)); });
+    const warnings = label.warnings.filter(w => { const [, , , waits, never] = TOPICS[w.topic]; return (!waits || factors.some(f => waits.test(f))) && !(never && factors.some(f => never.test(f))); });
     return {
       drug, line: "Boxed warning: " + join(warnings.map(w => TOPICS[w.topic][0])) + ". Action: " + join(warnings.map(w => TOPICS[w.topic][1])) + ".",
       quotes: warnings.slice(0, 4).map(w => w.quote), url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=" + label.setid, effective: label.effective,

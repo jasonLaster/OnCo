@@ -350,7 +350,8 @@ export const FORMAL_TOOLS = [
     name: "get_graph_claims",
     description:
       "Read OnCo's local argument graph for a claimId, resultId, PMID, drug, cancer, or query: returns claims, premises, " +
-      "assumptions, and openObjections / defeaters. Returns covered: false ('not covered') when the graph holds nothing on the point.",
+      "assumptions, and openObjections / defeaters (including cross-slice defeaters targeting the claim or its underlying results, " +
+      "matching every open corpus defeater that verify_argument_graph enforces). Returns covered: false ('not covered') when the graph holds nothing on the point.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -388,8 +389,9 @@ export const FORMAL_TOOLS = [
       "Submit (or merge: true upsert) the structured argument graph for this case: chartFacts, claims (with quote, value, arm, endpoint, population, timepoint, strength), " +
       "supersessions, conflicts, trialFits, ordered safetyGates, pivots, options, and defeaters. Each option names the standing " +
       "defeaters it carries in acknowledgedDefeaterIds. To mark a defeater answered, either add a counter-defeater (targetKind: 'defeater') " +
-      "or set status: 'answered' with statusReason and a distinct, live, undefeated basisClaimId (or non-overridden basisChartFactId). " +
-      "Every claim an option needs states its strength. Immediately returns the deterministic Dung/ASPIC+ grounded evaluation inline.",
+      "or set status: 'answered' with statusReason and a distinct, live, undefeated basisClaimId (or non-overridden, non-pending basisChartFactId). " +
+      "For every live option (declaredVerdict !== 'not_recommended'), include in safetyGates any mandatory before-first-dose or chart-triggered corpus safety gate " +
+      "returned by check_trial_fit_and_safety for its drugs. Every claim an option needs states its strength. Immediately returns the deterministic Dung/ASPIC+ grounded evaluation inline.",
     // Generated from the schema the server enforces, so the writer sees every field it can be faulted on.
     inputSchema: z.toJSONSchema(ArgumentGraphInputSchema, { io: "input" }),
   },
@@ -414,8 +416,11 @@ export const FORMAL_TOOLS = [
     description:
       "Run the 7 deterministic formal-reasoning checks on the session argument graph: " +
       "(1) number-in-quote + arm/endpoint/population/timepoint match, (2) supersession for same estimand, " +
-      "(3) every graph defeater on a cited claim listed and standing carried into conclusion, (4) chained defeaters of defeaters, " +
-      "(5) ordered interacting safety gates, (6) pivot-unknown flip linkage, (7) weakest-premise conclusion strength. " +
+      "(3) every open corpus defeater returned by get_graph_claims (including cross-slice defeaters) on a cited claim listed and standing carried into conclusion, " +
+      "(4) chained defeaters of defeaters, " +
+      "(5) ordered interacting safety gates plus unconditional cross-check of every live option's drugs against mandatory before-first-dose and chartFact/patient_factors-triggered corpus safety gates from check_trial_fit_and_safety (missing chart facts are reported in notCovered, not as faults), " +
+      "(6) pivot-unknown flip linkage, " +
+      "(7) weakest-premise conclusion strength (including rejecting 'strong' on superiority/post-hoc claims whose relative-effect CI crosses 1.0). " +
       "Returns structured faults only, never suggested prose. Run it at least once and at most three times.",
     inputSchema: {
       type: "object",

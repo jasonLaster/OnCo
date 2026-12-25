@@ -1334,3 +1334,106 @@ describe("review fixes to the VC1 changes", () => {
     expect(graded("wide")).toBe(true);
   });
 });
+
+describe("formal tool contract and verifier parity", () => {
+  it("documents cross-slice defeaters, mandatory safety gates, notCovered, and crossing-CI grading in FORMAL_TOOLS", async () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const handler = createFormalMcpHandler({ mode: "formal", getStore: () => store, today: "2026-12-25" });
+    const tools = (await rpcCall(handler, "tools/list")).result!.tools as Array<{ name: string; description: string }>;
+    const desc = (name: string) => tools.find((t) => t.name === name)!.description;
+
+    expect(desc("get_graph_claims")).toMatch(/cross-slice/i);
+    expect(desc("build_argument_graph")).toMatch(/check_trial_fit_and_safety/i);
+    expect(desc("build_argument_graph")).toMatch(/safetyGates/);
+    expect(desc("verify_argument_graph")).toMatch(/cross-slice/i);
+    expect(desc("verify_argument_graph")).toMatch(/check_trial_fit_and_safety/i);
+    expect(desc("verify_argument_graph")).toMatch(/notCovered/);
+    expect(desc("verify_argument_graph")).toMatch(/CI crosses 1\.0/i);
+  });
+
+  it("passes when all cross-slice defeaters returned by get_graph_claims are carried, and faults when one is omitted", () => {
+    const data = makeFixtureData();
+    data.graph.slices.push([
+      "cross-slice-check",
+      {
+        claims: [],
+        defeaters: [
+          {
+            id: "def-cross-slice-residual",
+            kind: "undercutting",
+            status: "residual",
+            target: { claim: "claim-crown-pfs" },
+            statement: "Cross-slice applicability limit.",
+          },
+        ],
+        decisions: [],
+      },
+    ]);
+    const store = createEditionStoreFromData(data);
+    const surfaced = store.getGraphClaims({ resultId: "crown-5y-pfs" }).openObjections;
+    expect(surfaced.map((d) => d.id)).toContain("def-cross-slice-residual");
+
+    // Sound: every surfaced defeater (same-slice + cross-slice) is listed and acknowledged
+    const sound = makeBaseCleanGraph();
+    sound.defeaters = surfaced.map((d) => ({
+      id: d.id,
+      corpusDefeaterId: d.id,
+      kind: "undercutting" as const,
+      targetKind: "claim" as const,
+      targetId: "cl-crown-5y",
+      status: "stands" as const,
+      statement: d.statement,
+    }));
+    sound.options[0].declaredVerdict = "recommended_with_caveats";
+    sound.options[0].acknowledgedDefeaterIds = surfaced.map((d) => d.id);
+    expect(verifyArgumentGraph(store, sound).faults).toEqual([]);
+
+    // Fault: omitting the cross-slice defeater is still caught
+    const omitted = structuredClone(sound);
+    omitted.defeaters = omitted.defeaters!.filter((d) => d.id !== "def-cross-slice-residual");
+    omitted.options[0].acknowledgedDefeaterIds = omitted.options[0].acknowledgedDefeaterIds!.filter(
+      (id) => id !== "def-cross-slice-residual",
+    );
+    expect(
+      verifyArgumentGraph(store, omitted).faults.some(
+        (f) => f.check === "graph_defeaters_carried" && f.code === "unlisted_corpus_defeater" && f.defeaterId === "def-cross-slice-residual",
+      ),
+    ).toBe(true);
+  });
+
+  it("clears mandatory first-dose safety gates when covered in safetyGates and faults when omitted on live options", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const base: ArgumentGraphInput = {
+      chartFacts: [{ id: "cf-1", text: "Stage III colorectal cancer", category: "staging" }],
+      claims: [{ id: "c1", statement: "Fluoropyrimidine benefit.", source: { kind: "web_primary" }, strength: "strong" }],
+      options: [{ id: "o1", label: "FOLFOX", drugs: ["fluorouracil", "oxaliplatin", "leucovorin"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+    };
+
+    // Fault: live option recommending fluorouracil omits mandatory DPYD gate
+    expect(
+      verifyArgumentGraph(store, base).faults.some(
+        (f) => f.check === "ordered_safety_gates" && f.code === "missing_triggered_safety_gate" && f.gateId === "dpyd-before-fluoropyrimidine",
+      ),
+    ).toBe(true);
+
+    // Sound: covered by a passed DPYD gate in safetyGates
+    const coveredPassed = structuredClone(base);
+    coveredPassed.safetyGates = [
+      { id: "g-dpyd", optionId: "o1", drug: "fluorouracil", gateKind: "before_first_dose_test", order: 1, status: "passed", action: "Check DPYD genotype before first dose" },
+    ];
+    expect(verifyArgumentGraph(store, coveredPassed).faults).toEqual([]);
+
+    // Sound: covered by an open DPYD gate with option held pending pivot
+    const coveredHeld = structuredClone(base);
+    coveredHeld.options[0].declaredVerdict = "hold_pending_pivot";
+    coveredHeld.safetyGates = [
+      { id: "g-dpyd", optionId: "o1", drug: "fluorouracil", gateKind: "before_first_dose_test", order: 1, status: "open", action: "Test DPYD before starting fluorouracil" },
+    ];
+    expect(verifyArgumentGraph(store, coveredHeld).faults).toEqual([]);
+
+    // Sound: not_recommended option does not trigger mandatory safety gates
+    const rejected = structuredClone(base);
+    rejected.options[0].declaredVerdict = "not_recommended";
+    expect(verifyArgumentGraph(store, rejected).faults).toEqual([]);
+  });
+});

@@ -3720,6 +3720,21 @@ main.shell:has(.claims-page) {
 .claims-page .wa-answer li {
   margin-bottom: 6px;
 }
+.claims-page .wa-table {
+  overflow-x: auto;
+  margin: 0 0 12px;
+}
+.claims-page .wa-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.claims-page .wa-table th,
+.claims-page .wa-table td {
+  border-bottom: 1px solid var(--j-rule-light);
+  padding: 6px 10px 6px 0;
+  text-align: left;
+  vertical-align: top;
+}
 .claims-page .wa-answer a,
 .claims-page .wa-check a {
   color: var(--j-active-ink);

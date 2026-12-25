@@ -18,7 +18,18 @@ export type Generated = {
 /** Models sometimes put a remark before the first heading. The reader should only get the four parts. */
 export function cleanAnswer(text: string): string {
   const at = text.search(/^#{1,4}\s*(?:\d\.\s*)?What decides it/im);
-  return raiseUrgency((at > 0 ? text.slice(at) : text).trim());
+  return raiseUrgency(renumber((at > 0 ? text.slice(at) : text).trim()));
+}
+
+/** Closes the gap a deleted step or question leaves. A list under a new heading starts again at 1. */
+export function renumber(text: string): string {
+  let n = 0;
+  return text.split("\n").flatMap(line => {
+    if (/^#/.test(line)) n = 0;
+    const item = /^(\d{1,2})([.)])(?:\s+(.*))?$/.exec(line);
+    if (!item) return [line];
+    return item[3]?.trim() ? [`${++n}${item[2]} ${item[3]}`] : [];
+  }).join("\n");
 }
 
 export async function generate(chart: Pick<SyntheticChart, "question" | "notes">, ask: Ask, read: SourceReader, opts: { repairs?: number } = {}): Promise<Generated> {
@@ -39,7 +50,7 @@ export async function generate(chart: Pick<SyntheticChart, "question" | "notes">
 
   let answer = cleanAnswer(await run("write", P.writeSystem, patient, true));
   const patches = await improve("second reader", P.patchSystem.replace("{{WORDS}}", String(proseWords(answer))), patient + section("Answer", answer), false);
-  answer = P.applyEdits(answer, patches).answer;
+  answer = cleanAnswer(P.applyEdits(answer, patches).answer);
 
   const fitLength = async (text: string) => {
     const clean = cleanAnswer(text);

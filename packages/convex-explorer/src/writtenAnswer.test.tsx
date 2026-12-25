@@ -20,6 +20,10 @@ describe("written answer on Ask", () => {
     for (const text of ["Model-written", "Research prototype", "Not clinician-reviewed", "Not in the abstract.", 'href="https://pubmed.ncbi.nlm.nih.gov/28564564/"', 'href="#unconfirmed"']) expect(html).toContain(text);
     expect(html).not.toMatch(/<img|javascript:/);
   });
+  it("shows a table as a table", () => {
+    const html = renderToStaticMarkup(<AnswerCard written={{ ...written, findings: [], answer: "| | New | Old |\n|---|---|---|\n| Shrank (PMID 28564564) | 61% | 40% |" }} />);
+    expect(html).toContain("<td>61%</td>");
+  });
   it("links identifiers once and puts the dagger after the figure", () => {
     expect(annotate({ answer: "61% [PMID 1234567](https://a.b/) PMID 7654321 NCT00000001", findings: [finding({ status: "mismatch" })] }))
       .toBe("61%[†](#unconfirmed) [PMID 1234567](https://a.b/) [PMID 7654321](https://pubmed.ncbi.nlm.nih.gov/7654321/) [NCT00000001](https://clinicaltrials.gov/study/NCT00000001)");

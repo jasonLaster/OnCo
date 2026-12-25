@@ -139,6 +139,9 @@ describe("written answer: what may be shown", () => {
     const g = await generate({ question: "q", notes: [] }, async q => ({ text: q.step === "write" ? full : "## What decides it\nonly this", usd: 0 }), read);
     expect(g.answer).toBe(full);
   });
+  it("closes the gap when a step or question was deleted", () => {
+    expect(cleanAnswer("## What decides it\nx\n1. a\n\n3. c\n## What to ask at the appointment\n1. \n2. **b**\n3. c")).toBe("## What decides it\nx\n1. a\n\n2. c\n## What to ask at the appointment\n1. **b**\n2. c");
+  });
   it("lets the second reader patch exact text only, and never a heading", () => {
     const answer = "## What decides it\nTake it. Take care.";
     const reply = (edits: unknown) => "Here: " + JSON.stringify({ edits });

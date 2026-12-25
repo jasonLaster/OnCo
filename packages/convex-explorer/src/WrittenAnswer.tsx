@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { annotate, checkSummary, isConfirmed, QUESTION_MAX, QUESTION_MIN, requestAnswer, type AnswerState, type Written } from "./answerClient";
 
 /** Same words as URGENT_NOTICE in src/lib/written-answer/intake.ts; written-answer.test.ts keeps them in step. */
@@ -39,9 +40,15 @@ export function AnswerCard({ written }: { written: Written }) {
       </p>
       <div className="wa-answer">
         <ReactMarkdown
-          allowedElements={["h2", "h3", "p", "ul", "ol", "li", "strong", "em", "a", "br"]}
+          allowedElements={["h2", "h3", "p", "ul", "ol", "li", "strong", "em", "a", "br", "table", "thead", "tbody", "tr", "th", "td"]}
+          remarkPlugins={[remarkGfm]}
           unwrapDisallowed
           components={{
+            table: ({ children }) => (
+              <div className="wa-table">
+                <table>{children}</table>
+              </div>
+            ),
             a: ({ href, children }) =>
               href === "#unconfirmed" ? (
                 <a className="wa-dagger" href="#unconfirmed" title="The check could not confirm this figure">

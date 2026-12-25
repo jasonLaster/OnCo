@@ -85,8 +85,7 @@ describe("regimen-wide safety", () => {
     const args = { regimen: ["mFOLFIRINOX", "dostarlimab"], draft_answer: "Wait for your MMR result before the first infusion." };
     const missing = (await verify(args)).omittedSafetyGates;
     const row = missing.find((g: { gate: string }) => g.gate === "dpyd-before-fluoropyrimidine");
-    expect(row.drugs).toEqual(["fluorouracil"]);
-    expect(row.label[0].section).toContain("section 2.1");
+    expect(row).toMatchObject({ drugs: ["fluorouracil"], label: [{ section: expect.stringContaining("section 2.1") }] });
     const fixed = await verify({ ...args, draft_answer: args.draft_answer + " Ask for DPYD testing too." });
     expect(gates(fixed.omittedSafetyGates)).not.toContain("dpyd-before-fluoropyrimidine");
     expect(fixed.addressedSafetyGates).toContain("dpyd-before-fluoropyrimidine");
@@ -113,7 +112,7 @@ describe("regimen-wide safety", () => {
     expect((await checkTrialFitAndSafety(db, { regimen: ["fulvestrant"], patient_factors: [] })).drugsWithNoCheckHere).toEqual(["fulvestrant"]);
   });
   it("every gate names a source and compiles", () => {
-    for (const g of SAFETY_GATES as { addressed: string; trigger?: string; drugs: Record<string, { quote: string; setid: string; section: string; effective: string }> }[]) {
+    for (const g of SAFETY_GATES as unknown as { addressed: string; trigger?: string; drugs: Record<string, { quote: string; setid: string; section: string; effective: string }> }[]) {
       expect(() => [new RegExp(g.addressed), new RegExp(g.trigger ?? "")]).not.toThrow();
       for (const [drug, s] of Object.entries(g.drugs)) {
         expect(drugsInText(drug), drug).toContain(drug);

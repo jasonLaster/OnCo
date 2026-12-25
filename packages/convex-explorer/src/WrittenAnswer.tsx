@@ -99,7 +99,7 @@ function Writing({ steps }: { steps: string[] }) {
     <section className="wa-card" aria-label="Writing the answer">
       <h2>Writing your answer</h2>
       <p className="wa-muted">
-        This usually takes three to four minutes. Keep this page open: nothing is saved, so leaving loses the answer.
+        This usually takes about five minutes. Keep this page open: nothing is saved, so leaving loses the answer.
       </p>
       <ol className="wa-steps" role="status">
         {steps.map((s, i) => (

@@ -10,7 +10,7 @@ export const LIMITS = {
   dayUsd: 8,
   /** Held while an answer is being written. A run stops itself before `stopUsd`, well inside this. */
   reserveUsd: 3,
-  stopUsd: 1.6,
+  stopUsd: 2,
   visitorPerDay: 3,
   running: 3,
   /** After this long a run cannot still be going: the platform stops actions at ten minutes. */

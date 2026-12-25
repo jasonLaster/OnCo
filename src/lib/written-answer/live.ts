@@ -2,8 +2,7 @@
  * Runs one written answer against the paid API. The caller supplies the Anthropic client, so this file is tested
  * without a key. Every call is priced from the usage the API reports; a call that reports none is charged in full.
  */
-import { gatherEvidence, type Plan } from "./evidence";
-import { generate, type Ask, type Design, type Generated } from "./generate";
+import { generate, type Ask, type Generated } from "./generate";
 import { WORD_LIMIT } from "./prompts";
 import { costOf, LIMITS, PRICE, type Usage } from "./limits";
 import { READ_PAGE_TOOL, readPage } from "./pages";
@@ -84,8 +83,7 @@ export function publishable(g: Generated): Reply {
   return { answer: g.answer, findings: g.report.findings, studies: g.report.studies, counts: g.report.counts, words: g.report.words };
 }
 
-export async function writeAnswer(design: Design, question: string, o: { ask: Ask; read: SourceReader; fetchText: FetchText; onStep?: (step: string) => void }): Promise<Reply> {
+export async function writeAnswer(question: string, o: { ask: Ask; read: SourceReader; onStep?: (step: string) => void }): Promise<Reply> {
   const ask: Ask = request => { o.onStep?.(request.step); return o.ask(request); };
-  const gather = (plan: Plan) => { o.onStep?.("records"); return gatherEvidence(plan, o.read, o.fetchText); };
-  return publishable(await generate(design, { question, notes: [] }, ask, o.read, { repairs: 1, gather }));
+  return publishable(await generate({ question, notes: [] }, ask, o.read, { repairs: 1 }));
 }

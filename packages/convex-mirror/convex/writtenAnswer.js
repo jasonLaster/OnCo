@@ -10,7 +10,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { httpActionGeneric as httpAction, internalMutationGeneric, internalQueryGeneric, makeFunctionReference } from "convex/server";
 import { v } from "convex/values";
-import { LIVE_DESIGN } from "../../../src/lib/written-answer/generate";
 import { checkQuestion, mentionsUrgentSign } from "../../../src/lib/written-answer/intake";
 import { admit, dayOf, LIMITS, monthOf, REFUSAL_TEXT, switchedOn, visitorKey } from "../../../src/lib/written-answer/limits";
 import { createLiveAsk, LiveError, writeAnswer } from "../../../src/lib/written-answer/live";
@@ -98,8 +97,8 @@ export const writtenAnswerStatus = httpAction(async (ctx, request) => {
 });
 
 const STEP_TEXT = {
-  plan: "Working out what decides this", records: "Reading the papers, trials and labels", write: "Writing a first draft",
-  critic: "Checking the draft for mistakes and missing risks", rewrite: "Correcting and shortening it", trim: "Shortening it", repair: "Fixing what the citation check could not confirm",
+  write: "Searching the research and writing a first draft", "second reader": "A second pass is checking for mistakes, missing risks and unanswered questions",
+  trim: "Shortening it", repair: "Fixing what the citation check could not confirm",
 };
 const FAILURE_TEXT = {
   budget: "This question needed more research than one answer is allowed, so it was stopped.",
@@ -146,7 +145,7 @@ export const writtenAnswer = httpAction(async (ctx, request) => {
         read, fetchText: politeFetch, signal: AbortSignal.timeout(DEADLINE_MS), onSpend: n => { usd = n; },
       });
       const onStep = step => void send("step", { text: STEP_TEXT[step] ?? "Working" });
-      const answer = await writeAnswer(LIVE_DESIGN, asked.question, { ask, read, fetchText: politeFetch, onStep });
+      const answer = await writeAnswer(asked.question, { ask, read, onStep });
       shown = true;
       await send("answer", answer);
     } catch (e) {

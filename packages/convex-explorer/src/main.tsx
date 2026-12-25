@@ -67,7 +67,7 @@ function Header({ page }: { page: Page }) {
   const isOpsSurface = page === "ops" || page === "admin" || page === "ingest";
   return (
     <header>
-      {!isOpsSurface && (
+      {!isOpsSurface && page !== "ask" && (
         <div
           role="status"
           style={{

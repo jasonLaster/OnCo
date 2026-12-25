@@ -11,7 +11,8 @@ There are two kinds of Ask, and they follow different rules:
 `POST /written-answer` on the hosted Convex deployment ([writtenAnswer.js](../packages/convex-mirror/convex/writtenAnswer.js))
 runs the pipeline in [src/lib/written-answer](../src/lib/written-answer/generate.ts). The answer has four parts: what decides it,
 what the evidence shows and does not show, what to do this week, and what to ask. It has at most 400 words, not counting
-headings and citations.
+headings and citations. Claude Opus 5.6 searches and writes; a second pass with fresh eyes may only patch exact sentences; then the
+citation check runs, with one repair.
 
 **The rules that replace "no model text":**
 
@@ -39,7 +40,7 @@ headings and citations.
 | At once | 3 | The visitor is asked to try again in a few minutes |
 
 Each run reserves $3 before its first call and settles at what the API reports. A run that crashes keeps its reservation, so
-the total can only be overstated. A run stops itself before $1.60.
+the total can only be overstated. A run stops itself before $2.
 
 **To switch it off now:** `npx convex env set WRITTEN_ANSWERS_ENABLED off --prod` in `packages/convex-mirror`. Anything but
 `on` is off, and unset is off. **To see the spend and cost per answer:** `npx convex run writtenAnswer:spend --prod`.

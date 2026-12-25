@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { parsePlan } from "./evidence";
 import { cleanAnswer, generate, type Generated } from "./generate";
 import { checkQuestion, mentionsUrgentSign, QUESTION_MAX } from "./intake";
 import { admit, costOf, LIMITS, switchedOn, visitorKey, visitorNetwork, type Ledger } from "./limits";
-import { createLiveAsk, publishable, worstCase, type StreamMessage } from "./live";
+import { createLiveAsk, LiveError, publishable, worstCase, type StreamMessage } from "./live";
 import { allowedPage, passages } from "./pages";
+import { applyEdits } from "./prompts";
 import type { SourceReader } from "./sources";
 
 const read: SourceReader = async id => ({ id, state: "missing", linkedTrials: [], texts: [], readInFull: false, url: "" });
@@ -119,19 +119,25 @@ describe("written answer: what may be shown", () => {
   it("drops a remark before the first heading, and keeps the old answer when a repair loses a part", async () => {
     expect(cleanAnswer("Here it is.\n## What decides it\nX")).toBe("## What decides it\nX");
     const full = "## What decides it\nYes (PMID 12345678).\n## What the evidence shows and does not show\nB\n## What to do this week\nC\n## What to ask at the appointment\nD";
-    const g = await generate("draft", { question: "q", notes: [] }, async q => ({ text: q.step === "draft" ? full : "## What decides it\nonly this", usd: 0 }), read);
+    const g = await generate({ question: "q", notes: [] }, async q => ({ text: q.step === "write" ? full : "## What decides it\nonly this", usd: 0 }), read);
     expect(g.answer).toBe(full);
+  });
+  it("lets the second reader patch exact text only, and never a heading", () => {
+    const answer = "## What decides it\nTake it. Take care.";
+    const reply = (edits: unknown) => "Here: " + JSON.stringify({ edits });
+    expect(applyEdits(answer, reply([{ find: "Take care.", replace: "Call $& today." }]))).toMatchObject({ answer: "## What decides it\nTake it. Call $& today.", applied: 1 });
+    expect(applyEdits(answer, reply([{ find: "Take", replace: "x" }, { find: "absent", replace: "x" }, { find: "## What decides it", replace: "" }, null]))).toEqual({ answer, applied: 0, dropped: 4 });
+    expect(applyEdits(answer, "no edits").answer).toBe(answer);
+  });
+  it("keeps the first answer when the money runs out during the later checks", async () => {
+    const full = "## What decides it\nYes (PMID 12345678).\n## What the evidence shows and does not show\nB\n## What to do this week\nC\n## What to ask at the appointment\nD";
+    const failing = (code: "budget" | "refused") => generate({ question: "q", notes: [] }, async q => { if (q.step !== "write") throw new LiveError(code, code); return { text: full, usd: 0 }; }, read);
+    expect((await failing("budget")).answer).toBe(full);
+    await expect(failing("refused")).rejects.toMatchObject({ code: "refused" });
   });
 });
 
 describe("written answer: looking things up", () => {
-  it("keeps only short strings from the plan, within the limits", () => {
-    expect(parsePlan("not json")).toEqual({ papers: [], labels: [], openTrials: [] });
-    const p = parsePlan("Sure: " + JSON.stringify({ papers: [...Array(9).fill({ query: "x".repeat(900), find: 3 }), null], labels: "no", openTrials: [{}, "a"] }));
-    expect(p.papers).toHaveLength(6);
-    expect(p.papers[0]!.query).toHaveLength(140);
-    expect(p).toMatchObject({ labels: [], openTrials: ["a"] });
-  });
   it("opens only public medical sites over https", () => {
     for (const u of ["https://www.fda.gov/drugs", "https://pubmed.ncbi.nlm.nih.gov/1/"]) expect(allowedPage(u)).toBeDefined();
     for (const u of ["http://www.fda.gov/", "https://fda.gov.evil.example/", "https://evilfda.gov/", "https://user:pw@fda.gov/", "https://fda.gov:8443/", "file:///etc/passwd", "nonsense"]) expect(allowedPage(u), u).toBeUndefined();

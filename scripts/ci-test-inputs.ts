@@ -4,7 +4,8 @@
  * Computes a deterministic SHA-256 `inputHash` for every root Vitest test file from:
  *   1. Exact static import closure via esbuild metafile (zero code execution, `@/*` resolved).
  *   2. Explicit, audited runtime I/O declarations (files, globs with sorted listings + contents,
- *      and Convex Edition / Site locks).
+ *      and Convex Edition / Site locks). Imports of materialized `.convex-edition/` files bind to
+ *      the lock that produced them; an import with no known producer runs always.
  *   3. Shared tool/config inputs: `package-lock.json`, `vitest.config.ts`, `tsconfig.json`,
  *      Node major.minor version, and `HASHER_VERSION`.
  *
@@ -20,7 +21,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 
-export const HASHER_VERSION = "b1-v1" as const;
+export const HASHER_VERSION = "b1-v2" as const;
 
 export type LockKind = "edition" | "site";
 
@@ -217,6 +218,21 @@ export const RUNTIME_INPUT_DECLARATIONS: readonly RuntimeInputDeclaration[] = [
     rationale: "Reads src/data/trial-participation.ts source text.",
   },
 ];
+
+/** Shapes the site tables into `.convex-edition/client/`, so its own closure is an input of every such file. */
+export const SITE_MATERIALIZER = "packages/convex-mirror/src/site-materialize.ts";
+
+/**
+ * The lock that decides the bytes of a materialized (git-ignored) import, or undefined when none is known.
+ * `client/` and `site/` are written from the site dataset, not the Edition.
+ */
+export function lockForVirtualImport(specifier: string): LockKind | undefined {
+  const path = toPosixPath(specifier).split(".convex-edition/")[1];
+  if (path === undefined || path.split("/").includes("..")) return undefined;
+  if (/^(?:client|site)\//.test(path)) return "site";
+  if (/^[0-9a-f]{64}\//.test(path)) return "edition";
+  return undefined;
+}
 
 const IO_PATTERNS: readonly [Exclude<IoSignal, "dynamic_import_computed">, RegExp][] = [
   [
@@ -589,6 +605,9 @@ export async function computeTestInputManifest(options: ComputeManifestOptions =
 
   const testFiles = (options.testFiles ? [...options.testFiles].map(toPosixPath).sort() : discoverRootTestFiles(root));
   const { closures, virtualImports, allFiles } = await computeStaticClosures(root, testFiles);
+  const materializerFiles = existsSync(join(root, SITE_MATERIALIZER))
+    ? (await computeStaticClosures(root, [SITE_MATERIALIZER])).closures.get(SITE_MATERIALIZER)!
+    : [SITE_MATERIALIZER];
 
   // Scan every file in the union of closures once for runtime I/O signals
   const ioSignalsByFile = new Map<string, IoSignal[]>();
@@ -623,9 +642,13 @@ export async function computeTestInputManifest(options: ComputeManifestOptions =
     const globsSet = new Set<string>();
     const locksSet = new Set<LockKind>();
 
-    // Virtual .convex-edition/ imports bind to the edition lock
-    if (virtuals.some((v) => v.includes(".convex-edition/"))) {
-      locksSet.add("edition");
+    // A materialized import binds to the lock that produced it. One with no known producer cannot be hashed.
+    let usesSiteBundle = false;
+    for (const v of virtuals) {
+      const lock = lockForVirtualImport(v);
+      if (lock) locksSet.add(lock);
+      else undeclaredReasons.push(`${v} [unbound generated import]`);
+      if (lock === "site") usesSiteBundle = true;
     }
 
     for (const f of closure) {
@@ -648,6 +671,11 @@ export async function computeTestInputManifest(options: ComputeManifestOptions =
     h.update(`test:${testFile}\n`);
     for (const f of closure) {
       h.update(`static:${f}:${sha256File(join(root, f), fileHashCache)}\n`);
+    }
+    if (usesSiteBundle) {
+      for (const f of materializerFiles) {
+        h.update(`site-materializer:${f}:${sha256File(join(root, f), fileHashCache)}\n`);
+      }
     }
     for (const lock of locksIncluded) {
       let lh = lockHashCache.get(lock);

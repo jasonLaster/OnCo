@@ -6,6 +6,8 @@ import {
   computeTestInputManifest,
   discoverRootTestFiles,
   HASHER_VERSION,
+  lockForVirtualImport,
+  SITE_MATERIALIZER,
   type RuntimeInputDeclaration,
 } from "./ci-test-inputs";
 
@@ -158,6 +160,59 @@ describe("ci-test-inputs", () => {
     expect(pure2.inputHash).toBe(pure1.inputHash);
   });
 
+  it("binds site-derived JSON to convex-site.lock.json and its materializer, not to the Edition lock (red-team H3)", async () => {
+    const editionJson = `../../.convex-edition/${"a".repeat(64)}/entities.json`;
+    const root = makeFixtureRepo({
+      "src/data/interactions.ts": `import raw from "../../.convex-edition/client/content/interactions.json";\nexport const rows = raw;\n`,
+      "src/lib/site.test.ts": `import { rows } from "@/data/interactions";\nexport const x = rows;\n`,
+      "src/lib/edition.test.ts": `import raw from "${editionJson}";\nexport const x = raw;\n`,
+      "src/lib/pure.test.ts": `export const x = 1;\n`,
+      [SITE_MATERIALIZER]: `import { shape } from "./shape";\nexport const write = shape;\n`,
+      "packages/convex-mirror/src/shape.ts": `export const shape = 1;\n`,
+    });
+    const manifest = async () => {
+      const m = await computeTestInputManifest({ root, declarations: [] });
+      expect(m.alwaysRunFiles).toBe(0);
+      const of = (name: string) => m.entries.find((e) => e.file === `src/lib/${name}.test.ts`)!;
+      return { site: of("site"), edition: of("edition"), pure: of("pure") };
+    };
+    const changed = (a: Awaited<ReturnType<typeof manifest>>, b: Awaited<ReturnType<typeof manifest>>) =>
+      (["site", "edition", "pure"] as const).filter((k) => a[k].inputHash !== b[k].inputHash);
+
+    const m0 = await manifest();
+    expect(m0.site.locksIncluded).toEqual(["site"]);
+    expect(m0.edition.locksIncluded).toEqual(["edition"]);
+
+    writeFileSync(join(root, "convex-site.lock.json"), JSON.stringify({ format: "onco-site-v1", manifestSha256: "f".repeat(64) }));
+    const m1 = await manifest();
+    expect(changed(m0, m1)).toEqual(["site"]);
+
+    writeFileSync(join(root, "convex-edition.lock.json"), JSON.stringify({ format: "onco-edition-v1", seq: 2, manifestSha256: "d".repeat(64) }));
+    const m2 = await manifest();
+    expect(changed(m1, m2)).toEqual(["edition"]);
+
+    // The materializer, including what it imports, shapes the client files.
+    writeFileSync(join(root, "packages/convex-mirror/src/shape.ts"), `export const shape = 2;\n`);
+    expect(changed(m2, await manifest())).toEqual(["site"]);
+  });
+
+  it("runs a test always when it imports a generated file with no known lock (red-team H3)", async () => {
+    const root = makeFixtureRepo({
+      "src/lib/api.test.ts": `import raw from "../../public/api/v1/index.json";\nexport const x = raw;\n`,
+      "src/lib/unknown.test.ts": `import raw from "../../.convex-edition/other/x.json";\nexport const x = raw;\n`,
+    });
+    const m = await computeTestInputManifest({ root, declarations: [] });
+    expect(m.entries.map((e) => e.mode)).toEqual(["always-run", "always-run"]);
+    expect(m.entries[0]!.reason).toContain("public/api/v1/index.json [unbound generated import]");
+    expect(lockForVirtualImport("../../.convex-edition/client/../other.json")).toBeUndefined();
+  });
+
+  it("gives every real site-derived import the site lock, and moves those hashes with it (red-team H3)", async () => {
+    const files = ["src/lib/reasoning/interaction-gates.test.ts", "src/lib/referral-routes.test.ts", "src/lib/assistance-schemes.test.ts"];
+    const m = await computeTestInputManifest({ testFiles: files });
+    for (const e of m.entries) expect(e.locksIncluded, e.file).toContain("site");
+  });
+
   it("forces always-run for any undeclared fs.readFileSync, child_process, fetch, or computed dynamic import (direct or transitive)", async () => {
     const root = makeFixtureRepo({
       "src/lib/direct-fs.test.ts": `import { readFileSync } from "node:fs";\nexport const x = readFileSync("package.json", "utf8");\n`,
@@ -191,7 +246,7 @@ describe("ci-test-inputs", () => {
     const m1 = await computeTestInputManifest({ root, declarations: [], nodeVersion: "22.14.0", hasherVersion: HASHER_VERSION });
     const m2 = await computeTestInputManifest({ root, declarations: [], nodeVersion: "22.14.9", hasherVersion: HASHER_VERSION });
     const m3 = await computeTestInputManifest({ root, declarations: [], nodeVersion: "22.15.0", hasherVersion: HASHER_VERSION });
-    const m4 = await computeTestInputManifest({ root, declarations: [], nodeVersion: "22.14.0", hasherVersion: "b1-v2" });
+    const m4 = await computeTestInputManifest({ root, declarations: [], nodeVersion: "22.14.0", hasherVersion: `${HASHER_VERSION}-next` });
 
     // Patch version change does not invalidate; major.minor and hasherVersion do
     expect(m2.entries[0]!.inputHash).toBe(m1.entries[0]!.inputHash);

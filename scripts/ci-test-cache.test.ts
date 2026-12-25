@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -12,6 +12,8 @@ import {
   receiptKey,
   updateReceiptStore,
   writeReceiptStore,
+  type PlanTestRunOptions,
+  type TestOutcome,
   type TestReceiptStore,
 } from "./ci-test-cache";
 
@@ -71,9 +73,9 @@ describe("ci-test-cache", () => {
 
     // Suppose src/b.test.ts unexpectedly FAILED despite a matching pass receipt!
     const evalResult = evaluateShadowRun(plan, [
-      { file: "src/a.test.ts", status: "passed", durationMs: 500 },
-      { file: "src/b.test.ts", status: "failed", durationMs: 600 },
-      { file: "src/c.test.ts", status: "passed", durationMs: 700 },
+      { file: "src/a.test.ts", status: "passed", skippedTests: 0, durationMs: 500 },
+      { file: "src/b.test.ts", status: "failed", skippedTests: 0, durationMs: 600 },
+      { file: "src/c.test.ts", status: "passed", skippedTests: 0, durationMs: 700 },
     ]);
 
     expect(evalResult.agreements).toBe(1);
@@ -196,9 +198,9 @@ describe("ci-test-cache", () => {
       empty,
       plan,
       [
-        { file: "src/pass.test.ts", status: "passed", durationMs: 320 },
-        { file: "src/fail.test.ts", status: "failed", durationMs: 410 },
-        { file: "src/skip.test.ts", status: "skipped", durationMs: 0 },
+        { file: "src/pass.test.ts", status: "passed", skippedTests: 0, durationMs: 320 },
+        { file: "src/fail.test.ts", status: "failed", skippedTests: 0, durationMs: 410 },
+        { file: "src/skip.test.ts", status: "skipped", skippedTests: 0, durationMs: 0 },
       ],
       { sha: "sha-1", passedAt: "2026-12-24T12:00:00.000Z" },
     );
@@ -218,7 +220,7 @@ describe("ci-test-cache", () => {
     const bumpedPlan = planTestRun(manifest, updated, {
       mode: "enforce",
       sha: "sha-2",
-      hasherVersion: "b1-v2",
+      hasherVersion: `${HASHER_VERSION}-next`,
       canaryModulo: 0,
     });
     expect(bumpedPlan.decisions[0]!.shouldRun).toBe(true);
@@ -237,5 +239,148 @@ describe("ci-test-cache", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+const FILE = "src/a.test.ts";
+const outcome = (status: TestOutcome["status"], skippedTests = 0, file = FILE): TestOutcome => ({
+  file,
+  status,
+  skippedTests,
+  durationMs: 100,
+});
+
+/** One CI run over a single unchanged file: plan, evaluate, then save the store. */
+function run(store: TestReceiptStore, options: Partial<PlanTestRunOptions>, outcomes: TestOutcome[], hash = "h1") {
+  const sha = options.sha ?? "sha";
+  const plan = planTestRun([entry(FILE, hash)], store, { mode: "enforce", canaryModulo: 0, env: {}, ...options, sha });
+  return {
+    plan,
+    decision: plan.decisions[0]!,
+    evaluation: evaluateShadowRun(plan, outcomes),
+    store: updateReceiptStore(store, plan, outcomes, { sha, passedAt: "2026-12-24T12:00:00.000Z" }),
+  };
+}
+
+describe("kill rule and revocation (red-team C2)", () => {
+  const seeded = () => run(createEmptyReceiptStore(), { sha: "seed" }, [outcome("passed")]).store;
+
+  it.each([
+    ["canary", { canaryModulo: 1 }, "canary-sample"],
+    ["nightly", { eventName: "schedule" }, "full-run-event"],
+    ["manual", { eventName: "workflow_dispatch" }, "full-run-event"],
+    ["forced", { forceFull: true }, "force-full"],
+    ["global change", { globalInputsChanged: true }, "global-inputs-changed"],
+    ["shadow prediction", { mode: "shadow" }, "cache-hit"],
+  ] as const)("a %s failure trips the kill rule, and the next push runs the file", (_, options, reason) => {
+    const failed = run(seeded(), { ...options, sha: "bad" }, [outcome("failed")]);
+    expect(failed.decision).toMatchObject({ reason, shouldRun: true });
+    expect(failed.evaluation.killRuleTriggered).toBe(true);
+    expect(failed.evaluation.disagreements).toMatchObject([{ file: FILE, reason, actualStatus: "failed" }]);
+    expect(failed.store.receipts).toEqual({});
+    expect(failed.store.revocations[receiptKey(FILE, "h1")]).toMatchObject({ sha: "bad", status: "failed" });
+    expect(failed.store.killSwitch).toMatchObject({ sha: "bad", reason: "disagreement", files: [FILE] });
+
+    // The false green in the report: same hash, next push, enforce mode.
+    const next = run(failed.store, { sha: "next" }, [outcome("passed")]);
+    expect(next.plan).toMatchObject({ mode: "shadow", requestedMode: "enforce" });
+    expect(next.decision).toMatchObject({ reason: "revoked", shouldRun: true, wouldSkip: false });
+    // A lucky pass on the same inputs neither earns the receipt back nor clears the switch.
+    expect(next.store.receipts).toEqual({});
+    expect(next.store.killSwitch).toEqual(failed.store.killSwitch);
+  });
+
+  it("returns every file to running, not only the one that disagreed", () => {
+    const { store } = run(seeded(), { canaryModulo: 1 }, [outcome("failed")]);
+    store.receipts[receiptKey("src/other.test.ts", "h2")] = {
+      ...storeWith([{ file: "src/other.test.ts", inputHash: "h2" }]).receipts[receiptKey("src/other.test.ts", "h2")]!,
+    };
+    const plan = planTestRun([entry("src/other.test.ts", "h2")], store, { mode: "enforce", sha: "n", canaryModulo: 0, env: {} });
+    expect(plan.decisions[0]).toMatchObject({ wouldSkip: true, shouldRun: true });
+  });
+
+  it("drops the contradicted file's receipts for other inputs", () => {
+    const store = run(seeded(), {}, [outcome("passed")], "h2").store;
+    expect(Object.keys(store.receipts)).toHaveLength(2);
+    expect(run(store, { canaryModulo: 1 }, [outcome("failed")], "h2").store.receipts).toEqual({});
+  });
+
+  it("revokes a first failure without tripping the rule, and new inputs start clean", () => {
+    const first = run(createEmptyReceiptStore(), {}, [outcome("failed")]);
+    expect(first.evaluation.killRuleTriggered).toBe(false);
+    expect(first.store.killSwitch).toBeUndefined();
+    expect(run(first.store, {}, [outcome("passed")]).store.receipts).toEqual({});
+    const fixed = run(first.store, {}, [outcome("passed")], "h2").store;
+    expect(run(fixed, {}, [], "h2").decision).toMatchObject({ reason: "cache-hit", shouldRun: false });
+  });
+
+  it("never issues a receipt to an always-run file, or counts its failure as a disagreement", () => {
+    const store = storeWith([{ file: FILE, inputHash: "h1" }]);
+    const plan = planTestRun([entry(FILE, "h1", "always-run")], store, { mode: "enforce", sha: "s", env: {} });
+    expect(evaluateShadowRun(plan, [outcome("failed")]).killRuleTriggered).toBe(false);
+    expect(updateReceiptStore(createEmptyReceiptStore(), plan, [outcome("passed")], { sha: "s" }).receipts).toEqual({});
+  });
+
+  it("keeps the kill switch and revocations on disk, and fails to shadow when the store is unreadable", () => {
+    const dir = mkdtempSync(join(tmpdir(), "onco-ci-cache-kill-"));
+    try {
+      const path = join(dir, "receipts.json");
+      const { store } = run(seeded(), { canaryModulo: 1 }, [outcome("failed")]);
+      writeReceiptStore(path, store);
+      expect(readReceiptStore(path)).toEqual(store);
+      expect(run(readReceiptStore(path), {}, [outcome("passed")]).plan.mode).toBe("shadow");
+
+      for (const text of ["{", "null", JSON.stringify({ ...store, version: 1 }), JSON.stringify({ ...store, revocations: undefined })]) {
+        writeFileSync(path, text);
+        const read = readReceiptStore(path);
+        expect(read.receipts).toEqual({});
+        expect(read.killSwitch?.reason).toBe("unreadable-store");
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("results that are not a clean pass (red-team H6)", () => {
+  const store = () => storeWith([{ file: FILE, inputHash: "h1" }]);
+
+  it.each([
+    ["missing", [], false],
+    ["crashed", [outcome("crashed")], false],
+    ["skipped", [outcome("skipped")], true],
+    ["partly-skipped", [outcome("passed", 4)], true],
+    ["duplicate", [outcome("passed"), outcome("passed")], false],
+    ["failed", [outcome("failed"), outcome("passed")], true],
+    ["crashed", [{ ...outcome("passed"), status: "unknown" as "passed" }], false],
+  ] as const)("a predicted skip that comes back %s is a disagreement and loses its receipt", (status, outcomes, complete) => {
+    const result = run(store(), { mode: "shadow" }, [...outcomes]);
+    expect(result.evaluation).toMatchObject({ agreements: 0, killRuleTriggered: true, complete });
+    expect(result.evaluation.disagreements).toMatchObject([{ file: FILE, predictedSkip: true, actualStatus: status }]);
+    expect(result.store.receipts).toEqual({});
+    expect(result.store.revocations[receiptKey(FILE, "h1")]!.status).toBe(status);
+    expect(result.store.killSwitch).toBeDefined();
+  });
+
+  it.each([
+    ["missing", []],
+    ["crashed", [outcome("crashed")]],
+    ["skipped", [outcome("skipped")]],
+    ["partly-skipped", [outcome("passed", 1)]],
+  ] as const)("reports a %s file that had no receipt, and gives it none", (status, outcomes) => {
+    const result = run(createEmptyReceiptStore(), { mode: "shadow" }, [...outcomes]);
+    expect(result.evaluation.nonPasses).toMatchObject([{ file: FILE, status }]);
+    expect(result.evaluation.killRuleTriggered).toBe(false);
+    expect(result.store.receipts).toEqual({});
+  });
+
+  it("expects no outcome from a file enforce mode skipped, and flags an outcome nobody planned", () => {
+    const skipped = run(store(), {}, []);
+    expect(skipped.decision.shouldRun).toBe(false);
+    expect(skipped.evaluation).toMatchObject({ complete: true, killRuleTriggered: false, nonPasses: [] });
+    expect(Object.keys(skipped.store.receipts)).toHaveLength(1);
+
+    const extra = run(store(), {}, [outcome("passed", 0, "src/unplanned.test.ts")]);
+    expect(extra.evaluation).toMatchObject({ complete: false, unplannedFiles: ["src/unplanned.test.ts"] });
   });
 });

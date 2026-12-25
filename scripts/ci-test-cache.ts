@@ -12,19 +12,29 @@
  * Modes:
  *   - `"shadow"` (default for rollout): executes EVERY test file (`shouldRun: true`), records
  *     `wouldSkip`, and compares predictions against actual outcomes via `evaluateShadowRun()`.
- *     Any predicted-skip file that actually fails is flagged as a `shadowDisagreement`.
  *   - `"enforce"`: skips files where `wouldSkip === true`. Activate ONLY after shadow mode passes
- *     the kill rule (0 non-wall-clock disagreements).
+ *     the kill rule (0 disagreements).
  *
- * Strict failure non-caching invariant:
- *   Failures (and skipped/unknown outcomes) are NEVER written as pass receipts.
+ * Clean pass: exactly one outcome for the planned file, `passed`, with no skipped tests. Everything else (failed,
+ * crashed, skipped, partly skipped, duplicated, or no outcome at all) is a non-pass.
+ *
+ * Kill rule: in either mode, a non-pass from a file that ran while holding a usable receipt for the same inputs is a
+ * disagreement, whatever made it run (prediction, canary, nightly or forced). `updateReceiptStore()` then records
+ * `killSwitch` in the store, and every later plan runs in shadow mode until a person clears it.
+ *
+ * Failure invariants:
+ *   - Only a clean pass of a `hashed` file earns a receipt.
+ *   - A non-pass deletes the receipt and writes a revocation for `(file, inputHash)`. A later pass on the same inputs
+ *     does not earn it back: the same inputs gave two answers, so the hash does not describe the test.
+ *
+ * Callers must pass the outcomes of the WHOLE plan (all shards merged). A lost shard reads as missing outcomes.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { HASHER_VERSION, type TestInputManifestEntry } from "./ci-test-inputs";
 
-export const CACHE_SCHEMA_VERSION = 1 as const;
+export const CACHE_SCHEMA_VERSION = 2 as const;
 export const DEFAULT_CANARY_MODULO = 20; // 1 in 20 = 5%
 export const DEFAULT_MAX_RECEIPTS_PER_FILE = 5;
 
@@ -41,10 +51,30 @@ export type TestPassReceipt = {
   hasherVersion: string;
 };
 
+/** Proof that these inputs once produced a non-pass, which bars them from ever holding a receipt again. */
+export type ReceiptRevocation = {
+  file: string;
+  inputHash: string;
+  sha: string;
+  revokedAt: string;
+  status: NonPassStatus;
+};
+
+/** Persisted return to shadow mode. */
+export type KillSwitch = {
+  sha: string;
+  trippedAt: string;
+  reason: "disagreement" | "unreadable-store";
+  files: string[];
+};
+
 export type TestReceiptStore = {
   version: typeof CACHE_SCHEMA_VERSION;
   hasherVersion: string;
   receipts: Record<string, TestPassReceipt>;
+  /** Same keys as `receipts`. Not pruned: forgetting one would let a known-bad hash earn a receipt again. */
+  revocations: Record<string, ReceiptRevocation>;
+  killSwitch?: KillSwitch;
 };
 
 export type DecisionReason =
@@ -52,6 +82,7 @@ export type DecisionReason =
   | "full-run-event"
   | "force-full"
   | "global-inputs-changed"
+  | "revoked"
   | "no-receipt"
   | "hasher-version-mismatch"
   | "canary-sample"
@@ -64,6 +95,7 @@ export type TestRunDecision = {
   wouldSkip: boolean;
   shouldRun: boolean;
   reason: DecisionReason;
+  /** The usable receipt for these inputs, recorded whether or not it led to a skip. */
   matchedReceipt?: TestPassReceipt;
 };
 
@@ -80,7 +112,9 @@ export type PlanTestRunOptions = {
 };
 
 export type TestRunPlan = {
+  /** The mode in effect: `shadow` whenever the store's kill switch is set. */
   mode: CacheMode;
+  requestedMode: CacheMode;
   sha: string;
   hasherVersion: string;
   fullRunReason?: "full-run-event" | "force-full" | "global-inputs-changed";
@@ -94,15 +128,29 @@ export type TestRunPlan = {
 
 export type TestOutcome = {
   file: string;
-  status: "passed" | "failed" | "skipped";
+  /** `crashed`: the worker or shard died, ran out of memory or timed out before the file finished. */
+  status: "passed" | "failed" | "skipped" | "crashed";
+  /** Tests in the file that did not run. Required, so that a partly skipped file cannot look like a full pass. */
+  skippedTests: number;
+  durationMs: number;
+};
+
+export type NonPassStatus = "failed" | "crashed" | "missing" | "duplicate" | "skipped" | "partly-skipped";
+
+export type NonPass = {
+  file: string;
+  inputHash: string;
+  status: NonPassStatus;
   durationMs: number;
 };
 
 export type ShadowDisagreement = {
   file: string;
   inputHash: string;
-  predictedSkip: true;
-  actualStatus: "failed";
+  predictedSkip: boolean;
+  /** Why the file ran. */
+  reason: DecisionReason;
+  actualStatus: NonPassStatus;
   priorReceipt: TestPassReceipt;
   durationMs: number;
 };
@@ -111,10 +159,17 @@ export type ShadowEvaluation = {
   mode: CacheMode;
   sha: string;
   totalFiles: number;
+  /** Planned files with at least one outcome. */
   evaluatedFiles: number;
   wouldSkipCount: number;
   wouldSkipEvaluatedCount: number;
   agreements: number;
+  /** Every file that ran, or should have, without a clean pass. */
+  nonPasses: NonPass[];
+  /** Outcomes for files the plan does not list. */
+  unplannedFiles: string[];
+  /** Each file that should have run finished exactly once, and nothing else ran. Only these count as shadow evidence. */
+  complete: boolean;
   disagreements: ShadowDisagreement[];
   killRuleTriggered: boolean;
 };
@@ -128,6 +183,7 @@ export function createEmptyReceiptStore(hasherVersion = HASHER_VERSION): TestRec
     version: CACHE_SCHEMA_VERSION,
     hasherVersion,
     receipts: {},
+    revocations: {},
   };
 }
 
@@ -150,6 +206,7 @@ export function planTestRun(
   options: PlanTestRunOptions,
 ): TestRunPlan {
   const hasherVersion = options.hasherVersion ?? HASHER_VERSION;
+  const mode: CacheMode = store.killSwitch ? "shadow" : options.mode;
   const canaryModulo = options.canaryModulo ?? DEFAULT_CANARY_MODULO;
   const env = options.env ?? process.env;
 
@@ -176,30 +233,35 @@ export function planTestRun(
     let reason: DecisionReason;
     let matchedReceipt: TestPassReceipt | undefined;
 
+    const key = receiptKey(entry.file, entry.inputHash);
+    const receipt = store.receipts[key];
+    // Record a usable receipt before deciding why the file runs, so that a canary, nightly or forced run that
+    // contradicts it is still a disagreement. An always-run file has unknown inputs, so its hash promises nothing.
+    if (entry.mode === "hashed" && !store.revocations[key] && receipt?.hasherVersion === hasherVersion) {
+      matchedReceipt = receipt;
+    }
+
     if (entry.mode === "always-run") {
       reason = "always-run";
       alwaysRunCount += 1;
     } else if (fullRunReason !== undefined) {
       reason = fullRunReason;
+    } else if (store.revocations[key]) {
+      reason = "revoked";
+    } else if (!receipt) {
+      reason = "no-receipt";
+    } else if (!matchedReceipt) {
+      reason = "hasher-version-mismatch";
+    } else if (isCanarySample(options.sha, entry.file, canaryModulo)) {
+      reason = "canary-sample";
+      canaryCount += 1;
     } else {
-      const receipt = store.receipts[receiptKey(entry.file, entry.inputHash)];
-      if (!receipt) {
-        reason = "no-receipt";
-      } else if (receipt.hasherVersion !== hasherVersion) {
-        reason = "hasher-version-mismatch";
-      } else if (isCanarySample(options.sha, entry.file, canaryModulo)) {
-        reason = "canary-sample";
-        matchedReceipt = receipt;
-        canaryCount += 1;
-      } else {
-        reason = "cache-hit";
-        matchedReceipt = receipt;
-        wouldSkip = true;
-        wouldSkipCount += 1;
-      }
+      reason = "cache-hit";
+      wouldSkip = true;
+      wouldSkipCount += 1;
     }
 
-    const shouldRun = options.mode === "shadow" ? true : !wouldSkip;
+    const shouldRun = mode === "shadow" ? true : !wouldSkip;
     if (shouldRun) shouldRunCount += 1;
 
     decisions.push({
@@ -214,7 +276,8 @@ export function planTestRun(
   }
 
   return {
-    mode: options.mode,
+    mode,
+    requestedMode: options.mode,
     sha: options.sha,
     hasherVersion,
     ...(fullRunReason ? { fullRunReason } : {}),
@@ -227,39 +290,67 @@ export function planTestRun(
   };
 }
 
+/** The non-pass status of one planned file, or undefined for a clean pass. */
+function nonPassStatus(outcomes: readonly TestOutcome[]): NonPassStatus | undefined {
+  if (outcomes.length === 0) return "missing";
+  for (const status of ["failed", "crashed"] as const) {
+    if (outcomes.some((o) => o.status === status)) return status;
+  }
+  if (outcomes.length > 1) return "duplicate";
+  const [outcome] = outcomes;
+  if (outcome!.status === "passed") return outcome!.skippedTests === 0 ? undefined : "partly-skipped";
+  return outcome!.status === "skipped" ? "skipped" : "crashed"; // An unknown status is not a pass.
+}
+
 /**
- * Compare predicted `wouldSkip` decisions against actual Vitest outcomes.
- * Any file predicted to skip that actually FAILED is a `shadowDisagreement` and triggers the kill rule.
+ * Compare a plan with what happened. Any non-pass from a file holding a usable receipt triggers the kill rule, and
+ * every planned file without a result is reported rather than passed over.
  */
 export function evaluateShadowRun(
   plan: TestRunPlan,
   outcomes: readonly TestOutcome[],
 ): ShadowEvaluation {
-  const outcomeByFile = new Map(outcomes.map((o) => [o.file, o]));
+  const outcomesByFile = new Map<string, TestOutcome[]>();
+  for (const outcome of outcomes) {
+    const list = outcomesByFile.get(outcome.file);
+    if (list) list.push(outcome);
+    else outcomesByFile.set(outcome.file, [outcome]);
+  }
+  const planned = new Set(plan.decisions.map((d) => d.file));
+  const unplannedFiles = [...outcomesByFile.keys()].filter((file) => !planned.has(file)).sort();
+  const nonPasses: NonPass[] = [];
   const disagreements: ShadowDisagreement[] = [];
   let evaluatedFiles = 0;
   let wouldSkipEvaluatedCount = 0;
   let agreements = 0;
 
   for (const decision of plan.decisions) {
-    const outcome = outcomeByFile.get(decision.file);
-    if (!outcome) continue;
-    evaluatedFiles += 1;
+    const results = outcomesByFile.get(decision.file) ?? [];
+    // Skipped on purpose: the only case in which no outcome is expected.
+    if (!decision.shouldRun && results.length === 0) continue;
+    if (results.length > 0) {
+      evaluatedFiles += 1;
+      if (decision.wouldSkip) wouldSkipEvaluatedCount += 1;
+    }
 
-    if (decision.wouldSkip) {
-      wouldSkipEvaluatedCount += 1;
-      if (outcome.status === "failed" && decision.matchedReceipt) {
-        disagreements.push({
-          file: decision.file,
-          inputHash: decision.inputHash,
-          predictedSkip: true,
-          actualStatus: "failed",
-          priorReceipt: decision.matchedReceipt,
-          durationMs: outcome.durationMs,
-        });
-      } else if (outcome.status === "passed") {
-        agreements += 1;
-      }
+    const status = nonPassStatus(results);
+    if (status === undefined) {
+      if (decision.wouldSkip) agreements += 1;
+      continue;
+    }
+    const { file, inputHash } = decision;
+    const durationMs = results.reduce((max, o) => Math.max(max, o.durationMs), 0);
+    nonPasses.push({ file, inputHash, status, durationMs });
+    if (decision.matchedReceipt) {
+      disagreements.push({
+        file,
+        inputHash,
+        predictedSkip: decision.wouldSkip,
+        reason: decision.reason,
+        actualStatus: status,
+        priorReceipt: decision.matchedReceipt,
+        durationMs,
+      });
     }
   }
 
@@ -271,6 +362,11 @@ export function evaluateShadowRun(
     wouldSkipCount: plan.wouldSkipCount,
     wouldSkipEvaluatedCount,
     agreements,
+    nonPasses,
+    unplannedFiles,
+    complete:
+      unplannedFiles.length === 0 &&
+      !nonPasses.some((n) => n.status === "missing" || n.status === "crashed" || n.status === "duplicate"),
     disagreements,
     killRuleTriggered: disagreements.length > 0,
   };
@@ -284,8 +380,8 @@ export type UpdateReceiptStoreOptions = {
 };
 
 /**
- * Return an updated receipt store incorporating ONLY newly passed tests.
- * Failures and skipped tests are NEVER cached.
+ * Return the store after a run: receipts for clean passes, revocations for every non-pass, and the kill switch when
+ * the run contradicted a receipt. Save the result even when the run failed, since that is when it matters.
  */
 export function updateReceiptStore(
   store: TestReceiptStore,
@@ -297,16 +393,28 @@ export function updateReceiptStore(
   const passedAt = options.passedAt ?? new Date().toISOString();
   const maxPerFile = options.maxReceiptsPerFile ?? DEFAULT_MAX_RECEIPTS_PER_FILE;
 
+  const evaluation = evaluateShadowRun(plan, outcomes);
   const nextReceipts: Record<string, TestPassReceipt> = { ...store.receipts };
-  const decisionByFile = new Map(plan.decisions.map((d) => [d.file, d]));
+  const nextRevocations: Record<string, ReceiptRevocation> = { ...store.revocations };
 
-  for (const outcome of outcomes) {
-    // STRICT FAILURE NON-CACHING: only "passed" outcomes can ever produce a pass receipt.
-    if (outcome.status !== "passed") continue;
-    const decision = decisionByFile.get(outcome.file);
-    if (!decision || !decision.shouldRun) continue;
+  for (const { file, inputHash, status } of evaluation.nonPasses) {
+    const key = receiptKey(file, inputHash);
+    delete nextReceipts[key];
+    nextRevocations[key] ??= { file, inputHash, sha: options.sha, revokedAt: passedAt, status };
+  }
+  // A contradicted receipt means some input of the file is not hashed, so its receipts for other inputs are unsafe too.
+  const contradicted = new Set(evaluation.disagreements.map((d) => d.file));
+  for (const [key, receipt] of Object.entries(nextReceipts)) {
+    if (contradicted.has(receipt.file)) delete nextReceipts[key];
+  }
 
+  const nonPassing = new Set(evaluation.nonPasses.map((n) => n.file));
+  const outcomeByFile = new Map(outcomes.map((o) => [o.file, o]));
+  for (const decision of plan.decisions) {
+    const outcome = outcomeByFile.get(decision.file);
+    if (!outcome || !decision.shouldRun || decision.entryMode !== "hashed" || nonPassing.has(decision.file)) continue;
     const key = receiptKey(decision.file, decision.inputHash);
+    if (nextRevocations[key]) continue;
     nextReceipts[key] = {
       file: decision.file,
       inputHash: decision.inputHash,
@@ -316,6 +424,12 @@ export function updateReceiptStore(
       hasherVersion,
     };
   }
+
+  const killSwitch: KillSwitch | undefined =
+    store.killSwitch ??
+    (evaluation.killRuleTriggered
+      ? { sha: options.sha, trippedAt: passedAt, reason: "disagreement", files: [...contradicted].sort() }
+      : undefined);
 
   // Prune to at most `maxPerFile` most-recent receipts per test file so cache stays bounded.
   if (maxPerFile > 0) {
@@ -338,24 +452,43 @@ export function updateReceiptStore(
     version: CACHE_SCHEMA_VERSION,
     hasherVersion,
     receipts: nextReceipts,
+    revocations: nextRevocations,
+    ...(killSwitch ? { killSwitch } : {}),
   };
 }
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+/**
+ * Read the store. A file that does not exist is a first run. One that exists but cannot be read may have held
+ * revocations or a kill switch, so it comes back empty and in shadow mode.
+ */
 export function readReceiptStore(filePath: string, hasherVersion = HASHER_VERSION): TestReceiptStore {
   if (!existsSync(filePath)) return createEmptyReceiptStore(hasherVersion);
   try {
     const parsed = JSON.parse(readFileSync(filePath, "utf8")) as Partial<TestReceiptStore>;
-    if (parsed.version !== CACHE_SCHEMA_VERSION || !parsed.receipts || typeof parsed.receipts !== "object") {
-      return createEmptyReceiptStore(hasherVersion);
+    if (
+      parsed.version === CACHE_SCHEMA_VERSION &&
+      isRecord(parsed.receipts) &&
+      isRecord(parsed.revocations) &&
+      (parsed.killSwitch === undefined || isRecord(parsed.killSwitch))
+    ) {
+      return {
+        version: CACHE_SCHEMA_VERSION,
+        hasherVersion: typeof parsed.hasherVersion === "string" ? parsed.hasherVersion : hasherVersion,
+        receipts: parsed.receipts,
+        revocations: parsed.revocations,
+        ...(parsed.killSwitch ? { killSwitch: parsed.killSwitch } : {}),
+      };
     }
-    return {
-      version: CACHE_SCHEMA_VERSION,
-      hasherVersion: typeof parsed.hasherVersion === "string" ? parsed.hasherVersion : hasherVersion,
-      receipts: parsed.receipts,
-    };
   } catch {
-    return createEmptyReceiptStore(hasherVersion);
+    // Handled as unreadable below.
   }
+  return {
+    ...createEmptyReceiptStore(hasherVersion),
+    killSwitch: { sha: "", trippedAt: new Date().toISOString(), reason: "unreadable-store", files: [] },
+  };
 }
 
 export function writeReceiptStore(filePath: string, store: TestReceiptStore): void {

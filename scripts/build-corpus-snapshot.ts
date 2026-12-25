@@ -1,12 +1,14 @@
 /**
  * Build prebuilt V8 binary snapshots for parsed entities (`graph()`) and the parsed reasoning layer (Plan B3.2).
  * Always parses from raw JSON and runs full Zod validation (`ONCO_CORPUS_SNAPSHOT=0`) before writing.
+ * Refuses to run while ONCO_POOL_OVERLAY or ONCO_CONTENT_SOURCE=git is set, even when the snapshots already exist.
  *
  * Run: npm run convex:snapshot [-- --force]
  */
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { performance } from "node:perf_hooks";
+import { assertSnapshotSourceIsPinned } from "../src/lib/corpus-snapshot";
 
 export async function buildCorpusSnapshots(options: { force?: boolean; quiet?: boolean } = {}): Promise<{
   skipped: boolean;
@@ -15,6 +17,7 @@ export async function buildCorpusSnapshots(options: { force?: boolean; quiet?: b
   elapsedMs: number;
 }> {
   const t0 = performance.now();
+  assertSnapshotSourceIsPinned();
   process.env.ONCO_CORPUS_SNAPSHOT = "0";
 
   const [{ convexRoot }, { readLock, convexEditionBase }, {

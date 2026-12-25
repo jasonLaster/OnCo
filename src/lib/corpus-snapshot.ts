@@ -3,7 +3,9 @@
  *
  * Stored beside `.convex-edition/<manifestSha256>/` and strictly keyed by:
  *   - Edition manifestSha256 + contentSha256 + artifact hashes
- *   - SHA-256 of the schema/loader source files
+ *   - SHA-256 of every source and data file the loaders import, directly or not (schemas, translation waves and
+ *     revisions, materialized site content), found by src/lib/source-closure.ts rather than listed by hand
+ *   - convex-site.lock.json, package-lock.json (the Zod version) and the snapshot builder
  *   - Node.js + V8 runtime versions
  *   - Snapshot format version
  *
@@ -14,38 +16,39 @@
  * Every snapshot file is prefixed with a 32-byte SHA-256 checksum of its V8 payload and verified before
  * deserialization. Full Zod validation still runs unconditionally in `npm run validate` (which forces
  * `ONCO_CORPUS_SNAPSHOT=0`) and whenever a snapshot is absent, stale, or `ONCO_POOL_OVERLAY` is set.
+ *
+ * Only pinned Edition content may be stored: writing throws while `ONCO_POOL_OVERLAY` or `ONCO_CONTENT_SOURCE=git` is
+ * set, because the key names the Edition and cannot show that the content came from somewhere else.
+ *
+ * `src/data/v3-backfill/` sidecars are not keyed: the graph reads them when asked, and no payload holds them.
  */
 import { createHash, timingSafeEqual } from "node:crypto";
-import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import v8 from "node:v8";
 import type { Edition, EditionLock } from "./convex-edition";
 import type { Entity } from "./schema";
 import type { PaperResult } from "./paper-result";
+import { hashSourceClosure } from "./source-closure";
 
-const ENTITIES_FORMAT = "onco-entities-v8-1";
-const REASONING_FORMAT = "onco-reasoning-v8-1";
+// Version 1 files are never read: they could hold overlay content or predate a schema or wave edit.
+const ENTITIES_FORMAT = "onco-entities-v8-2";
+const REASONING_FORMAT = "onco-reasoning-v8-2";
 const CHECKSUM_BYTES = 32;
 
-const ENTITIES_SCHEMA_FILES = [
-  "src/lib/schema.ts",
-  "src/lib/paper-result.ts",
-  "src/lib/convex-edition.ts",
-  "src/lib/corpus-snapshot.ts",
+/** Modules that produce each payload. Everything they import is part of the key. */
+export const ENTITIES_SNAPSHOT_ENTRIES = ["src/lib/graph.ts"] as const;
+export const REASONING_SNAPSHOT_ENTRIES = ["src/data/reasoning/index.ts", "src/data/paper-result-ids-v2.ts"] as const;
+/** Inputs that no import reaches. */
+export const SNAPSHOT_EXTRA_INPUTS = [
+  "convex-site.lock.json",
+  "package-lock.json",
+  "scripts/build-corpus-snapshot.ts",
+  "tsconfig.json",
 ] as const;
 
-const REASONING_SCHEMA_FILES = [
-  "src/lib/reasoning/argument.ts",
-  "src/lib/reasoning/decision.ts",
-  "src/lib/reasoning/translation-wave.ts",
-  "src/data/reasoning/translation-waves.ts",
-  "src/data/reasoning/translation-revisions-2026-12.ts",
-  "src/data/reasoning/index.ts",
-  "src/lib/paper-result.ts",
-  "src/lib/paper-result-v2.ts",
-  "src/lib/paper-result-v2-migrate.ts",
-  "src/lib/corpus-snapshot.ts",
-] as const;
+const ENTITIES_PREFIX = "entities-v8-";
+const REASONING_PREFIX = "reasoning-v8-";
 
 export type ParsedEntitiesSnapshotPayload = {
   parsedEntities: Entity[];
@@ -75,24 +78,26 @@ export function isSnapshotEnabled(): boolean {
   return true;
 }
 
-function hashFiles(root: string, relPaths: readonly string[]): string {
-  const h = createHash("sha256");
-  for (const rel of relPaths) {
-    h.update(rel);
-    h.update("\0");
-    h.update(readFileSync(join(root, rel)));
-    h.update("\0");
+/** Throw when the content now being served is not exactly the pinned Edition, so it cannot be stored under its key. */
+export function assertSnapshotSourceIsPinned(): void {
+  const overlay = process.env.ONCO_POOL_OVERLAY?.trim();
+  if (overlay) {
+    throw new Error(
+      `Refusing to write a corpus snapshot while ONCO_POOL_OVERLAY is set (${overlay}): overlay content would be stored ` +
+        "as the pinned Edition. Unset it and rerun.",
+    );
   }
-  return h.digest("hex");
+  if (process.env.ONCO_CONTENT_SOURCE === "git") {
+    throw new Error("Refusing to write a corpus snapshot while ONCO_CONTENT_SOURCE=git: the content is not the pinned Edition.");
+  }
 }
 
 function snapshotKey(
   root: string,
   lock: EditionLock,
   format: string,
-  schemaFiles: readonly string[],
+  entries: readonly string[],
 ): string {
-  const schemaDigest = hashFiles(root, schemaFiles);
   return createHash("sha256")
     .update(
       JSON.stringify({
@@ -102,7 +107,7 @@ function snapshotKey(
         manifestSha256: lock.manifestSha256,
         contentSha256: lock.contentSha256,
         artifacts: lock.artifacts,
-        schemaDigest,
+        sources: [...hashSourceClosure(root, entries, SNAPSHOT_EXTRA_INPUTS)],
       }),
     )
     .digest("hex")
@@ -110,14 +115,15 @@ function snapshotKey(
 }
 
 export function parsedEntitiesSnapshotPath(root: string, dir: string, lock: EditionLock): string {
-  return join(dir, `entities-v8-${snapshotKey(root, lock, ENTITIES_FORMAT, ENTITIES_SCHEMA_FILES)}.bin`);
+  return join(dir, `${ENTITIES_PREFIX}${snapshotKey(root, lock, ENTITIES_FORMAT, ENTITIES_SNAPSHOT_ENTRIES)}.bin`);
 }
 
 export function reasoningSnapshotPath(root: string, dir: string, lock: EditionLock): string {
-  return join(dir, `reasoning-v8-${snapshotKey(root, lock, REASONING_FORMAT, REASONING_SCHEMA_FILES)}.bin`);
+  return join(dir, `${REASONING_PREFIX}${snapshotKey(root, lock, REASONING_FORMAT, REASONING_SNAPSHOT_ENTRIES)}.bin`);
 }
 
 function writeCheckedV8(filePath: string, payload: unknown): number {
+  assertSnapshotSourceIsPinned();
   const serialized = v8.serialize(payload);
   const digest = createHash("sha256").update(serialized).digest();
   const framed = Buffer.concat([digest, serialized]);
@@ -125,6 +131,11 @@ function writeCheckedV8(filePath: string, payload: unknown): number {
   writeFileSync(tmp, framed);
   renameSync(tmp, filePath);
   return framed.length;
+}
+
+/** Whether any snapshot exists to match, checked first because working out the key hashes every source file. */
+function hasSnapshot(dir: string, prefix: string): boolean {
+  return existsSync(dir) && readdirSync(dir).some(name => name.startsWith(prefix) && name.endsWith(".bin"));
 }
 
 function readCheckedV8<T>(filePath: string): T | undefined {
@@ -149,6 +160,7 @@ export function readParsedEntitiesSnapshot(
 ): ParsedEntitiesSnapshotPayload | undefined {
   if (!isSnapshotEnabled()) return undefined;
   try {
+    if (!hasSnapshot(dir, ENTITIES_PREFIX)) return undefined;
     return readCheckedV8<ParsedEntitiesSnapshotPayload>(parsedEntitiesSnapshotPath(root, dir, lock));
   } catch {
     return undefined;
@@ -172,6 +184,7 @@ export function readReasoningSnapshot(
 ): ReasoningSnapshotPayload | undefined {
   if (!isSnapshotEnabled()) return undefined;
   try {
+    if (!hasSnapshot(dir, REASONING_PREFIX)) return undefined;
     return readCheckedV8<ReasoningSnapshotPayload>(reasoningSnapshotPath(root, dir, lock));
   } catch {
     return undefined;

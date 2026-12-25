@@ -110,5 +110,10 @@ describe("a branch written for a point in care the patient is past", () => {
     // Stage IIA/IIB testicular cancer involves nodal spread, so a metastatic phase does not close IIA/IIB options.
     const tgctIia: Situation = { cancer: "seminoma", tgctSetting: ["stage-iia-iib"], phase: ["metastatic-first-line"] };
     expect(open("testicular-gct-decision", tgctIia)).toContain("tgct-carboplatin-node-radiotherapy");
+    // Localised anal cancer stays open for a mixed analExtent set, and closes only when analExtent is strictly metastatic.
+    const localAnal: Situation = { cancer: "localised-anal-cancer", clinicalStage: ["I", "II", "III"] };
+    expect(open("anal-scc-decision", { ...localAnal, analExtent: ["inoperable-local-recurrence", "metastatic", "operable-local-recurrence"] }))
+      .toContain("anal-scc-mitomycin-crt");
+    expect(open("anal-scc-decision", { ...localAnal, analExtent: ["metastatic"] })).not.toContain("anal-scc-mitomycin-crt");
   });
 });

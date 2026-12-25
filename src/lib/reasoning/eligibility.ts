@@ -30,8 +30,9 @@ export function excludesSubtype(branch: SubtypeBranch, cancer: string, parents?:
     .some(id => cancer === id || hasAncestor(cancer, id, parents))) return true;
   if (branch.cancer === "melanoma" && disjointValues(branch.melanomaPrimary, ["uveal"])
     && (cancer === "uveal-melanoma" || hasAncestor(cancer, "uveal-melanoma", parents))) return true;
-  // Newly diagnosed local disease has no analExtent value. Only a stated contradiction rules it out.
-  if (branch.cancer === "localised-anal-cancer" && analExtent?.includes("metastatic")) return true;
+  // Newly diagnosed local disease has no analExtent value. Only a stated metastatic contradiction rules it out
+  // (a mixed set that still includes a non-metastatic extent is not a contradiction).
+  if (branch.cancer === "localised-anal-cancer" && (analExtent === "metastatic" || statedWithin(analExtent, ["metastatic"]))) return true;
   // Bowen's disease is in situ, even if a conflicting invasive treatment setting is supplied.
   if (branch.cancer === "cutaneous-scc" && (branch as SituationLite).csccSetting && cancer === "bowens-disease") return true;
   // DCIS is non-invasive (AJCC 8th ed Stage 0 / Tis N0 M0). Exclude invasive Stage I–IV, systemic/metastatic phases,
@@ -371,7 +372,7 @@ const writtenWithin = (b: SituationLite, settings: Readonly<Record<string, reado
   Object.entries(settings).some(([d, values]) => statedWithin(b[d], values));
 
 export type CareSettingConflict = {
-  dimension: "phase" | "clinicalStage" | "prostateDiseaseState" | "cancer" | "breastProcedure";
+  dimension: "phase" | "clinicalStage" | "prostateDiseaseState" | "cancer" | "breastProcedure" | "analExtent";
   /** What the branch is written for, in that dimension's own values. */
   claim: readonly string[];
   result: readonly string[];
@@ -393,6 +394,9 @@ export type CareSettingConflict = {
  */
 export function careSettingConflict(branch: SituationLite, patient: SituationLite, parents?: ReadonlyMap<string, string>): CareSettingConflict | undefined {
   if (branch.phase && !statedWithin(branch.phase, LOCAL_PHASES)) return;
+  if (branch.cancer === "localised-anal-cancer" && statedWithin(patient.analExtent, ["metastatic"])) {
+    return { dimension: "analExtent", claim: ["inoperable-local-recurrence", "operable-local-recurrence"], result: patient.analExtent };
+  }
   if (excludesPostSurgeryPrimaryBreast(branch, patient)) {
     const proc = patient.breastProcedure;
     if (Array.isArray(proc) && proc.length > 0 && proc.every(v => COMPLETED_BREAST_PROCEDURES.has(v))) {

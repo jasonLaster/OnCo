@@ -216,8 +216,14 @@ function markersContradict(a: string, b: string): boolean {
 /** Opposite statuses that name their own axis. Gene-specific ones (amplified, mutated) are left to markerReadings, which knows the gene. */
 const STATUS_ANTONYM_PAIRS: Array<[RegExp, RegExp]> = [
   [/(?<!non[- ]?)\bmethylated\b/i, /\b(?:unmethylated|non[- ]?methylated)\b/i],
-  [/\b(?:mmr[- ]?deficient|dmmr|msi[- ]?h(?:igh)?)\b/i, /\b(?:mmr[- ]?proficient|pmmr|mss|msi[- ]?l(?:ow)?)\b/i],
-  [/\b(?:hr[- ]?deficient|hrd(?![- ]?(?:negative|unknown)))\b/i, /\b(?:hr[- ]?proficient|hrd[- ]?negative|hrp)\b/i],
+  [
+    /\b(?:(?:mmr|mismatch[- ]?repair)[- ]?deficien(?:t|cy)|deficien(?:t|cy)[- ]+(?:in[- ]+)?(?:mmr|mismatch[- ]?repair)|dmmr|msi[- ]?h(?:igh)?|microsatellite[- ]?instability[- ]?high)\b/i,
+    /\b(?:(?:mmr|mismatch[- ]?repair)[- ]?proficien(?:t|cy)|proficien(?:t|cy)[- ]+(?:in[- ]+)?(?:mmr|mismatch[- ]?repair)|pmmr|mss|msi[- ]?l(?:ow)?|microsatellite[- ]?stable|microsatellite[- ]?instability[- ]?low)\b/i,
+  ],
+  [
+    /\b(?:(?:hr|homologous[- ]?recombination)[- ]?deficien(?:t|cy)|hrd(?![- ]?(?:negative|unknown)))\b/i,
+    /\b(?:(?:hr|homologous[- ]?recombination)[- ]?proficien(?:t|cy)|hrd[- ]?negative|hrp)\b/i,
+  ],
   [/(?<!non[- ]?)\bepithelioid\b/i, /\b(?:nonepithelioid|non[- ]?epithelioid|sarcomatoid)\b/i],
   [/(?<!non[- ]?)\bsquamous\b/i, /\b(?:nonsquamous|non[- ]?squamous)\b/i],
   [/(?<!non[- ]?)\bmetastatic\b/i, /\b(?:nonmetastatic|non[- ]?metastatic)\b/i],
@@ -227,11 +233,13 @@ const STATUS_ANTONYM_PAIRS: Array<[RegExp, RegExp]> = [
 ];
 
 function statusAntonymsContradict(a: string, b: string): boolean {
+  const na = a.replace(/[‐-―]/g, "-");
+  const nb = b.replace(/[‐-―]/g, "-");
   for (const [posRe, negRe] of STATUS_ANTONYM_PAIRS) {
-    const aPos = posRe.test(a) && !negRe.test(a);
-    const aNeg = negRe.test(a) && !posRe.test(a);
-    const bPos = posRe.test(b) && !negRe.test(b);
-    const bNeg = negRe.test(b) && !posRe.test(b);
+    const aPos = posRe.test(na) && !negRe.test(na);
+    const aNeg = negRe.test(na) && !posRe.test(na);
+    const bPos = posRe.test(nb) && !negRe.test(nb);
+    const bNeg = negRe.test(nb) && !posRe.test(nb);
     if ((aPos && bNeg) || (aNeg && bPos)) return true;
   }
   return false;
@@ -541,6 +549,7 @@ function claimAgainstRow(claim: ClaimNode, row: EditionRow): VerificationFault[]
       claimedPopulation: claim.population ?? claim.subgroupStatus,
       recordedPopulation: String(row.population ?? "").slice(0, 200),
       recordedSubgroup: row.subgroup?.definition ?? row.subgroup ?? null,
+      ...(claim.subgroupStatus ? { claimedSubgroupStatus: claim.subgroupStatus } : {}),
     });
   }
   checkTimepoint(claim, row, resultId, faults);
@@ -1158,7 +1167,8 @@ export function verifyArgumentGraph(
   // Check for relative-effect estimates whose CI crosses the null (1.0) yet are graded "strong"
   // on an active needed premise (unless non-inferiority/equivalence or explicitly null-qualified).
   const NON_INFERIORITY_RE = /\b(?:non[- ]?inferior\w*|equivalen\w*)\b/i;
-  const NULL_QUALIFIED_RE = /\b(?:not\s+(?:established|significant|statistically|shown|demonstrated|clear|different)|no\s+(?:clear|significant|statistically|difference|benefit)|did\s+not\s+(?:differ|reach|meet|show|improve)|missed\s+(?:its\s+)?boundary|uncertain|inconclusive|immature)\b/i;
+  const NULL_QUALIFIED_RE =
+    /\b(?:not\s+(?:(?:statistically|clinically)\s+)?(?:significant(?:ly)?|established|shown|demonstrated|clear|different|improved|superior)|no\s+(?:(?:statistically|clinically)\s+)?(?:clear|significant|meaningful|difference|benefit|improvement|advantage|superiority)|(?:did|does)\s+not\s+(?:(?:statistically|clinically)\s+)?(?:significantly\s+)?(?:differ|reach|meet|show|demonstrate|improve|prolong|extend|reduce|achieve|confer|establish)|failed\s+to\s+(?:(?:statistically|clinically|significantly)\s+)?(?:improve|prolong|extend|reduce|show|demonstrate|reach|meet|achieve|differ|establish)|missed\s+(?:its\s+)?(?:(?:primary|statistical)\s+)?(?:boundary|endpoint)|uncertain|inconclusive|immature)\b/i;
 
   const findCrossingRelativeCi = (
     claim: ClaimNode,

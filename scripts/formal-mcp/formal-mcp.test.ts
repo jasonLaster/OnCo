@@ -1775,3 +1775,233 @@ describe("VC2 root-cause fixes", () => {
     expect(graded("Superiority trial; both arms had equivalent doses.")).toBe(true);
   });
 });
+
+describe("VC3 root-cause fixes", () => {
+  it("1. catches long-form MMR deficiency vs proficiency opposites (and allows mixed populations)", () => {
+    const check = (claimedPop: string, recordedSubgroup: string) => {
+      const data = makeFixtureData();
+      data.paperResults["99000091"] = [
+        {
+          id: "mmr-row",
+          kind: "relative-effect",
+          measure: "hazard-ratio",
+          endpoint: "Progression-free survival",
+          population: "Advanced endometrial cancer",
+          subgroup: { definition: recordedSubgroup },
+          estimate: 0.56,
+          confidenceInterval: { lower: 0.44, upper: 0.71 },
+          source: { text: "PFS HR 0.56 (0.44 to 0.71)." },
+        },
+      ];
+      return verifyArgumentGraph(createEditionStoreFromData(data), {
+        chartFacts: [],
+        claims: [
+          {
+            id: "c1",
+            statement: "PFS HR 0.56.",
+            source: { kind: "onco", pmid: "99000091", resultId: "mmr-row" },
+            quote: "PFS HR 0.56 (0.44 to 0.71).",
+            value: "0.56",
+            endpoint: "Progression-free survival",
+            population: claimedPop,
+            subgroupStatus: "prespecified",
+            strength: "strong",
+          },
+        ],
+        options: [{ id: "o1", label: "Opt", drugs: ["study drug"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+      }).faults.some((f) => f.check === "number_quote_match" && f.code === "population_mismatch");
+    };
+
+    // Contradictions across long-form and short-form MMR / MSI phrasings
+    expect(check("Advanced endometrial cancer, mismatch repair deficient", "pMMR")).toBe(true);
+    expect(check("Advanced endometrial cancer, mismatch-repair deficient", "mismatch repair proficient")).toBe(true);
+    expect(check("Advanced endometrial cancer, mismatch repair–deficient", "proficient mismatch repair")).toBe(true);
+    expect(check("MMR-deficient endometrial cancer", "mismatch repair-proficient")).toBe(true);
+    expect(check("Microsatellite instability-high solid tumors", "microsatellite stable")).toBe(true);
+    expect(check("Proficient mismatch repair endometrial cancer", "dMMR")).toBe(true);
+
+    // Matching phrasings pass cleanly
+    expect(check("Advanced endometrial cancer, mismatch repair deficient", "dMMR")).toBe(false);
+    expect(check("Advanced endometrial cancer, mismatch repair proficient", "pMMR")).toBe(false);
+    expect(check("Patients with dMMR or pMMR endometrial cancer", "pMMR")).toBe(false);
+  });
+
+  it("2. accepts standard English null-claim phrasings on crossing-CI results without weakening superiority checks", () => {
+    const check = (statement: string) => {
+      const data = makeFixtureData();
+      data.paperResults["99000092"] = [
+        {
+          id: "null-dfs-row",
+          kind: "relative-effect",
+          measure: "hazard-ratio",
+          endpoint: "Disease-free survival",
+          analysis: "co-primary",
+          estimate: 0.94,
+          confidenceInterval: { levelPercent: 95, lower: 0.78, upper: 1.13 },
+          source: { text: "DFS HR 0.94 (95% CI, 0.78 to 1.13; P = 0.51)." },
+        },
+      ];
+      return verifyArgumentGraph(createEditionStoreFromData(data), {
+        chartFacts: [],
+        claims: [
+          {
+            id: "c1",
+            statement,
+            source: { kind: "onco", pmid: "99000092", resultId: "null-dfs-row" },
+            quote: "DFS HR 0.94 (95% CI, 0.78 to 1.13; P = 0.51).",
+            value: "0.94",
+            endpoint: "Disease-free survival",
+            strength: "strong",
+          },
+        ],
+        options: [{ id: "o1", label: "Opt", drugs: ["study drug"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+      }).faults.some((f) => f.check === "weakest_premise_strength" && f.code === "inconclusive_ci_graded_strong");
+    };
+
+    // Sound null phrasings
+    expect(check("Disease-free survival was not significantly different from observation (HR 0.94).")).toBe(false);
+    expect(check("DFS was not statistically significantly different between arms (HR 0.94).")).toBe(false);
+    expect(check("Adjuvant therapy did not significantly improve disease-free survival (HR 0.94).")).toBe(false);
+    expect(check("Disease-free survival did not differ significantly from observation (HR 0.94).")).toBe(false);
+    expect(check("Adjuvant therapy failed to improve disease-free survival (HR 0.94).")).toBe(false);
+    expect(check("No significant difference in disease-free survival (HR 0.94).")).toBe(false);
+
+    // Unsupported superiority or unqualified claims are still rejected
+    expect(check("Adjuvant therapy significantly improved disease-free survival (HR 0.94).")).toBe(true);
+    expect(check("Disease-free survival hazard ratio was 0.94 versus observation.")).toBe(true);
+  });
+
+  it("3. aligns get_graph_claims openObjections with verify_argument_graph for multi-result corpus claims", () => {
+    const data = makeFixtureData();
+    data.paperResults["99000093"] = [
+      {
+        id: "trial-res-primary",
+        kind: "relative-effect",
+        measure: "hazard-ratio",
+        endpoint: "Disease-free survival",
+        estimate: 1.01,
+        confidenceInterval: { lower: 0.91, upper: 1.12 },
+        source: { text: "Non-inferiority DFS HR 1.01 (0.91 to 1.12)." },
+      },
+      {
+        id: "trial-res-secondary",
+        kind: "absolute-rate",
+        endpoint: "Disease-free survival",
+        estimate: 76.7,
+        source: { text: "3-year DFS 76.7%." },
+      },
+    ];
+    data.graph.slices.push([
+      "multi-result-slice",
+      {
+        claims: [
+          {
+            id: "claim-multi-result",
+            statement: "Shorter adjuvant duration was non-inferior across the whole trial.",
+            evidence: [{ result: "trial-res-primary" }, { result: "trial-res-secondary" }],
+          },
+        ],
+        defeaters: [
+          {
+            id: "def-on-primary-result",
+            kind: "undercutting",
+            status: "residual",
+            target: { result: "trial-res-primary" },
+            statement: "Primary result applicability limit.",
+          },
+          {
+            id: "def-on-secondary-result",
+            kind: "undercutting",
+            status: "open",
+            target: { result: "trial-res-secondary" },
+            statement: "Whole-trial card does not separate stage II from stage III.",
+          },
+        ],
+        decisions: [],
+      },
+    ]);
+    const store = createEditionStoreFromData(data);
+
+    const surfaced = store.getGraphClaims({ claimId: "claim-multi-result" }).openObjections;
+    expect(surfaced.map((d) => d.id).sort()).toEqual(["def-on-primary-result", "def-on-secondary-result"]);
+
+    // Fault: citing corpusClaimId with only trial-res-primary and omitting the objection on trial-res-secondary
+    const missingSecond: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        {
+          id: "c1",
+          corpusClaimId: "claim-multi-result",
+          statement: "Non-inferiority DFS HR 1.01.",
+          source: { kind: "onco", pmid: "99000093", resultId: "trial-res-primary" },
+          quote: "Non-inferiority DFS HR 1.01 (0.91 to 1.12).",
+          value: "1.01",
+          endpoint: "Disease-free survival",
+          strength: "strong",
+        },
+      ],
+      defeaters: [
+        {
+          id: "def-on-primary-result",
+          corpusDefeaterId: "def-on-primary-result",
+          kind: "undercutting",
+          targetKind: "claim",
+          targetId: "c1",
+          status: "stands",
+          statement: "Primary result applicability limit.",
+        },
+      ],
+      options: [
+        {
+          id: "o1",
+          label: "Shorter duration",
+          drugs: ["study drug"],
+          supportingClaimIds: ["c1"],
+          acknowledgedDefeaterIds: ["def-on-primary-result"],
+          declaredVerdict: "recommended_with_caveats",
+          conclusionStrength: "moderate",
+        },
+      ],
+    };
+    expect(
+      verifyArgumentGraph(store, missingSecond).faults.some(
+        (f) => f.check === "graph_defeaters_carried" && f.code === "unlisted_corpus_defeater" && f.defeaterId === "def-on-secondary-result",
+      ),
+    ).toBe(true);
+
+    // Sound: listing every open objection returned by get_graph_claims({ claimId }) clears the check
+    const complete = structuredClone(missingSecond);
+    complete.defeaters!.push({
+      id: "def-on-secondary-result",
+      corpusDefeaterId: "def-on-secondary-result",
+      kind: "undercutting",
+      targetKind: "claim",
+      targetId: "c1",
+      status: "stands",
+      statement: "Whole-trial card does not separate stage II from stage III.",
+    });
+    complete.options[0].acknowledgedDefeaterIds!.push("def-on-secondary-result");
+    expect(verifyArgumentGraph(store, complete).faults).toEqual([]);
+  });
+
+  it("4. documents top-level openObjections and subgroupStatus population binding in tool contracts", async () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const handler = createFormalMcpHandler({ mode: "formal", getStore: () => store, today: "2026-12-25" });
+    const tools = (await rpcCall(handler, "tools/list")).result!.tools as Array<{
+      name: string;
+      description: string;
+      inputSchema: Record<string, unknown>;
+    }>;
+    const tool = (name: string) => tools.find((t) => t.name === name)!;
+
+    expect(tool("get_graph_claims").description).toMatch(/top-level openObjections/i);
+    expect(tool("build_argument_graph").description).toMatch(/top-level openObjections/i);
+    expect(tool("build_argument_graph").description).toMatch(/subgroupStatus.*overall.*population_mismatch/i);
+    expect(tool("verify_argument_graph").description).toMatch(/top-level openObjections/i);
+    expect(tool("verify_argument_graph").description).toMatch(/subgroupStatus.*overall/i);
+
+    const schemaText = JSON.stringify(tool("build_argument_graph").inputSchema);
+    expect(schemaText).toMatch(/population_mismatch/);
+    expect(schemaText).toMatch(/top-level openObjections/);
+  });
+});

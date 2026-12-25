@@ -361,6 +361,22 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
     return out;
   }
 
+  function collectDefeatersForClaim(claimId: string): CorpusDefeaterRecord[] {
+    const out: CorpusDefeaterRecord[] = [];
+    const seen = new Set<string>();
+    const add = (d: CorpusDefeaterRecord) => {
+      if (!seen.has(d.id)) {
+        seen.add(d.id);
+        out.push(d);
+      }
+    };
+    for (const d of defeatersByClaim.get(claimId) ?? []) add(d);
+    for (const rid of claimsById.get(claimId)?.resultIds ?? []) {
+      for (const d of collectDefeatersForResult(rid)) add(d);
+    }
+    return out;
+  }
+
   function makeSupLink(olderId: string, newerId: string): SupersessionLink {
     const older = resultById.get(olderId);
     const newer = resultById.get(newerId);
@@ -517,10 +533,7 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
         for (const d of c.openObjections) pushDef(d);
       }
       if (claimId) {
-        for (const d of defeatersByClaim.get(claimId) ?? []) pushDef(d);
-        for (const rid of claimsById.get(claimId)?.resultIds ?? []) {
-          for (const d of collectDefeatersForResult(rid)) pushDef(d);
-        }
+        for (const d of collectDefeatersForClaim(claimId)) pushDef(d);
       }
       if (resultId) {
         for (const d of collectDefeatersForResult(resultId)) pushDef(d);
@@ -599,7 +612,7 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
     },
 
     getCorpusDefeatersForClaim(claimId) {
-      return defeatersByClaim.get(claimId) ?? [];
+      return collectDefeatersForClaim(claimId);
     },
 
     getCorpusDefeatersForResult(resultId) {

@@ -55,7 +55,8 @@ export const ClaimSchema = z.strictObject({
   population: z.string().max(300).optional(),
   timepoint: z.string().max(120).optional(),
   subgroupStatus: z.enum(["overall", "prespecified", "exploratory", "not_stated"]).optional().describe(
-    "'exploratory' caps a 'strong' claim at 'weak'; a stated 'moderate' or 'weak' is kept.",
+    "Feeds the population check: marking a subgroup paper-result row as 'overall' triggers a population_mismatch fault (use 'prespecified', 'exploratory', or 'not_stated', or omit it, to match the record's subgroup status). " +
+      "'exploratory' caps a 'strong' claim at 'weak'; a stated 'moderate' or 'weak' is kept.",
   ),
   value: z.string().max(40).optional().describe(
     "The number the claim rests on. It must appear in the quote and in the cited record. A ratio must be the cited record's own estimate, not another endpoint's ratio printed in the same quote.",
@@ -210,7 +211,9 @@ export const ArgumentGraphInputSchema = z.strictObject({
   safetyGates: z.array(SafetyGateSchema).max(40).optional(),
   pivots: z.array(PivotSchema).max(20).optional(),
   options: z.array(OptionSchema).min(1).max(12),
-  defeaters: z.array(DefeaterSchema).max(60).optional(),
+  defeaters: z.array(DefeaterSchema).max(60).optional().describe(
+    "Include every required open objection returned in the top-level openObjections list of get_graph_claims (in addition to per-claim lists) for any cited claim or result.",
+  ),
 });
 export type ArgumentGraphInput = z.infer<typeof ArgumentGraphInputSchema>;
 
@@ -381,8 +384,10 @@ export const FORMAL_TOOLS = [
     name: "get_graph_claims",
     description:
       "Read OnCo's local argument graph for a claimId, resultId, PMID, drug, cancer, or query: returns claims, premises, " +
-      "assumptions, and openObjections / defeaters (including cross-slice defeaters targeting the claim or its underlying results, " +
-      "matching every open corpus defeater that verify_argument_graph enforces). Returns covered: false ('not covered') when the graph holds nothing on the point.",
+      "assumptions, and required open objections in the top-level openObjections list (in addition to each claim's own openObjections list, " +
+      "which can be empty even when top-level openObjections holds cross-slice or result-level defeaters). Every open objection returned in " +
+      "top-level openObjections for a cited claim or result must be listed in defeaters, matching what verify_argument_graph enforces. " +
+      "Returns covered: false ('not covered') when the graph holds nothing on the point.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -418,7 +423,9 @@ export const FORMAL_TOOLS = [
     name: "build_argument_graph",
     description:
       "Submit (or merge: true upsert) the structured argument graph for this case: chartFacts, claims (with quote, value, arm, endpoint, population, timepoint, strength), " +
-      "supersessions, conflicts, trialFits, ordered safetyGates, pivots, options, and defeaters. Each option names the standing " +
+      "supersessions, conflicts, trialFits, ordered safetyGates, pivots, options, and defeaters. List in defeaters every required open objection returned in the top-level " +
+      "openObjections list of get_graph_claims (not only per-claim lists) for any cited claim or result. Do not set subgroupStatus: 'overall' on a subgroup paper-result row " +
+      "(use 'prespecified', 'exploratory', or 'not_stated', or omit it; 'overall' on a subgroup row triggers a population_mismatch fault). Each option names the standing " +
       "defeaters it carries in acknowledgedDefeaterIds. To mark a defeater answered, either add a counter-defeater (targetKind: 'defeater') " +
       "or set status: 'answered' with statusReason and a distinct, live, undefeated basisClaimId (or non-overridden, non-pending basisChartFactId). " +
       "For every live option (declaredVerdict !== 'not_recommended'), include in safetyGates any mandatory before-first-dose or chart-triggered corpus safety gate " +
@@ -452,9 +459,9 @@ export const FORMAL_TOOLS = [
     name: "verify_argument_graph",
     description:
       "Run the 7 deterministic formal-reasoning checks on the session argument graph: " +
-      "(1) number-in-quote + arm/endpoint/population/timepoint match (including binding relative-effect ratios to the cited record's structured estimate and catching biomarker/status antonyms), " +
+      "(1) number-in-quote + arm/endpoint/population/timepoint match (including binding relative-effect ratios to the cited record's structured estimate, catching biomarker/status antonyms, and faulting subgroupStatus: 'overall' on a subgroup paper-result row), " +
       "(2) supersession for same estimand, " +
-      "(3) every open corpus defeater returned by get_graph_claims (including cross-slice defeaters) on a cited claim listed and standing carried into conclusion, " +
+      "(3) every open corpus defeater returned in the top-level openObjections list of get_graph_claims (in addition to per-claim lists, including cross-slice and result-level defeaters) for a cited claim or result listed in defeaters and any that stands carried into conclusion, " +
       "(4) chained defeaters of defeaters, " +
       "(5) ordered interacting safety gates (same option + drug by numeric `order`, cross-drug by explicit `dependsOn`; failed/open prerequisites require downstream steps to be 'blocked') plus unconditional cross-check of every live option's drugs against mandatory before-first-dose and chartFact/patient_factors-triggered corpus safety gates from check_trial_fit_and_safety (missing chart facts are reported in notCovered, not as faults), " +
       "(6) pivot-unknown flip linkage (at least one concrete flipping branch ifPositive/ifNegative when pivotal, and blocksImmediateStart: true forbids 'recommended'/'recommended_with_caveats' on affected options), " +

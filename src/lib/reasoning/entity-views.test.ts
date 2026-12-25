@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { cancerReasoningView, drugReasoningView, figureOf, modeledEntities, trialReasoningView } from "./entity-views";
-import { graphSha256 } from "./proof-handle";
 import { GRADE_TIERS } from "./reasoner";
 
 /**

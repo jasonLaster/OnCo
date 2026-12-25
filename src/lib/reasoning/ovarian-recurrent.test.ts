@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { ovarianRecurrent } from "@/data/reasoning/ovarian-recurrent";
 import { afterBev, frHigh, parpNaive, rechallenge, resistant, sensitive } from "@/data/reasoning/ovarian-recurrent/situations";
+import { compiledToolConfig } from "@/lib/compiled-decision-tools";
+import { toolById } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
+import { compileDecisionModelToTool, situationFor } from "./decision-compiler";
 import { compareOptions } from "./reasoner";
 import type { Situation } from "./situation";
 
@@ -83,11 +86,91 @@ const OVARIAN_RECURRENT_PAPER_IDS = [
   });
 
   it("separates PARP inhibitor retreatment from first maintenance and records the missing survival result", () => {
-    expect(option(parpNaive, "parp-maintenance")?.eligibility).toBe("applies");
-    expect(option(parpNaive, "olaparib-retreatment")?.eligibility).toBe("ineligible");
+    const firstMaintenance: Situation = { ...parpNaive, platinumResponse: ["complete-or-partial"], tumourBrca: ["mutated"] };
+    expect(option(firstMaintenance, "parp-maintenance")?.eligibility).toBe("applies");
+    expect(option(firstMaintenance, "olaparib-retreatment")?.eligibility).toBe("ineligible");
     expect(option(rechallenge, "olaparib-retreatment")?.eligibility).toBe("applies");
     expect(option(rechallenge, "parp-maintenance")?.eligibility).toBe("ineligible");
     expect(option(rechallenge, "olaparib-retreatment")?.uncertainties.map(u => u.claim)).toEqual(["ovrec-no-parp-rechallenge-os"]);
+  });
+
+  it("asks platinum response on the ovarian-recurrent aid and supports BRCA-split maintenance gates", () => {
+    const config = compiledToolConfig("ovarian-recurrent-decision")!;
+    const responseQ = config.questions.find(q => q.id === "response");
+    expect(responseQ).toBeDefined();
+    expect(responseQ!.options.map(o => o.value)).toEqual(["response", "clear", "stable", "progressed", "unknown"]);
+
+    const baseAnswers = {
+      platinum: "sensitive",
+      response: "response",
+      grade: "high-grade",
+      folr1: "unknown",
+      bev: "not-given",
+      parp: "naive",
+      brca: "mutated",
+      her2: "unknown",
+    };
+    expect(situationFor(model, config.questions, baseAnswers)).toMatchObject({
+      cancer: "platinum-sensitive-ovarian-cancer",
+      platinumResponse: ["complete-or-partial"],
+      priorParpInhibitor: ["naive"],
+      tumourBrca: ["mutated"],
+    });
+    expect(situationFor(model, config.questions, { ...baseAnswers, response: "progressed" })).toMatchObject({
+      platinumResponse: ["progressed"],
+    });
+    expect(situationFor(model, config.questions, { ...baseAnswers, response: "unknown" })).not.toHaveProperty("platinumResponse");
+
+    // Current Edition 79 aid compiles and evaluates cleanly with the new question.
+    const liveTool = toolById("ovarian-recurrent-decision")!;
+    expect(liveTool.decide(baseAnswers)).toContain("ovrec-parp-maintenance");
+
+    // Synthetic Edition 80 model: BRCA-mutated + BRCA-wild-type PARP maintenance gated on platinumResponse.
+    const parpOpt = model.options.find(o => o.id === "ovrec-parp-maintenance")!;
+    const ed80Model = {
+      ...model,
+      options: [
+        ...model.options.filter(o => o.id !== "ovrec-parp-maintenance"),
+        {
+          ...parpOpt,
+          appliesTo: {
+            cancer: "platinum-sensitive-ovarian-cancer",
+            priorParpInhibitor: ["naive" as const],
+            platinumResponse: ["complete-or-partial" as const],
+            tumourBrca: ["mutated" as const],
+          },
+        },
+        {
+          ...parpOpt,
+          id: "ovrec-parp-maintenance-brca-wild-type",
+          label: "PARP inhibitor maintenance after platinum response, no BRCA mutation, no earlier PARP inhibitor",
+          appliesTo: {
+            cancer: "platinum-sensitive-ovarian-cancer",
+            priorParpInhibitor: ["naive" as const],
+            platinumResponse: ["complete-or-partial" as const],
+            tumourBrca: ["wild-type" as const],
+          },
+        },
+      ],
+    };
+    const ed80Tool = compileDecisionModelToTool(g, ed80Model, config);
+    expect(ed80Tool.decide(baseAnswers)).toContain("ovrec-parp-maintenance");
+    expect(ed80Tool.decide(baseAnswers)).not.toContain("ovrec-parp-maintenance-brca-wild-type");
+    expect(ed80Tool.compiled!.status(baseAnswers)["ovrec-parp-maintenance"]?.eligibility).toBe("applies");
+    expect(ed80Tool.compiled!.status(baseAnswers)["ovrec-parp-maintenance-brca-wild-type"]).toBeUndefined();
+    const wt = { ...baseAnswers, brca: "wild-type" };
+    expect(ed80Tool.decide(wt)).toContain("ovrec-parp-maintenance-brca-wild-type");
+    expect(ed80Tool.decide(wt)).not.toContain("ovrec-parp-maintenance");
+    expect(ed80Tool.compiled!.status(wt)["ovrec-parp-maintenance-brca-wild-type"]?.eligibility).toBe("applies");
+    expect(ed80Tool.compiled!.status(wt)["ovrec-parp-maintenance"]).toBeUndefined();
+    const progressed = { ...baseAnswers, response: "progressed" };
+    expect(ed80Tool.decide(progressed)).not.toContain("ovrec-parp-maintenance");
+    expect(ed80Tool.decide(progressed)).not.toContain("ovrec-parp-maintenance-brca-wild-type");
+    const unknownResponse = { ...baseAnswers, response: "unknown" };
+    expect(ed80Tool.compiled!.status(unknownResponse)["ovrec-parp-maintenance"]).toMatchObject({
+      eligibility: "undetermined",
+      dependsOn: ["Response to platinum chemotherapy"],
+    });
   });
 
   it("keeps single-arm evidence for the two antibody-drug conjugates marked as uncontrolled", () => {

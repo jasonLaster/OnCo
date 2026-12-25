@@ -33,9 +33,12 @@ describe("the Convex deploy workflow", () => {
   it("installs every root package the Convex bundle resolves", async () => {
     const dir = "packages/convex-mirror/convex";
     const entryPoints = readdirSync(dir).filter((f) => /\.(js|ts)$/.test(f)).map((f) => `${dir}/${f}`);
+    // The workflow installs the Convex package's own dependencies with npm ci; the CI test shards do not have them.
+    const own = Object.keys(JSON.parse(readFileSync("packages/convex-mirror/package.json", "utf8")).dependencies);
+    expect(own).toContain("convex");
     const result = await build({
       entryPoints, bundle: true, write: false, platform: "node", format: "esm", metafile: true,
-      outdir: "unused", logLevel: "silent", external: ["convex", "convex/*"],
+      outdir: "unused", logLevel: "silent", external: own.flatMap((name) => [name, `${name}/*`]),
     });
     const rootPackages = new Set<string>();
     for (const input of Object.keys(result.metafile.inputs)) {

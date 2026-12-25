@@ -2,9 +2,10 @@ import { labelSpecificSafetyAlerts, type LabelSpecificGateId } from "@/lib/reaso
 import {
   BLEOMYCIN_BASIS, BLEOMYCIN_REVIEW, BLEOMYCIN_REVIEW_UNITS, CHECKPOINT_BASIS, CHECKPOINT_HOLD, checkpointReviewDetail, firstAtomTrigger,
   ANTHRACYCLINE_CUMULATIVE_ATOMS, CYP_CONFLICT_REVIEW, cypConflictValues, GENOTYPE_REVIEWS, RECHALLENGE_RULES, type RechallengeRule, backboneSeverity, homozygous28, isPenileTip,
+  measuredHepaticBand, readsMeasuredHepaticBand, withoutRepeatedHepatic,
 } from "@/lib/reasoning/safety-rules-compiled";
 import { FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS as REGIMEN_COMPONENTS_LITE, systemic, topicalDrugs } from "@/lib/reasoning/safety-fitness";
-import { organScreenLite, type OrganGate } from "./workbench-safety-organ";
+import { labelRenalGates, organScreenLite, type OrganGate } from "./workbench-safety-organ";
 import { ddiWarnings, STATED_CYP3A4_LITE, type DdiGate } from "./workbench-safety-ddi";
 import { evaluateEligibilityLite, unreadDimensionsLite, withoutIndeterminateLite } from "@/lib/reasoning/eligibility";
 import type { Situation } from "@/lib/reasoning/situation";
@@ -72,7 +73,7 @@ export const STRATEGY_COMPONENTS_LITE: { readonly [strategy: string]: readonly s
  */
 export const CARDIAC_LVEF_BASIS = "Anthracyclines and HER2-directed drugs can reduce the left ventricular ejection fraction. With the fraction already reduced, they are not started without a cardiac review. The liposomal anthracyclines and the anthracenedione mitoxantrone carry the same warning on their US labels (DailyMed, read 2026-12-12). The doxorubicin hydrochloride liposome injection label says: \"Assess left ventricular cardiac function prior to initiation of doxorubicin hydrochloride liposome injection and during and after treatment\" (boxed warning; setid cf25a018-e795-49e4-8533-a581f8366dd9). The mitoxantrone label says: \"All patients should have baseline quantitative evaluation of left ventricular ejection fraction (LVEF) using appropriate methodology (ex. Echocardiogram, multi-gated radionuclide angiography (MUGA), MRI, etc.).\" (setid 1634528a-30c5-4309-acc8-4c0293ae14ae). The label of Vyxeos, liposomal daunorubicin with cytarabine, says: \"VYXEOS treatment is not recommended in patients with LVEF that is less than normal.\" (5.3; setid 7ea701ce-e7d3-4349-a9c2-642a501d45c8). No current US label of DaunoXome, the liposomal daunorubicin given on its own for Kaposi sarcoma, was found on DailyMed; the Vyxeos label is read for its daunorubicin.";
 /** The labelled pneumonitis gate's basis: the drugs of `DRUG_LISTS_LITE.ildLabelled`. */
-export const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine, bleomycin, everolimus, methotrexate, carmustine and busulfan, sometimes fatal. Their US labels say so (DailyMed, read 2026-12-12). \"Non-infectious pneumonitis is a class effect of rapamycin derivatives.\" (Afinitor, everolimus, 5.1). \"Methotrexate-induced pulmonary toxicity including acute or chronic interstitial pneumonitis and irreversible or fatal cases can occur at all dose levels.\" (Methotrexate Injection, 5.10). \"Carmustine for Injection causes dose-related pulmonary toxicity.\" and \"Delayed pulmonary toxicity can occur years after treatment, and can result in death\" (Carmustine for Injection, boxed warning). \"Bronchopulmonary dysplasia with pulmonary fibrosis is a rare but serious complication following chronic busulfan therapy.\" (Busulfex, busulfan, 5.6). A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
+export const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine, bleomycin, everolimus, methotrexate, carmustine and busulfan, sometimes fatal. Their US labels say so (DailyMed, read 2026-12-12). \"Non-infectious pneumonitis is a class effect of rapamycin derivatives.\" (Afinitor, everolimus, 5.1). \"Methotrexate-induced pulmonary toxicity including acute or chronic interstitial pneumonitis and irreversible or fatal cases can occur at all dose levels.\" (Methotrexate Injection, 5.10). \"Carmustine for Injection causes dose-related pulmonary toxicity.\" and \"Delayed pulmonary toxicity can occur years after treatment, and can result in death\" (Carmustine for Injection, boxed warning). \"Bronchopulmonary dysplasia with pulmonary fibrosis is a rare but serious complication following chronic busulfan therapy.\" (Busulfex, busulfan, 5.6). The labels of trastuzumab, trastuzumab emtansine, alectinib, lorlatinib, olaparib, sotorasib, trametinib, selpercatinib, enfortumab vedotin, mirvetuximab, amivantamab, pazopanib and nab-paclitaxel withhold or stop treatment for pneumonitis that develops on it (DailyMed, read 2026-12-24). \"Permanently discontinue KADCYLA in patients diagnosed with interstitial lung disease or pneumonitis.\" (Kadcyla, trastuzumab emtansine). Those are instructions during treatment, not contraindications before it. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
 /** Methotrexate's renal gate: the label's clearance below 90 mL/min, and its warning of acute renal failure. */
 export const METHOTREXATE_RENAL_BASIS = "The US methotrexate injection label (DailyMed, setid a63364d5-4dfa-49d7-8a5e-c8959ae1d37a, read 2026-12-12) says: \"Methotrexate elimination is reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using Cockcroft-Gault]\" (8.6). It says: \"Patients with renal impairment are at increased risk for methotrexate adverse reactions\" and \"Consider reducing the dose or discontinuing Methotrexate Injection in patients with renal impairment as appropriate.\" (8.6). It warns: \"Methotrexate can cause renal toxicity including irreversible acute renal failure.\" (5.6). Below 30 mL/min methotrexate is not started until a renal and oncology review. Below 90 mL/min the dose, hydration and monitoring are reviewed with the clearance before starting.";
 export const ANTHRACYCLINE_CUMULATIVE_BASIS = "Anthracycline cardiomyopathy rises with the lifetime cumulative dose. A further course is not started at a cumulative doxorubicin-equivalent dose of 400 mg/m² or more without a cardiac review. The labels count the whole class together (DailyMed, read 2026-12-12). \"The risk of cardiomyopathy was 11% when the cumulative anthracycline dose was between 450 mg/m² to 550 mg/m².\" (doxorubicin hydrochloride liposome injection, boxed warning). \"Include prior use of other anthracyclines or anthracenediones in calculations of cumulative dose.\" (the same label, 5.1). \"The risk of cardiomyopathy is proportional to the cumulative exposure with incidence rates from 0.9% at a cumulative dose of 550 mg/m², 1.6% at 700 mg/m², and 3.3% at 900 mg/m².\" (Ellence, epirubicin). So a further anthracycline, liposomal anthracycline or mitoxantrone is held for a cardiac review once 400 mg/m² of doxorubicin, 900 mg/m² of epirubicin or 450 mg/m² of liposomal doxorubicin has been given. The board converts no dose of one drug into another's.";
@@ -93,7 +94,8 @@ export function anthracyclineCumulativeLite(atoms: SafetyAtomsLite | undefined) 
 
 /** patient-safety.ts `CHECKPOINT_INHIBITORS`, `ANTHRACYCLINES`, `HER2_DIRECTED`, `LVEF_LABELLED`, `NEUROTOXIC`, `ILD_HIGH_RISK_ADCS`, `ILD_LABELLED`. */
 export const DRUG_LISTS_LITE = {
-  checkpoint: ["pembrolizumab", "nivolumab", "atezolizumab", "durvalumab", "avelumab", "cemiplimab", "dostarlimab", "ipilimumab", "tremelimumab", "relatlimab", "tislelizumab", "sugemalimab", "retifanlimab", "camrelizumab", "toripalimab", "sintilimab"],
+  checkpoint: ["pembrolizumab", "nivolumab", "atezolizumab", "durvalumab", "avelumab", "cemiplimab", "dostarlimab", "ipilimumab", "tremelimumab", "relatlimab", "tislelizumab", "sugemalimab", "retifanlimab", "camrelizumab", "toripalimab", "sintilimab",
+    "sasanlimab", "cosibelimab", "ivonescimab", "cadonilimab", "penpulimab", "zimberelimab", "serplulimab", "envafolimab", "adebrelimab", "socazolimab", "balstilimab"],
   /** The anthracyclines, their liposomal forms and the anthracenedione mitoxantrone, which the labels count together. */
   anthracyclines: ["doxorubicin", "epirubicin", "daunorubicin", "idarubicin", "pegylated-liposomal-doxorubicin", "liposomal-daunorubicin", "mitoxantrone"],
   her2Directed: ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan", "zanidatamab"],
@@ -103,6 +105,8 @@ export const DRUG_LISTS_LITE = {
   ildLabelled: [
     "osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine", "bleomycin",
     "everolimus", "methotrexate", "carmustine", "busulfan",
+    "trastuzumab", "trastuzumab-emtansine", "alectinib", "lorlatinib", "olaparib",
+    "sotorasib", "trametinib", "selpercatinib", "enfortumab-vedotin", "mirvetuximab-soravtansine", "amivantamab", "pazopanib", "nab-paclitaxel",
   ],
   // Label ids only. The test checks the lists against reproductive-safety.ts without bundling label text.
   pregnancyContraindicated: [
@@ -227,6 +231,9 @@ export function methotrexateRenalLite(drugs: readonly string[], values?: readonl
 
 export const SAFETY_GATES_LITE: readonly GateLite[] = [
   ...organScreenLite.bandGates,
+  ...labelRenalGates.map(({ review, ...gate }): GateLite => ({
+    ...gate, match: (drugs, values, keys = []) => review(drugs, values, strategyAlternativesLite(keys)),
+  })),
   {
     id: "checkpoint-ineligible", dimension: "checkpointEligibility", when: ["ineligible"], match: hit(DRUG_LISTS_LITE.checkpoint, "contraindicated"),
     basis: "The patient is stated to be ineligible for a checkpoint inhibitor (for example active autoimmune disease, an organ transplant, or a prior severe immune-related toxicity). An option that gives a PD-1, PD-L1, CTLA-4 or LAG-3 antibody cannot be offered.",
@@ -322,7 +329,7 @@ export const SCREEN_LISTS_LITE = {
   antiVegf: ["bevacizumab", "bevacizumab-glioma", "ramucirumab", "aflibercept"],
   platinums: ["cisplatin", "carboplatin", "oxaliplatin"],
   /** The baseline QTc above which a label does not start the drug; ribociclib is not started at the limit itself. */
-  qtStartLimitMs: { ribociclib: 450, vandetanib: 450, quizartinib: 450, pacritinib: 480 } as { readonly [drug: string]: number },
+  qtStartLimitMs: { ribociclib: 450, vandetanib: 450, quizartinib: 450, revumenib: 450, pacritinib: 480 } as { readonly [drug: string]: number },
   qtBarredAtLimit: ["ribociclib"],
   qtProlonging: [
     "adagrasib", "amiodarone", "arsenic-trioxide", "ciprofloxacin", "clarithromycin", "crizotinib", "dasatinib", "domperidone",
@@ -442,7 +449,7 @@ export const SCREEN_GATES_LITE: readonly GateLite[] = [
       const swap = replaceableLite(found, QT_START_LITE, strategyAlternativesLite(keys));
       return { drugs: found, severity: swap.length === found.length ? "warning" : "hold" };
     },
-    basis: "Ribociclib, vandetanib, quizartinib and pacritinib prolong the QT interval, and their US labels do not start treatment above a baseline corrected QT (DailyMed, read 2026-12-12). Kisqali: \"Initiate treatment with KISQALI only in patients with QTcF values less than 450 ms\"; Caprelsa: \"Do not start CAPRELSA treatment in patients whose QTcF interval is greater than 450 ms\"; Vanflyta: \"Do not initiate treatment with VANFLYTA or escalate the VANFLYTA dose if the QT interval corrected by Fridericia's formula (QTcF) is greater than 450 ms\"; Vonjo: \"Avoid use of VONJO in patients with a baseline QTc of >480 msec.\" A QTc above 480 ms is above every one of these limits, so it bars starting any of them. Electrolytes and other QT-prolonging medicines are reviewed and the ECG repeated before one is considered.",
+    basis: "Ribociclib, vandetanib, quizartinib, revumenib and pacritinib prolong the QT interval, and their US labels do not start treatment above a baseline corrected QT (DailyMed, read 2026-12-12). Kisqali: \"Initiate treatment with KISQALI only in patients with QTcF values less than 450 ms\"; Caprelsa: \"Do not start CAPRELSA treatment in patients whose QTcF interval is greater than 450 ms\"; Vanflyta: \"Do not initiate treatment with VANFLYTA or escalate the VANFLYTA dose if the QT interval corrected by Fridericia's formula (QTcF) is greater than 450 ms\"; Vonjo: \"Avoid use of VONJO in patients with a baseline QTc of >480 msec.\" Revuforj: \"Do not initiate REVUFORJ in patients with QTcF > 450 msec.\" (DailyMed, setid 6eb3cdbc-0e74-477d-82d6-3bb172d3f63f, read 2026-12-24). A QTc above 480 ms is above every one of these limits, so it bars starting any of them. Electrolytes and other QT-prolonging medicines are reviewed and the ECG repeated before one is considered.",
   },
   {
     id: "qt-prolongation", kind: "contraindication", dimension: "baselineQtc", when: ["qtc-over-480"],
@@ -508,7 +515,7 @@ export function mediastinalRadiotherapyFinding(drugs: readonly string[], atoms: 
 
 /** patient-safety.ts `QTC_PLAUSIBLE_MS`, `QT_MEASURED_BASIS` and the platinum-free interval's basis, word for word. */
 export const QTC_PLAUSIBLE_MS_LITE = { min: 200, max: 900 } as const;
-const QT_MEASURED_BASIS_LITE = "Ribociclib, vandetanib and quizartinib are not started when the baseline QTcF is above 450 ms, and pacritinib is avoided above 480 ms (the US labels of Kisqali, Caprelsa, Vanflyta and Vonjo; DailyMed, read 2026-12-12); Kisqali starts treatment only below 450 ms. Other drugs that prolong the QT interval (the interaction table, src/data/interactions.ts) need review above 480 ms, and nilotinib, which the Tasigna label withholds above 480 ms and contraindicates in long QT syndrome, is held there.";
+const QT_MEASURED_BASIS_LITE = "Ribociclib, vandetanib, quizartinib and revumenib are not started when the baseline QTcF is above 450 ms, and pacritinib is avoided above 480 ms (the US labels of Kisqali, Caprelsa, Vanflyta, Revuforj and Vonjo; DailyMed, read 2026-12-12 and 2026-12-24); Kisqali starts treatment only below 450 ms. Other drugs that prolong the QT interval (the interaction table, src/data/interactions.ts) need review above 480 ms, and nilotinib, which the Tasigna label withholds above 480 ms and contraindicates in long QT syndrome, is held there.";
 const PLATINUM_FREE_BASIS_LITE = "Recurrence within six months of the last platinum dose is the conventional threshold of platinum resistance; evidence for a platinum regimen gathered in platinum-naive or platinum-sensitive people may not transfer.";
 /** patient-safety.ts `num`: a number, or a numeric string, from the atoms. */
 function numLite(atoms: SafetyAtomsLite | undefined, key: string): number | undefined {
@@ -542,7 +549,7 @@ export function neuropathyBand(patient: Readonly<Record<string, unknown>>, atoms
 
 export const TIP_NEUROPATHY_BASIS = "TIP requires cisplatin. Grade 2 or worse peripheral neuropathy meets the Galsky consensus criterion for cisplatin ineligibility. Review the regimen before treatment.";
 
-export const ACTIVE_ILD_BASIS = "These drugs can cause interstitial pneumonitis. With active interstitial lung disease, treatment needs a pulmonary review before starting.";
+export const ACTIVE_ILD_BASIS = "These drugs can cause interstitial pneumonitis. With active interstitial lung disease, treatment needs a pulmonary review before starting. Many of their labels withhold or stop treatment for pneumonitis that develops on it. That is not a labelled contraindication before treatment, so this hold is a precaution.";
 
 /**
  * patient-safety.ts `measuredDrugFindings` (its QTc findings) and `platinumFreeIntervalFinding`, as
@@ -903,6 +910,7 @@ export function safetyAlertsLite(
   const out: SafetyAlertLite[] = [];
   // Keep the profile toggles separate from gates that screen externally supplied facts.
   const setting = { cancer: patient.cancer ?? situation.cancer, parents };
+  const hepaticBand = measuredHepaticBand(patient, atoms);
   const gates: GateLite[] = [
     ...SAFETY_GATES_LITE, ...HEPATIC_FITNESS_GATES, ...SCREEN_GATES_LITE,
     ...STATED_CYP3A4_LITE.map(gate => ({ ...gate, match: (drugs: readonly string[]) => gate.match(drugs, setting) })),
@@ -926,7 +934,7 @@ export function safetyAlertsLite(
     const regimens = o.coAdministered?.length ? safetyRegimensLite(o) : [drugs];
     if (atoms) out.push(...rechallengeAlerts(o.id, regimens, atoms, DRUG_LISTS_LITE.checkpoint));
     if (!open) continue;
-    out.push(...labelSpecificSafetyAlerts(o.id, regimens, atoms, patient));
+    out.push(...labelSpecificSafetyAlerts(o.id, regimens, atoms, patient, undefined, strategyAlternativesLite(o.intervention)));
     // A preoperative option for disease stated unresectable, where neither the option nor the model reads resectability.
     const resectability = patient.resectability;
     if (allInLite(resectability, UNRESECTABLE_LITE) && !reads(allBranches, situation, "resectability", resectability[0]) && preoperativeOnlyLite(branches)) {
@@ -941,7 +949,7 @@ export function safetyAlertsLite(
       // As in the engine, the first screen gate of an id to match an option speaks for the id.
       if (SCREEN_GATE_SET.has(gate) && screened.has(gate.id)) continue;
       const reading = atoms && organScreenLite.clearance(gate.id, atoms.creatinineClearanceMlMin);
-      const values = reading?.values ?? safetyPatient[gate.dimension];
+      const values = reading?.values ?? (hepaticBand && readsMeasuredHepaticBand(gate.id) ? hepaticBand : safetyPatient[gate.dimension]);
       if (!Array.isArray(values) || !values.length || (!reading && !values.every((v) => gate.when.includes(v)))) continue;
       if (readsDimension([branches], undefined, gate.dimension, patient.cancer, parents, String(values[0]))) continue;
       const stated = values.map(String);
@@ -963,7 +971,8 @@ export function safetyAlertsLite(
         ...(gate.dimension === "cyp3a4Comedication" ? { trigger: { values: stated } } : {}) });
     }
     if (organScreenLite.hasInputs(patient, atoms))
-      out.push(...organScreenLite.alerts(o.id, regimens, patient, atoms, out));
+      out.push(...organScreenLite.alerts(o.id, regimens, patient, atoms, out, strategyAlternativesLite(o.intervention)));
+    if (hepaticBand) out.splice(0, out.length, ...withoutRepeatedHepatic(out, o.id));
     if (active.length) {
       const expanded = o.coAdministered?.length ? [...new Set(safetyRegimensLite(o).flat())] : drugs;
       for (const gate of active) {

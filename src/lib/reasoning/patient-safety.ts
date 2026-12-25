@@ -1,11 +1,13 @@
 import { LABEL_SPECIFIC_SAFETY_RULES, labelSpecificSafetyAlerts, type LabelSpecificDimension, type LabelSpecificGateId } from "./label-specific-safety";
-import { homozygous28, type CheckpointAtom, type RechallengeRule, type GENOTYPE_REVIEWS, type METHOTREXATE_INTERACTIONS } from "./safety-rules-compiled";
+import {
+  homozygous28, measuredHepaticBand, MODERATE_CYP3A4, readsMeasuredHepaticBand, withoutRepeatedHepatic, type CheckpointAtom, type RechallengeRule, type GENOTYPE_REVIEWS, type METHOTREXATE_INTERACTIONS,
+} from "./safety-rules-compiled";
 import {
   FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS, isIntensiveRegimen, systemic, topicalDrugs,
 } from "./safety-fitness";
 export { CYTOTOXIC, REGIMEN_COMPONENTS, TOPICAL_OPTIONS, isIntensiveRegimen, topicalDrugs } from "./safety-fitness";
 import { organScreen } from "./patient-safety-organ";
-import type { OrganGate } from "@/lib/reasoning/workbench-safety-organ";
+import { labelRenalGates, type OrganGate } from "@/lib/reasoning/workbench-safety-organ";
 import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/lib/reasoning/workbench-safety-ddi";
 import {
   ANTHRACYCLINE_CUMULATIVE_BASIS, CARDIAC_LVEF_BASIS, CISPLATIN_CUMULATIVE_BASIS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, ILD_LABELLED_BASIS,
@@ -104,8 +106,12 @@ export function safetyRegimens(o: Pick<DecisionOption, "intervention" | "coAdmin
   return o.coAdministered.map(alt => [...new Set([...own, ...alt.flatMap(d => [d, ...(REGIMEN_COMPONENTS[d] ?? [])])])]);
 }
 
-/** PD-1 and PD-L1 antibodies outside `DRUG_CLASSES`: tislelizumab (anti-PD-1, Tevimbra) and sugemalimab (anti-PD-L1, Cejemly). */
-const OTHER_PD1_PDL1: readonly string[] = ["dostarlimab", "cemiplimab", "tislelizumab", "sugemalimab", "retifanlimab", "camrelizumab", "toripalimab", "sintilimab"];
+/**
+ * PD-1 and PD-L1 antibodies outside `DRUG_CLASSES`, bispecifics included: tislelizumab (anti-PD-1, Tevimbra), sugemalimab
+ * (anti-PD-L1, Cejemly) and the others whose stored drug record names PD-1 or PD-L1 as a target.
+ */
+const OTHER_PD1_PDL1: readonly string[] = ["dostarlimab", "cemiplimab", "tislelizumab", "sugemalimab", "retifanlimab", "camrelizumab", "toripalimab", "sintilimab",
+  "sasanlimab", "cosibelimab", "ivonescimab", "cadonilimab", "penpulimab", "zimberelimab", "serplulimab", "envafolimab", "adebrelimab", "socazolimab", "balstilimab"];
 
 /** PD-1, PD-L1, CTLA-4 and LAG-3 antibodies. */
 export const CHECKPOINT_INHIBITORS: readonly string[] = [...new Set([
@@ -164,6 +170,9 @@ export const EGFR_TKIS: readonly string[] = [...new Set([...DRUG_CLASSES["egfr-t
  */
 export const ILD_LABELLED: readonly string[] = [...new Set([
   ...EGFR_TKIS, ...DRUG_CLASSES["cdk46-inhibitor"], "alpelisib", "gemcitabine", "bleomycin", "everolimus", "methotrexate", "carmustine", "busulfan",
+  // Their labels stop or withhold treatment for pneumonitis that arises on it (`ILD_LABELLED_BASIS`).
+  "trastuzumab", "trastuzumab-emtansine", "alectinib", "lorlatinib", "olaparib",
+  "sotorasib", "trametinib", "selpercatinib", "enfortumab-vedotin", "mirvetuximab-soravtansine", "amivantamab", "pazopanib", "nab-paclitaxel",
 ])];
 export const PLATINUMS: readonly string[] = [...DRUG_CLASSES.platinum];
 /** Lutetium-177 vipivotide tetraxetan (Lu-PSMA-617), under the ids the corpus gives it. */
@@ -200,8 +209,9 @@ const CYP3A4_OUTSIDE_TABLE: readonly string[] = ["futibatinib"];
  * 450 ms"; Caprelsa: "Do not start CAPRELSA treatment in patients whose QTcF interval is greater than 450 ms"; Vanflyta:
  * "Do not initiate treatment with VANFLYTA or escalate the VANFLYTA dose if the QT interval corrected by Fridericia's
  * formula (QTcF) is greater than 450 ms"; Vonjo: "Avoid use of VONJO in patients with a baseline QTc of >480 msec."
+ * Revuforj: "Do not initiate REVUFORJ in patients with QTcF > 450 msec." (read 2026-12-24).
  */
-export const QT_START_LIMIT_MS: { readonly [drug: string]: number } = { ribociclib: 450, vandetanib: 450, quizartinib: 450, pacritinib: 480 };
+export const QT_START_LIMIT_MS: { readonly [drug: string]: number } = { ribociclib: 450, vandetanib: 450, quizartinib: 450, revumenib: 450, pacritinib: 480 };
 /** Kisqali starts treatment only below its limit ("less than 450 ms"), so a QTcF of exactly 450 ms bars it; the others bar only above theirs. */
 const QT_BARRED_AT_LIMIT: readonly string[] = ["ribociclib"];
 /** Whether a measured QTc bars starting a drug of `QT_START_LIMIT_MS`, by that drug's own label. */
@@ -510,6 +520,7 @@ const PEMETREXED_BASIS = "The US pemetrexed label says: \"Do not administer Peme
 
 const SITUATION_GATES: readonly DrugGate[] = [
   ...organScreen.bandGates,
+  ...labelRenalGates.map(({ review, ...gate }): DrugGate => ({ ...gate, match: (drugs, setting) => review(drugs, setting?.values, setting?.alternatives) })),
   {
     id: "checkpoint-ineligible", kind: "contraindication", dimension: "checkpointEligibility", when: ["ineligible"],
     match: hit(CHECKPOINT_INHIBITORS, "contraindicated"),
@@ -745,7 +756,7 @@ const SITUATION_GATES: readonly DrugGate[] = [
         ? { drugs: found, severity: "warning", note: [`the option allows ${swap.map(s => `${s.by.join(" or ")} in place of ${s.drug}`).join(", ")}, and only that can be started`, note].filter(Boolean).join("; ") }
         : { drugs: found, severity: "hold", note };
     },
-    basis: "Ribociclib, vandetanib, quizartinib and pacritinib prolong the QT interval, and their US labels do not start treatment above a baseline corrected QT (DailyMed, read 2026-12-12). Kisqali: \"Initiate treatment with KISQALI only in patients with QTcF values less than 450 ms\"; Caprelsa: \"Do not start CAPRELSA treatment in patients whose QTcF interval is greater than 450 ms\"; Vanflyta: \"Do not initiate treatment with VANFLYTA or escalate the VANFLYTA dose if the QT interval corrected by Fridericia's formula (QTcF) is greater than 450 ms\"; Vonjo: \"Avoid use of VONJO in patients with a baseline QTc of >480 msec.\" A QTc above 480 ms is above every one of these limits, so it bars starting any of them. Electrolytes and other QT-prolonging medicines are reviewed and the ECG repeated before one is considered.",
+    basis: "Ribociclib, vandetanib, quizartinib, revumenib and pacritinib prolong the QT interval, and their US labels do not start treatment above a baseline corrected QT (DailyMed, read 2026-12-12). Kisqali: \"Initiate treatment with KISQALI only in patients with QTcF values less than 450 ms\"; Caprelsa: \"Do not start CAPRELSA treatment in patients whose QTcF interval is greater than 450 ms\"; Vanflyta: \"Do not initiate treatment with VANFLYTA or escalate the VANFLYTA dose if the QT interval corrected by Fridericia's formula (QTcF) is greater than 450 ms\"; Vonjo: \"Avoid use of VONJO in patients with a baseline QTc of >480 msec.\" Revuforj: \"Do not initiate REVUFORJ in patients with QTcF > 450 msec.\" (DailyMed, setid 6eb3cdbc-0e74-477d-82d6-3bb172d3f63f, read 2026-12-24). A QTc above 480 ms is above every one of these limits, so it bars starting any of them. Electrolytes and other QT-prolonging medicines are reviewed and the ECG repeated before one is considered.",
   },
   {
     id: "qt-prolongation", kind: "contraindication", dimension: "baselineQtc", when: ["qtc-over-480"],
@@ -1000,10 +1011,15 @@ export function unreadFactsFor(model: DecisionModel, patient: Situation, cancerP
     const screened = SAFETY_DIMENSIONS.includes(d);
     const fact = safetyFact(d, values);
     const said = fact.charAt(0).toUpperCase() + fact.slice(1);
+    // A moderate inhibitor is screened only for the drugs whose label was read for that strength.
+    const unscreened = d === "cyp3a4Comedication" && values.includes("moderate-inhibitor")
+      ? [...new Set(model.options.flatMap(o => safetyRegimens(o).flat()))]
+        .filter(x => CYP3A4_INHIBITOR_TARGETS.includes(x) && !MODERATE_CYP3A4.some(r => r.drug === x)).sort() : [];
     return {
       dimension: d, values, screened,
       note: screened
         ? `${said} was given, but no option of "${model.title}" is written on it, so the evidence did not weigh it. The safety gates checked it against each option's drugs; see the contraindications.`
+          + (unscreened.length ? ` They did not check ${unscreened.join(", ")} at this strength, so ask a pharmacist about ${unscreened.length === 1 ? "it" : "them"}.` : "")
         : `${said} was given, but no option of "${model.title}" is written on it, so neither the evidence nor any safety gate weighed it. The answer holds whatever it is; a clinician must judge whether it changes anything.`,
     };
   });
@@ -1122,12 +1138,12 @@ function screenedAlerts(
   const regimens = safetyRegimens(o);
   if (atoms) alerts.push(...rechallengeAlerts(o.id, regimens, atoms, CHECKPOINT_INHIBITORS));
   if (!open) return alerts;
-  alerts.push(...labelSpecificSafetyAlerts(o.id, regimens, atoms, facts));
+  alerts.push(...labelSpecificSafetyAlerts(o.id, regimens, atoms, facts, undefined, strategyAlternatives(o.intervention)));
   if (atoms) alerts.push(...atomReviewAlerts(o.id, regimens, atoms,
     d => CYP3A4_INDUCER_TARGETS.includes(d) || CYP3A4_INHIBITOR_TARGETS.includes(d), patient.cyp3a4Comedication));
-  if (organScreen.hasInputs(patient, atoms)) alerts.push(...organScreen.alerts(o.id, regimens, patient, atoms, alerts));
+  if (organScreen.hasInputs(patient, atoms)) alerts.push(...organScreen.alerts(o.id, regimens, patient, atoms, alerts, strategyAlternatives(o.intervention)));
   alerts.push(...ddiAlertsFor(g, o.id, regimens, patient, CYP3A4_SUBSTRATES, atoms));
-  return alerts;
+  return measuredHepaticBand(patient, atoms) ? withoutRepeatedHepatic(alerts, o.id) : alerts;
 }
 
 /** One option's safety alerts. `open`: the evidence leaves the option open, so the drug gates apply to it. */
@@ -1139,8 +1155,9 @@ function optionAlerts(
   // Exact clearance resolves bands that straddle different drugs’ limits.
   const clearance = num(atoms, "creatinineClearanceMlMin");
   const measured = clearance !== undefined && clearance >= 0 ? clearance : undefined;
+  const hepaticBand = measuredHepaticBand(patient, atoms);
   const stated = SAFETY_DIMENSIONS.some(d => valuesOf(patient, d)?.length);
-  if (!stated && measured === undefined) return out;
+  if (!stated && measured === undefined && !hepaticBand) return out;
   const reads = cached(o, parents, () => optionReads(o, parents));
   const modelReads = cached(model, parents, () => readDimensions(model, parents));
   const drugs = optionDrugs(o);
@@ -1151,10 +1168,11 @@ function optionAlerts(
   const backbones = o.coAdministered?.length ? safetyRegimens(o) : [];
 
   if (open && (drugs.length || backbones.length)) {
-    const fired = new Set<string>();
+    const fired = new Set<unknown>();
     for (const gate of SITUATION_GATES) {
       const reading = measured === undefined ? undefined : organScreen.clearance(gate.id, measured);
-      const values = reading?.values ?? valuesOf(patient, gate.dimension);
+      const liver = hepaticBand && readsMeasuredHepaticBand(gate.id) ? hepaticBand : undefined;
+      const values = reading?.values ?? liver ?? valuesOf(patient, gate.dimension);
       if (!values?.length || (!reading && !allIn(values, gate.when)) || reads.has(gate.dimension)) continue;
       // A gate written for systemic treatment does not read a drug applied to the skin. The pregnancy gates read every
       // drug the option may give, its own and its trials' backbones alike, so that none goes unassessed (Wave 19B).
@@ -1166,7 +1184,8 @@ function optionAlerts(
       if (!m) continue;
       // The broader of two fitness gates on one dimension (less fit includes not fit) is silent once the narrower,
       // listed first, has spoken. Other gates on one dimension act on different drugs and all speak.
-      const key = gate.kind === "unverified-fitness" ? gate.dimension : gate.id;
+      // Each drug a moderate CYP3A4 inhibitor affects has its own gate and its own label action.
+      const key = gate.kind === "unverified-fitness" ? gate.dimension : gate.id === "drug-interaction-cyp3a4" ? gate : gate.id;
       if (fired.has(key)) continue;
       fired.add(key);
       const deferred = modelReads.has(gate.dimension);
@@ -1174,6 +1193,7 @@ function optionAlerts(
       const tip = gate.id === "neuropathy" && isPenileTip(model.situation.cancer, drugs);
       const severity: SafetySeverity = deferred ? "warning" : tip || (activeIld && own) ? "hold" : m.severity;
       const fact = reading ? `creatinine clearance is ${reading.n} mL/min`
+        : liver ? `the measured liver results show ${liver[0] === "severely-impaired" ? "severe" : "moderate"} impairment`
         : gate.dimension === "cardiacFunction" && measurements?.facts.cardiacFunction ? `measured LVEF is ${measurements.lvef}%`
         : safetyFact(gate.dimension, values);
       out.push({
@@ -1280,7 +1300,7 @@ const text = (atoms: AtomicValues | undefined, key: string): string | undefined 
   return typeof v === "string" ? v.trim().toLowerCase() : undefined;
 };
 
-const QT_MEASURED_BASIS = "Ribociclib, vandetanib and quizartinib are not started when the baseline QTcF is above 450 ms, and pacritinib is avoided above 480 ms (the US labels of Kisqali, Caprelsa, Vanflyta and Vonjo; DailyMed, read 2026-12-12); Kisqali starts treatment only below 450 ms. Other drugs that prolong the QT interval (the interaction table, src/data/interactions.ts) need review above 480 ms, and nilotinib, which the Tasigna label withholds above 480 ms and contraindicates in long QT syndrome, is held there.";
+const QT_MEASURED_BASIS = "Ribociclib, vandetanib, quizartinib and revumenib are not started when the baseline QTcF is above 450 ms, and pacritinib is avoided above 480 ms (the US labels of Kisqali, Caprelsa, Vanflyta, Revuforj and Vonjo; DailyMed, read 2026-12-12 and 2026-12-24); Kisqali starts treatment only below 450 ms. Other drugs that prolong the QT interval (the interaction table, src/data/interactions.ts) need review above 480 ms, and nilotinib, which the Tasigna label withholds above 480 ms and contraindicates in long QT syndrome, is held there.";
 
 const GALSKY_BASIS = "The consensus definition of cisplatin ineligibility (Galsky and colleagues) counts any one of creatinine clearance below 60 mL/min, grade 2 or worse hearing loss, grade 2 or worse peripheral neuropathy, ECOG performance status 2, or NYHA class III heart failure. A measured value meeting it outweighs a nominal cisplatin-eligible flag.";
 
@@ -1561,7 +1581,7 @@ export function contextSafetyFindings(
     const held = ild === "active" ? [...adcs, ...labelled, ...checkpoints] : adcs;
     const warned = ild === "active" ? [] : [...labelled, ...checkpoints];
     const what = ild === "active" ? "active interstitial lung disease (ILD)" : "a history of interstitial lung disease (ILD)";
-    const basis = "Interstitial lung disease or pneumonitis is a labelled, sometimes fatal toxicity of deruxtecan conjugates, EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine, bleomycin, everolimus, methotrexate, carmustine and busulfan, and an immune-related toxicity of checkpoint inhibitors. With ILD active, none is started without a pulmonary review.";
+    const basis = "Interstitial lung disease or pneumonitis is a labelled, sometimes fatal toxicity of deruxtecan conjugates, EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine, bleomycin, everolimus, methotrexate, carmustine and busulfan, and an immune-related toxicity of checkpoint inhibitors. The labels of the other drugs named here withhold or stop treatment for pneumonitis that develops on it, which is not a contraindication before treatment. With ILD active, none is started without a pulmonary review.";
     if (held.length) out.push({ gate: "ild-measured", severity: "hold", drugs: held, basis, detail: `${what}, and this option gives ${held.join(", ")}, which can cause interstitial pneumonitis: not started without a pulmonary review` });
     if (warned.length) out.push({ gate: "ild-measured", severity: "warning", drugs: warned, basis, detail: `${what}, and this option gives ${warned.join(", ")}, which can cause interstitial pneumonitis: review before starting` });
   }

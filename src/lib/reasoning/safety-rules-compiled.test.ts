@@ -164,6 +164,8 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
   it.each([
     ["paclitaxel", "priorPaclitaxelHypersensitivityGrade", "contraindicated", "e4be6cbf-72b9-4f7f-9b1b-459b2d35961a"],
     ["oxaliplatin", "priorPlatinumHypersensitivityGrade", "contraindicated", "e9e47f3c-9acc-44f5-b0bd-d26fe9d35d64"],
+    ["cisplatin", "priorPlatinumHypersensitivityGrade", "contraindicated", "00396546-6a80-4b9f-a5f8-c22c1d1bb173"],
+    ["carboplatin", "priorPlatinumHypersensitivityGrade", "contraindicated", "48aa7ef3-9f44-2a08-e054-00144ff88e88"],
     ["bevacizumab", "priorBevacizumabGiPerforation", "hold", "939b5d1f-9fb2-4499-80ef-0607aa6b114e"],
     ["enfortumab-vedotin", "priorEnfortumabSjsGrade", "hold", "b5631d3e-4604-4363-8f20-11dfc5a4a8ed"],
     ["lenalidomide", "priorThalidomideRashGrade", "hold", "5fa97bf5-28a2-48f1-8955-f56012d296be"],
@@ -180,11 +182,11 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
     expect(run(opt([drug]), {}, atoms)).toMatchObject([{
       drugs: [drug], severity, trigger: { dimension: atom, values: ["4"] }, sourceBasis: { citation: "dailymed:" + setid },
     }]);
-    expect(run(opt([], { regimens: [[drug], ["cisplatin"]] }), {}, atoms)).toMatchObject([{
+    expect(run(opt([], { regimens: [[drug], ["etoposide"]] }), {}, atoms)).toMatchObject([{
       drugs: [drug], severity: "warning", viaBackbone: true,
     }]);
     expect(run(opt([drug]), {}, { [atom]: 0 })).toEqual([]);
-    expect(run(opt(["carboplatin"]), {}, atoms)).toEqual([]);
+    expect(run(opt(["etoposide"]), {}, atoms)).toEqual([]);
   });
 
   it("retains permanent discontinuation at the lowest positive grade for each attributed toxicity", () => {
@@ -413,6 +415,12 @@ describe("compiled safety rules: route, backbone, absence and lineage", () => {
     }
     expect(crcl(["brentuximab-vedotin"], 29)).toEqual(["brentuximab-vedotin-renal:hold:brentuximab-vedotin"]);
     expect(crcl(["brentuximab-vedotin"], 30)).toEqual([]);
+    // Without an alternative the vandetanib limits hold.
+    expect(crcl(["vandetanib"], 29)).toEqual(["vandetanib-renal:hold:vandetanib"]);
+    expect(crcl(["vandetanib"], 49)).toEqual(["vandetanib-renal:warning:vandetanib"]);
+    expect(crcl(["vandetanib"], 50)).toEqual([]);
+    expect(brief(liver("vandetanib", { bilirubinTimesUln: 1.6 }))).toEqual(["vandetanib-hepatic:hold:vandetanib"]);
+    expect(brief(run(opt(["vandetanib"]), {}, { potassiumMmolL: 3.4 }))).toEqual(["vandetanib-electrolytes:contraindicated:vandetanib"]);
   });
 
   it("screens pharmacogenomic atoms across backbones without extending the *6 label to other products", () => {
@@ -450,7 +458,11 @@ describe("compiled safety rules: route, backbone, absence and lineage", () => {
       trigger: { dimension: "cyp3a4Comedication", values: ["moderate-inhibitor"] },
       sourceBasis: { citation: "dailymed:741ff3e3-dc1a-45a6-84e5-2481b27131aa" },
     }]);
-    expect(run(opt(["pacritinib"]), facts)).toEqual([]);
+    // Vonjo asks only for monitoring at this strength. Ribociclib's label avoids strong inhibitors alone.
+    expect(run(opt(["pacritinib"]), facts)).toMatchObject([{ severity: "warning", requiredCheck: expect.stringMatching(/^Monitor/) }]);
+    expect(run(opt(["ribociclib"]), facts)).toEqual([]);
+    // Each drug of a combination keeps its own instruction.
+    expect(run(opt(["ibrutinib", "venetoclax"]), facts).map(f => f.drugs)).toEqual([["ibrutinib"], ["venetoclax"]]);
     const everolimus = opt(["everolimus"]);
     expect(run(everolimus, facts)).toMatchObject([{
       gate: "drug-interaction-cyp3a4", severity: "warning", drugs: ["everolimus"],

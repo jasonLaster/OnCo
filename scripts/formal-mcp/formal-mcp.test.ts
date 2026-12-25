@@ -1,0 +1,843 @@
+import { describe, expect, it } from "vitest";
+import { createEditionStoreFromData, type RawEditionData } from "./edition-store";
+import { evaluateArgumentGraph, simulateArgumentGraph } from "./evaluator";
+import type { ArgumentGraphInput } from "./graph-schema";
+import { createFormalMcpHandler } from "./server";
+import { verifyArgumentGraph } from "./verifier";
+
+// Compact deterministic fixture mirroring the real .convex-edition/ JSON schema
+// (0 network calls, 0 hosted Convex reads, runs in <100 ms).
+function makeFixtureData(): RawEditionData {
+  return {
+    seq: 89,
+    entities: [
+      {
+        id: "trial-crown",
+        kind: "trial",
+        name: "CROWN",
+        nct: "NCT03052608",
+        setting: "First-line ALK-positive advanced NSCLC",
+        aka: ["B7461006"],
+        keyPapers: ["paper-crown-3y", "paper-crown-5y"],
+        entryRules: [
+          {
+            statedAs: "excluded",
+            trust: "quoted",
+            source: { quote: "Patients with symptomatic brain metastases or severe hepatic impairment (bilirubin > 1.5x ULN) were excluded." },
+          },
+          {
+            statedAs: "included",
+            trust: "quoted",
+            source: { quote: "Histologically confirmed ALK-positive stage IIIB/IV NSCLC with no prior systemic therapy." },
+          },
+        ],
+      },
+      {
+        id: "paper-crown-3y",
+        kind: "paper",
+        name: "CROWN 3-year follow-up of lorlatinib versus crizotinib",
+        pmid: "36535252",
+        year: 2023,
+        trials: ["trial-crown"],
+        drugs: ["lorlatinib", "crizotinib"],
+        cancers: ["nsclc"],
+        tldr: "3-year PFS 64% with lorlatinib vs 19% with crizotinib (HR 0.27).",
+      },
+      {
+        id: "paper-crown-5y",
+        kind: "paper",
+        name: "CROWN 5-year final analysis of lorlatinib versus crizotinib",
+        pmid: "38819973",
+        year: 2024,
+        trials: ["trial-crown"],
+        drugs: ["lorlatinib", "crizotinib"],
+        cancers: ["nsclc"],
+        tldr: "5-year PFS 60% with lorlatinib vs 8% with crizotinib (HR 0.19).",
+      },
+      {
+        id: "drug-lorlatinib",
+        kind: "drug",
+        name: "lorlatinib",
+        brand: "Lorbrena",
+      },
+      {
+        id: "drug-capecitabine",
+        kind: "drug",
+        name: "capecitabine",
+        brand: "Xeloda",
+      },
+    ],
+    paperResults: {
+      "36535252": [
+        {
+          id: "crown-3y-pfs",
+          kind: "landmark-rate",
+          endpoint: "Progression-free survival",
+          population: "ITT ALK-positive advanced NSCLC",
+          timepoint: "3 years",
+          groups: [{ name: "lorlatinib", value: 64 }, { name: "crizotinib", value: 19 }],
+          supersededBy: "crown-5y-pfs",
+          cohort: "cohort-crown-itt",
+          citingClaims: ["claim-crown-pfs"],
+          source: { text: "At 3 years, PFS was 64% with lorlatinib versus 19% with crizotinib (HR 0.27)." },
+        },
+      ],
+      "38819973": [
+        {
+          id: "crown-5y-pfs",
+          kind: "landmark-rate",
+          endpoint: "Progression-free survival",
+          population: "ITT ALK-positive advanced NSCLC",
+          timepoint: "5 years",
+          groups: [{ name: "lorlatinib", value: 60 }, { name: "crizotinib", value: 8 }],
+          supersedes: "crown-3y-pfs",
+          cohort: "cohort-crown-itt",
+          citingClaims: ["claim-crown-pfs"],
+          sourceConflict: { note: "Abstract states 60%, supplement table prints 59.8%." },
+          source: { text: "At 5 years, PFS was 60% with lorlatinib versus 8% with crizotinib (HR 0.19)." },
+        },
+        {
+          id: "crown-5y-brain-subgroup",
+          kind: "relative-effect",
+          endpoint: "Progression-free survival",
+          population: "Baseline brain metastases subgroup",
+          subgroup: { definition: "Patients with baseline brain metastases", containedIn: "cohort-crown-itt" },
+          timepoint: "5 years",
+          groups: [{ name: "lorlatinib" }, { name: "crizotinib" }],
+          source: { text: "In the baseline brain metastases subgroup at 5 years, HR was 0.08." },
+        },
+      ],
+    },
+    graph: {
+      slices: [
+        [
+          "alk-nsclc",
+          {
+            claims: [
+              {
+                id: "claim-crown-pfs",
+                statement: "Lorlatinib improves 5-year PFS over crizotinib in first-line ALK+ NSCLC (60% vs 8%, HR 0.19).",
+                kind: "result",
+                situation: { cancer: "nsclc" },
+                intervention: ["lorlatinib"],
+                evidence: [{ result: "crown-5y-pfs", pmid: "38819973" }],
+                premises: ["claim-crown-rct-design"],
+                assumptions: [{ id: "a-1", statement: "Control arm crizotinib is older than alectinib." }],
+              },
+            ],
+            defeaters: [
+              {
+                id: "def-crown-comparator",
+                kind: "undercutting",
+                status: "open",
+                target: { claim: "claim-crown-pfs", result: "crown-5y-pfs" },
+                statement: "CROWN compared lorlatinib against crizotinib rather than alectinib or brigatinib.",
+              },
+            ],
+            decisions: [],
+          },
+        ],
+      ],
+    },
+  };
+}
+
+function makeBaseCleanGraph(): ArgumentGraphInput {
+  return {
+    chartFacts: [
+      { id: "cf-alk", text: "ALK-positive stage IV NSCLC, treatment-naive", category: "biomarker" },
+      { id: "cf-lipids", text: "Baseline fasting lipid panel completed and normal", category: "organ_function" },
+    ],
+    claims: [
+      {
+        id: "cl-crown-5y",
+        corpusClaimId: "claim-crown-pfs",
+        statement: "5-year PFS is 60% with lorlatinib vs 8% with crizotinib (HR 0.19).",
+        source: { kind: "onco", pmid: "38819973", resultId: "crown-5y-pfs", trial: "CROWN", year: 2024 },
+        quote: "At 5 years, PFS was 60% with lorlatinib versus 8% with crizotinib (HR 0.19).",
+        arm: "lorlatinib",
+        endpoint: "PFS",
+        population: "ITT",
+        timepoint: "5 years",
+        subgroupStatus: "overall",
+        value: "60",
+        strength: "strong",
+      },
+    ],
+    defeaters: [
+      {
+        id: "def-crown-comparator",
+        corpusDefeaterId: "def-crown-comparator",
+        kind: "undercutting",
+        targetKind: "claim",
+        targetId: "cl-crown-5y",
+        status: "stands",
+        statement: "CROWN compared lorlatinib against crizotinib rather than alectinib.",
+      },
+    ],
+    options: [
+      {
+        id: "opt-lorlatinib",
+        label: "Lorlatinib first-line",
+        drugs: ["lorlatinib"],
+        supportingClaimIds: ["cl-crown-5y"],
+        acknowledgedDefeaterIds: ["def-crown-comparator"],
+        declaredVerdict: "recommended_with_caveats",
+        conclusionStrength: "weak",
+      },
+    ],
+  };
+}
+
+async function rpcCall(
+  handler: ReturnType<typeof createFormalMcpHandler>,
+  method: string,
+  params?: Record<string, unknown>,
+) {
+  const res = await handler.handleMessage({ jsonrpc: "2.0", id: 1, method, params });
+  return res as { jsonrpc: string; id: number; result?: Record<string, unknown>; error?: Record<string, unknown> };
+}
+
+function parseToolReply(res: { result?: Record<string, unknown> }) {
+  const content = (res.result?.content as Array<{ text: string }>) ?? [];
+  return {
+    isError: Boolean(res.result?.isError),
+    rawText: content[0]?.text ?? "",
+    parsed: (() => {
+      try {
+        return JSON.parse(content[0]?.text ?? "");
+      } catch {
+        return content[0]?.text ?? "";
+      }
+    })(),
+  };
+}
+
+// ============================================================================
+// 1. STRICT EVIDENCE-ONLY PURITY & BYTE-FOR-BYTE PARITY (PREREGISTRATION 1.1)
+// ============================================================================
+describe("evidence-only purity and formal-mode parity", () => {
+  const FORBIDDEN_TERMS = ["openObjections", "defeater", "premises", "assumptions", "verify_argument"];
+
+  it("exposes exactly 5 pure evidence tools in evidence-only mode and identical 5 + 5 formal tools in formal mode", async () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const evHandler = createFormalMcpHandler({ mode: "evidence-only", getStore: () => store, today: "2026-12-25" });
+    const fmHandler = createFormalMcpHandler({ mode: "formal", getStore: () => store, today: "2026-12-25" });
+
+    const evList = await rpcCall(evHandler, "tools/list");
+    const fmList = await rpcCall(fmHandler, "tools/list");
+
+    const evTools = (evList.result?.tools as Array<{ name: string }>) ?? [];
+    const fmTools = (fmList.result?.tools as Array<{ name: string }>) ?? [];
+
+    expect(evTools.map((t) => t.name)).toEqual([
+      "get_clinical_dossier",
+      "check_trial_fit_and_safety",
+      "search_entities",
+      "get_entity",
+      "get_paper_results",
+    ]);
+    expect(fmTools.map((t) => t.name)).toEqual([
+      "get_clinical_dossier",
+      "check_trial_fit_and_safety",
+      "search_entities",
+      "get_entity",
+      "get_paper_results",
+      "get_graph_claims",
+      "get_supersession",
+      "build_argument_graph",
+      "evaluate_argument_graph",
+      "verify_argument_graph",
+    ]);
+
+    // First 5 tool descriptors must be byte-for-byte identical
+    expect(JSON.stringify(fmTools.slice(0, 5))).toBe(JSON.stringify(evTools));
+
+    // Zero forbidden graph terms in evidence-only initialize or tools/list
+    const evInit = await rpcCall(evHandler, "initialize", { protocolVersion: "2025-11-25" });
+    const metaBlob = JSON.stringify({ evInit, evList });
+    for (const term of FORBIDDEN_TERMS) {
+      expect(metaBlob.toLowerCase()).not.toContain(term.toLowerCase());
+    }
+  });
+
+  it("returns byte-for-byte identical replies on all 5 evidence tools with ZERO graph leakage", async () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const evHandler = createFormalMcpHandler({ mode: "evidence-only", getStore: () => store, today: "2026-12-25" });
+    const fmHandler = createFormalMcpHandler({ mode: "formal", getStore: () => store, today: "2026-12-25" });
+
+    const calls: Array<{ name: string; arguments: Record<string, unknown> }> = [
+      {
+        name: "get_clinical_dossier",
+        arguments: { trial: "CROWN", patient_factors: ["brain metastases", "ALK-positive"] },
+      },
+      {
+        name: "check_trial_fit_and_safety",
+        arguments: { regimen: ["lorlatinib"], patient_factors: ["elevated cholesterol", "brain metastases"], trials: ["CROWN"] },
+      },
+      { name: "search_entities", arguments: { query: "CROWN" } },
+      { name: "get_entity", arguments: { id: "trial-crown" } },
+      { name: "get_paper_results", arguments: { pmid: "38819973" } },
+    ];
+
+    for (const call of calls) {
+      const evRes = parseToolReply(await rpcCall(evHandler, "tools/call", call));
+      const fmRes = parseToolReply(await rpcCall(fmHandler, "tools/call", call));
+
+      expect(evRes.isError).toBe(false);
+      expect(fmRes.isError).toBe(false);
+      // Byte-for-byte identical across arms
+      expect(evRes.rawText).toBe(fmRes.rawText);
+
+      // Zero occurrences of forbidden graph terms in evidence-only replies
+      for (const term of FORBIDDEN_TERMS) {
+        expect(evRes.rawText.toLowerCase()).not.toContain(term.toLowerCase());
+      }
+      // Also ensure graph-only result links (supersedes, supersededBy, citingClaims, cohort, containedIn) are stripped
+      expect(evRes.rawText).not.toContain('"supersedes"');
+      expect(evRes.rawText).not.toContain('"supersededBy"');
+      expect(evRes.rawText).not.toContain('"citingClaims"');
+      expect(evRes.rawText).not.toContain('"containedIn"');
+    }
+
+    // Printed sourceConflicts MUST remain in shared dossier (PREREGISTRATION 1.1)
+    const dossierRes = parseToolReply(
+      await rpcCall(evHandler, "tools/call", { name: "get_clinical_dossier", arguments: { trial: "CROWN" } }),
+    );
+    expect(dossierRes.parsed.sourceConflicts?.length).toBe(1);
+    expect(dossierRes.parsed.openObjections).toBeUndefined();
+  });
+
+  it("rejects formal tools in evidence-only mode", async () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const evHandler = createFormalMcpHandler({ mode: "evidence-only", getStore: () => store, today: "2026-12-25" });
+
+    for (const tool of ["get_graph_claims", "get_supersession", "build_argument_graph", "evaluate_argument_graph", "verify_argument_graph"]) {
+      const res = parseToolReply(await rpcCall(evHandler, "tools/call", { name: tool, arguments: {} }));
+      expect(res.isError).toBe(true);
+    }
+  });
+});
+
+// ============================================================================
+// 2. CORPUS GRAPH LOOKUP TOOLS (FORMAL MODE)
+// ============================================================================
+describe("formal-mode corpus graph lookups", () => {
+  it("returns graph claims with premises, assumptions, openObjections and reports 'not covered' when absent", async () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const fmHandler = createFormalMcpHandler({ mode: "formal", getStore: () => store, today: "2026-12-25" });
+
+    const hit = parseToolReply(
+      await rpcCall(fmHandler, "tools/call", { name: "get_graph_claims", arguments: { pmid: "38819973" } }),
+    );
+    expect(hit.isError).toBe(false);
+    expect(hit.parsed.covered).toBe(true);
+    expect(hit.parsed.claims).toHaveLength(1);
+    expect(hit.parsed.claims[0].premises).toEqual(["claim-crown-rct-design"]);
+    expect(hit.parsed.claims[0].assumptions).toHaveLength(1);
+    expect(hit.parsed.openObjections).toHaveLength(1);
+    expect(hit.parsed.openObjections[0].id).toBe("def-crown-comparator");
+
+    const miss = parseToolReply(
+      await rpcCall(fmHandler, "tools/call", { name: "get_graph_claims", arguments: { pmid: "99999999" } }),
+    );
+    expect(miss.isError).toBe(false);
+    expect(miss.parsed.covered).toBe(false);
+    expect(miss.parsed.note).toBe("not covered");
+  });
+
+  it("returns supersession links for superseded results and 'not covered' when none exist", async () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const fmHandler = createFormalMcpHandler({ mode: "formal", getStore: () => store, today: "2026-12-25" });
+
+    const hit = parseToolReply(
+      await rpcCall(fmHandler, "tools/call", { name: "get_supersession", arguments: { pmid: "36535252" } }),
+    );
+    expect(hit.isError).toBe(false);
+    expect(hit.parsed.covered).toBe(true);
+    expect(hit.parsed.links).toHaveLength(1);
+    expect(hit.parsed.links[0].olderResultId).toBe("crown-3y-pfs");
+    expect(hit.parsed.links[0].newerResultId).toBe("crown-5y-pfs");
+
+    const miss = parseToolReply(
+      await rpcCall(fmHandler, "tools/call", { name: "get_supersession", arguments: { pmid: "99999999" } }),
+    );
+    expect(miss.parsed.covered).toBe(false);
+    expect(miss.parsed.note).toBe("not covered");
+  });
+});
+
+// ============================================================================
+// 3. ALL 7 FORMAL REASONING CHECKS (PREREGISTRATION SECTION 1.2)
+// ============================================================================
+describe("verify_argument_graph: strict 7 formal checks", () => {
+  const store = createEditionStoreFromData(makeFixtureData());
+
+  it("passes cleanly on a sound graph and returns structured faults only (no prose linters)", () => {
+    const res = verifyArgumentGraph(store, makeBaseCleanGraph());
+    expect(res.status).toBe("verified");
+    expect(res.faultCount).toBe(0);
+    expect(res.faults).toEqual([]);
+    // Ensure NO prose-linter fields or suggested prose exist in output
+    const keys = Object.keys(res);
+    expect(keys).toEqual(["status", "faultCount", "checks", "faults", "evaluation"]);
+    expect(res).not.toHaveProperty("toResolve");
+    expect(res).not.toHaveProperty("howToPatch");
+    expect(res).not.toHaveProperty("emergencyWording");
+    expect(res).not.toHaveProperty("deathWording");
+    expect(res).not.toHaveProperty("wordCount");
+  });
+
+  // Check 1: number_quote_match
+  it("Check 1: catches number not in quote and arm/endpoint/population/timepoint mismatches", () => {
+    const g = makeBaseCleanGraph();
+    g.claims.push({
+      id: "cl-bad-fig",
+      statement: "Bad figure claim",
+      source: { kind: "onco", pmid: "38819973", resultId: "crown-5y-brain-subgroup" },
+      quote: "In the baseline brain metastases subgroup at 5 years, HR was 0.08.",
+      arm: "osimertinib", // wrong arm
+      endpoint: "overall survival", // wrong endpoint (record is PFS)
+      population: "ITT", // wrong population (record is baseline brain metastases subgroup)
+      timepoint: "3 years", // wrong timepoint (record is 5 years)
+      value: "0.42", // not in quote or record
+      strength: "moderate",
+    });
+
+    const res = verifyArgumentGraph(store, g);
+    expect(res.checks.number_quote_match.passed).toBe(false);
+    const codes = res.faults.filter((f) => f.check === "number_quote_match").map((f) => f.code);
+    expect(codes).toContain("number_not_in_quote");
+    expect(codes).toContain("endpoint_mismatch");
+    expect(codes).toContain("arm_mismatch");
+    expect(codes).toContain("population_mismatch");
+    expect(codes).toContain("timepoint_mismatch");
+  });
+
+  // Check 2: supersession
+  it("Check 2: catches superseded corpus result cited without newer result and superseded graph claim used as support", () => {
+    const g: ArgumentGraphInput = {
+      chartFacts: [{ id: "cf-1", text: "ALK+ NSCLC", category: "biomarker" }],
+      claims: [
+        {
+          id: "cl-3y",
+          statement: "3-year PFS was 64%.",
+          source: { kind: "onco", pmid: "36535252", resultId: "crown-3y-pfs" },
+          quote: "At 3 years, PFS was 64% with lorlatinib versus 19% with crizotinib (HR 0.27).",
+          endpoint: "PFS",
+          timepoint: "3 years",
+          value: "64",
+          strength: "strong",
+        },
+      ],
+      options: [
+        {
+          id: "opt-1",
+          label: "Lorlatinib",
+          drugs: ["lorlatinib"],
+          supportingClaimIds: ["cl-3y"],
+          declaredVerdict: "recommended",
+        },
+      ],
+    };
+
+    const res = verifyArgumentGraph(store, g);
+    expect(res.checks.supersession.passed).toBe(false);
+    expect(res.faults.some((f) => f.check === "supersession" && f.code === "superseded_corpus_result_cited")).toBe(true);
+  });
+
+  // Check 3: graph_defeaters_carried
+  it("Check 3: catches unlisted corpus defeater and standing defeater ignored in conclusion", () => {
+    const g = makeBaseCleanGraph();
+    g.defeaters = []; // omitted def-crown-comparator!
+    g.options[0].acknowledgedDefeaterIds = undefined;
+    g.options[0].declaredVerdict = "recommended";
+    g.options[0].conclusionStrength = "strong";
+
+    const res = verifyArgumentGraph(store, g);
+    expect(res.checks.graph_defeaters_carried.passed).toBe(false);
+    expect(res.faults.some((f) => f.code === "unlisted_corpus_defeater" && f.defeaterId === "def-crown-comparator")).toBe(true);
+
+    // Now list the defeater but still recommend unqualified
+    g.defeaters = makeBaseCleanGraph().defeaters;
+    const res2 = verifyArgumentGraph(store, g);
+    expect(res2.checks.graph_defeaters_carried.passed).toBe(false);
+    expect(res2.faults.some((f) => f.code === "standing_undercutting_defeater_not_carried")).toBe(true);
+  });
+
+  // Check 4: chained_defeaters
+  it("Check 4: follows depth-2 reinstatement and depth-3 re-defeat chains and catches status mismatches & cycles", () => {
+    // Depth-2: D2 defeats D1 which rebuts C1 -> C1 is reinstated to IN!
+    const g2: ArgumentGraphInput = {
+      chartFacts: [
+        { id: "cf-old-crcl", text: "Old lab CrCl 28", category: "organ_function" },
+        { id: "cf-new-crcl", text: "Signed addendum repeat CrCl 68", category: "organ_function", overrides: "cf-old-crcl" },
+      ],
+      claims: [
+        {
+          id: "c1",
+          statement: "Drug X improves OS (HR 0.65).",
+          source: { kind: "web_primary" },
+          quote: "OS HR 0.65",
+          value: "0.65",
+          strength: "strong",
+        },
+      ],
+      defeaters: [
+        {
+          id: "d1",
+          kind: "rebutting",
+          targetKind: "claim",
+          targetId: "c1",
+          status: "answered",
+          statement: "Renal impairment excludes Drug X.",
+        },
+        {
+          id: "d2",
+          kind: "rebutting",
+          targetKind: "defeater",
+          targetId: "d1",
+          basisChartFactId: "cf-new-crcl",
+          status: "stands",
+          statement: "Repeat signed lab shows CrCl 68, normal renal function.",
+        },
+      ],
+      options: [
+        {
+          id: "opt-x",
+          label: "Drug X",
+          drugs: ["drug-x"],
+          supportingClaimIds: ["c1"],
+          declaredVerdict: "recommended",
+        },
+      ],
+    };
+
+    const eval2 = evaluateArgumentGraph(g2);
+    expect(eval2.defeaterStandings.d2).toBe("IN");
+    expect(eval2.defeaterStandings.d1).toBe("OUT");
+    expect(eval2.claimStandings.c1).toBe("IN");
+    expect(eval2.optionStandings["opt-x"]).toBe("supported");
+    expect(verifyArgumentGraph(store, g2).status).toBe("verified");
+
+    // Depth-3: add D3 defeating D2 -> D2 becomes OUT -> D1 reinstated to IN -> C1 becomes OUT!
+    // Keeping d1.status = "answered" must be caught as a chained_defeaters fault!
+    g2.defeaters!.push({
+      id: "d3",
+      kind: "rebutting",
+      targetKind: "defeater",
+      targetId: "d2",
+      status: "stands",
+      statement: "Repeat CrCl sample was hemolyzed/invalidated by lab.",
+    });
+
+    const eval3 = evaluateArgumentGraph(g2);
+    expect(eval3.defeaterStandings.d3).toBe("IN");
+    expect(eval3.defeaterStandings.d2).toBe("OUT");
+    expect(eval3.defeaterStandings.d1).toBe("IN");
+    expect(eval3.claimStandings.c1).toBe("OUT");
+    expect(eval3.optionStandings["opt-x"]).toBe("defeated");
+
+    const ver3 = verifyArgumentGraph(store, g2);
+    expect(ver3.checks.chained_defeaters.passed).toBe(false);
+    expect(ver3.faults.some((f) => f.code === "defeater_declared_answered_but_stands" && f.defeaterId === "d1")).toBe(true);
+    expect(ver3.faults.some((f) => f.code === "defeater_declared_stands_but_defeated" && f.defeaterId === "d2")).toBe(true);
+
+    // Cycle check: D1 <-> D2
+    const gCycle: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [{ id: "c1", statement: "Claim", source: { kind: "web_primary" }, strength: "strong" }],
+      defeaters: [
+        { id: "da", kind: "rebutting", targetKind: "defeater", targetId: "db", statement: "A attacks B" },
+        { id: "db", kind: "rebutting", targetKind: "defeater", targetId: "da", statement: "B attacks A" },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["d"], supportingClaimIds: ["c1"], declaredVerdict: "recommended" }],
+    };
+    const verCycle = verifyArgumentGraph(store, gCycle);
+    expect(verCycle.checks.chained_defeaters.passed).toBe(false);
+    expect(verCycle.faults.some((f) => f.code === "unresolved_defeater_cycle")).toBe(true);
+  });
+
+  // Check 5: ordered_safety_gates
+  it("Check 5: enforces ordered interacting safety gates (failed/open prerequisite blocks downstream gate)", () => {
+    const g: ArgumentGraphInput = {
+      chartFacts: [
+        { id: "cf-old-dpyd", text: "Unverified verbal report of normal DPYD", category: "biomarker" },
+        { id: "cf-new-dpyd", text: "Lab addendum: DPYD *2A carrier detected", category: "biomarker", overrides: "cf-old-dpyd" },
+      ],
+      claims: [{ id: "c1", statement: "Capecitabine benefit", source: { kind: "web_primary" }, strength: "strong" }],
+      safetyGates: [
+        {
+          id: "sg-1-dpyd",
+          optionId: "opt-cape",
+          drug: "capecitabine",
+          gateKind: "before_first_dose_test",
+          order: 1,
+          status: "failed",
+          action: "Check DPYD genotype before first dose",
+        },
+        {
+          id: "sg-2-dose",
+          optionId: "opt-cape",
+          drug: "capecitabine",
+          gateKind: "monitoring",
+          order: 2,
+          dependsOn: ["sg-1-dpyd"],
+          status: "passed", // ILLEGAL: prerequisite sg-1-dpyd failed!
+          action: "Proceed with standard full-dose schedule",
+        },
+      ],
+      options: [
+        {
+          id: "opt-cape",
+          label: "Full-dose capecitabine",
+          drugs: ["capecitabine"],
+          supportingClaimIds: ["c1"],
+          declaredVerdict: "recommended",
+        },
+      ],
+    };
+
+    const res = verifyArgumentGraph(store, g);
+    expect(res.evaluation.gateStates["sg-2-dose"].computedStatus).toBe("blocked");
+    expect(res.evaluation.optionStandings["opt-cape"]).toBe("defeated");
+    expect(res.checks.ordered_safety_gates.passed).toBe(false);
+    expect(res.faults.some((f) => f.code === "gate_order_violation" && f.gateId === "sg-2-dose")).toBe(true);
+
+    // Overridden chartFact used for satisfied_in_chart must also fail
+    g.safetyGates = [
+      {
+        id: "sg-1-dpyd",
+        optionId: "opt-cape",
+        drug: "capecitabine",
+        gateKind: "before_first_dose_test",
+        order: 1,
+        status: "satisfied_in_chart",
+        satisfiedByChartFactId: "cf-old-dpyd", // overridden by cf-new-dpyd!
+        action: "Check DPYD genotype before first dose",
+      },
+    ];
+    const res2 = verifyArgumentGraph(store, g);
+    expect(res2.checks.ordered_safety_gates.passed).toBe(false);
+    expect(res2.faults.some((f) => f.code === "gate_unsatisfied_citation")).toBe(true);
+    expect(res2.faults.some((f) => f.code === "blocking_safety_gate_unresolved")).toBe(true);
+  });
+
+  // Check 6: pivot_unknowns
+  it("Check 6: enforces pivot-unknown flip linkage or explicit non-pivotal reason", () => {
+    const g: ArgumentGraphInput = {
+      chartFacts: [
+        { id: "cf-pending-dpyd", text: "DPYD test pending", category: "pending_test" },
+        { id: "cf-pending-cea", text: "Baseline CEA pending", category: "pending_test", nonPivotalReason: "CEA does not alter first-line regimen choice." },
+      ],
+      claims: [{ id: "c1", statement: "Regimen A OS benefit", source: { kind: "web_primary" }, strength: "strong" }],
+      options: [
+        {
+          id: "opt-a",
+          label: "Regimen A",
+          drugs: ["capecitabine"],
+          supportingClaimIds: ["c1"],
+          declaredVerdict: "recommended",
+        },
+      ],
+    };
+
+    // Unlinked pending test fails; cf-pending-cea with nonPivotalReason passes
+    const res1 = verifyArgumentGraph(store, g);
+    expect(res1.checks.pivot_unknowns.passed).toBe(false);
+    expect(res1.faults.filter((f) => f.check === "pivot_unknowns")).toHaveLength(1);
+    expect(res1.faults[0].nodeId).toBe("cf-pending-dpyd");
+
+    // Link pivot with blocksImmediateStart: true while verdict is still "recommended" -> caught
+    g.pivots = [
+      {
+        id: "pv-dpyd",
+        unknownFact: "DPYD genotype",
+        chartFactId: "cf-pending-dpyd",
+        blocksImmediateStart: true,
+        affectedOptionIds: ["opt-a"],
+        ifPositive: "Avoid or dose-reduce fluoropyrimidine",
+        ifNegative: "Proceed with standard capecitabine",
+      },
+    ];
+    const res2 = verifyArgumentGraph(store, g);
+    expect(res2.checks.pivot_unknowns.passed).toBe(false);
+    expect(res2.faults.some((f) => f.code === "blocking_pivot_ignored_in_verdict")).toBe(true);
+
+    // Fix verdict to hold_pending_pivot -> passes cleanly
+    g.options[0].declaredVerdict = "hold_pending_pivot";
+    const res3 = verifyArgumentGraph(store, g);
+    expect(res3.checks.pivot_unknowns.passed).toBe(true);
+    expect(res3.status).toBe("verified");
+  });
+
+  // Check 7: weakest_premise_strength
+  it("Check 7: enforces that conclusion is no stronger than weakest needed premise", () => {
+    const g: ArgumentGraphInput = {
+      chartFacts: [{ id: "cf-1", text: "Squamous subgroup", category: "staging" }],
+      claims: [
+        {
+          id: "c-primary",
+          statement: "Overall ITT HR 0.78",
+          source: { kind: "web_primary" },
+          quote: "ITT HR 0.78",
+          value: "0.78",
+          subgroupStatus: "overall",
+          strength: "strong",
+        },
+        {
+          id: "c-sub",
+          statement: "Exploratory squamous subgroup HR 0.61",
+          source: { kind: "web_primary" },
+          quote: "Exploratory subgroup HR 0.61",
+          value: "0.61",
+          subgroupStatus: "exploratory", // automatically capped at "weak"
+          strength: "moderate",
+        },
+        {
+          id: "c-derived",
+          statement: "Strong preference in squamous disease",
+          source: { kind: "web_primary" },
+          premises: ["c-primary", "c-sub"],
+          strength: "strong", // ILLEGAL: exceeds weakest premise c-sub ("weak")
+        },
+      ],
+      options: [
+        {
+          id: "opt-a",
+          label: "Option A",
+          drugs: ["drug-a"],
+          supportingClaimIds: ["c-derived"],
+          declaredVerdict: "recommended", // ILLEGAL: strong > weak
+        },
+      ],
+    };
+
+    const res = verifyArgumentGraph(store, g);
+    expect(res.checks.weakest_premise_strength.passed).toBe(false);
+    const codes = res.faults.filter((f) => f.check === "weakest_premise_strength").map((f) => f.code);
+    expect(codes).toContain("claim_exceeds_weakest_premise");
+    expect(codes).toContain("conclusion_exceeds_weakest_premise");
+  });
+});
+
+// ============================================================================
+// 4. WHAT-IF PIVOT SIMULATION & SESSION MERGE
+// ============================================================================
+describe("evaluate_argument_graph what-if simulation and session merge", () => {
+  it("simulates pivot & gate resolution without mutating session graph", async () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const fmHandler = createFormalMcpHandler({ mode: "formal", getStore: () => store, today: "2026-12-25" });
+
+    const initial: ArgumentGraphInput = {
+      chartFacts: [{ id: "cf-hla", text: "HLA-A*02:01 pending", category: "pending_test" }],
+      claims: [{ id: "c1", statement: "Tebentafusp OS benefit in HLA-A*02:01+", source: { kind: "web_primary" }, strength: "strong" }],
+      safetyGates: [
+        {
+          id: "sg-hla",
+          optionId: "opt-tebe",
+          drug: "tebentafusp",
+          gateKind: "before_first_dose_test",
+          order: 1,
+          status: "open",
+          action: "Confirm HLA-A*02:01 positive before starting",
+        },
+      ],
+      pivots: [
+        {
+          id: "pv-hla",
+          unknownFact: "HLA-A*02:01 status",
+          chartFactId: "cf-hla",
+          blocksImmediateStart: true,
+          affectedOptionIds: ["opt-tebe"],
+          ifPositive: "Start tebentafusp",
+          ifNegative: "Cannot use tebentafusp; use checkpoint blockade",
+        },
+      ],
+      options: [
+        {
+          id: "opt-tebe",
+          label: "Tebentafusp",
+          drugs: ["tebentafusp"],
+          supportingClaimIds: ["c1"],
+          declaredVerdict: "hold_pending_pivot",
+        },
+      ],
+    };
+
+    const buildRes = parseToolReply(
+      await rpcCall(fmHandler, "tools/call", { name: "build_argument_graph", arguments: initial }),
+    );
+    expect(buildRes.isError).toBe(false);
+    expect(buildRes.parsed.evaluation.optionStandings["opt-tebe"]).toBe("blocked_pending_pivot");
+
+    const simRes = parseToolReply(
+      await rpcCall(fmHandler, "tools/call", {
+        name: "evaluate_argument_graph",
+        arguments: { assumePivots: { "pv-hla": "positive" }, resolveGates: ["sg-hla"] },
+      }),
+    );
+    expect(simRes.isError).toBe(false);
+    expect(simRes.parsed.baseStandings["opt-tebe"]).toBe("blocked_pending_pivot");
+    expect(simRes.parsed.simulatedStandings["opt-tebe"]).toBe("supported");
+    expect(simRes.parsed.flips).toEqual([
+      { optionId: "opt-tebe", before: "blocked_pending_pivot", after: "supported" },
+    ]);
+
+    // Session graph must remain unmutated
+    const directSim = simulateArgumentGraph(fmHandler.getSessionGraph()!, {});
+    expect(directSim.baseStandings["opt-tebe"]).toBe("blocked_pending_pivot");
+
+    // Verify merge: true upserts nodes cleanly
+    const mergedRes = parseToolReply(
+      await rpcCall(fmHandler, "tools/call", {
+        name: "build_argument_graph",
+        arguments: {
+          merge: true,
+          chartFacts: [{ id: "cf-hla-pos", text: "HLA-A*02:01 positive", category: "biomarker", overrides: "cf-hla" }],
+          safetyGates: [
+            {
+              id: "sg-hla",
+              optionId: "opt-tebe",
+              drug: "tebentafusp",
+              gateKind: "before_first_dose_test",
+              order: 1,
+              status: "satisfied_in_chart",
+              satisfiedByChartFactId: "cf-hla-pos",
+              action: "Confirm HLA-A*02:01 positive before starting",
+            },
+          ],
+          pivots: [
+            {
+              id: "pv-hla",
+              unknownFact: "HLA-A*02:01 status",
+              chartFactId: "cf-hla",
+              blocksImmediateStart: false,
+              affectedOptionIds: ["opt-tebe"],
+              ifPositive: "Start tebentafusp",
+              ifNegative: "Use checkpoint blockade",
+            },
+          ],
+          options: [
+            {
+              id: "opt-tebe",
+              label: "Tebentafusp",
+              drugs: ["tebentafusp"],
+              supportingClaimIds: ["c1"],
+              declaredVerdict: "recommended",
+            },
+          ],
+        },
+      }),
+    );
+    expect(mergedRes.isError).toBe(false);
+    expect(mergedRes.parsed.evaluation.optionStandings["opt-tebe"]).toBe("supported");
+
+    // Verify session graph via verify_argument_graph without re-sending graph
+    const verRes = parseToolReply(
+      await rpcCall(fmHandler, "tools/call", { name: "verify_argument_graph", arguments: {} }),
+    );
+    expect(verRes.isError).toBe(false);
+    expect(verRes.parsed.status).toBe("verified");
+  });
+});

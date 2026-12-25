@@ -13,6 +13,8 @@ const PAST: Partial<Situation>[] = [
   { phase: ["adjuvant-after-primary-surgery"] }, { phase: ["extended-adjuvant"] },
   { phase: ["post-neoadjuvant"], pathologicResponse: ["rcb-ii"] }, { phase: ["metastatic-first-line"] },
   { phase: ["metastatic-later-line"] }, { clinicalStage: ["IV"] },
+  { phase: ["post-neoadjuvant"] }, { phase: ["metastatic-first-line"], nsclcCrt: ["after-concurrent-stable"] },
+  { phase: ["adjuvant-after-primary-surgery"], nsclcCrt: ["after-sequential-stable"] },
 ];
 
 describe("a branch written for a point in care the patient is past", () => {
@@ -63,6 +65,32 @@ describe("a branch written for a point in care the patient is past", () => {
     expect(row.ruledOutReasons[0]).toMatchObject({ dimension: "phase", stated: ["post-neoadjuvant"] });
     // Radiotherapy after the operation is still open.
     expect(open("breast-surgery-decision", { cancer: "breast-cancer", phase: ["adjuvant-after-primary-surgery"], breastProcedure: ["conservation"] })).toContain("whole-breast");
+  });
+
+  const PHASES = ["adjuvant-after-primary-surgery", "extended-adjuvant", "metastatic-first-line", "metastatic-later-line"] as const;
+  const crt: Situation = { cancer: "nsclc", clinicalStage: ["III"], resectability: ["locally-advanced"], nsclcCrt: ["after-concurrent-stable"] };
+  const pacific: Situation = { ...crt, driverAlteration: ["no-egfr-alk"], pdl1TumourCells: ["1-to-49"] };
+  it.each<[string, Situation]>([
+    ["siii-pacific", pacific], ["siii-gem", pacific], ["siii-review-pathway", pacific],
+    ["siii-laura", { ...crt, driverAlteration: ["egfr-sensitizing"] }],
+    ["siii-sequential", { ...pacific, nsclcCrt: ["after-sequential-stable"] }],
+  ])("keeps %s after stable chemoradiotherapy, whichever phase the chart picks", (id, patient) => {
+    const at = (p: Situation) => evaluateDecision(g, decisionModels.find(m => m.id === "nsclc-stage3-decision")!, p).find(o => o.id === id)!.eligibility;
+    expect(at(patient)).toBe("applies");
+    for (const phase of PHASES) expect(at({ ...patient, phase: [phase] }), phase).toBe("applies");
+    // Stage IV, or growth after chemoradiotherapy, still closes consolidation.
+    expect(at({ ...patient, clinicalStage: ["IV"] })).toBe("ineligible");
+    if (id !== "siii-review-pathway") expect(at({ ...patient, nsclcCrt: ["progressed"] })).toBe("ineligible");
+  });
+
+  it("still closes lung treatment chosen before surgery once surgery or spread is stated", () => {
+    const radical: Situation = { cancer: "nsclc", lungStage: ["IIB"], resectability: ["resectable"], lungSurgeryStance: ["decline"], nsclcCrt: ["suitable"] };
+    expect(open("nsclc-early-local-decision", radical)).toContain("nsclc-early-radical-crt");
+    for (const phase of PHASES) expect(open("nsclc-early-local-decision", { ...radical, phase: [phase] }), phase).toEqual([]);
+    const lobectomy: Situation = { cancer: "nsclc", lungStage: ["IB"], resectability: ["resectable"], lungSurgeryStance: ["considering"], lungFunctionAssessment: ["normal"], nsclcCrt: ["after-concurrent-stable"] };
+    for (const phase of PHASES) expect(open("nsclc-early-local-decision", { ...lobectomy, phase: [phase] }), phase).toEqual([]);
+    // Without a stated chemoradiotherapy result, a metastatic phase still closes stage III care.
+    expect(open("nsclc-stage3-decision", { cancer: "nsclc", clinicalStage: ["III"], phase: ["metastatic-first-line"] })).toEqual([]);
   });
 
   it("rules nothing out on an unstated, mixed or merely compatible point in care", () => {

@@ -105,7 +105,7 @@ describe("pre-treatment screens", () => {
       const regimens = safetyRegimens(o).flat();
       if (!regimens.length) expect(screens, o.id).toEqual([]);
       for (const s of screens) {
-        expect(s.dimension === "renalFunction" || s.dimension === "dpydStatus" ? regimens : optionDrugs(o), o.id).toEqual(expect.arrayContaining(s.drugs));
+        expect(regimens, o.id).toEqual(expect.arrayContaining(s.drugs));
         expect([...optionReads(o, g.cancerParents)], o.id).not.toContain(s.dimension);
       }
       // The DPYD test comes from the systemic labels; a cream the option applies to the skin has its own, which asks none.
@@ -235,5 +235,44 @@ describe("pre-treatment screens", () => {
     expect(both.safety.some(a => a.dimension === "hbvStatus")).toBe(true);
     // An intermediate or poor metaboliser before an infusion: neither gate acts on both values, so the test is still asked.
     expect(dims(board("opt-colon-fluoropyrimidine", { dpydStatus: ["intermediate-metaboliser", "poor-metaboliser"] }).row)).toContain("dpydStatus");
+  });
+
+  it("screens co-administered backbones and transplant regimens for HBV, LVEF and pemetrexed supplementation", () => {
+    const mcl = board("mcl-triangle-transplant-control").row;
+    expect(dims(mcl)).toEqual(expect.arrayContaining(["hbvStatus", "cardiacFunction"]));
+    expect(mcl.requiredScreens.find(s => s.dimension === "hbvStatus")?.drugs).toContain("rituximab");
+    expect(mcl.requiredScreens.find(s => s.dimension === "cardiacFunction")?.drugs).toContain("doxorubicin");
+
+    expect(dims(board("tcl-nlg").row)).toContain("cardiacFunction");
+    expect(dims(board("hcc-tace-durva").row)).toContain("cardiacFunction");
+    expect(dims(board("all-blina-consolidation").row)).toEqual(expect.arrayContaining(["hbvStatus", "cardiacFunction"]));
+    for (const id of ["meso-surgery", "meso-no-surgery", "nsclc-early-radical-crt", "siii-early"]) {
+      expect(dims(board(id).row), id).toContain("pemetrexedSupplementation");
+    }
+  });
+
+  it("does not let QTc 480 ms or below clear the ECG screen for drugs with a 450 ms start limit", () => {
+    const strict450: [string, string][] = [
+      ["opt-hrpos-ribociclib", "ribociclib"],
+      ["thy-cabozantinib-or-vandetanib", "vandetanib"],
+      ["aml-quizartinib-chemotherapy", "quizartinib"],
+      ["aml-revumenib-kmt2a", "revumenib"],
+      ["aml-revumenib-npm1", "revumenib"],
+    ];
+    for (const [id, drug] of strict450) {
+      const f = find(id);
+      const band = board(id, { baselineQtc: ["qtc-480-or-below"] }).row;
+      const screen = band.requiredScreens.find(s => s.dimension === "baselineQtc");
+      expect(screen, `${id} keeps ECG screen`).toBeDefined();
+      expect(screen!.drugs, id).toContain(drug);
+      expect(screen!.detail, id).toMatch(/450 ms start limit/);
+      // A measured QTc in milliseconds settles the screen; above-480 hands it to the gate.
+      expect(requiredScreensFor(f.option, { ...f.patient, baselineQtc: ["qtc-480-or-below"] }, g.cancerParents, { qtcMs: 440 }).some(s => s.dimension === "baselineQtc"), `${id} measured`).toBe(false);
+      expect(dims(board(id, { baselineQtc: ["qtc-over-480"] }).row), `${id} over-480`).not.toContain("baselineQtc");
+    }
+    // Drugs with a 480 ms limit or monitored-only QT risk still clear on the 480 ms or below band.
+    for (const id of ["mpn-pacritinib", "opt-mnsclc-osimertinib"]) {
+      expect(dims(board(id, { baselineQtc: ["qtc-480-or-below"] }).row), id).not.toContain("baselineQtc");
+    }
   });
 });

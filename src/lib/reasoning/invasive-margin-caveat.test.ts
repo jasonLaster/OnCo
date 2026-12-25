@@ -15,7 +15,12 @@ function read(value: number, situation: Situation = conserved, extra: { quantity
   const rows = (f?: typeof patientFacts) => decisionModels.flatMap(m => evaluateDecision(g, m, situation, f ? { patientFacts: f } : {}));
   const bare = rows(), full = rows(patientFacts);
   // Owner rule: a failed check is a caveat and never removes an option.
-  expect(full.map(o => [o.id, o.eligibility])).toEqual(bare.map(o => [o.id, o.eligibility]));
+  // A close margin only reopens the choice of operation, which the first operation had closed.
+  const moved = full.filter((o, i) => o.eligibility !== bare[i].eligibility);
+  for (const o of moved) {
+    expect(["mst-nsm", "mst-ssm", "mst-bct"]).toContain(o.id);
+    expect([bare.find(b => b.id === o.id)!.eligibility, o.eligibility]).toEqual(["ineligible", "undetermined"]);
+  }
   return Object.fromEntries(full.map(o => [o.id, o.trialCaveats.filter(c => c.trialId === "nice-ng101")]).filter(([, c]) => c.length)) as Record<string, ReturnType<typeof evaluateDecision>[number]["trialCaveats"]>;
 }
 
@@ -42,4 +47,23 @@ it("stays silent at the threshold, for DCIS, for a non-radial margin, and after 
   expect(read(0.5, { ...conserved, cancer: "ductal-carcinoma-in-situ" })).toEqual({});
   expect(read(0.5, conserved, { quantity: "anterior-margin-clearance" })).toEqual({});
   expect(read(0.5, { ...conserved, breastProcedure: ["mastectomy"] })).toEqual({});
+});
+
+it("keeps the closest margin and its own quotation when two share a name, in either order and unit", () => {
+  const caveat = (...margins: [quantity: string, value: number, unit?: string][]) => {
+    const patientFacts = projectChartToPatient({ id: "t", situation: conserved, facts: margins.map(([quantity, value, unit = "mm"]) => (
+      { kind: "number" as const, status: "live" as const, quantity, value, unit, quote: `${quantity} ${value} ${unit}` })) }, g.cancerParents);
+    return evaluateDecision(g, decisionModels.find(m => m.id === "breast-surgery-decision")!, conserved, { patientFacts })
+      .find(o => o.id === "whole-breast")!.trialCaveats;
+  };
+  const radial = "radial-margin-clearance";
+  for (const order of [[0.5, 5], [5, 0.5]]) {
+    const [c, ...rest] = caveat(...order.map((v): [string, number] => [radial, v]));
+    expect(rest).toEqual([]);
+    expect(c.reason).toContain("clearance is 0.5 mm");
+    expect(c.chartQuotes).toEqual([`${radial} 0.5 mm`]);
+  }
+  expect(caveat([radial, 5], [radial, 0.05, "cm"])[0]).toMatchObject({ ruleId: INVASIVE_UNDER_1MM_RULE.id, chartQuotes: [`${radial} 0.05 cm`] });
+  expect(caveat([radial, 5], [radial, 1])).toEqual([]);
+  expect(caveat([radial, 0.5, "cm"])).toEqual([]);
 });

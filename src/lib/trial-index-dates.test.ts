@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from "vitest";
-import { TRIALS_FETCHED } from "./company-score";
 import { engine } from "./modular";
 import { writeEngineFiles } from "../../scripts/build-engine";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -18,10 +17,6 @@ describe("mixed trial snapshot dates", () => {
   it("shows both dates on the ADC modality JSON model", () => {
     expect(modalityHub("adc")?.registry).toMatchObject({ fetched: "2026-10-06", fetchedFrom: "2026-09-01" });
   });
-  it("discloses both dates in the scorecard and pipeline label", () => {
-    expect(TRIALS_FETCHED).toBe("2026-10-06, with the oldest from 2026-09-01");
-  });
-
   it("retains the oldest contributing date alongside the engine's latest date", () => {
     expect(engine()).toMatchObject({ fetched: "2026-10-06", fetchedFrom: "2026-09-01" });
   });

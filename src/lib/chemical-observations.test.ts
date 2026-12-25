@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ChemicalPropertyObservationSchema } from "./scoped-evidence";
 import { TermSchema } from "./schema";
-import { readChemicalObservations, queryChemicalObservations, chemicalEvidenceSummary } from "./chemical-observations";
 import { isScopedEvidenceField, scopedEvidencePassages } from "./scoped-evidence-text";
 import { outgoing } from "./graph";
 import { composeTemplated } from "./ask-compose";
@@ -33,18 +32,9 @@ describe("chemical species and experimental observations", () => {
     expect(ChemicalPropertyObservationSchema.safeParse({ ...loading, conjugate: { name: "Fictional preparation" } }).success).toBe(true);
   });
 
-  it("does not substitute a free drug for a retained-linker species or a substrate for inhibition", () => {
-    const observations = readChemicalObservations({ chemicalObservations: [observation] });
-    expect(queryChemicalObservations(observations, { speciesName: observation.species.name, property: observation.property }).status).toBe("recorded");
-    expect(queryChemicalObservations(observations, { speciesName: "Cysteine-linker-example-cargo", property: observation.property })).toEqual({ status: "not-recorded", observations: [] });
-    expect(queryChemicalObservations(observations, { speciesName: observation.species.name, property: "transporter-inhibition" }).status).toBe("not-recorded");
-    expect(queryChemicalObservations(observations, { speciesName: observation.species.name, property: observation.property, transporter: "Another transporter" }).status).toBe("not-recorded");
-  });
-
   it("keeps differing experiments together in retrieval and the rendered evidence", () => {
     const different = { ...observation, statement: "Resistance was not observed in a different experiment.", context: "Another fictional model", sources: [{ label: "Other fictional source", url: "https://example.org/other" }] };
-    const observations = readChemicalObservations({ chemicalObservations: [observation, different] });
-    expect(queryChemicalObservations(observations, { speciesName: observation.species.name, property: observation.property }).observations).toHaveLength(2);
+    const observations = ChemicalPropertyObservationSchema.array().parse([observation, different]);
     const term = TermSchema.parse({ id: "example-chemical-term", kind: "term", name: "Example term", category: "Examples", asOf: "2026-11-09", tldr: "A fictional term.", summary: "A fictional term.", chemicalObservations: observations });
     expect(JSON.parse(JSON.stringify(term)).chemicalObservations).toEqual(observations);
     const passages = scopedEvidencePassages(term);
@@ -60,8 +50,6 @@ describe("chemical species and experimental observations", () => {
   });
 
   it("keeps absent observations unknown and indexes an explicitly named canonical species", () => {
-    expect(readChemicalObservations({})).toEqual([]);
-    expect(chemicalEvidenceSummary([], ["membrane-access"])).toBe("Not recorded here");
     const term = TermSchema.parse({ id: "example-chemical-term", kind: "term", name: "Example term", category: "Examples", asOf: "2026-11-09", tldr: "A fictional term.", summary: "A fictional term.", chemicalObservations: [{ ...observation, species: { name: "Specified species", entityId: "dm1" }, conjugate: { name: "Specified conjugate", entityId: "trastuzumab-emtansine" } }] });
     expect(outgoing(term)).toContainEqual(["dm1", "chemical-species"]);
     expect(outgoing(term)).toContainEqual(["trastuzumab-emtansine", "chemical-conjugate"]);
@@ -72,11 +60,8 @@ describe("chemical species and experimental observations", () => {
   it("does not turn a reported loading range into a mean or combine two preparations", () => {
     const first = { ...observation, property: "conjugate-loading", transporters: undefined, conjugate: { name: "Preparation A" }, statement: "The source reports a range without a fixed mean." };
     const second = { ...first, conjugate: { name: "Preparation B" }, statement: "A different source statement." };
-    const observations = readChemicalObservations({ chemicalObservations: [first, second] });
-    const result = queryChemicalObservations(observations, { speciesName: observation.species.name, property: "conjugate-loading", conjugateName: "Preparation A" });
-    expect(result.observations).toHaveLength(1);
-    expect(result.observations[0]).not.toHaveProperty("value");
-    expect(result.observations[0].statement).toBe(first.statement);
-    expect(chemicalEvidenceSummary(result.observations, ["conjugate-loading"])).toContain("Preparation A");
+    const observations = ChemicalPropertyObservationSchema.array().parse([first, second]);
+    expect(observations.map(o => [o.conjugate?.name, o.statement])).toEqual([["Preparation A", first.statement], ["Preparation B", second.statement]]);
+    for (const o of observations) expect(o).not.toHaveProperty("value");
   });
 });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { checkPairs } from "@/lib/interactions";
-import { validateInteractions } from "@/lib/interactions-validate";
+import { graph } from "@/lib/graph";
+import { interactionFindings } from "../../scripts/interaction-findings";
 import { agents } from "./interactions";
 
 /*
@@ -22,7 +23,7 @@ const SETIDS: Record<string, string> = {
 
 describe("interaction table: JAK and KIT inhibitors (Wave 17B1)", () => {
   it("cites each new entry's own label and still validates against the graph", () => {
-    expect(() => validateInteractions()).not.toThrow();
+    expect(interactionFindings(agents, (id) => graph().get(id)?.kind)).toEqual([]);
     for (const [id, setid] of Object.entries(SETIDS)) {
       const a = byId(id);
       expect(a.external, id).toBeFalsy();

@@ -7,6 +7,7 @@ import { evaluateDecision } from "./decision";
 import { traceLineage } from "./lineage";
 import { corpusLineageContext } from "./lineage-export";
 import type { Situation } from "./situation";
+import { projectChartToPatient } from "./trial-eligibility";
 
 const g = argumentGraph();
 const model = decisionModels.find(m => m.id === "mastectomy-type-decision")!;
@@ -40,10 +41,15 @@ describe("breast surgery and contralateral prevention", () => {
     expect(status("bct", { phase: ["post-neoadjuvant"], breastProcedure: ["planning"], conservationWithRt: ["feasible"] })).toBe("applies");
 
     // Post-surgery phases (adjuvant-io-rechallenge, vaccine-checkpoint-translation, residual-forecast) rule out primary surgery options.
-    for (const phase of ["post-neoadjuvant", "adjuvant-after-primary-surgery", "extended-adjuvant"] as const) {
-      expect(status("ssm", { phase: [phase] }), phase).toBe("ineligible");
-      expect(status("nsm", { phase: [phase], tumourToNippleDistance: ["over-2cm"], nippleMargin: ["negative"] }), phase).toBe("ineligible");
-      expect(status("bct", { phase: [phase], conservationWithRt: ["feasible"] }), phase).toBe("ineligible");
+    // "post-neoadjuvant" needs surgical pathology: neoadjuvant treatment may be over and the operation still to come.
+    for (const past of [
+      { phase: ["post-neoadjuvant"], pathologicResponse: ["rcb-ii"] }, { phase: ["post-neoadjuvant"], residualNodes: ["ypn0"] },
+      { phase: ["adjuvant-after-primary-surgery"] }, { phase: ["extended-adjuvant"] },
+    ] satisfies Partial<Situation>[]) {
+      const at = JSON.stringify(past);
+      expect(status("ssm", past), at).toBe("ineligible");
+      expect(status("nsm", { ...past, tumourToNippleDistance: ["over-2cm"], nippleMargin: ["negative"] }), at).toBe("ineligible");
+      expect(status("bct", { ...past, conservationWithRt: ["feasible"] }), at).toBe("ineligible");
     }
     // Completed primary breast surgery also rules out primary surgery options.
     for (const proc of ["conservation", "mastectomy"] as const) {
@@ -53,6 +59,41 @@ describe("breast surgery and contralateral prevention", () => {
     }
     // Contralateral prophylactic mastectomy discussion remains open for high-risk carriers even post-surgery.
     expect(status("cpm", { phase: ["post-neoadjuvant"], germlineBrca: ["pathogenic-variant"] })).toBe("applies");
+  });
+
+  it("asks whether the operation is done when only post-neoadjuvant is stated, as breast-surgery-decision does", () => {
+    const after: Situation = { ...patient, phase: ["post-neoadjuvant"] };
+    const rows = evaluateDecision(g, model, { ...after, conservationWithRt: ["feasible"], tumourToNippleDistance: ["over-2cm"], nippleMargin: ["negative"] });
+    for (const id of ["mst-ssm", "mst-nsm", "mst-bct"]) {
+      expect(rows.find(o => o.id === id), id).toMatchObject({ eligibility: "undetermined", missingDimensions: ["breastProcedure"] });
+    }
+    expect(evaluateDecision(g, model, after).find(o => o.id === "mst-nsm")!.missingDimensions).toEqual(["breastProcedure", "tumourToNippleDistance", "nippleMargin"]);
+    const surgery = evaluateDecision(g, decisionModels.find(m => m.id === "breast-surgery-decision")!, after);
+    expect(surgery.find(o => o.id === "mastectomy")!.eligibility).toBe("undetermined");
+    // Answering the question settles it either way.
+    expect(status("ssm", { ...after, breastProcedure: ["planning"] })).toBe("applies");
+    expect(status("ssm", { ...after, breastProcedure: ["mastectomy"] })).toBe("ineligible");
+    expect(status("ssm", { ...after, clinicalStage: ["IV"] })).toBe("ineligible");
+  });
+
+  it("reopens the choice after conservation only when a margin is involved or close", () => {
+    const conserved: Situation = { ...patient, breastProcedure: ["conservation"] };
+    const rows = (s: Situation, quantity: string, value: number) => evaluateDecision(g, model, s, { patientFacts: projectChartToPatient({
+      id: "t", situation: s, facts: [{ kind: "number", status: "live", quantity, value, unit: "mm", quote: `${value} mm.` }] }, g.cancerParents) });
+    const ssm = (...args: Parameters<typeof rows>) => rows(...args).find(o => o.id === "mst-ssm")!;
+    for (const value of [0, 0.5]) {
+      expect(ssm(conserved, "radial-margin-clearance", value)).toMatchObject({ eligibility: "undetermined", missingDimensions: ["breastProcedure"], ruledOutReasons: [] });
+      expect(ssm({ ...conserved, phase: ["adjuvant-after-primary-surgery"] }, "radial-margin-clearance", value).eligibility).toBe("undetermined");
+    }
+    // The other questions the option turns on are still asked.
+    expect(rows(conserved, "radial-margin-clearance", 0.5).find(o => o.id === "mst-nsm")!.missingDimensions).toEqual(["breastProcedure", "tumourToNippleDistance", "nippleMargin"]);
+    // A clear margin, a skin margin, spread, or a completed mastectomy keeps it closed.
+    expect(ssm(conserved, "radial-margin-clearance", 1).eligibility).toBe("ineligible");
+    expect(ssm(conserved, "anterior-margin-clearance", 0.5).eligibility).toBe("ineligible");
+    expect(ssm({ ...conserved, clinicalStage: ["IV"] }, "radial-margin-clearance", 0.5).eligibility).toBe("ineligible");
+    expect(ssm({ ...conserved, breastProcedure: ["mastectomy"] }, "radial-margin-clearance", 0.5).eligibility).toBe("ineligible");
+    expect(ssm(conserved, "radial-margin-clearance", 5).ruledOutReasons.map(r => r.reason)).toEqual([
+      "The first operation is done. If more surgery is needed, ask whether re-excision or mastectomy fits."]);
   });
 
   it("keeps conservation feasibility separate from inherited risk and focality", () => {

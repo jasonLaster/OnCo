@@ -30,6 +30,7 @@ import {
 } from "./criterion";
 import { entailedFindings } from "./dimension-findings";
 import { drugClassesOf, type PriorLine } from "./intervention";
+import { closestDcisRadialMargin, isCloser, isUnder, marginInMm, marginText, type Bounds } from "./margin-clearance";
 import { cancerRelation, normalizeSituation, type AtomicValues, type DimensionGap, type Situation } from "./situation";
 
 export type ChartFact = {
@@ -369,19 +370,7 @@ const AUDITED_SCHEMA_GAP_FINDINGS: Readonly<Record<string, readonly { finding: s
   ],
 };
 
-const MARGIN_CLEARANCE_QUANTITIES = new Set([
-  "anterior-margin-clearance",
-  "posterior-margin-clearance",
-  "superior-margin-clearance",
-  "inferior-margin-clearance",
-  "medial-margin-clearance",
-  "lateral-margin-clearance",
-  "radial-margin-clearance",
-  "margin-clearance",
-  "dcis-margin-clearance",
-  "surgical-margin-clearance",
-]);
-
+/** The quotation always belongs to the value kept: a new value replaces both, and a repeat keeps the first quotation. */
 function recordFact(
   facts: Record<string, Fact | undefined>,
   factQuotes: Record<string, string>,
@@ -389,8 +378,11 @@ function recordFact(
   fact: Fact,
   quote?: string,
 ) {
+  const held = facts[key];
+  if (held && factQuotes[key] && JSON.stringify(held) === JSON.stringify(fact)) return;
   facts[key] = fact;
-  if (quote && !factQuotes[key]) factQuotes[key] = quote;
+  if (quote) factQuotes[key] = quote;
+  else delete factQuotes[key];
 }
 
 /**
@@ -630,6 +622,15 @@ export function projectChartToPatient(
           : fact.qualifier === "less-than"
             ? { max: fact.value }
             : { min: fact.value, max: fact.value };
+      const margin = "values" in point ? undefined : marginInMm(fact.quantity, fact.unit, point);
+      if (margin) {
+        // A chart can state several margins under one name. The closest is the one that matters, with its own quotation.
+        for (const key of margin.keys) {
+          const held = facts[key];
+          if (isCloser(margin.bounds, held && !("values" in held) ? held : undefined)) recordFact(facts, factQuotes, key, margin.bounds, quote);
+        }
+        continue;
+      }
       recordFact(facts, factQuotes, JSON.stringify([fact.quantity, fact.unit]), point, quote);
       const normKey = JSON.stringify(normalizeNumberKey(fact.quantity, fact.unit));
       recordFact(facts, factQuotes, normKey, point, quote);
@@ -637,24 +638,6 @@ export function projectChartToPatient(
         recordFact(facts, factQuotes, JSON.stringify(["ageYears", "years"]), point, quote);
       } else if (fact.quantity === "karnofsky-performance-status" && fact.unit === "%") {
         recordFact(facts, factQuotes, JSON.stringify(["karnofsky", "%"]), point, quote);
-      } else if (fact.unit === "mm" && MARGIN_CLEARANCE_QUANTITIES.has(fact.quantity)) {
-        const marginKey = JSON.stringify(["marginClearanceMm", "mm"]);
-        const existing = facts[marginKey];
-        const existingMax = existing && "max" in existing ? existing.max : undefined;
-        const nextMax = "max" in point ? point.max : undefined;
-        const existingStrict = existing && !("values" in existing) && existing.min === undefined;
-        const nextStrict = !("values" in point) && point.min === undefined;
-        const narrower =
-          !existing ||
-          (nextMax !== undefined &&
-            (existingMax === undefined ||
-              nextMax < existingMax ||
-              (nextMax === existingMax && nextStrict && !existingStrict)));
-        if (narrower) {
-          facts[marginKey] = point;
-          if (quote) factQuotes[marginKey] = quote;
-          else delete factQuotes[marginKey];
-        }
       }
     } else if (fact.kind === "window" && typeof fact.value === "number" && fact.from && fact.to && fact.unit) {
       const bound: Fact =
@@ -949,6 +932,22 @@ function formatTreatmentCount(text: string): string {
   return text.replace(/(?<![\d.])1 (cycle|line|dose)s$/, "1 $1");
 }
 
+/** NICE's advice is cited for a radial margin or one whose side is not stated, never for skin or chest wall alone. */
+function describeDcisMargin(closest: Bounds, radial: Bounds | undefined): string {
+  const radialClose = isUnder(radial, 2);
+  const onInk = closest.max === 0;
+  // The closest margin is itself radial (or unstated) unless a named anterior or posterior margin is closer.
+  if (radialClose && !isCloser(closest, radial)) {
+    return onInk
+      ? "DCIS at the cut edge (0 mm, tumour on ink) fails the 2 mm DCIS margin standard; NICE NG101 1.4.3 offers further surgery (re-excision or mastectomy) rather than treating whole-breast irradiation as settled clear-margin therapy."
+      : `DCIS treated with breast-conserving surgery and whole-breast irradiation uses a 2 mm margin standard (distinct from invasive cancer's 1 mm / no-ink-on-tumor guidance); the stated margin clearance is ${marginText(closest)}, so discuss re-excision weighing residual calcifications, extent of DCIS near the margin, anatomic boundary, and cosmesis.`;
+  }
+  const side = `DCIS treated with breast-conserving surgery and whole-breast irradiation uses a 2 mm margin standard; the stated clearance is ${onInk ? "0 mm (tumour on ink)" : marginText(closest)} at an anterior (skin) or posterior (chest wall) margin. The guideline weighs these margins differently from margins next to remaining breast tissue, and NICE's advice on further surgery covers radial margins only. Ask whether any breast tissue remains there and whether re-excision would help.`;
+  return radialClose && radial
+    ? `${side} A radial margin is also close, at ${marginText(radial)}: NICE NG101 ${radial.max === 0 ? "1.4.3 offers" : "1.4.4 considers"} further surgery (re-excision or mastectomy) for that.`
+    : side;
+}
+
 /**
  * Plain-language patient-facing explanation of why a checked Q2 trial entry rule produced a caveat.
  * Uses no internal identifiers, camelCase slugs, or em/en dashes.
@@ -996,13 +995,7 @@ export function describeTrialCaveatReason(
       const range = formatNumericRange(atom, atom.unit);
       const stated = formatNumericFact(fact, atom.unit);
       if (atom.quantity === "marginClearanceMm" && rule.id === DCIS_WBI_MARGIN_RULE.id && stated) {
-        const under = fact.min === undefined && fact.max !== undefined ? `under ${fact.max} mm` : stated;
-        const onInk = fact.min === 0 && fact.max === 0;
-        parts.push(
-          onInk
-            ? "DCIS at the cut edge (0 mm, tumour on ink) fails the 2 mm DCIS margin standard; NICE NG101 1.4.3 offers further surgery (re-excision or mastectomy) rather than treating whole-breast irradiation as settled clear-margin therapy."
-            : `DCIS treated with breast-conserving surgery and whole-breast irradiation uses a 2 mm margin standard (distinct from invasive cancer's 1 mm / no-ink-on-tumor guidance); the stated margin clearance is ${under}, so discuss re-excision weighing residual calcifications, extent of DCIS near the margin, anatomic boundary, and cosmesis.`,
-        );
+        parts.push(describeDcisMargin(fact, closestDcisRadialMargin(patient)));
         continue;
       }
       if (range && stated) {
@@ -1064,6 +1057,9 @@ export function describeTrialCaveatReason(
  * Uses no raw camelCase slugs or em/en dashes.
  */
 export function describeEligibilityGapReason(gap: DimensionGap): string {
+  if (gap.dimension === "breastProcedure" && String(gap.claim) === "planning" && String(gap.result) === "conservation") {
+    return "The first operation is done. If more surgery is needed, ask whether re-excision or mastectomy fits.";
+  }
   const dim = gap.dimension === "cancer" ? "cancer type" : formatDimensionName(gap.dimension);
   const expected = Array.isArray(gap.claim) ? formatValueList(gap.claim) : "";
   const stated = Array.isArray(gap.result) ? formatValueList(gap.result) : "";

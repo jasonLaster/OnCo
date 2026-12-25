@@ -16,6 +16,19 @@ export const ROOT_TEST_INCLUDE = [
 
 export const ROOT_TEST_EXCLUDE = ["packages/convex-mirror/**"] as const;
 
+/**
+ * Test files that consume the precomputed reasoning evaluation (`ONCO_BUILD_EVAL` / `ONCO_EVAL_REPORT`).
+ * In CI, these run inside `build-eval` right after `scripts/build-reasoning-eval.ts` and are excluded
+ * from the 16 `tests` shards (via `ONCO_EXCLUDE_BUILD_EVAL_TESTS=1`) so shards start immediately after
+ * `materialize`. Local `npx vitest run` leaves the env var unset and includes every file.
+ */
+export const BUILD_EVAL_TEST_FILES = [
+  "src/lib/reasoning/api-export.test.ts",
+  "src/lib/reasoning/eval-v4-surfaces-stress.test.ts",
+] as const;
+
+export const BUILD_EVAL_TEST_FILE_SET: ReadonlySet<string> = new Set(BUILD_EVAL_TEST_FILES);
+
 export const ISOLATION_HAZARD_PATTERNS: ReadonlyArray<readonly [string, RegExp]> = [
   ["vi.mock", /\bvi\.(?:mock|doMock|unmock|importActual|importMock)\s*\(/],
   ["vi.spyOn", /\bvi\.spyOn\s*\(/],
@@ -86,8 +99,14 @@ export type VitestPools = {
   reasons: Record<string, string[]>;
 };
 
-export function classifyVitestPools(rootDir: string): VitestPools {
-  const all = discoverRootVitestFiles(rootDir);
+export function classifyVitestPools(
+  rootDir: string,
+  options?: { excludeBuildEvalTests?: boolean },
+): VitestPools {
+  const discovered = discoverRootVitestFiles(rootDir);
+  const all = options?.excludeBuildEvalTests
+    ? discovered.filter((rel) => !BUILD_EVAL_TEST_FILE_SET.has(rel))
+    : discovered;
   const shared: string[] = [];
   const isolated: string[] = [];
   const reasons: Record<string, string[]> = {};

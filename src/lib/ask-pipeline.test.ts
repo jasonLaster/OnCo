@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import type { AskEntityRecord } from "./ask-compose";
 import { askHarness } from "./ask-harness";
+import { answerQuestion } from "./ask-pipeline";
 import { updatedCutNote } from "./ask-reasoning";
 
 /**
@@ -47,6 +49,22 @@ describe("the latest data cut beside a trial's answer", () => {
       const [, r] = await both(q);
       expect("reasoning" in r, q).toBe(false);
     }
+  });
+});
+
+describe("a record that fails to load", () => {
+  it("rejects rather than answering without it, and answers once the record loads", async () => {
+    const record: AskEntityRecord = {
+      entity: { id: "alpha-fixture", kind: "term", name: "Alpha fixture", tldr: "A synthetic loader fixture.", summary: "A synthetic loader fixture." },
+      route: "/terms/alpha-fixture/", neighbours: {},
+    };
+    const index = { version: 1 as const, entries: [{ id: record.entity.id, kind: record.entity.kind, name: record.entity.name, aliases: [record.entity.name], route: record.route }], pairs: [] };
+    const load = vi.fn<(id: string) => Promise<AskEntityRecord | null>>().mockRejectedValueOnce(new Error("HTTP 503")).mockResolvedValue(record);
+    const deps = { index, lexical: () => [record.entity.id], concept: () => [], load };
+    await expect(answerQuestion("What is Alpha fixture?", deps)).rejects.toThrow("HTTP 503");
+    const result = await answerQuestion("What is Alpha fixture?", deps);
+    expect(result.sentences.length).toBeGreaterThan(0);
+    expect(result.sources.map((s) => s.id)).toContain(record.entity.id);
   });
 });
 

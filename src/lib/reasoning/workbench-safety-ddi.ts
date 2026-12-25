@@ -68,6 +68,7 @@ export const DDI_LITE: DdiIndex = {
     "vinblastine", "vincristine", "zanubrutinib",
   ],
   inducer: {
+    "encorafenib": "strong",
     "mitotane": "strong",
     "dabrafenib": "moderate",
     "lorlatinib": "moderate",

@@ -5,6 +5,7 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { createWebMCPTools } from "@/lib/webmcp-tools";
 import { buildEvalSummary, exportEval, buildReasoningApi, type ApiDecision, type ApiIndex } from "./api-export";
 import { runReasoningEval, type EvalReport } from "./eval";
+import { EVAL_RUNTIME_CHECK } from "./eval-v3";
 import { expectedDefeaters, replicate } from "./eval-v4-surfaces-stress";
 import { extractStatementNumbers } from "./number-parser";
 import { carries, drugComponents, validatePlan } from "./reasoner";
@@ -43,6 +44,16 @@ describe("eval v4: surfaces and stress", () => {
     expect(check, `${id} is registered`).toBeDefined();
     expect(check!.detail, check!.detail).toBeTruthy();
     expect(check!.passed, check!.detail).toBe(true);
+  });
+
+  // build-eval writes its report and exits 0 whatever it scored, so that the report is uploaded even when a check fails.
+  // This is what turns CI red. Only the timing check is excluded: it depends on the runner and is reported, not enforced.
+  it("passes every check in the full report except the timing check", () => {
+    expect(report.selectedChecks).toBeUndefined();
+    const timing = report.checks.filter((c) => c.id === EVAL_RUNTIME_CHECK);
+    expect(timing, "the excluded check is registered once").toHaveLength(1);
+    expect(timing[0].assertions?.total, "the excluded check asserts nothing but the time").toBe(1);
+    expect(report.checks.filter((c) => !c.passed && c.id !== EVAL_RUNTIME_CHECK).map((c) => `${c.id}: ${c.detail}`)).toEqual([]);
   });
 
   it("scores the two new axes in full", () => {

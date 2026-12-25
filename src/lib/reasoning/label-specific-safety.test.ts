@@ -283,7 +283,7 @@ describe("label rule contract", () => {
     const json = JSON.stringify(LABEL_SPECIFIC_SAFETY_RULES);
     const rules: LabelSpecificSafetyRule[] = JSON.parse(json);
     expect(rules).toEqual(LABEL_SPECIFIC_SAFETY_RULES);
-    expect(rules).toHaveLength(51);
+    expect(rules).toHaveLength(58);
     expect(new Set(rules.map(r => r.gate)).size).toBe(rules.length);
     const slice = rules.filter(r => r.drugs.some(d => d === "bevacizumab"));
     expect(labelSpecificSafetyAlerts("mcrc-doublet-bev", allDrugs, allRisks, {}, slice)).toEqual(bev(allRisks));

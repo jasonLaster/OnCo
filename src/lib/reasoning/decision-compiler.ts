@@ -4,7 +4,7 @@ import type {
 } from "@/lib/decision-tool-core";
 import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
 import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionOption, type MissingDimension } from "./decision";
-import { careSettingConflict } from "./eligibility";
+import { awaitsBreastProcedure, careSettingConflict } from "./eligibility";
 import { excludesSubtype } from "./subtype-exclusions";
 import { assayResolvedPatient } from "./patient-safety";
 import { projectClaim } from "./projection";
@@ -969,6 +969,7 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     }
     // An answer that states spread, or an operation done, contradicts a branch that does not write the point in care.
     if (careSettingConflict(branch, patient, graph.cancerParents)) return "d";
+    if (awaitsBreastProcedure(branch, patient)) open = true;
     return open ? "o" : "m";
   };
   const fixedDims = DIMENSION_NAMES.filter(d => !owner.has(d));

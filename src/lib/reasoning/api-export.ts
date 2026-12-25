@@ -551,8 +551,8 @@ export function exportEval(r = runReasoningEval()): ApiEvalSummary {
   return { version: r.version, compositePct: r.compositePct, assertionPct: r.assertionPct, checks: r.checks.length, passed: r.checks.filter(c => c.passed).length, axes: r.axes };
 }
 
-// CI runs the complete benchmark once for both static consumers. The artifact
-// is scoped to this workflow run and commit. Other builds evaluate in process.
+// CI runs the complete benchmark once in build-eval and shares its summary
+// with the eval tests. Other builds evaluate in process.
 export function buildEvalSummary(serialized = process.env.ONCO_BUILD_EVAL): ApiEvalSummary {
   if (serialized === undefined) return exportEval();
   const { sha, summary } = JSON.parse(serialized);

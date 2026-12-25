@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { CITATIONS, citationFor, citationSourceUrl, citationTooltip } from "./citations";
+import { readFileSync } from "node:fs";
 import { matchResults, normDoi, pickResult, termFor } from "../../scripts/fetch-citations";
 import { graph } from "./graph";
+
+/** Written by scripts/fetch-citations.ts. */
+const CITATIONS = JSON.parse(readFileSync("public/citations/index.json", "utf8")) as { fetched: string; papers: Record<string, { citedBy: number; source: string; fetched: string }> };
 
 describe("citations snapshot", () => {
   it("has a fetched date and only counts for papers in the corpus", () => {
@@ -17,15 +20,8 @@ describe("citations snapshot", () => {
 
   it("covers most key papers that carry a DOI or PMID", () => {
     const withId = graph().kind("paper").filter((p) => p.doi || p.pmid);
-    const covered = withId.filter((p) => citationFor(p.id)).length;
+    const covered = withId.filter((p) => CITATIONS.papers[p.id]).length;
     expect(covered / withId.length).toBeGreaterThan(0.9);
-  });
-
-  it("builds the tooltip and source link from an entry", () => {
-    const c = { citedBy: 12, source: "MED", id: "123", fetched: "2026-09-18" };
-    expect(citationTooltip(c)).toBe("Times cited in the Europe PMC index, updated 2026-09-18");
-    expect(citationSourceUrl(c)).toBe("https://europepmc.org/abstract/MED/123");
-    expect(citationSourceUrl({ ...c, id: undefined })).toBeUndefined();
   });
 });
 

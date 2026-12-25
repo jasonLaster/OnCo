@@ -159,6 +159,22 @@ describe("corpus rules", () => {
     expect(failures).toEqual([]);
   });
 
+  it("keeps a US or EU approval, with its year, on the drug record itself", () => {
+    // The approvals array is the only place some products record one: altretamine and I-131 MIBG once showed no approval at all.
+    const majors = (id: string) => {
+      const d = g.must(id);
+      if (d.kind !== "drug") throw new Error(`${id} is not a drug`);
+      return { status: d.status, years: d.approvals.filter((a) => /^(US|EU|FDA|EMA)/i.test(a.region)).map((a) => a.year) };
+    };
+    expect(Math.min(...majors("altretamine").years)).toBe(1990);
+    expect(Math.min(...majors("i131-mibg").years)).toBe(2018);
+    // A withdrawn or historic product keeps the later fact as its status, and the approval on the record.
+    for (const id of ["abarelix", "aminoglutethimide"]) {
+      expect(majors(id).years.length, `${id} is approved on the record`).toBeGreaterThan(0);
+      expect(["withdrawn", "historic"], id).toContain(majors(id).status);
+    }
+  });
+
   it("phase 3 trials have a ClinicalTrials.gov id", () => {
     const failures = g.kind("trial").filter((t) => t.phase === "3" && !t.nct && !PHASE3_WITHOUT_NCT.has(t.id)).map((t) => t.id);
     expect(failures).toEqual([]);

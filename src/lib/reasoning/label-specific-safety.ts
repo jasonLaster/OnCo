@@ -12,6 +12,8 @@ type LabelRule = {
   anyOf: Extract<SafetyCondition, { kind: "any-of" }>["conditions"];
   detail: string;
   basis: string;
+  /** With another drug the option may give in its place, only a warning. */
+  replaceable?: boolean;
 };
 
 // Arterial thromboembolic / occlusive event conditions (DailyMed SPLs read 2026-12-24).
@@ -300,7 +302,7 @@ function singleRegimen(drugs: Drugs): drugs is readonly string[] {
  * can be omitted prompts a warning about that regimen only. */
 export function labelSpecificSafetyAlerts(
   optionId: string, drugs: Drugs, atoms: AtomicValues = {}, situation: Facts = {},
-  rules: readonly LabelSpecificSafetyRule[] = LABEL_SPECIFIC_SAFETY_RULES,
+  rules: readonly LabelSpecificSafetyRule[] = LABEL_SPECIFIC_SAFETY_RULES, alternatives: readonly (readonly string[])[] = [],
 ): LabelSpecificSafetyAlert[] {
   const regimens = singleRegimen(drugs) ? [drugs] : drugs;
   const topical = topicalDrugs({ id: optionId });
@@ -312,10 +314,13 @@ export function labelSpecificSafetyAlerts(
       const found = rule.drugs.filter(d => !topical.includes(d) && regimens.some(r => r.includes(d)));
       if (!found.length) break;
       const mandatory = regimens.every(r => found.some(d => r.includes(d)));
+      const swap = "replaceable" in rule && rule.replaceable
+        ? [...new Set(alternatives.filter(group => found.every(d => group.includes(d))).flat())].filter(d => !found.some(x => x === d)) : [];
       const check = rule.gate === "qtc-conflict" ? `Hold ${found.join(", ")}. ${rule.detail}` : rule.detail;
-      const detail = mandatory ? check : `Only some regimens include this drug. ${check}`;
+      const detail = (mandatory ? check : `Only some regimens include this drug. ${check}`)
+        + (swap.length ? ` The option also allows ${swap.join(" or ")} in place of ${found.join(", ")}.` : "");
       alerts.push({
-        option: optionId, gate: rule.gate, kind: "contraindication", severity: mandatory ? rule.severity : "warning",
+        option: optionId, gate: rule.gate, kind: "contraindication", severity: mandatory && !swap.length ? rule.severity : "warning",
         dimension: condition.atom, values, drugs: found, deferredToModel: false, detail, basis: `${detail} ${rule.basis}`,
       });
       break;

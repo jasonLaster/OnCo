@@ -1,4 +1,7 @@
-import { bilirubin, childPughAssessment, DOXORUBICIN_LIMIT, liverEnzymes, LIVER_DISCREPANCY } from "@/lib/reasoning/safety-rules-compiled";
+import {
+  bilirubin, childPughAssessment, DOXORUBICIN_LIMIT, LABEL_LIVER_RULES, LABEL_PLATELET_FLOORS, LABEL_RENAL_HOLDS, LABEL_RENAL_RULES,
+  liverEnzymes, LIVER_DISCREPANCY, PACRITINIB_RENAL_BASIS,
+} from "@/lib/reasoning/safety-rules-compiled";
 import type { SafetyAtomsLite, SafetySeverityLite } from "./workbench-safety";
 
 export type RenalRule = { kind: "severe" } | ({ kind: "crcl" | "egfr" } & ({ below: number } | { through: number }));
@@ -133,13 +136,24 @@ export const LABEL_ANC_FLOORS: readonly LabelCountFloor[] = [
   },
 ];
 
+export { LABEL_RENAL_RULES };
+
+/** The option may give another drug in place of `id` (cabozantinib or vandetanib). */
+const hasAlternative = (id: string, alternatives: readonly (readonly string[])[] = []) =>
+  alternatives.some(group => group.includes(id) && group.some(d => d !== id));
+
 /**
- * Renal thresholds a label states that the interaction table does not compile, read by `clearance` like the compiled
- * ones: a measured creatinine clearance below the cut is mapped to its band. Methotrexate: "Methotrexate elimination is
- * reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using
- * Cockcroft-Gault]" (Methotrexate Injection, 8.6; DailyMed, read 2026-12-12).
+ * Renal holds a label states itself (`LABEL_RENAL_HOLDS`): held below 30 mL/min, a dose review up to the row's own
+ * limit. Without a stated value the gravest is assumed. Each surface adapts `review` to its own gate signature.
  */
-export const LABEL_RENAL_RULES: Readonly<Record<string, RenalRule>> = { methotrexate: { kind: "crcl", below: 90 } };
+export const labelRenalGates = LABEL_RENAL_HOLDS.map(({ drug, basis }) => ({
+  id: `${drug}-renal` as const, kind: "contraindication" as const, dimension: "renalFunction" as const, when: ["crcl-under-30"], basis,
+  review(drugs: readonly string[], values?: readonly string[], alternatives?: readonly (readonly string[])[]) {
+    if (!drugs.includes(drug)) return undefined;
+    const hold = (values ?? ["crcl-under-30"]).every(v => v === "crcl-under-30") && !hasAlternative(drug, alternatives);
+    return { drugs: [drug as string], severity: hold ? "hold" as const : "warning" as const };
+  },
+}));
 
 export type OrganGate = `${string}-renal` | `${string}-hepatic` | `${string}-anc` | `${string}-platelets`;
 type Facts = Readonly<Record<string, unknown>>;
@@ -229,6 +243,25 @@ function liverFinding(id: string, rule: LiverRule, patient: Facts, atoms: Safety
     return finding("bilirubin", [String(umol)], "warning", `Bilirubin is ${Number(umol.toFixed(2))} µmol/L. The team should review the dose for this range before treatment.`);
 }
 
+/** The first `LABEL_LIVER_RULES` row a drug crosses, by Child-Pugh class or band, then by bilirubin. */
+function labelLiverFinding(id: string, patient: Facts, atoms: SafetyAtomsLite, alternatives: readonly (readonly string[])[]) {
+  const rows = LABEL_LIVER_RULES.filter(r => r.drug === id);
+  if (!rows.length) return;
+  const { grades, notice } = childPughAssessment(patient, atoms);
+  const { umol, timesUln } = bilirubin(atoms);
+  for (const row of rows) {
+    const byGrade = grades.length > 0 && grades.every(g => g && row.grades.includes(g));
+    const n = row.metric === "bilirubinUln" ? timesUln : umol;
+    if (!byGrade && !(n > row.above)) continue;
+    const adequate = Array.isArray(patient.hepaticFunction) && patient.hepaticFunction.includes("adequate");
+    return {
+      dimension: byGrade ? "hepaticFunction" as const : "bilirubin" as const, values: byGrade ? grades : [String(n)],
+      severity: row.replaceable && hasAlternative(id, alternatives) ? "warning" as const : row.severity,
+      basis: row.basis + (adequate ? LIVER_DISCREPANCY : "") + notice,
+    };
+  }
+}
+
 /**
  * Whether a measured count, or failing it a stated band, is under a floor: a band proves it only when its whole range
  * is (a band "below N" with N at or under the floor). An inclusive floor is crossed at the floor itself.
@@ -259,7 +292,8 @@ export function makeOrganScreen(rules: OrganRules) {
       if (!rule || rule.kind === "egfr") return;
       return { n, values: affected(rule, n) ? [n < 30 ? "crcl-under-30" : n < 60 ? "crcl-30-to-59" : "crcl-60-or-higher"] : [] };
     },
-    alerts(option: string, regimens: readonly string[][], patient: Facts, atoms: SafetyAtomsLite = {}, existing: readonly { gate: string; option: string }[] = []) {
+    alerts(option: string, regimens: readonly string[][], patient: Facts, atoms: SafetyAtomsLite = {}, existing: readonly { gate: string; option: string }[] = [],
+      alternatives: readonly (readonly string[])[] = []) {
       const out: OrganAlert[] = [];
       const blood = patient.anc || patient.platelets || atoms.anc !== undefined || atoms.platelets !== undefined;
       for (const id of new Set(regimens.flat())) {
@@ -272,8 +306,10 @@ export function makeOrganScreen(rules: OrganRules) {
         const renal = rules.renal[id], egfr = measured(atoms.egfr);
         if (renal?.kind === "egfr" && egfr !== undefined && affected(renal, egfr))
           add(`${id}-renal`, "egfr", [String(egfr)], "warning", kidneyBasis(renal));
+        if (id === "pacritinib" && egfr !== undefined && affected(LABEL_RENAL_RULES.pacritinib, egfr))
+          add("pacritinib-renal", "egfr", [String(egfr)], "hold", PACRITINIB_RENAL_BASIS);
         const liver = rules.liver[id];
-        const hit = liver && liverFinding(id, liver, patient, atoms);
+        const hit = labelLiverFinding(id, patient, atoms, alternatives) ?? (liver && liverFinding(id, liver, patient, atoms));
         if (hit) add(`${id}-hepatic`, hit.dimension, hit.values, hit.severity, hit.basis);
         if (!blood) continue;
         const labelled = LABEL_ANC_FLOORS.filter(f => f.drug === id);
@@ -284,6 +320,12 @@ export function makeOrganScreen(rules: OrganRules) {
             add(`${id}-anc`, "anc", n === undefined ? bands as string[] : [String(n)], floor.hold ? "hold" : "warning",
               `The absolute neutrophil count is ${floor.inclusive ? "at or below" : "below"} ${floor.floor.toLocaleString("en-US")} per microlitre. ${floor.basis}`);
           }
+        }
+        const floor = LABEL_PLATELET_FLOORS.find(f => f.drug === id && crossed(f.floor, measured(atoms.platelets), patient.platelets));
+        if (floor) {
+          const n = measured(atoms.platelets);
+          add(`${id}-platelets`, "platelets", n === undefined ? patient.platelets as string[] : [String(n)], floor.hold ? "hold" : "warning",
+            `The platelet count is below ${floor.floor.toLocaleString("en-US")} per microlitre. ${floor.basis}`);
         }
         for (const dimension of ["anc", "platelets"] as const) {
           const rule = rules.counts[id]?.[dimension];

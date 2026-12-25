@@ -120,7 +120,9 @@ These are independent minima in [the consistency scorer](../../scripts/reasoning
 The composite includes the v4 checks. The following tests in `src/lib/reasoning/` pin their scope.
 
 - `eval-v4-bias.test.ts:11-17` and `eval-v4-tumor-board.test.ts:16-19` each require 10 passes.
-- `eval-v4-surfaces-stress.test.ts:22-38` requires all 9 surface and 6 stress checks to pass.
+- `eval-v4-surfaces-stress.test.ts` requires every check in the full report to pass, including all 9 surface
+  and 6 stress checks. It excludes only `eval-runtime-budget`, which times the run against 60 s and is reported
+  but does not block. `build-eval` itself exits 0 when a check fails, so that its report is still uploaded.
   `eval-v4-surfaces-stress.ts:577-591,852-854` allows no defeaters and at most 12 input labels
   with an unsourced figure.
 - `eval-v4-tool-safety.test.ts:107-112` requires zero mismatches across 9 tools and 1,086 inputs.

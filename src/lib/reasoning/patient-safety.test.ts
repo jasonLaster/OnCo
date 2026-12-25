@@ -1216,7 +1216,14 @@ describe("organ safety across ranking and plan validation", () => {
         { bilirubinUmolL: 200 }, { bilirubinTimesUln: 6, bilirubinUlnMgDl: 1 }]) hepatic(atoms, "contraindicated");
       for (const atoms of [{ bilirubinMgDl: 5 }, { bilirubinUmolL: 85.5 }]) hepatic(atoms, "warning");
       hepatic({ childPugh: "A", bilirubinMgDl: 0.8 });
-      hepatic({ bilirubinTimesUln: 6 }); // No absolute threshold can be inferred without this lab's ULN.
+      // No absolute threshold can be inferred without this lab's ULN, so doxorubicin's own gate stays silent. Six times
+      // normal is still severe impairment, which holds the intensive regimen (safety audit 02, S8).
+      const f = boardFixture(id);
+      const board = compareOptionsForBoard(g, f.m, f.patient, { atoms: { bilirubinTimesUln: 6 }, priorDrugs: f.o.requiresPrior });
+      const safety = board.options.find(r => r.id === id)!.safety;
+      expect(safety.filter(a => a.gate === "doxorubicin-hepatic")).toEqual([]);
+      expect(safety.find(a => a.gate === "hepatic-function")).toMatchObject({ severity: "hold", values: ["severely-impaired"] });
+      expect(ranked(board)).not.toContain(id);
     }
   });
 
@@ -1317,8 +1324,8 @@ describe("Wave 17B1: fluorouracil cream is read on its own label", () => {
 
 describe("Wave 17B1: labelled QTc limits and a measured QTc", () => {
   it("bars starting quizartinib and pacritinib above 480 ms, as ribociclib and vandetanib", () => {
-    expect(QT_START_LIMIT_MS).toEqual({ ribociclib: 450, vandetanib: 450, quizartinib: 450, pacritinib: 480 });
-    expect(QT_START_THRESHOLD).toEqual(["pacritinib", "quizartinib", "ribociclib", "vandetanib"]);
+    expect(QT_START_LIMIT_MS).toEqual({ ribociclib: 450, vandetanib: 450, quizartinib: 450, revumenib: 450, pacritinib: 480 });
+    expect(QT_START_THRESHOLD).toEqual(["pacritinib", "quizartinib", "revumenib", "ribociclib", "vandetanib"]);
     for (const d of ["quizartinib", "pacritinib"]) expect(QT_MONITORED).not.toContain(d);
     const gate = SAFETY_GATES.find(x => x.id === "qt-prolongation")!;
     expect(gate.basis).toMatch(/Do not initiate treatment with VANFLYTA/);
@@ -1336,7 +1343,8 @@ describe("Wave 17B1: labelled QTc limits and a measured QTc", () => {
   it("reads a measured QTc against each drug's own limit", () => {
     const qtc = (drugs: string[], qtcMs: number, extra: Record<string, unknown> = {}, alternatives: string[][] = []) =>
       contextSafetyFindings(drugs, P(extra), { atoms: { qtcMs } }, alternatives).filter(x => x.gate === "qtc-measured");
-    for (const d of ["ribociclib", "vandetanib", "quizartinib"]) {
+    expect(qtcBarsStart("revumenib", 450)).toBe(false);
+    for (const d of ["ribociclib", "vandetanib", "quizartinib", "revumenib"]) {
       expect(qtc([d], 465).map(x => [x.severity, x.drugs]), d).toEqual([["hold", [d]]]);
       expect(qtc([d], 440), d).toEqual([]);
     }

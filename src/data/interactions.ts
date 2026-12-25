@@ -66,4 +66,34 @@ const _data = _raw as unknown as {
 };
 
 export const SOURCES: { fdaCyp: { label: string; url: string; }; crediblemeds: { label: string; url: string; }; } = _data.SOURCES;
-export const agents: Agent[] = _data.agents;
+
+/**
+ * Label facts the stored interaction table does not yet hold. Encorafenib (Braftovi, sections 5.8 and 7.2; DailyMed setid
+ * 235dfc38-0f0b-4037-b501-7a9f4294740c, read 2026-12-24): "BRAFTOVI is a strong CYP3A4 inducer at steady-state." The
+ * pacritinib label contraindicates every strong CYP3A4 inducer. Remove an entry once the stored table carries it.
+ */
+const LABEL_ADDITIONS: Readonly<Record<string, { props?: AgentProps; pairs: ExplicitPair[] }>> = {
+  encorafenib: {
+    props: { cyp3a4Inducer: "strong" },
+    pairs: [{
+      with: "hormonal-contraceptive", severity: "major",
+      mechanism: "Encorafenib is a strong CYP3A4 inducer at steady state and can make hormonal contraceptives ineffective.",
+      management: "Use an effective non-hormonal method of contraception during treatment and for 2 weeks after the last dose.",
+      source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=235dfc38-0f0b-4037-b501-7a9f4294740c",
+    }],
+  },
+  pacritinib: {
+    pairs: [{
+      with: "encorafenib", severity: "contraindicated",
+      mechanism: "Encorafenib is a strong CYP3A4 inducer. Rifampin, another, cut pacritinib AUC to 0.13 of its value alone.",
+      management: "Contraindicated by the pacritinib label: choose another medicine or another treatment.",
+    }],
+  },
+};
+
+export const agents: Agent[] = _data.agents.map(a => {
+  const add = LABEL_ADDITIONS[a.id];
+  if (!add) return a;
+  const known = new Set(a.pairs?.map(p => p.with));
+  return { ...a, props: { ...a.props, ...add.props }, pairs: [...(a.pairs ?? []), ...add.pairs.filter(p => !known.has(p.with))] };
+});

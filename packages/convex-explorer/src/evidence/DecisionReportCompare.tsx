@@ -151,10 +151,16 @@ export function DecisionReportCompare({
 
   const evaluated = useMemo(() => {
     return cards.map(card => {
-      const eligibility = evaluateCardAgainstFilters(card, report.questions, answers);
+      const eligibility = evaluateCardAgainstFilters(
+        card,
+        report.questions,
+        answers,
+        report.situation,
+        report.cancerParents,
+      );
       const ineligibilityReasons =
         eligibility === "ineligible"
-          ? explainCardIneligibility(card, report.questions, answers, report.situation)
+          ? explainCardIneligibility(card, report.questions, answers, report.situation, report.cancerParents)
           : [];
       const applicabilityLines = formatCardApplicability(card);
       const benefitCaveat = formatBenefitOutcomeCaveat(card);
@@ -187,7 +193,7 @@ export function DecisionReportCompare({
         uncertainClaims,
       };
     });
-  }, [cards, report.questions, report.situation, answers]);
+  }, [cards, report.questions, report.situation, report.cancerParents, answers]);
 
   const pinnedIdSet = useMemo(() => new Set(cards.map(c => c.optionId)), [cards]);
   const compareQuery = serializeCompareOptionIds(cards.map(c => c.optionId));

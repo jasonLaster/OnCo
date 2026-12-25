@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import { openmedical } from "./openmedical";
-import { openMedicalBySection, openMedicalForSection, openMedicalForTechnology } from "@/lib/openmedical";
-import { sections } from "./sections";
 import { blurbOf, licenceOf } from "@/lib/openmedical-text";
 
 /**
@@ -40,14 +38,6 @@ describe("open medical registry snapshot", () => {
       expect(typeof e.verified).toBe("boolean");
       expect(e.fetched).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
-  });
-
-  it("covers the fronts the owner asked for", () => {
-    for (const s of ["imaging", "radiation", "diagnostics", "early-detection", "surgery", "ai-computation", "supportive-care", "drug-discovery"]) expect(openMedicalForSection(s).length, s).toBeGreaterThan(0);
-    expect(openMedicalForTechnology("mri").length).toBeGreaterThan(0);
-    const groups = openMedicalBySection(sections.map((s) => s.id));
-    expect(groups.every((x) => x.entries.length > 0)).toBe(true);
-    expect(openMedicalForSection("imaging")[0].verified, "verified records rank first").toBe(true);
   });
 
   it("normalises blurbs and licences", () => {

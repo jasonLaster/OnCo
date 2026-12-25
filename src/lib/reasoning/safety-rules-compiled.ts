@@ -91,6 +91,62 @@ export const MODERATE_CYP3A4 = [{
   ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:everolimus", drug: "everolimus",
   review: "Ask the pharmacist whether the moderate CYP3A4 inhibitor also inhibits P-gp. If it does, the Afinitor label calls for a lower everolimus dose.",
   basis: "Afinitor, sections 7.1 and 12.3 (DailyMed setid 2150f73a-179b-4afc-b8ce-67c85cc72f04). Verapamil inhibits both and increased everolimus AUC 3.5-fold.",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:venetoclax", drug: "venetoclax",
+  review: "Reduce the venetoclax dose by at least half with a moderate CYP3A inhibitor, and monitor more closely for toxicity.",
+  basis: "Venclexta, section 2.6, Table 8 (DailyMed setid b118a40d-6b56-cee3-10f6-ded821a97018).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:ibrutinib", drug: "ibrutinib",
+  review: "Lower the ibrutinib dose with a moderate CYP3A inhibitor. The label gives 280 mg once daily for B-cell malignancies.",
+  basis: "Imbruvica, section 2.3 (DailyMed setid 0dfd0279-ff17-4ea9-89be-9803c71bab44).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:acalabrutinib", drug: "acalabrutinib",
+  review: "Reduce the acalabrutinib dose with a moderate CYP3A inhibitor. The label gives 100 mg once daily.",
+  basis: "Calquence, sections 2.2 and 7.1 (DailyMed setid b1409184-3267-4d8c-8f17-4e01f69828b1).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:zanubrutinib", drug: "zanubrutinib",
+  review: "Reduce the zanubrutinib dose with a moderate CYP3A inhibitor. The label gives 80 mg twice daily.",
+  basis: "Brukinsa, section 2.3 (DailyMed setid 3e08fe23-d70e-424c-bc51-1222e320f902).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:avapritinib", drug: "avapritinib",
+  review: "Avoid combining avapritinib with a moderate CYP3A inhibitor. If unavoidable, the label lowers the starting dose.",
+  basis: "Ayvakit, section 2.6 (DailyMed setid 645c887c-8cd4-4623-8da9-ac223d71a8b9).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:bosutinib", drug: "bosutinib",
+  review: "Avoid combining bosutinib with a moderate CYP3A inhibitor.",
+  basis: "Bosulif, section 7.1 (DailyMed setid d5929f91-6496-4c0e-97e8-0bd524e15763).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:encorafenib", drug: "encorafenib",
+  review: "Avoid combining encorafenib with a moderate CYP3A4 inhibitor. If unavoidable, the label reduces the encorafenib dose.",
+  basis: "Braftovi, section 2.6 (DailyMed setid 235dfc38-0f0b-4037-b501-7a9f4294740c).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:neratinib", drug: "neratinib",
+  review: "Ask the pharmacist whether the moderate CYP3A4 inhibitor also inhibits P-gp. If it does, the label says to avoid combining it with neratinib.",
+  basis: "Nerlynx, section 7.1 (DailyMed setid d1e41dcf-e82a-47c2-a0ad-6c6eef621834).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:lurbinectedin", drug: "lurbinectedin",
+  review: "Avoid combining lurbinectedin with a moderate CYP3A inhibitor. If unavoidable, the label halves the dose.",
+  basis: "Zepzelca, section 2.3 (DailyMed setid 632bb50c-3bcb-4c85-9056-fc33410550ae).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:selpercatinib", drug: "selpercatinib",
+  review: "Avoid combining selpercatinib with a moderate CYP3A inhibitor. If unavoidable, ask the team to review the dose and ECG monitoring.",
+  basis: "Retevmo, section 2.6 (DailyMed setid 7fa848ba-a59c-4144-9f52-64d090f4d828).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:pemigatinib", drug: "pemigatinib",
+  review: "Avoid combining pemigatinib with a moderate CYP3A inhibitor. If unavoidable, the label reduces the dose.",
+  basis: "Pemazyre, section 2.4 (DailyMed setid 9e1f2222-1d89-4e63-989c-ccebe2ab1eb4).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:capivasertib", drug: "capivasertib",
+  review: "Reduce capivasertib to 320 mg twice daily, 4 days on and 3 days off, with a moderate CYP3A inhibitor.",
+  basis: "Truqap, section 2.6 (DailyMed setid d698c106-2322-401e-b738-cbd83c843ecf).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:elacestrant", drug: "elacestrant",
+  review: "Avoid combining elacestrant with a moderate CYP3A inhibitor.",
+  basis: "Orserdu, sections 2.4 and 7.1 (DailyMed setid aa66ae5c-2bd2-4444-8178-b55651e054ef).",
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:pacritinib", drug: "pacritinib",
+  review: "Monitor for more side effects of pacritinib with a moderate CYP3A4 inhibitor.",
+  basis: "Vonjo, section 7.1 (DailyMed setid 4b5ab444-0e1a-4984-99db-76ad11a298ee).",
 }] as const;
 
 export const BLEOMYCIN_REVIEW_UNITS = 400;
@@ -175,6 +231,14 @@ const lowPotassium = { atom: "potassiumMmolL", comparator: "<", cutoff: 3.5, uni
 const potassiumBasis = `The threshold of ${lowPotassium.cutoff} ${lowPotassium.unit} comes from Merck Manual Professional, Hypokalemia (https://www.merckmanuals.com/professional/nephrology/electrolyte-disorders/hypokalemia).`;
 const tasigna = "Tasigna, sections 4 and 5.2 (DailyMed setid 6093952a-5248-45cb-ad17-33716a411146).";
 const lowMagnesium = { atom: "magnesiumMmolL", comparator: "<", cutoff: 0.7, unit: "mmol/L" } as const;
+const magnesiumBasis = `NHS Specialist Pharmacy Service defines hypomagnesaemia in adults as serum magnesium below ${lowMagnesium.cutoff} ${lowMagnesium.unit} (https://sps.nhs.uk/articles/treating-acute-hypomagnesaemia-in-adults/).`;
+// Total calcium assumes normal plasma proteins. Ionised calcium does not depend on albumin.
+const lowCalcium = [
+  { atom: "calciumMmolL", comparator: "<", cutoff: 2.2, unit: "mmol/L" },
+  { atom: "ionizedCalciumMmolL", comparator: "<", cutoff: 1.17, unit: "mmol/L" },
+] as const;
+const calciumBasis = "The calcium thresholds (total below 2.20 mmol/L, ionised below 1.17 mmol/L) come from Merck Manual Professional, Hypocalcemia (https://www.merckmanuals.com/professional/nephrology/electrolyte-disorders/hypocalcemia).";
+const vanflyta = "Vanflyta, sections 4 and 5.1 and the dose modification table (DailyMed setid 29cdbcfe-497d-4e78-bb7b-2d4acafe8e86).";
 const highGlucose = { atom: "glucoseMgDl", comparator: ">", cutoff: 250, unit: "mg/dL" } as const;
 
 /** One alert per gate. Any matching condition suffices. Keep the thresholds,
@@ -245,6 +309,12 @@ export const LABEL_SPECIFIC_SAFETY_RULES = [
     basis: "Doxorubicin Hydrochloride for Injection, section 4 (DailyMed setid d928625e-c1ef-4f25-8d25-764c8c6aab67).",
   },
   {
+    gate: "epirubicin-recent-mi", drugs: ["epirubicin"], severity: "contraindicated",
+    anyOf: [{ atom: "daysSinceMyocardialInfarction", comparator: "<", cutoff: recentInfarctionWeeks * 7, unit: "days" }],
+    detail: "Epirubicin is contraindicated after a recent myocardial infarction (heart attack).",
+    basis: `Ellence, section 4 (DailyMed setid 0a03c798-a652-4895-b29c-3b521a89ba42). It gives no number of weeks, so OnCo borrows the ${recentInfarctionWeeks} weeks of the doxorubicin label.`,
+  },
+  {
     gate: "nilotinib-hypokalaemia", drugs: ["nilotinib"], severity: "contraindicated",
     anyOf: [lowPotassium],
     detail: "Nilotinib is contraindicated with low blood potassium (hypokalaemia). Correct the low potassium before starting treatment.",
@@ -254,7 +324,7 @@ export const LABEL_SPECIFIC_SAFETY_RULES = [
     gate: "nilotinib-hypomagnesaemia", drugs: ["nilotinib"], severity: "contraindicated",
     anyOf: [lowMagnesium],
     detail: "Nilotinib is contraindicated with low blood magnesium (hypomagnesaemia). Correct the low magnesium before starting treatment.",
-    basis: `${tasigna} NHS Specialist Pharmacy Service defines hypomagnesaemia in adults as serum magnesium below ${lowMagnesium.cutoff} ${lowMagnesium.unit} (https://sps.nhs.uk/articles/treating-acute-hypomagnesaemia-in-adults/).`,
+    basis: `${tasigna} ${magnesiumBasis}`,
   },
   {
     // This is a precaution while the readings disagree. No numeric QTc or label
@@ -279,6 +349,42 @@ export const LABEL_SPECIFIC_SAFETY_RULES = [
     basis: `Kisqali, section 5.3 (DailyMed setid aaeaef94-f3f5-4367-8ea2-b181d7be2da8). ${potassiumBasis}`,
   },
   {
+    gate: "ribociclib-hypomagnesaemia", drugs: ["ribociclib"], severity: "hold",
+    anyOf: [lowMagnesium],
+    detail: "Hold off on starting ribociclib until the team corrects the low blood magnesium (hypomagnesaemia).",
+    basis: `Kisqali, section 5.3 (DailyMed setid aaeaef94-f3f5-4367-8ea2-b181d7be2da8). ${magnesiumBasis}`,
+  },
+  {
+    gate: "quizartinib-severe-electrolytes", drugs: ["quizartinib"], severity: "contraindicated",
+    anyOf: [{ ...lowPotassium, cutoff: 3 }, { ...lowMagnesium, cutoff: 0.4 }],
+    detail: "Quizartinib is contraindicated with severely low potassium or magnesium. Its label grades these as potassium below 3 mmol/L or magnesium below 0.4 mmol/L.",
+    basis: vanflyta,
+  },
+  {
+    gate: "quizartinib-electrolytes", drugs: ["quizartinib"], severity: "hold",
+    anyOf: [lowPotassium, lowMagnesium],
+    detail: "Hold off on starting quizartinib until the team corrects low blood potassium or magnesium.",
+    basis: `${vanflyta} ${potassiumBasis} ${magnesiumBasis}`,
+  },
+  {
+    gate: "vandetanib-electrolytes", drugs: ["vandetanib"], severity: "contraindicated", replaceable: true,
+    anyOf: [lowPotassium, lowMagnesium, ...lowCalcium],
+    detail: "Do not use vandetanib with low blood potassium, magnesium or calcium. Correct them first. Check a low total calcium against albumin or an ionised calcium.",
+    basis: `Caprelsa, boxed warning (DailyMed setid e5721cb8-4185-47b9-bbb3-1c587e558a03). ${potassiumBasis} ${magnesiumBasis} ${calciumBasis}`,
+  },
+  {
+    gate: "revumenib-electrolytes", drugs: ["revumenib"], severity: "hold",
+    anyOf: [lowPotassium, lowMagnesium],
+    detail: "Hold off on starting revumenib until the team corrects low blood potassium or magnesium.",
+    basis: `Revuforj (DailyMed setid 6eb3cdbc-0e74-477d-82d6-3bb172d3f63f). ${potassiumBasis} ${magnesiumBasis}`,
+  },
+  {
+    gate: "pacritinib-hypokalaemia", drugs: ["pacritinib"], severity: "hold",
+    anyOf: [lowPotassium],
+    detail: "Hold off on starting pacritinib until the team corrects the low blood potassium (hypokalaemia).",
+    basis: `Vonjo (DailyMed setid 4b5ab444-0e1a-4984-99db-76ad11a298ee). ${potassiumBasis}`,
+  },
+  {
     gate: "enfortumab-vedotin-hyperglycaemia", drugs: ["enfortumab-vedotin"], severity: "hold",
     anyOf: [highGlucose],
     detail: `Hold enfortumab vedotin until blood glucose falls to ${highGlucose.cutoff} ${highGlucose.unit} or below.`,
@@ -299,6 +405,94 @@ export const LABEL_SPECIFIC_SAFETY_RULES = [
 ] as const;
 
 export type LabelSpecificSafetyRule = typeof LABEL_SPECIFIC_SAFETY_RULES[number];
+
+/**
+ * Renal limits a label states that the interaction table does not compile. A measured clearance is read against them.
+ * Methotrexate: "Methotrexate elimination is reduced in patients with renal impairment [creatinine clearance (CLcr) less
+ * than 90 mL/min, calculated using Cockcroft-Gault]" (Methotrexate Injection, 8.6; DailyMed, read 2026-12-12).
+ * Pacritinib's limit is an eGFR, which is never converted from a creatinine clearance.
+ */
+export const LABEL_RENAL_RULES: Readonly<Record<string, RenalRuleSource>> = {
+  methotrexate: { kind: "crcl", below: 90 },
+  bendamustine: { kind: "crcl", below: 30 },
+  vandetanib: { kind: "crcl", below: 50 },
+  pacritinib: { kind: "egfr", below: 30 },
+};
+/** The rows above that hold below 30 mL/min and only warn at a higher labelled limit, with each label's words. */
+export const LABEL_RENAL_HOLDS = [
+  {
+    drug: "bendamustine",
+    basis: "The US bendamustine label (Bendeka, section 8.6; DailyMed setid ace9a43b-f9bd-4896-abfe-0ef4fec67ddf) says: \"Do not use BENDEKA in patients with creatinine clearance (CLcr) < 30 mL/min\".",
+  },
+  {
+    drug: "vandetanib",
+    basis: "The US vandetanib label (Caprelsa, section 5.12; DailyMed setid e5721cb8-4185-47b9-bbb3-1c587e558a03) says: \"Vandetanib is not recommended for use in patients with severe renal impairment (clearance below 30 mL/min).\" It lowers the starting dose to 200 mg from 30 to below 50 mL/min (section 2.1).",
+  },
+] as const;
+export const PACRITINIB_RENAL_BASIS = "The US pacritinib label (Vonjo, section 8.7; DailyMed setid 4b5ab444-0e1a-4984-99db-76ad11a298ee) says: \"Avoid use of VONJO in patients with eGFR <30 mL/min\".";
+
+/** Platelet floors stated beside the neutrophil floors of the same labels. The first floor crossed speaks. */
+export const LABEL_PLATELET_FLOORS: readonly { drug: string; floor: number; hold: boolean; basis: string }[] = [
+  {
+    drug: "topotecan", floor: 100000, hold: true,
+    basis: "The US topotecan label (Hycamtin; DailyMed setid eeee060c-a9ec-423e-a374-8484009f8524) gives the first cycle only with \"platelet counts greater than or equal to 100,000/mm³\".",
+  },
+  {
+    drug: "capecitabine", floor: 100000, hold: true,
+    basis: "The US capecitabine label (Xeloda; DailyMed setid e702d84d-7162-4751-bf37-d724cc7e45a5) says: \"XELODA is not recommended in patients with baseline neutrophil counts <1.5 × 10⁹/L or platelet counts <100 × 10⁹/L.\"",
+  },
+  {
+    drug: "temozolomide", floor: 100000, hold: true,
+    basis: "The US temozolomide label (Temodar; DailyMed setid 046a9011-3911-4d3f-a15f-fbb56d5aad56) withholds each dose until there is \"a platelet count of 100 x 10⁹/L or greater\".",
+  },
+  {
+    drug: "pemetrexed", floor: 100000, hold: true,
+    basis: "The US pemetrexed label (DailyMed setid 9483f06f-d725-0928-32a7-63aa12426740) says: \"Do not administer pemetrexed for injection until the ANC is at least 1500 cells/mm³ and platelet count is at least 100,000 cells/mm³.\"",
+  },
+  ...([[50000, true], [100000, false]] as const).map(([floor, hold]) => ({
+    drug: "gemcitabine", floor, hold,
+    basis: "The US gemcitabine label sets the dose by the platelet count on the day (DailyMed setid e18ed1cb-7dd0-4001-bfda-17d1f4587fb8). For pancreatic and non-small cell lung cancer it gives 75% of the dose from 50,000 to 99,999 and none below 50,000. For breast and ovarian cancer it holds or delays day 1 below 100,000.",
+  })),
+];
+
+/**
+ * Liver limits a label states in words the interaction table does not compile. Rows run worst first for each drug, and
+ * the first that applies speaks. `grades` reads a Child-Pugh class or stated band. `metric` and `above` read bilirubin.
+ */
+export type LabelLiverRule = {
+  drug: string; grades: string; metric: "bilirubinUln" | "bilirubinUmol"; above: number; severity: CompiledSeverity;
+  /** The other drug the option may give in its place has no such limit. */
+  replaceable?: boolean;
+  basis: string;
+};
+const caprelsaLiver = "The US vandetanib label (Caprelsa, sections 2.1, 5.13 and 8.7; DailyMed setid e5721cb8-4185-47b9-bbb3-1c587e558a03) says: \"CAPRELSA is not recommended for use in patients with moderate and severe hepatic impairment\".";
+const jevtanaLiver = "The US cabazitaxel label (Jevtana, section 2.3; DailyMed setid de3d9c26-572b-4ea4-9b2d-dd58a2b3e8fa) says: \"JEVTANA is contraindicated in patients with severe hepatic impairment\", a total bilirubin above 3 times the upper limit of normal.";
+const zepzelcaLiver = "The US lurbinectedin label (Zepzelca, section 2.4; DailyMed setid 632bb50c-3bcb-4c85-9056-fc33410550ae) says: \"Avoid administration of ZEPZELCA in patients with severe hepatic impairment (total bilirubin > 3 × Upper Limit of Normal (ULN)).\"";
+export const LABEL_LIVER_RULES: readonly LabelLiverRule[] = [
+  { drug: "cabazitaxel", grades: "C", metric: "bilirubinUln", above: 3, severity: "contraindicated", basis: jevtanaLiver },
+  { drug: "cabazitaxel", grades: "BC", metric: "bilirubinUln", above: 1.5, severity: "warning", basis: `${jevtanaLiver} Above 1.5 times, it lowers the dose to 15 mg/m².` },
+  {
+    drug: "epirubicin", grades: "C", metric: "bilirubinUmol", above: 85.5, severity: "contraindicated",
+    basis: "The US epirubicin label (Ellence, section 4; DailyMed setid 0a03c798-a652-4895-b29c-3b521a89ba42) contraindicates it in \"Severe hepatic impairment (defined as Child-Pugh Class C or serum bilirubin level greater than 5 mg/dL)\". That is 85.5 µmol/L.",
+  },
+  {
+    drug: "enfortumab-vedotin", grades: "BC", metric: "bilirubinUln", above: 1.5, severity: "hold",
+    basis: "The US enfortumab vedotin label (Padcev, section 8.6; DailyMed setid b5631d3e-4604-4363-8f20-11dfc5a4a8ed) says: \"Avoid the use of PADCEV in patients with moderate or severe hepatic impairment (total bilirubin >1.5 × ULN and any AST).\"",
+  },
+  {
+    drug: "mirvetuximab-soravtansine", grades: "BC", metric: "bilirubinUln", above: 1.5, severity: "hold",
+    basis: "The US mirvetuximab label (Elahere, section 8.7; DailyMed setid 00c424b5-6ccd-48ab-9e88-1986451120e2) says: \"Avoid use of ELAHERE in patients with moderate or severe hepatic impairment (total bilirubin >1.5 ULN).\"",
+  },
+  {
+    drug: "polatuzumab-vedotin", grades: "BC", metric: "bilirubinUln", above: 1.5, severity: "hold",
+    basis: "The US polatuzumab vedotin label (Polivy, section 8.6; DailyMed setid 20a16ab2-f338-4abb-9dcd-254bd949a2bc) says: \"Avoid the administration of POLIVY in patients with moderate or severe hepatic impairment (total bilirubin greater than 1.5 × ULN and any AST).\"",
+  },
+  { drug: "lurbinectedin", grades: "C", metric: "bilirubinUln", above: 3, severity: "hold", basis: zepzelcaLiver },
+  { drug: "lurbinectedin", grades: "BC", metric: "bilirubinUln", above: 1.5, severity: "warning", basis: `${zepzelcaLiver} In moderate impairment it lowers the dose to 1.6 mg/m².` },
+  // Cabozantinib is itself held in class C, so it cannot take the place of vandetanib there.
+  { drug: "vandetanib", grades: "C", metric: "bilirubinUln", above: Infinity, severity: "hold", basis: caprelsaLiver },
+  { drug: "vandetanib", grades: "BC", metric: "bilirubinUln", above: 1.5, severity: "hold", replaceable: true, basis: caprelsaLiver },
+];
 
 // A positive grade here identifies an attributed reaction, even after resolution.
 // Both hypersensitivity contraindications refer to history. Avastin calls for discontinuation.
@@ -380,6 +574,18 @@ export const RECHALLENGE_RULES = {
     anyOf: [{ atom: "priorPlatinumHypersensitivityGrade", comparator: ">", cutoff: 0, unit: "grade" }],
     detail: "Oxaliplatin is contraindicated after a hypersensitivity reaction to oxaliplatin or another platinum drug.",
     basis: "Oxaliplatin US prescribing information, section 4 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9e47f3c-9acc-44f5-b0bd-d26fe9d35d64).",
+  },
+  cisplatin: {
+    gate: "cisplatin-hypersensitivity", drugs: ["cisplatin"], severity: "contraindicated",
+    anyOf: [{ atom: "priorPlatinumHypersensitivityGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Cisplatin is contraindicated after an allergic reaction to cisplatin or another platinum drug.",
+    basis: "Cisplatin injection, section 4 (DailyMed setid 00396546-6a80-4b9f-a5f8-c22c1d1bb173).",
+  },
+  carboplatin: {
+    gate: "carboplatin-hypersensitivity", drugs: ["carboplatin"], severity: "contraindicated",
+    anyOf: [{ atom: "priorPlatinumHypersensitivityGrade", comparator: ">=", cutoff: 3, unit: "grade" }],
+    detail: "Carboplatin is contraindicated after a severe allergic reaction to cisplatin or another platinum drug.",
+    basis: "Carboplatin injection, Contraindications (DailyMed setid 48aa7ef3-9f44-2a08-e054-00144ff88e88). OnCo reads severe as grade 3 or higher. The newer Kyxata carboplatin label lists no contraindications (DailyMed setid f91c48da-68d1-4aa7-89b8-d84a3e8b629b).",
   },
   bevacizumab: {
     gate: "bevacizumab-gi-perforation", drugs: ["bevacizumab", "bevacizumab-glioma"], severity: "hold",
@@ -580,6 +786,30 @@ export function childPughGrades(patient: Readonly<Record<string, unknown>>, atom
   return childPughAssessment(patient, atoms).grades;
 }
 
+/** The gates that read a measured liver band. Other gates on the dimension have their own label screen. */
+const MEASURED_HEPATIC_GATES: readonly string[] = ["hepatic-function", "hepatic-perfusion-liver"];
+export const readsMeasuredHepaticBand = (gate: string) => MEASURED_HEPATIC_GATES.includes(gate);
+/**
+ * The liver band measurements prove, when it is worse than the stated one. Child-Pugh C, bilirubin above 3 times the
+ * upper limit of normal or above 5 mg/dL is severe. Child-Pugh B or bilirubin above 1.5 times is moderate. These are
+ * the definitions of the labels in `LABEL_LIVER_RULES`. A lower reading never clears a stated band. The band is for
+ * safety only and never reaches trial eligibility.
+ */
+export function measuredHepaticBand(patient: Readonly<Record<string, unknown>>, atoms: NonNullable<CompiledPatient["atoms"]> = {}): string[] | undefined {
+  const { grades } = childPughAssessment({ childPugh: patient.childPugh }, atoms);
+  const { umol, timesUln } = bilirubin(atoms);
+  const rank = timesUln > 3 || umol > DOXORUBICIN_LIMIT || (grades.length && grades.every(g => g === "C")) ? 3
+    : timesUln > 1.5 || (grades.length && grades.every(g => g === "B" || g === "C")) ? 2 : 0;
+  const stated = Array.isArray(patient.hepaticFunction) && patient.hepaticFunction.length
+    ? Math.min(...patient.hepaticFunction.map(b => ["adequate", "mildly-impaired", "moderately-impaired", "severely-impaired"].indexOf(b))) : 0;
+  return rank && rank > stated ? [rank === 3 ? "severely-impaired" : "moderately-impaired"] : undefined;
+}
+/** A measured band's general caution repeats a drug's own liver alert, so it is left out when every drug has one. */
+export function withoutRepeatedHepatic<T extends { option: string; gate: string; severity: string; drugs: readonly string[] }>(alerts: readonly T[], option: string): T[] {
+  return alerts.filter(a => a.option !== option || a.gate !== "hepatic-function" || a.severity !== "warning"
+    || !a.drugs.every(d => alerts.some(x => x.option === option && x.gate === `${d}-hepatic`)));
+}
+
 export const LIVER_DISCREPANCY = " This result conflicts with the recorded assessment of adequate liver function. Check both before treatment.";
 export const DOXORUBICIN_LIMIT = 85.5;
 export const DOCETAXEL_LIMITS = { transaminase: 1.5, alp: 2.5 };
@@ -722,8 +952,9 @@ export function evaluateCompiledRules(
   const everyDrug = unique(regimens.flat());
   const reads = option.reads ?? [];
   const modelReads = option.modelReads ?? [];
-  const out: SafetyFinding[] = [];
+  let out: SafetyFinding[] = [];
   const fired = new Set<string>();
+  const hepaticBand = measuredHepaticBand(facts, atoms);
 
   // Board gates, in pack order.
   for (const rule of list) {
@@ -735,7 +966,8 @@ export function evaluateCompiledRules(
       const found = routed(rule, everyDrug, option).filter(d => covers(rule, d));
       if (!found.length) continue;
       const mandatory = regimens.every(r => r.some(d => found.includes(d)));
-      const result = finding(option, rule, mandatory ? rule.severity : "warning", found, trigger,
+      const swapped = rule.swap && found.every(d => replaceable(d, rule.swap!.barred, option));
+      const result = finding(option, rule, mandatory && !swapped ? rule.severity : "warning", found, trigger,
         { viaBackbone: found.every(d => !own.includes(d)) });
       if (rule.gate === "checkpoint-rechallenge") result.requiredCheck = checkpointReviewDetail(found, atoms, rule.requiredCheck);
       out.push(result);
@@ -779,7 +1011,7 @@ export function evaluateCompiledRules(
         values = compare(n, c.measured.comparator, c.measured.cutoff) ? [bandOf(c.measured.metric, n)] : [];
       }
     }
-    if (!viaMeasure) values = stated(facts, c.dimension);
+    if (!viaMeasure) values = hepaticBand && readsMeasuredHepaticBand(rule.gate) ? hepaticBand : stated(facts, c.dimension);
     if (!values?.length) continue;
     if (!viaMeasure && !values.every(v => c.when.includes(v))) continue;
     if (reads.includes(c.dimension)) continue;
@@ -798,7 +1030,8 @@ export function evaluateCompiledRules(
         viaBackbone = true;
       }
     }
-    const key = c.fitness ? c.dimension : rule.gate;
+    // Each drug a CYP3A4 inhibitor affects has its own row and its own label action.
+    const key = c.fitness ? c.dimension : rule.gate === "drug-interaction-cyp3a4" ? rule.ruleId : rule.gate;
     if (!m || fired.has(key)) continue;
     fired.add(key);
     const deferred = modelReads.includes(c.dimension);
@@ -819,7 +1052,7 @@ export function evaluateCompiledRules(
       const hit = screenHit(rule.condition, facts, atoms);
       if (!hit) continue;
       let severity = hit.severity ?? rule.severity;
-      if (severity !== "warning" && !regimens.every(r => r.includes(drug))) severity = "warning";
+      if (severity !== "warning" && (!regimens.every(r => r.includes(drug)) || (rule.swap && replaceable(drug, rule.swap.barred, option)))) severity = "warning";
       const result = finding(option, rule, severity, [drug], hit.trigger, { viaBackbone: !own.includes(drug) });
       if (rule.family === "organ-hepatic") {
         if (facts.hepaticFunction?.includes("adequate")) result.requiredCheck += LIVER_DISCREPANCY;
@@ -830,6 +1063,7 @@ export function evaluateCompiledRules(
       spoken.add(rule.gate);
     }
   }
+  if (hepaticBand) out = withoutRepeatedHepatic(out, option.id);
 
   // Interactions: a stated co-medication against every drug, and pairs the plan itself contains.
   for (const rule of list) {
@@ -1125,14 +1359,16 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     const setid = SETID.exec(url)?.[1];
     return { citation: setid ? `dailymed:${setid.toLowerCase()}` : url };
   };
-  const gateBasis = (gateId: string, index = 0): SourceBasis => {
-    const text = source.bases?.[gateId]?.[index];
+  const gateBasis = (gateId: string, index = 0, own?: string): SourceBasis => {
+    const text = own ?? source.bases?.[gateId]?.[index];
     if (text && opts.includeBasisText) bases[index ? `${gateId}#${index}` : gateId] = text;
     return basisFrom(text, BOARD);
   };
   type GateSpec = {
     ruleId?: string; gate: string; family: SafetyRuleFamily; drugs: readonly string[]; severity: CompiledSeverity;
     condition: Extract<SafetyCondition, { kind: "stated" }>; requiredCheck: string; basisIndex?: number;
+    /** The basis itself, for a rule whose text this module holds. The wire dictionary then holds its citation too. */
+    basis?: string;
   } & Partial<Pick<CompiledSafetyRule,
     "route" | "procedure" | "cytotoxic" | "escalate" | "downgradeIfPresent" | "swap" | "mechanism" | "gene" | "phenotype" | "anyDrugExcept" | "readsRouteLabel" | "backbone">>;
   const gate = (s: GateSpec) => {
@@ -1151,7 +1387,7 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
       ...(s.mechanism ? { mechanism: s.mechanism } : {}),
       ...(s.gene ? { gene: s.gene } : {}),
       ...(s.phenotype ? { phenotype: s.phenotype } : {}),
-      requiredCheck: s.requiredCheck, sourceBasis: gateBasis(s.gate, s.basisIndex),
+      requiredCheck: s.requiredCheck, sourceBasis: gateBasis(s.gate, s.basisIndex, s.basis),
     };
     rules.push(rule);
   };
@@ -1202,6 +1438,11 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
   renalGate("mitomycin", "warning", { ifAll: UNDER_30 });
   renalGate("pemetrexed", "warning", { ifAll: UNDER_30, measuredSeverity: "hold" });
   if (source.board?.renal.methotrexate) renalGate("methotrexate", "warning", { ifAll: UNDER_30 });
+  if (source.board) for (const { drug, basis } of LABEL_RENAL_HOLDS) gate({
+    gate: `${drug}-renal`, family: "organ-renal", drugs: [drug], severity: "warning", basis,
+    swap: { policy: "all-or-nothing", barred: [drug] }, requiredCheck: "creatinine clearance (Cockcroft-Gault)",
+    condition: { kind: "stated", dimension: "renalFunction", when: ["crcl-under-30"], severityIfAll: UNDER_30, measured: measuredRenal(drug) },
+  });
   // Heart, nerves, lungs.
   const LVEF = { kind: "stated" as const, dimension: "cardiacFunction", when: ["lvef-reduced"] };
   gate({ gate: "cardiac-lvef", family: "comorbidity-or-exposure", drugs: [...L.anthracyclines, ...L.her2Directed], severity: "hold", condition: LVEF, requiredCheck: "LVEF (echocardiogram or MUGA)" });
@@ -1320,9 +1561,9 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     condition: { kind: "stated", dimension: "cyp3a4Comedication", when: ["strong-inhibitor"] }, requiredCheck: "pharmacist review of the co-medication", basisIndex: 1,
   });
   // Match statedCyp3a4Gates order after the two strong exposures so each drug cites its own label.
-  MODERATE_CYP3A4.forEach(({ ruleId, drug, review }, i) => gate({
+  MODERATE_CYP3A4.forEach(({ ruleId, drug, review, basis }, i) => gate({
     ruleId, gate: "drug-interaction-cyp3a4", family: "ddi", drugs: [drug],
-    severity: "warning", mechanism: "cyp3a4-inhibitor", requiredCheck: review, basisIndex: 2 + i,
+    severity: "warning", mechanism: "cyp3a4-inhibitor", requiredCheck: review, basisIndex: 2 + i, basis,
     condition: { kind: "stated", dimension: "cyp3a4Comedication", when: ["moderate-inhibitor"] },
   }));
   // Pregnancy: every drug the option may give, backbones included, each on its route's label; an unread label holds.
@@ -1444,6 +1685,39 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
       });
     }
   }
+  if (source.board) {
+    const eGfr = LABEL_RENAL_RULES.pacritinib;
+    if (opts.includeBasisText) bases["pacritinib-renal"] = PACRITINIB_RENAL_BASIS;
+    screen({
+      ruleId: "pacritinib-renal:egfr", gate: "pacritinib-renal", family: "organ-renal", drugs: ["pacritinib"], severity: "hold",
+      condition: { kind: "measured", ...crclCut(eGfr) }, requiredCheck: "eGFR", sourceBasis: basisFrom(PACRITINIB_RENAL_BASIS, BOARD),
+    });
+    LABEL_LIVER_RULES.forEach((r, i) => {
+      const id = `${r.drug}-hepatic`;
+      if (opts.includeBasisText) bases[`${id}#${i}`] = r.basis;
+      const base = {
+        gate: id, family: "organ-hepatic" as const, drugs: [r.drug], severity: r.severity, sourceBasis: basisFrom(r.basis, BOARD),
+        ...(r.replaceable ? { swap: { policy: "all-or-nothing" as const, barred: [r.drug] } } : {}),
+      };
+      screen({
+        ...base, ruleId: `${id}:grade-${r.grades.toLowerCase()}`, requiredCheck: "Child-Pugh class",
+        condition: { kind: "grade", metric: "childPugh", grades: r.grades.split(""), avoidSevere: false, bandDimension: "hepaticFunction" },
+      });
+      if (Number.isFinite(r.above)) screen({
+        ...base, ruleId: `${id}:bilirubin-${r.above}`, requiredCheck: r.metric === "bilirubinUln" ? "bilirubin against the upper limit of normal" : "bilirubin (µmol/L)",
+        condition: { kind: "measured", metric: r.metric, comparator: ">", cutoff: r.above, unit: r.metric === "bilirubinUln" ? "× ULN" : "µmol/L" },
+      });
+    });
+    for (const row of LABEL_PLATELET_FLOORS) {
+      const id = `${row.drug}-platelets`;
+      if (opts.includeBasisText) bases[`${id}#${row.floor}`] = row.basis;
+      screen({
+        ruleId: `${id}:${row.floor}`, gate: id, family: "organ-haematologic", drugs: [row.drug], severity: row.hold ? "hold" : "warning",
+        condition: { kind: "measured", metric: "platelets", comparator: "<", cutoff: row.floor, unit: "/µL", bandDimension: "platelets" },
+        requiredCheck: "platelet count", sourceBasis: basisFrom(row.basis, BOARD),
+      });
+    }
+  }
   // ReasoningWorkbenchSafetyOrgan.LABEL_ANC_FLOORS takes precedence over a general dosing row.
   const labelled = new Set<string>();
   for (const row of source.board?.anc ?? []) {
@@ -1492,12 +1766,14 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     requiredCheck: CYP_CONFLICT_REVIEW, sourceBasis: { citation: "onco:care-timeline.ts" },
   });
   if (source.board) {
-    for (const { gate, drugs, severity, anyOf, detail, basis } of [...source.board.labels, ...Object.values(RECHALLENGE_RULES)]) {
+    for (const rule of [...source.board.labels, ...Object.values(RECHALLENGE_RULES)]) {
+      const { gate, drugs, severity, anyOf, detail, basis } = rule;
       if (opts.includeBasisText) bases[gate] = basis;
       rules.push({
         ruleId: gate, gate, family: gate === "qtc-conflict" ? "qtc" : "comorbidity-or-exposure", mode: "gate", route: "systemic",
         drugs: sorted(drugs), appliesToBackbones: true, backbone: "every-regimen", severity,
         condition: { kind: "any-of", conditions: anyOf }, requiredCheck: detail,
+        ...("replaceable" in rule && rule.replaceable ? { swap: { policy: "all-or-nothing" as const, barred: sorted(drugs) } } : {}),
         // The hold for conflicting observations is a screening policy. The cited
         // example in its full basis is specific to ribociclib.
         sourceBasis: gate === "qtc-conflict" ? { citation: "onco:care-timeline.ts" } : basisFrom(basis, BOARD),
@@ -1710,7 +1986,8 @@ export function sliceSafetyPack(
 }
 
 const WIRE_V1 = "onco-safety-pack/1";
-const WIRE = "onco-safety-pack/2";
+// Version 3 keeps each row's base and mask as plain numbers in `h`, outside the interned tree.
+const WIRE = "onco-safety-pack/3";
 /** The fields every rule has, written as a row in this order; any others follow as one object. */
 const RULE_ROW = [
   "ruleId", "gate", "family", "mode", "drugs", "route", "appliesToBackbones", "backbone", "condition", "severity", "requiredCheck", "sourceBasis",
@@ -1742,7 +2019,7 @@ function wireDictionary() {
       board: {
         // The browser already uses these rules. Reuse their conditions, checks and citations
         // as templates. Local overrides still travel as ordinary cell deltas.
-        cytotoxic: [], platinums: [], renal: {}, anc: [], labels: LABEL_SPECIFIC_SAFETY_RULES,
+        cytotoxic: [], platinums: [], renal: LABEL_RENAL_RULES, anc: [], labels: LABEL_SPECIFIC_SAFETY_RULES,
         anthracyclineLimits: ANTHRACYCLINE_CUMULATIVE_ATOMS,
       },
       lists: {
@@ -1819,7 +2096,8 @@ const LABEL_QUERY = "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=
 
 /** Intern strings in the delta tree in frequency order. Numbers are decimal strings, distinct from indices. */
 export function encodeSafetyPack(input: CompiledSafetyPack): string {
-  const pack = canonical({ ...input, rules: deltaRows(input.rules) });
+  const deltas = deltaRows(input.rules);
+  const pack = canonical({ ...input, rules: deltas.map(([, , ...values]) => values) });
   const counts = new Map<string, number>();
   // A model's systemic drug set recurs across risk dimensions. Negative indices distinguish
   // shared string arrays from single strings (nonnegative) and measured numbers (decimal text).
@@ -1856,12 +2134,12 @@ export function encodeSafetyPack(input: CompiledSafetyPack): string {
     return v;
   };
   const strings = table.map(s => s.startsWith(LABEL_QUERY) ? [s.slice(LABEL_QUERY.length)] : s);
-  return JSON.stringify({ f: WIRE, d: wireDictionary().digest, a: arrays, s: strings, b: enc(pack) });
+  return JSON.stringify({ f: WIRE, d: wireDictionary().digest, h: deltas.flatMap(([base, mask]) => [base, mask]), a: arrays, s: strings, b: enc(pack) });
 }
 
 export function decodeSafetyPack(wire: string): CompiledSafetyPack {
-  const { f, d, a, s: strings, b } = JSON.parse(wire) as {
-    f: string; d?: string; a: number[][]; s: (string | [string])[]; b: unknown;
+  const { f, d, h = [], a, s: strings, b } = JSON.parse(wire) as {
+    f: string; d?: string; h?: number[]; a: number[][]; s: (string | [string])[]; b: unknown;
   };
   if (f !== WIRE && f !== WIRE_V1) throw new Error(`not a safety pack: ${f}`);
   if (f === WIRE && d !== wireDictionary().digest) throw new Error("safety dictionary mismatch");
@@ -1879,7 +2157,9 @@ export function decodeSafetyPack(wire: string): CompiledSafetyPack {
   if (f === WIRE) {
     // Materialize independent cells. A caller editing one decoded condition must never mutate a
     // sibling rule, another model's pack or the shared dictionary.
-    tree.rules = canonical(expandRows(tree.rules as unknown[][]));
+    const rows = tree.rules as unknown[][];
+    if (h.length !== 2 * rows.length) throw new Error("invalid safety row headers");
+    tree.rules = canonical(expandRows(rows.map((values, i) => [h[2 * i], h[2 * i + 1], ...values])));
   }
   const pack = fromRows(tree);
   if (digestRules(pack.rules) !== pack.digest) throw new Error("safety rule digest mismatch");

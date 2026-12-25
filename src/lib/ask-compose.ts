@@ -23,6 +23,7 @@ import { ASK_INDICATIONS, type ReasoningCard } from "./ask-reasoning";
 import type { Kind } from "./kinds";
 import { REGION_META, REGIONS, regionalApprovals, type Region, type RegionalEntry } from "@/data/regional-approvals";
 import { SURVIVAL_SITES } from "@/data/survival-map";
+import { approvalNote, approvalSentences, approvalText, licenceRows, regulatoryCautions } from "./approval-standing";
 import { compositionText, isScopedEvidenceField, regulatoryClaimText, scopedEvidencePassages } from "./scoped-evidence-text";
 
 /** Lives beside regionCode in ask-index.ts, where retrieval (ask.ts) can reach it without importing this module. */
@@ -41,7 +42,6 @@ export type AskEntity = EntityLike & {
   ycBatch?: string; investors?: string[]; acquiredBy?: string; funding?: Array<{ round: string; year: number; amountUsd?: number; note?: string }>;
   publisher?: string; scope?: string; society?: string; issn?: string; impactFactor?: { value: number; year: number; source?: string };
   steps?: Array<{ era: string; title: string; description: string; refs?: string[]; status: string }>;
-  regulatoryEvents?: Array<{ date: string; type: string; region: string; note: string }>;
   dosing?: { route: string; schedule: string; modifications?: string; monitoring?: string };
   standardOfCare?: Array<{ setting: string; approach: string; refs?: string[] }>;
   pipeline?: string[]; group?: string; burden?: string; subtypes?: string[]; biomarkers?: string[];
@@ -146,7 +146,7 @@ class Builder {
     if (!text) return false;
     const t = field === "source conflict" ? text : text.replace(/\s+/g, " ").trim();
     // Distinct criteria or analysis populations can otherwise look like duplicate sentences.
-    const exact = isScopedEvidenceField(field) || field === "reported result" || field === "source conflict";
+    const exact = isScopedEvidenceField(field) || field === "reported result" || field === "source conflict" || field === "approvals" || field === "regulatory events";
     if (!t || (exact ? this.seen.has(t) : this.has(t))) return false;
     if (!FIGURE_FIELDS.has(field) && hasSurvivalFigure(t)) return false;
     this.seen.add(t);
@@ -214,7 +214,7 @@ function regionalSentences(name: string, id: string, region: Region | undefined)
     const label = REGION_META[r].label;
     switch (e.status) {
       case "approved": return `In ${r === "US" || r === "EU" || r === "UK" ? "the " : ""}${label}, ${name} is approved by the ${regulator(r)}${e.year ? ` (first approval ${e.year})` : ""}${e.indication ? `, covering ${e.indication}` : ""}${e.note ? `; ${e.note}` : ""}.`;
-      case "conditional": return `In ${r === "US" || r === "EU" || r === "UK" ? "the " : ""}${label}, ${name} has conditional approval from the ${regulator(r)}${e.year ? ` (${e.year})` : ""}${e.indication ? `, for ${e.indication}` : ""}.`;
+      case "conditional": return `In ${r === "US" || r === "EU" || r === "UK" ? "the " : ""}${label}, ${name} has conditional approval from the ${regulator(r)}${e.year ? ` (${e.year})` : ""}${e.indication ? `, for ${e.indication}` : ""}${e.note ? `; ${e.note}` : ""}.`;
       case "under-review": return `In ${r === "US" || r === "EU" || r === "UK" ? "the " : ""}${label}, ${name} is under review by the ${regulator(r)}${e.note ? `: ${e.note}` : ""}.`;
       case "not-filed": return `In ${r === "US" || r === "EU" || r === "UK" ? "the " : ""}${label}, ${name} has not been filed with the ${regulator(r)}${e.note ? ` (${e.note})` : ""}.`;
       case "withdrawn": return `In ${r === "US" || r === "EU" || r === "UK" ? "the " : ""}${label}, ${name} was withdrawn${e.year ? ` in ${e.year}` : ""}${e.note ? ` (${e.note})` : ""}.`;
@@ -292,7 +292,11 @@ function tDefine(c: Ctx, r: AskEntityRecord): boolean {
     case "technology": for (const x of first(e.principle, 1)) c.b.add(s, x, "principle"); break;
     case "drug": {
       c.b.add(s, e.mechanism, "mechanism");
-      if (e.approvals?.length) { const a = [...e.approvals].sort((x, y) => x.year - y.year)[0]; c.b.add(s, `First approved in ${a.region} in ${a.year} for ${a.indication}.`, "approvals"); }
+      const a = licenceRows(e)[0];
+      if (a) {
+        const note = approvalNote(a.row, hasSurvivalFigure);
+        c.b.add(s, `First approved in ${a.row.region} in ${a.row.year} for ${a.row.indication}.${a.standing === "ended" ? " That approval has since ended." : a.standing === "unconfirmed" ? ` OnCo lists ${short(r)} as withdrawn.` : ""}${note ? ` ${note}.` : ""}`, "approvals");
+      }
       const brand = e.brand?.split(/\s*[\/;]\s*/)[0]?.replace(/\s*\([^)]*\)\s*/g, " ").trim();
       const cos = (e.companies ?? []).map((id) => c.lookup(id)?.name).filter((x): x is string => !!x).slice(0, 3);
       if (brand && brand.toLowerCase() !== e.name.toLowerCase()) c.b.add(s, `Sold as ${brand}${cos.length ? `; developed or marketed by ${list(cos)}` : ""}.`, "brand and companies");
@@ -354,6 +358,26 @@ function institutionLine(e: AskEntity): string | undefined {
   return `${e.name} is a ${INSTITUTION_TYPE[e.institutionType ?? ""] ?? e.institutionType ?? "centre"} in ${e.city}, ${country(e.country)}${e.nci ? `, an NCI-designated ${e.nci} cancer center` : ""}${e.newsweekOncology2026 ? `, ranked ${e.newsweekOncology2026} in the world for oncology in the Newsweek/Statista 2026 list` : ""}.`;
 }
 
+/** A product's approvals by what they are worth today, then its recorded withdrawals and refusals. */
+function addApprovals(c: Ctx, r: AskEntityRecord) {
+  const s = toSource(r);
+  for (const x of approvalSentences(short(r), r.entity, { drop: hasSurvivalFigure })) c.b.add(s, x, "approvals");
+  const cautions = regulatoryCautions(r.entity, { drop: hasSurvivalFigure });
+  if (cautions.length) c.b.add(s, `Withdrawals and refusals recorded for ${short(r)}: ${cautions.slice(0, 4).join("; ")}${cautions.length > 4 ? `; and ${cautions.length - 4} earlier on the record` : ""}.`, "regulatory events");
+}
+
+/** The compare line: how many licences stand, the first of them, and every one that no longer stands or was refused. */
+function approvalCell(r: AskEntityRecord): string {
+  const licences = licenceRows(r.entity), standing = licences.filter((x) => x.standing === "current");
+  const rest = approvalSentences(short(r), { ...r.entity, approvals: r.entity.approvals?.filter((a) => !standing.some((x) => x.row === a)) }, { drop: hasSurvivalFigure });
+  const cautions = regulatoryCautions(r.entity, { drop: hasSurvivalFigure });
+  return [
+    standing.length ? `${standing.length} recorded, first ${standing[0].row.year}: ${approvalText(standing[0].row, hasSurvivalFigure)}` : licences.length ? "none recorded as current" : `none yet (${r.entity.status ?? "status unknown"})`,
+    ...rest.map((x) => x.replace(/\.$/, "")),
+    ...(cautions.length ? [`Withdrawals and refusals recorded: ${cautions.slice(0, 4).join("; ")}`] : []),
+  ].join(". ");
+}
+
 function tTreatments(c: Ctx, r: AskEntityRecord): boolean {
   const s = toSource(r), e = r.entity;
   if (e.kind === "cancer") {
@@ -368,9 +392,9 @@ function tTreatments(c: Ctx, r: AskEntityRecord): boolean {
   }
   if (e.kind === "drug") {
     c.b.add(s, e.tldr, "TL;DR");
-    const ap = [...(e.approvals ?? [])].sort((a, b) => b.year - a.year).slice(0, 4);
-    if (ap.length) c.b.add(s, `${short(r)} is approved for: ${ap.map((a) => `${a.indication} (${a.region} ${a.year})`).join("; ")}.`, "approvals");
-    else c.b.add(s, `${short(r)} is not yet approved anywhere OnCo tracks${e.status ? `; its status is ${e.status.replace("-", " ")}` : ""}.`, "status");
+    addApprovals(c, r);
+    if (!licenceRows(e).length && regionalApprovals[e.id]) for (const x of regionalSentences(short(r), e.id, c.region)) c.b.add(s, x, "regional approvals");
+    else if (!e.approvals?.length) c.b.add(s, `${short(r)} is not yet approved anywhere OnCo tracks${e.status ? `; its status is ${e.status.replace("-", " ")}` : ""}.`, "status");
     const cancers = (r.neighbours.cancer ?? []).slice(0, 5).map((x) => shortName(x));
     if (cancers.length) c.b.add(s, `Cancers linked to ${short(r)} on OnCo: ${list(cancers)}.`, "linked cancers");
     return true;
@@ -409,11 +433,11 @@ function tApproval(c: Ctx, r: AskEntityRecord): boolean {
     }
     if (e.mechanism && e.modality) c.b.add(s, `It is ${/^[aeiou]/i.test(e.modality) ? "an" : "a"} ${e.modality}: ${e.mechanism}`, "mechanism");
     for (const x of regionalSentences(short(r), e.id, regionFromQuestion(c.question) ?? c.region)) c.b.add(s, x, "regional approvals");
-    const ap = [...(e.approvals ?? [])].sort((a, b) => a.year - b.year);
-    if (ap.length) c.b.add(s, `Approvals recorded on OnCo: ${ap.slice(-4).map((a) => `${a.region} ${a.year}, ${a.indication}`).join("; ")}.`, "approvals");
-    else if (!regionalApprovals[e.id]) c.b.add(s, `${short(r)} is not approved anywhere OnCo tracks${e.status ? `; its status is ${e.status.replace("-", " ")}` : ""}.`, "status");
+    addApprovals(c, r);
+    if (!e.approvals?.length && !regionalApprovals[e.id]) c.b.add(s, `${short(r)} is not approved anywhere OnCo tracks${e.status ? `; its status is ${e.status.replace("-", " ")}` : ""}.`, "status");
     const ev = [...(e.regulatoryEvents ?? [])].sort((a, b) => b.date.localeCompare(a.date))[0];
-    if (ev) c.b.add(s, `Latest regulatory event: ${ev.date}, ${ev.type.replace("-", " ")} (${ev.region}): ${ev.note}`, "regulatory events");
+    // addApprovals has already printed the withdrawals and refusals.
+    if (ev && ev.type !== "withdrawal" && ev.type !== "crl") c.b.add(s, `Latest regulatory event: ${ev.date}, ${ev.type.replace("-", " ")} (${ev.region}): ${ev.note}`, "regulatory events");
     c.readMore.push({ label: "Regulatory status by region", href: "/regulatory/regions/" });
     return true;
   }
@@ -643,12 +667,11 @@ function compareFields(r: AskEntityRecord, lookup: ComposeInput["lookup"]): Arra
   const names = (ids?: string[]) => (ids ?? []).slice(0, 4).map((id) => nameOf(lookup, id));
   switch (e.kind) {
     case "drug": {
-      const ap = e.approvals ?? [];
       const delivery = e.conjugateComposition ? e.conjugateComposition.deliveryTargetIds : e.targets;
       const cargo = e.conjugateComposition ? e.conjugateComposition.payloads.map(p => `${p.chemical.name} (${p.mechanism})`).join(" + ") : e.payload ?? "";
       const tox = (e.toxicity ?? []).filter((t) => t.grade3PlusPct !== undefined).sort((a, b) => (b.grade3PlusPct ?? 0) - (a.grade3PlusPct ?? 0)).slice(0, 3);
       const common = (e.toxicity ?? []).filter((t) => t.anyGradePct !== undefined).sort((a, b) => (b.anyGradePct ?? 0) - (a.anyGradePct ?? 0)).slice(0, 5);
-      return [["Modality", `${e.modality ?? ""}${delivery?.length ? ` against ${list(names(delivery))}` : ""}`], ["Payload", cargo], ["Mechanism", e.mechanism ?? ""], e.regulatoryClaims?.length ? ["Regulatory claims", e.regulatoryClaims.map(regulatoryClaimText).join("; ")] : ["Approvals", ap.length ? `${ap.length} recorded, first ${Math.min(...ap.map((a) => a.year))}: ${[...ap].sort((a, b) => a.year - b.year)[0].indication}` : `none yet (${e.status ?? "status unknown"})`], ["Grade 3 or higher side effects", tox.map((t) => `${t.event.toLowerCase()} ${t.grade3PlusPct}%`).join(", ")], ["Most common side effects (any grade)", common.map((t) => `${t.event.toLowerCase()} ${t.anyGradePct}%`).join(", ")], ["Companies", list(names(e.companies))]];
+      return [["Modality", `${e.modality ?? ""}${delivery?.length ? ` against ${list(names(delivery))}` : ""}`], ["Payload", cargo], ["Mechanism", e.mechanism ?? ""], e.regulatoryClaims?.length ? ["Regulatory claims", e.regulatoryClaims.map(regulatoryClaimText).join("; ")] : ["Approvals", approvalCell(r)], ["Grade 3 or higher side effects", tox.map((t) => `${t.event.toLowerCase()} ${t.grade3PlusPct}%`).join(", ")], ["Most common side effects (any grade)", common.map((t) => `${t.event.toLowerCase()} ${t.anyGradePct}%`).join(", ")], ["Companies", list(names(e.companies))]];
     }
     case "technology": return [["Principle", first(e.principle, 1)[0] ?? ""], ["Since", e.since ? String(e.since) : ""], ["Status", e.status ?? ""], ["Strengths", (e.strengths ?? []).slice(0, 2).join("; ")], ["Limitations", (e.limitations ?? []).slice(0, 2).join("; ")]];
     case "cancer": return [["Burden", e.burden ?? ""], ["Biomarkers", (e.biomarkers ?? []).slice(0, 4).join("; ")], ["Standard of care", (e.standardOfCare ?? []).slice(0, 2).map((x) => `${x.setting}: ${x.approach}`).join(" ")]];
@@ -853,6 +876,12 @@ export function regionDrugs(r: AskEntityRecord, lookup: ComposeInput["lookup"], 
   return [...local, ...key.filter((d) => !localIds.has(d.id)), ...rest.filter((d) => !localIds.has(d.id))];
 }
 
+/** A product's first licence in a region that has not ended; one with a later change only when no other stands. */
+function regionalLicence(r: AskEntityRecord, region: Region) {
+  const rows = licenceRows(r.entity).filter((x) => regionCode(x.row.region) === region);
+  return rows.find((x) => x.standing === "current") ?? rows.find((x) => x.standing === "changed");
+}
+
 /** Products a region's regulator has approved for a cancer, technology or target: from the index regions, with the loaded records for detail. */
 function tRegionalApprovals(c: Ctx, r: AskEntityRecord): boolean {
   const s = toSource(r), e = r.entity;
@@ -869,7 +898,7 @@ function tRegionalApprovals(c: Ctx, r: AskEntityRecord): boolean {
   const describe = (id: string, name: string): string => {
     const rec = loaded.find((x) => x.entity.id === id);
     const brand = rec?.entity.brand?.split(/\s*[\/;]\s*/)[0]?.replace(/\s*\([^)]*\)\s*/g, " ").trim();
-    const ap = [...(rec?.entity.approvals ?? [])].filter((a) => regionCode(a.region) === region).sort((a, b) => a.year - b.year)[0];
+    const ap = rec && regionalLicence(rec, region)?.row;
     const bits = [brand && brand.toLowerCase() !== name.toLowerCase() ? brand : "", ap ? String(ap.year) : ""].filter(Boolean);
     return bits.length ? `${name} (${bits.join(", ")})` : name;
   };
@@ -879,8 +908,8 @@ function tRegionalApprovals(c: Ctx, r: AskEntityRecord): boolean {
     for (const d of loaded.slice(0, 3)) {
       const ds = toSource(d);
       c.b.add(ds, d.entity.tldr, "TL;DR");
-      const ap = [...(d.entity.approvals ?? [])].filter((a) => regionCode(a.region) === region).sort((a, b) => a.year - b.year)[0];
-      if (ap) c.b.add(ds, `${short(d)}: approved in ${label} in ${ap.year} for ${ap.indication}.`, "approvals");
+      const ap = regionalLicence(d, region);
+      if (ap) c.b.add(ds, `${short(d)}: ${ap.standing === "current" ? "" : "with a later withdrawal, change or limit on record, "}approved in ${label} in ${ap.row.year} for ${approvalText(ap.row, hasSurvivalFigure)}.`, "approvals");
     }
   } else {
     c.b.add(s, `OnCo has no record of a ${short(r)} product approved in ${label}; absence means unknown, not "not approved".`, "regional approvals");

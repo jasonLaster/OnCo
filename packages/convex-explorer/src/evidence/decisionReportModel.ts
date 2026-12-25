@@ -26,6 +26,7 @@ import type {
 import { humanize, isDesignDefeater } from "../claimView";
 import { object, text } from "../format";
 import { formatInterventionItem, parseDecisionModel } from "./Cards";
+import { cancerParents as FACET_CANCER_CHILDREN } from "./facetGroupsData";
 
 /**
  * Authored narrative overlays for the 5 flagship pilot decisions, matching
@@ -742,6 +743,34 @@ function deriveDistinguishingQuestions(
   }));
 }
 
+function buildDefaultCancerParents(): ReadonlyMap<string, string> {
+  const map = new Map<string, string>();
+  for (const [parent, children] of Object.entries(FACET_CANCER_CHILDREN)) {
+    for (const child of children.split(/\s+/)) {
+      if (child) map.set(child, parent);
+    }
+  }
+  return map;
+}
+
+const DEFAULT_CANCER_PARENTS = buildDefaultCancerParents();
+
+function hasCancerAncestor(
+  id: string,
+  ancestor: string,
+  overrideParents?: Record<string, string>,
+): boolean {
+  if (!id || !ancestor || id === ancestor) return false;
+  const seen = new Set<string>([id]);
+  let cur = overrideParents?.[id] ?? DEFAULT_CANCER_PARENTS.get(id);
+  while (cur && !seen.has(cur)) {
+    if (cur === ancestor) return true;
+    seen.add(cur);
+    cur = overrideParents?.[cur] ?? DEFAULT_CANCER_PARENTS.get(cur);
+  }
+  return false;
+}
+
 /**
  * Evaluate whether a compiled option card matches the reader's active situation filter answers.
  * Returns `"applies"`, `"undetermined"` (open/not contradicted), or `"ineligible"` (contradicted).
@@ -750,38 +779,83 @@ export function evaluateCardAgainstFilters(
   card: DecisionCardRow,
   questions: DecisionSituationQuestion[],
   answers: Record<string, string>,
+  reportSituation?: Record<string, string | string[]>,
+  cancerParents?: Record<string, string>,
 ): "applies" | "undetermined" | "ineligible" {
   const activeDims: Record<string, string[]> = {};
+  let answeredCancer: string | undefined;
   let hasAny = false;
+  const questionCancers = new Set<string>();
   for (const q of questions) {
+    for (const opt of q.options) {
+      if (opt.cancer) questionCancers.add(opt.cancer);
+    }
     const val = answers[q.id];
     if (!val || val === q.unknownValue) continue;
     const opt = q.options.find(o => o.value === val);
-    if (!opt?.set) continue;
-    for (const [dim, vals] of Object.entries(opt.set)) {
-      activeDims[dim] = vals;
+    if (!opt) continue;
+    if (opt.cancer) {
+      answeredCancer = opt.cancer;
       hasAny = true;
+    }
+    if (opt.set) {
+      for (const [dim, vals] of Object.entries(opt.set)) {
+        activeDims[dim] = vals;
+        hasAny = true;
+      }
     }
   }
   if (!hasAny || !card.branches.length) return "applies";
+
+  const reportCancer =
+    typeof reportSituation?.cancer === "string" && reportSituation.cancer.trim()
+      ? reportSituation.cancer.trim()
+      : undefined;
+  const patientCancer = answeredCancer ?? reportCancer;
 
   let matchedAnyBranch = false;
   let exactMatch = false;
   for (const branch of card.branches) {
     let contradicted = false;
     let open = false;
-    for (const [dim, allowed] of Object.entries(branch)) {
-      if (dim === "cancer" || !Array.isArray(allowed)) continue;
-      const chosen = activeDims[dim];
-      if (!chosen) {
+    const branchCancer =
+      typeof branch.cancer === "string" && branch.cancer.trim()
+        ? branch.cancer.trim()
+        : undefined;
+    if (branchCancer) {
+      if (patientCancer) {
+        if (patientCancer !== branchCancer) {
+          if (hasCancerAncestor(patientCancer, branchCancer, cancerParents)) {
+            // Patient cancer is a subtype of the branch cancer: branch applies.
+          } else if (hasCancerAncestor(branchCancer, patientCancer, cancerParents)) {
+            // Branch requires a subtype of the patient's broader cancer: undetermined unless contradicted below.
+            open = true;
+          } else {
+            contradicted = true;
+          }
+        }
+      } else if (
+        questionCancers.size > 0 &&
+        (questionCancers.has(branchCancer) ||
+          [...questionCancers].some(qc => hasCancerAncestor(branchCancer, qc, cancerParents)))
+      ) {
         open = true;
-        continue;
       }
-      if (!chosen.some(v => allowed.includes(v))) {
-        contradicted = true;
-        break;
+    }
+    if (!contradicted) {
+      for (const [dim, allowed] of Object.entries(branch)) {
+        if (dim === "cancer" || !Array.isArray(allowed)) continue;
+        const chosen = activeDims[dim];
+        if (!chosen) {
+          open = true;
+          continue;
+        }
+        if (!chosen.some(v => allowed.includes(v))) {
+          contradicted = true;
+          break;
+        }
+        if (!chosen.every(v => allowed.includes(v))) open = true;
       }
-      if (!chosen.every(v => allowed.includes(v))) open = true;
     }
     if (!contradicted) {
       matchedAnyBranch = true;
@@ -1191,21 +1265,45 @@ export function explainCardIneligibility(
   questions: DecisionSituationQuestion[],
   answers: Record<string, string>,
   reportSituation?: Record<string, string | string[]>,
+  cancerParents?: Record<string, string>,
 ): CardIneligibilityReason[] {
   const activeDims: Record<string, string[]> = {};
+  let answeredCancer: string | undefined;
   for (const q of questions) {
     const val = answers[q.id];
     if (!val || val === q.unknownValue) continue;
     const opt = q.options.find(o => o.value === val);
-    if (!opt?.set) continue;
-    for (const [dim, vals] of Object.entries(opt.set)) {
-      activeDims[dim] = vals;
+    if (!opt) continue;
+    if (opt.cancer) answeredCancer = opt.cancer;
+    if (opt.set) {
+      for (const [dim, vals] of Object.entries(opt.set)) {
+        activeDims[dim] = vals;
+      }
     }
   }
+
+  const reportCancer =
+    typeof reportSituation?.cancer === "string" && reportSituation.cancer.trim()
+      ? reportSituation.cancer.trim()
+      : undefined;
+  const patientCancer = answeredCancer ?? reportCancer;
 
   let bestMismatches: Array<{ dim: string; allowed: string[]; chosen: string[] }> | null = null;
   for (const branch of card.branches) {
     const mismatches: Array<{ dim: string; allowed: string[]; chosen: string[] }> = [];
+    const branchCancer =
+      typeof branch.cancer === "string" && branch.cancer.trim()
+        ? branch.cancer.trim()
+        : undefined;
+    if (
+      patientCancer &&
+      branchCancer &&
+      patientCancer !== branchCancer &&
+      !hasCancerAncestor(patientCancer, branchCancer, cancerParents) &&
+      !hasCancerAncestor(branchCancer, patientCancer, cancerParents)
+    ) {
+      mismatches.push({ dim: "cancer", allowed: [branchCancer], chosen: [patientCancer] });
+    }
     for (const [dim, allowed] of Object.entries(branch)) {
       if (dim === "cancer" || !Array.isArray(allowed)) continue;
       const chosen = activeDims[dim];

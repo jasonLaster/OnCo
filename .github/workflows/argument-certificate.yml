@@ -56,6 +56,9 @@ jobs:
           python3 -I checker2/test_check.py
           python3 -I lean/test_lean_cert.py
           python3 -I test_pipeline.py
+          python3 -I refutation/test_certify.py "$OUT/refutation-inputs.json"
+      - name: Derive why each contrary study does or does not count
+        run: python3 -I scripts/certificate/refutation/certify.py "$OUT/refutation-inputs.json" "$OUT/refutation"
       - name: Prove each model and reconcile receipts
         run: |
           set -o pipefail
@@ -68,6 +71,8 @@ jobs:
           name: argument-certificate-${{ github.sha }}
           path: |
             certificate-run/inputs
+            certificate-run/refutation-inputs.json
+            certificate-run/refutation/*.json*
             certificate-run/receipts
             certificate-run/checker.json
             certificate-run/build.log

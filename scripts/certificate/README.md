@@ -18,7 +18,9 @@ Lean also checks ledger arithmetic, search removal, full support, dominance witn
 supersession order. See [the v2 contract](CONTRACT-v2.md) for R1–R11. The Python checker
 implements the same rules independently. The fixtures exercise both passing and failing cases.
 
-The exporter supplies the graph, gap kinds, harder-endpoint flag, grades and branch verdicts.
+The [refutation check](refutation/README.md) derives the gap kinds, harder-endpoint flag, relations and
+answers from the recorded facts, and reconciliation requires every model input to use what it derived.
+The exporter supplies the graph, those facts, grades and branch verdicts.
 Lean checks consequences of those inputs. It cannot establish clinical truth, completeness of
 literature searches, correctness of extraction, eligibility or the full derivation of a grade.
 The materializer, exporter, JSON-to-Lean compiler and receipt writer are trusted.

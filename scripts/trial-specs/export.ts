@@ -521,7 +521,7 @@ export type DryRunReport = {
 };
 
 export const CONVEX_COST_PARAMS = {
-  monthlyBudgetUsd: 100,
+  monthlyBudgetUsd: 120,
   includedStorageGb: 50,
   storageUsdPerGbMonth: 0.2,
   includedBandwidthGb: 50,

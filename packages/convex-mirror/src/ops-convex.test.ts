@@ -17,10 +17,10 @@ test("the billing period runs from the 18th, UTC", () => {
 
 test("a dashboard reading plus the sampled rate, on demand over the included 50 GB", () => {
   const reading = { collectedAt: "2026-12-22T19:00:00.000Z", ioGb: 344.7 };
-  const s = spend(reading, [sample("2026-12-22T19:00:00.000Z", 1, 0.4)], NOW);
-  expect(s.usedGb).toBeCloseTo(345.1);
-  expect(s.usedUsd).toBeCloseTo(59.02);
-  expect(s.hoursLeft).toBeCloseTo((550 - 345.1) / 0.4);
+  const s = spend(reading, [sample("2026-12-22T19:00:00.000Z", 1, 0.5)], NOW);
+  expect(s.usedGb).toBeCloseTo(345.2);
+  expect(s.usedUsd).toBeCloseTo(59.04);
+  expect(s.hoursLeft).toBeCloseTo((650 - 345.2) / 0.5);
   expect(s.overPace).toBe(true);
   expect(spend(reading, [sample("2026-12-22T19:00:00.000Z", 1, 0.2)], NOW).overPace).toBe(false);
   // No reading in this period, or no samples: no invented figure.

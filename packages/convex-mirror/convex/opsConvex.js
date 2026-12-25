@@ -6,8 +6,8 @@ import { daily, snapshot, reading } from "./opsConvexFields";
 
 // The spending limit counts only usage beyond what the plan includes, and no seat fees
 // (docs.convex.dev/dashboard/teams#billing). Database I/O is the only resource over its allowance.
-// Raised from $70 to $100 in the Convex dashboard on 24 December 2026.
-export const LIMIT_USD = 100;
+// Raised from $70 to $100 and then $120 in the Convex dashboard on 24 December 2026.
+export const LIMIT_USD = 120;
 export const INCLUDED_GB = 50;
 export const USD_PER_GB = 0.2;
 export const PERIOD_DAY = 18; // the billing period starts on the 18th, UTC

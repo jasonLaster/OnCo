@@ -2,8 +2,8 @@
 
 The deployment (`expert-gazelle-103`) hit its spending limit on 22 December 2026 at about 9:40 AM PT. The owner
 raised it to $70 and asked for the reads to be cut before work resumed; on 24 December 2026 the owner raised the
-on-demand limit in the Convex dashboard to **$100** (550 GB total database I/O per billing period: 50 GB included +
-500 GB on demand at $0.20/GB). Check on every review:
+on-demand limit in the Convex dashboard to $100 and then **$120** (650 GB total database I/O per billing period:
+50 GB included + 600 GB on demand at $0.20/GB). Check on every review:
 `npx tsx scripts/convex-spend.ts --check` (see [continual improvement](CONTINUAL-IMPROVEMENT.md)).
 
 ## What the limit counts
@@ -13,8 +13,8 @@ on-demand limit in the Convex dashboard to **$100** (550 GB total database I/O p
   threshold disables every project in the team, so the live Explorer stops
   ([team docs](https://docs.convex.dev/dashboard/teams#billing)).
 - Database I/O has 50 GB included, then $0.20 a GB in US regions ([pricing](https://www.convex.dev/pricing)). On
-  22 December it was the only resource over its allowance; at the current $100 on-demand limit (raised from $70 on
-  24 December 2026), that buys 550 GB of I/O in a period (400 GB under the earlier $70 limit).
+  22 December it was the only resource over its allowance; at the current $120 on-demand limit (raised from $70 to $100
+  and then $120 on 24 December 2026), that buys 650 GB of I/O in a period (400 GB under the earlier $70 limit).
 
 **Dashboard reading, 22 December about 12:00 PM PT** (owner's screenshots): 344.7 GB of database I/O since
 18 December, of which 294.7 GB on demand, about $59 at list price (not an invoice). 22 December UTC alone: 106.85 GB.
@@ -57,7 +57,7 @@ limit (5 times on 20 December).
 
 ## Monitoring on /ops
 
-The compute page shows database I/O this billing period, the estimated on-demand dollars against $100, the current
+The compute page shows database I/O this billing period, the estimated on-demand dollars against $120, the current
 rate, how long the headroom lasts, downloads by source, the heaviest functions and Convex's own warnings; the
 briefing shows the totals and raises an attention item when the pace is over or the figures are stale.
 

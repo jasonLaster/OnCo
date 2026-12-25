@@ -173,6 +173,64 @@ describe("regimen-wide safety", () => {
   });
 });
 
+describe("urgent advice and deaths", () => {
+  const check = async (draft_answer: string) => verify({ regimen: ["venetoclax"], draft_answer });
+  it("flags same-day advice for signs that need 911, in one line or in the list under it", async () => {
+    for (const draft of [
+      "**Get urgent help the same day for** fever, chills, fainting, seizures or confusion.",
+      "**Get same-day care for:**\n- severe belly pain\n- chest pain, leg swelling or stroke symptoms\n- fever",
+      "Get same-day care for:\n\n* heavy bleeding\n",
+      "Call within 24 hours about trouble speaking.",
+    ]) {
+      const out = await check(draft);
+      expect(out.emergencyWording, draft).toHaveLength(1);
+      expect(out.toResolve.join(" ")).toContain("call 911 or the local emergency number");
+    }
+  });
+  it("leaves two-level advice and milder signs alone", async () => {
+    for (const draft of [
+      "Call 911 or your local emergency number for chest pain, a seizure or fainting. Call the team right away, day or night, for fever.",
+      "Leg swelling needs a same-day call. Chest pain or sudden breathlessness is an emergency.",
+      "Call the same day for a new cough.",
+      "Both scans can be done on the same day.\n\n- Chest pain: call 911.",
+      "Get same-day care for:\n- a rash\n\n**Call 911 for:**\n- chest pain",
+    ]) expect((await check(draft)).emergencyWording, draft).toEqual([]);
+  });
+  it("asks which kind of death a figure counts", async () => {
+    for (const draft of [
+      "| Deaths from side effects | 7% vs 3% | 7% vs 7% |", "In VIALE-A, 23% had fatal side effects.",
+      "Side effects (often COVID-19 or pneumonia) led to death in 9.6%.", "Three people died from the treatment.",
+    ]) {
+      const out = await check(draft);
+      expect(out.deathWording, draft).toHaveLength(1);
+      expect(out.toResolve.join(" ")).toContain("died of any cause while on treatment");
+    }
+    for (const draft of [
+      "Deaths of any cause while on treatment were 6.5% versus 3.3%.", "Investigators linked 1.8% versus 0.4% of deaths to treatment.",
+      "Treatment-related deaths were 2% in each group.", "This drug can cause fatal lung inflammation.",
+    ]) expect((await check(draft)).deathWording, draft).toEqual([]);
+  });
+  it("never uses same-day wording in its own advice, and gives emergency signs for tumor lysis", () => {
+    const advice = [...(SAFETY_GATES as unknown as { id: string; action: string }[]).map(g => [g.id, g.action]), ...Object.entries(BOXED_TOPICS as unknown as Record<string, string[]>).map(([id, t]) => [id, t[1]])];
+    for (const [id, text] of advice) expect(text, id).not.toMatch(/same[- ]day/i);
+    expect(advice.find(([id]) => id === "tls-prophylaxis")![1]).toMatch(/right away, day or night, for fever.*Call 911 or your local emergency number for a seizure, fainting, new confusion/);
+    expect(advice.find(([id]) => id === "artery")![1]).toContain("911");
+  });
+  it("the skill gives two levels and the two kinds of death", () => {
+    const skill = readFileSync(new URL("../../packages/convex-explorer/public/skill.md", import.meta.url), "utf8").replace(/\s+/g, " ");
+    expect(skill).toMatch(/\*\*Call 911 or your local emergency number:\*\* stroke signs .*chest pain, severe breathlessness, a seizure, fainting, new confusion, heavy bleeding, or throat or face swelling/);
+    expect(skill).toMatch(/\*\*Call the team right away, day or night:\*\* fever on treatment, signs of tumor lysis/);
+    expect(skill).not.toContain("same-day care");
+    expect(skill).toContain("died of any cause while on treatment");
+    expect(skill).toContain("deaths the investigators linked to treatment");
+  });
+  it("takes cisplatin's boxed warning from a current label", () => {
+    const { effective, warnings } = BOXED_WARNINGS.cisplatin;
+    expect(effective >= "2026-01-01").toBe(true);
+    expect(warnings.map(w => w.topic)).toEqual(["bladder-kidney", "low-counts", "nerves"]);
+  });
+});
+
 describe("boxed warnings", () => {
   const missing = async (regimen: string[], draft_answer = "Ask your team.", patient_factors: string[] = []) =>
     Object.fromEntries((await verify({ regimen, draft_answer, patient_factors })).omittedBoxedWarnings.map((b: { drug: string; notMentioned: string[] }) => [b.drug, b.notMentioned]));

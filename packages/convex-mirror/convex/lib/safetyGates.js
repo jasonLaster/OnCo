@@ -159,7 +159,7 @@ export const SAFETY_GATES = [
     "phase": "on-treatment-urgent",
     "priority": "must",
     "addressed": "ketoacidosis|\\bDKA\\b|ketones?",
-    "action": "Know the ketoacidosis warning signs (heavy thirst, frequent urination, vomiting, belly pain, confusion, fruity breath, fast breathing) and get same-day emergency care for them. Agree a home glucose plan and the level at which to stop the drug and call.",
+    "action": "Know the ketoacidosis warning signs (heavy thirst, frequent urination, vomiting, belly pain, fruity breath) and get emergency care for them. Call 911 or your local emergency number for fast breathing, confusion or fainting. Agree a home glucose plan and the level at which to stop the drug and call.",
     "drugs": {
       "capivasertib": {
         "section": "section 5.1",
@@ -242,7 +242,7 @@ export const SAFETY_GATES = [
     "phase": "on-treatment-urgent",
     "priority": "must",
     "addressed": "interstitial|\\bILD\\b|pneumonitis|lung (inflammation|scarring|damage)",
-    "action": "Report new cough, breathlessness or fever the same day. This drug can cause fatal lung inflammation.",
+    "action": "Call the team right away, day or night, for a new cough, milder breathlessness or fever. Call 911 or your local emergency number for severe breathlessness. This drug can cause fatal lung inflammation.",
     "drugs": {
       "trastuzumab-deruxtecan": {
         "section": "boxed warning",
@@ -397,7 +397,7 @@ export const SAFETY_GATES = [
     "phase": "on-treatment-urgent",
     "priority": "must",
     "addressed": "Stevens|\\bSJS\\b|\\bTEN\\b|rash|skin",
-    "action": "Get urgent help for a spreading rash, blisters, or mouth or eye sores. Fatal skin reactions have occurred.",
+    "action": "Call the team right away, day or night, for a spreading rash, blisters, or mouth or eye sores. Fatal skin reactions have occurred.",
     "drugs": {
       "enfortumab-vedotin": {
         "section": "boxed warning, section 5.1",
@@ -412,7 +412,7 @@ export const SAFETY_GATES = [
     "phase": "before-first-dose",
     "priority": "must",
     "addressed": "tumou?r lysis|\\bTLS\\b",
-    "action": "Assess tumor lysis risk (scan, white count, kidney function, uric acid, potassium) and give fluids and uric acid medicine before the first dose.",
+    "action": "Assess tumor lysis risk (scan, white count, kidney function, uric acid, potassium) and give fluids and uric acid medicine before the first dose. Call the team right away, day or night, for fever, vomiting, dark urine, muscle or joint pain or unusual tiredness. Call 911 or your local emergency number for a seizure, fainting, new confusion, an irregular heartbeat or severe breathlessness.",
     "drugs": {
       "venetoclax": {
         "section": "section 2.4",
@@ -493,7 +493,7 @@ export const SAFETY_GATES = [
     "phase": "before-first-dose",
     "priority": "must",
     "addressed": "thyroid|liver (enzyme|test|function|blood)|baseline (blood|lab)|immune[- ](related|mediated|side|caused|attack|driven)",
-    "action": "Get baseline liver enzymes, creatinine and thyroid tests. Immune side effects can hit any organ, so new diarrhea, breathlessness, severe fatigue or jaundice needs a same-day call.",
+    "action": "Get baseline liver enzymes, creatinine and thyroid tests. Immune side effects can hit any organ, so call the team right away, day or night, for new diarrhea, milder breathlessness, severe fatigue or yellow skin. Call 911 or your local emergency number for chest pain, severe breathlessness, fainting or new confusion.",
     "drugs": {
       "pembrolizumab": {
         "section": "section 5.1",
@@ -1091,7 +1091,7 @@ export const SAFETY_GATES = [
     "phase": "on-treatment-urgent",
     "priority": "must",
     "addressed": "breathless|short(ness)? of breath|trouble breathing|new cough|worse(ning)? cough",
-    "action": "Report new or worse breathlessness, cough or fever the same day. This drug can cause lung inflammation.",
+    "action": "Call the team right away, day or night, for a new cough, milder breathlessness or fever. Call 911 or your local emergency number for severe breathlessness. This drug can cause lung inflammation.",
     "drugs": {
       "trastuzumab-deruxtecan": {
         "section": "section 5.1",

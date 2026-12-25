@@ -1,6 +1,6 @@
 // Boxed warnings on the current US label of each drug in regimens.js, used by check_trial_fit_and_safety and verify_argument.
 // Quotes are verbatim from the boxed warning section on DailyMed (setid and effective date given), read 2026-12-25.
-// Not listed as a warning here: second cancers, leaking at the drip site, medication mix-ups, and boxes that only tell staff
+// Not listed as a warning here: nausea and vomiting, second cancers, leaking at the drip site, medication mix-ups, and boxes that only tell staff
 // how to inject a drug (vincristine, vinblastine) or cover risk reduction rather than treatment (tamoxifen).
 export const BOXED_WARNINGS = {
  "fluorouracil": {
@@ -52,20 +52,20 @@ export const BOXED_WARNINGS = {
   ]
  },
  "cisplatin": {
-  "setid": "8d170f6f-37d7-41ce-aae2-33307a6ef3ae",
-  "effective": "2024-09-19",
+  "setid": "508496cb-3441-46b3-a4fe-e0d440e6adc6",
+  "effective": "2026-06-24",
   "warnings": [
    {
     "topic": "bladder-kidney",
-    "quote": "Cumulative renal toxicity associated with cisplatin is severe."
+    "quote": "cisplatin for injection can cause severe renal toxicity, including acute renal failure."
    },
    {
     "topic": "low-counts",
-    "quote": "Other major dose-related toxicities are myelosuppression, nausea, and vomiting."
+    "quote": "cisplatin for injection can cause severe myelosuppression with fatalities due to infections."
    },
    {
-    "topic": "infusion",
-    "quote": "Anaphylactic-like reactions to cisplatin have been reported."
+    "topic": "nerves",
+    "quote": "cisplatin for injection can cause dose-related peripheral neuropathy that becomes more severe with repeated courses of the drug"
    }
   ]
  },

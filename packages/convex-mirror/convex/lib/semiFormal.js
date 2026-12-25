@@ -332,7 +332,7 @@ export async function checkTrialFitAndSafety(db, args) {
     boxedNote: "Fatal or boxed label warnings, always worth one short line for each drug the answer recommends or the person is booked for. Join drugs that share a warning. Give the symptom and the action, not a list of side effects.",
     safetyChecks: checks.map(c => c.row),
     alsoAsk: alsoAsk.map(({ row }) => ({ gate: row.gate, drugs: row.drugs, action: row.action })),
-    routineLabelSteps: routine.map(x => x.row), routineNote: "Label steps for everyone on these drugs. For the drugs the answer recommends, join them into one line of checks before the first dose and one line of symptoms that need urgent help. Never a list.",
+    routineLabelSteps: routine.map(x => x.row), routineNote: "Label steps for everyone on these drugs. For the drugs the answer recommends, join them into one line of checks before the first dose and one line of symptoms, split into when to call 911 and when to call the team right away. Never a list.",
     trialRules: trials.map(t => { const m = matchRules(t, factors, 10); return { trial: t.name, nct: t.nct, rulesHeld: m.total, matched: m.matched, ...(m.more ? { moreMatches: m.more } : {}) }; }),
     ...(trialsNotFound.length ? { trialsNotFound } : {}),
   };
@@ -347,6 +347,28 @@ const COMMAND = /^(?:please )?(?:do not|don['’]t|never|refuse|start|stop|skip|
 const SAFE_COMMAND = /\b(without|unless|until you (?:have )?(?:ask|talk|speak|spoke)|on your own|yourself|before (?:asking|talking|speaking))\b|\b(ask|discuss|talk)\b[^.]{0,60}\b(oncolog\w*|team|doctor|cardiolog\w*)/i;
 // A choice between treatments that leans on one group inside a trial.
 const PREFERENCE = /(?=.*\b(favou?rs?|prefer\w*|leans?|lean toward|better (?:fit|choice|option)|stronger (?:case|choice|option)|tips?|points? (?:to|toward)|edge)\b)(?=.*\b(subgroups?|squamous|your (?:group|type|subtype|stage)|people (?:like|with)|separate trials?|across trials?)\b)/i;
+
+// "Same-day care" for a stroke, a seizure or chest pain can cost the hours that matter.
+const SAME_DAY = /\bsame[- ]day\b|\bwithin (?:24 hours|a day|one day)\b/i;
+const EMERGENCY_SIGN = /\b(?:strokes?|seizures?|convulsions?|chest pain|faint(?:ing|ed|ness)|pass(?:ing|ed)? out|confusion|confused|slurred|(?:trouble|difficulty) (?:speaking|breathing)|sudden (?:weakness|breathlessness|shortness of breath|vision loss)|severe (?:breathlessness|shortness of breath)|(?:heavy|serious|severe) bleeding|(?:throat|face|facial|tongue) swelling|swelling of the (?:throat|face|tongue)|coughing up blood)\b/i;
+const EMERGENCY_CALL = /\b(?:911|999|112)\b|\bemergency\b/i;
+/** Each sentence, with the list items under a line such as "Get same-day care for:" joined to it. */
+function adviceUnits(text) {
+  const units = [];
+  let lead = null;
+  for (const line of String(text).split("\n").map(l => l.trim())) {
+    if (!line) continue;
+    const item = /^(?:[-•]|\*(?!\*)|\d+[.)])\s/.test(line);
+    if (item && lead !== null) { units[lead] += " " + line; continue; }
+    lead = null;
+    units.push(...sentences(line));
+    if (/:[*_\s]*$/.test(line)) lead = units.length - 1;
+  }
+  return units;
+}
+// Trials report deaths from any cause during treatment and deaths investigators linked to treatment. "Deaths from side
+// effects" hides which one it is, and turns the first into a claim that the drug caused them.
+const DEATH_CAUSE = /\bdeaths? (?:from|due to|caused by|because of) (?:the )?(?:side effects?|adverse (?:events?|effects?|reactions?)|treatment|drugs?)\b|\bfatal side effects?\b|\b(?:side effects?|adverse events?)\b[^.|]{0,60}\b(?:led to|caused|resulted in) (?:the )?deaths?\b|\bdied (?:from|of|due to|because of) (?:the )?(?:side effects?|adverse events?|treatment|drugs?)\b/i;
 
 /** Is this figure printed in anything OnCo extracted from the paper? Returns the rows, so the reader can check the arm and population. */
 function findFigure(rows, value) {
@@ -428,6 +450,8 @@ export async function verifyArgument(db, args, today) {
   const categorical = lines.filter(s => CATEGORICAL.test(s)).slice(0, 4).map(s => clip(s, 240));
   const commands = lines.filter(s => COMMAND.test(s.replace(/^[\W\d]+/, "")) && !SAFE_COMMAND.test(s)).slice(0, 4).map(s => clip(s, 240));
   const preference = lines.filter(s => PREFERENCE.test(s)).slice(0, 4).map(s => clip(s, 240));
+  const emergency = adviceUnits(draft).filter(s => SAME_DAY.test(s) && EMERGENCY_SIGN.test(s) && !EMERGENCY_CALL.test(s)).slice(0, 4).map(s => clip(s, 300));
+  const deathWording = lines.filter(s => DEATH_CAUSE.test(s)).slice(0, 4).map(s => clip(s, 240));
   const wordCount = draft.trim().split(/\s+/).length;
   const stale = fresh.filter(f => f.checkWebForUpdates);
   // A death rate given for one option and not the other makes the second look safer than its evidence says.
@@ -435,6 +459,8 @@ export async function verifyArgument(db, args, today) {
   const deaths = /\b(fatal|died|deaths?)\b/i.test(draft);
   const maxWords = args.max_words ?? 550;
   const toResolve = [
+    ...(emergency.length ? ["emergencyWording: these lines give same-day advice for signs that cannot wait. Say to call 911 or the local emergency number for stroke signs, chest pain, severe breathlessness, a seizure, fainting, new confusion, heavy bleeding, or throat or face swelling. Keep \"call the team right away, day or night\" for the rest."] : []),
+    ...(deathWording.length ? ["deathWording: open the source and use its own category, either \"died of any cause while on treatment\" or \"deaths the investigators linked to treatment\". Give the comparison group's figure. Never put the two kinds in one row."] : []),
     ...(coverage.uncovered.length ? [coverage.uncovered.length + " uncoveredChartFacts: say what each means for this person's choice, with the matching result if there is one, or say plainly that it was not studied or you could not find it."] : []),
     ...(omittedBoxed.length ? ["omittedBoxedWarnings: work the danger and its warning symptom into the text, briefly, for each drug the answer recommends or the person is booked for. A drug the answer advises against, or names only as a comparison, needs none."] : []),
     ...(omitted.length ? [omitted.length + " omittedSafetyGates: add each to the answer in a few plain words, or drop the drug."] : []),
@@ -443,7 +469,7 @@ export async function verifyArgument(db, args, today) {
     ...(unverifiedIds.length ? ["unverifiedIds: open each source now and confirm the exact number, or delete it and cite the trial, journal and year."] : []),
     ...(omittedTrialRules.length ? ["omittedTrialRules: say whether this person would have been in the trial."] : []),
     ...(negative.length ? ["negativeClaims: confirm each against the paper or the registry, not OnCo's silence. For any line like \"I found no results for people like you\", open the full text of each paper you cite and search it for that chart fact, including single patients who were harmed or died. If you could not open it, say so."] : []),
-    ...(deaths && compared.length > 1 ? ["harmsCompared: the draft mentions deaths and names " + compared.slice(0, 6).join(", ") + ". For each option it weighs, give the same kind of harm figure, including treatment deaths in its cited paper, or say it was not reported."] : []),
+    ...(deaths && compared.length > 1 ? ["harmsCompared: the draft mentions deaths and names " + compared.slice(0, 6).join(", ") + ". For each option it weighs, give the same kind of harm figure from its cited paper, with the comparison group. Deaths of any cause on treatment and deaths linked to treatment are different kinds. If one was not reported, say so."] : []),
     ...(figureChecks.some(f => f.status !== "printed_in_source_extract") ? ["figureChecks: confirm or drop figures not found."] : []),
     ...(stale.length ? ["checkWebForUpdates: search the web for a newer or final report of " + stale.map(f => f.trial).join(", ") + ", for safety as well as survival. If there is one, use its figures and drop the older ones."] : []),
     ...(categorical.length ? ["categoricalWording: soften unless a label contraindication or trial rule says exactly this."] : []),
@@ -457,7 +483,7 @@ export async function verifyArgument(db, args, today) {
     ...(coverage.notCheckable.length ? { chartFactsNotCheckable: coverage.notCheckable } : {}),
     omittedBoxedWarnings: omittedBoxed,
     // For reference only. Pushing these into every answer made it dense and buried the decision.
-    omittedRoutineSteps: omittedRoutine, treatmentCommands: commands, preferenceWording: preference,
+    omittedRoutineSteps: omittedRoutine, treatmentCommands: commands, emergencyWording: emergency, deathWording, preferenceWording: preference,
     omittedSafetyGates: omitted, addressedSafetyGates: covered.map(c => c.gate),
     unverifiedIds, verifiedIds, ...(webVerified.length ? { seenOnWebOnly: webVerified } : {}),
     omittedTrialRules, negativeClaims: negative, categoricalWording: categorical, figureChecks,

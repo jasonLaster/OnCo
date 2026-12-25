@@ -387,8 +387,9 @@ export const FORMAL_TOOLS = [
     description:
       "Submit (or merge: true upsert) the structured argument graph for this case: chartFacts, claims (with quote, value, arm, endpoint, population, timepoint, strength), " +
       "supersessions, conflicts, trialFits, ordered safetyGates, pivots, options, and defeaters. Each option names the standing " +
-      "defeaters it carries in acknowledgedDefeaterIds. Every claim an option needs states its strength. " +
-      "Immediately returns the deterministic Dung/ASPIC+ grounded evaluation inline.",
+      "defeaters it carries in acknowledgedDefeaterIds. To mark a defeater answered, either add a counter-defeater (targetKind: 'defeater') " +
+      "or set status: 'answered' with statusReason and a distinct, live, undefeated basisClaimId (or non-overridden basisChartFactId). " +
+      "Every claim an option needs states its strength. Immediately returns the deterministic Dung/ASPIC+ grounded evaluation inline.",
     // Generated from the schema the server enforces, so the writer sees every field it can be faulted on.
     inputSchema: z.toJSONSchema(ArgumentGraphInputSchema, { io: "input" }),
   },

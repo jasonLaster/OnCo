@@ -66,7 +66,7 @@ export interface CorpusClaimRecord {
   kind?: string;
   slice: string;
   situation?: Record<string, unknown>;
-  intervention?: string[];
+  intervention?: Array<string | Record<string, unknown>>;
   evidence?: EditionRow[];
   premises?: EditionRow[];
   assumptions?: EditionRow[];
@@ -149,6 +149,17 @@ function clip(s: unknown, n: number): string {
   return t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t;
 }
 
+function interventionText(item: unknown): string {
+  if (typeof item === "string") return item;
+  if (item && typeof item === "object") {
+    const obj = item as Record<string, unknown>;
+    return [obj.id, obj.name, obj.drug, obj.label, obj.kind]
+      .filter((v): v is string => typeof v === "string" && v.length > 0)
+      .join(" ");
+  }
+  return "";
+}
+
 export function createEditionStoreFromData(data: RawEditionData): EditionStore {
   const { seq, entities, paperResults, graph } = data;
   const db = editionDb({ entities, paperResults, graph });
@@ -216,9 +227,20 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
   const claimsByPmid = new Map<string, Set<string>>();
   const claimsByResult = new Map<string, Set<string>>();
 
+  const pushUniqueDefeater = (map: Map<string, CorpusDefeaterRecord[]>, key: string, rec: CorpusDefeaterRecord) => {
+    const existing = map.get(key) ?? [];
+    if (!existing.some((x) => x.id === rec.id)) {
+      map.set(key, [...existing, rec]);
+    }
+  };
+
   const slices: [string, EditionRow][] = Array.isArray(graph?.slices) ? graph.slices : [];
+  const decisionByClaim = new Map<string, Set<string>>();
+
+  // Pass 1: index all defeaters and decisions across ALL slices first so cross-slice
+  // defeaters (e.g. a defeater in nsclc-stage3 targeting a claim in nsclc-resected)
+  // are attached to their target claims during Pass 2.
   for (const [sliceName, slice] of slices) {
-    const sliceDefeaters: CorpusDefeaterRecord[] = [];
     for (const d of slice?.defeaters ?? []) {
       const rec: CorpusDefeaterRecord = {
         id: String(d.id),
@@ -229,22 +251,19 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
         statement: String(d.statement ?? ""),
         slice: sliceName,
       };
-      sliceDefeaters.push(rec);
       if (rec.target.claim) {
-        const cid = String(rec.target.claim);
-        defeatersByClaim.set(cid, [...(defeatersByClaim.get(cid) ?? []), rec]);
+        pushUniqueDefeater(defeatersByClaim, String(rec.target.claim), rec);
       }
       if (rec.target.result) {
         const rid = String(rec.target.result);
-        defeatersByResult.set(rid, [...(defeatersByResult.get(rid) ?? []), rec]);
+        pushUniqueDefeater(defeatersByResult, rid, rec);
         const pmid = resultById.get(rid)?.pmid;
         if (pmid) {
-          defeatersByPmid.set(pmid, [...(defeatersByPmid.get(pmid) ?? []), rec]);
+          pushUniqueDefeater(defeatersByPmid, pmid, rec);
         }
       }
     }
 
-    const decisionByClaim = new Map<string, Set<string>>();
     for (const dec of slice?.decisions ?? []) {
       const decId = String(dec.id ?? dec.modelId ?? "");
       if (!decId) continue;
@@ -256,7 +275,10 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
         }
       }
     }
+  }
 
+  // Pass 2: index all claims with complete cross-slice defeaters (both claim-targeted and result-targeted).
+  for (const [sliceName, slice] of slices) {
     for (const c of slice?.claims ?? []) {
       const cid = String(c.id);
       const pmids = new Set<string>();
@@ -271,7 +293,18 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
         if (ev?.pmid) pmids.add(String(ev.pmid));
       }
 
-      const attachedDefeaters = defeatersByClaim.get(cid) ?? [];
+      const attachedDefeaters: CorpusDefeaterRecord[] = [];
+      const seenAttached = new Set<string>();
+      const addAttached = (d: CorpusDefeaterRecord) => {
+        if (!seenAttached.has(d.id)) {
+          seenAttached.add(d.id);
+          attachedDefeaters.push(d);
+        }
+      };
+      for (const d of defeatersByClaim.get(cid) ?? []) addAttached(d);
+      for (const rid of resultIds) {
+        for (const d of defeatersByResult.get(rid) ?? []) addAttached(d);
+      }
       const openObjections = attachedDefeaters.filter((d) => d.status !== "resolved");
 
       const rec: CorpusClaimRecord = {
@@ -298,10 +331,7 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
         if (!claimsByPmid.has(p)) claimsByPmid.set(p, new Set());
         claimsByPmid.get(p)!.add(cid);
         for (const d of attachedDefeaters) {
-          const existing = defeatersByPmid.get(p) ?? [];
-          if (!existing.some((x) => x.id === d.id)) {
-            defeatersByPmid.set(p, [...existing, d]);
-          }
+          pushUniqueDefeater(defeatersByPmid, p, d);
         }
       }
       for (const r of resultIds) {
@@ -309,6 +339,26 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
         claimsByResult.get(r)!.add(cid);
       }
     }
+  }
+
+  function collectDefeatersForResult(resultId: string): CorpusDefeaterRecord[] {
+    const out: CorpusDefeaterRecord[] = [];
+    const seen = new Set<string>();
+    for (const d of defeatersByResult.get(resultId) ?? []) {
+      if (!seen.has(d.id)) {
+        seen.add(d.id);
+        out.push(d);
+      }
+    }
+    for (const cid of claimsByResult.get(resultId) ?? []) {
+      for (const d of defeatersByClaim.get(cid) ?? []) {
+        if (!seen.has(d.id)) {
+          seen.add(d.id);
+          out.push(d);
+        }
+      }
+    }
+    return out;
   }
 
   function makeSupLink(olderId: string, newerId: string): SupersessionLink {
@@ -431,7 +481,7 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
         const dLower = drug.toLowerCase();
         candidates = candidates.filter(
           (c) =>
-            (c.intervention ?? []).some((i) => i.toLowerCase().includes(dLower)) ||
+            (c.intervention ?? []).some((i) => interventionText(i).toLowerCase().includes(dLower)) ||
             c.statement.toLowerCase().includes(dLower),
         );
       }
@@ -442,7 +492,9 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
         const tokens = tokenize(query);
         candidates = candidates
           .map((c) => {
-            const hay = [c.id, c.statement, c.slice, ...(c.intervention ?? []), ...c.pmids].join(" ").toLowerCase();
+            const hay = [c.id, c.statement, c.slice, ...(c.intervention ?? []).map(interventionText), ...c.pmids]
+              .join(" ")
+              .toLowerCase();
             const hits = tokens.filter((t) => hay.includes(t)).length;
             return { c, hits };
           })
@@ -451,7 +503,8 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
           .map((x) => x.c);
       }
 
-      // Also gather direct result/pmid defeaters even if no claim matched by claimId
+      // Also gather direct claim/result/pmid defeaters (including cross-slice & claim-linked result defeaters)
+      // so get_graph_claims surfaces 100% of the limits verify_argument_graph enforces.
       const directObjections: CorpusDefeaterRecord[] = [];
       const seenDef = new Set<string>();
       const pushDef = (d: CorpusDefeaterRecord) => {
@@ -463,11 +516,22 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
       for (const c of candidates.slice(0, limit)) {
         for (const d of c.openObjections) pushDef(d);
       }
+      if (claimId) {
+        for (const d of defeatersByClaim.get(claimId) ?? []) pushDef(d);
+        for (const rid of claimsById.get(claimId)?.resultIds ?? []) {
+          for (const d of collectDefeatersForResult(rid)) pushDef(d);
+        }
+      }
       if (resultId) {
-        for (const d of defeatersByResult.get(resultId) ?? []) pushDef(d);
+        for (const d of collectDefeatersForResult(resultId)) pushDef(d);
       }
       if (pmid) {
         for (const d of defeatersByPmid.get(pmid) ?? []) pushDef(d);
+        for (const row of paperResults[pmid] ?? []) {
+          if (row.id) {
+            for (const d of collectDefeatersForResult(String(row.id))) pushDef(d);
+          }
+        }
       }
 
       const slice = candidates.slice(0, limit);
@@ -539,23 +603,7 @@ export function createEditionStoreFromData(data: RawEditionData): EditionStore {
     },
 
     getCorpusDefeatersForResult(resultId) {
-      const out: CorpusDefeaterRecord[] = [];
-      const seen = new Set<string>();
-      for (const d of defeatersByResult.get(resultId) ?? []) {
-        if (!seen.has(d.id)) {
-          seen.add(d.id);
-          out.push(d);
-        }
-      }
-      for (const cid of claimsByResult.get(resultId) ?? []) {
-        for (const d of defeatersByClaim.get(cid) ?? []) {
-          if (!seen.has(d.id)) {
-            seen.add(d.id);
-            out.push(d);
-          }
-        }
-      }
-      return out;
+      return collectDefeatersForResult(resultId);
     },
 
     getCorpusDefeatersForPmid(pmid) {

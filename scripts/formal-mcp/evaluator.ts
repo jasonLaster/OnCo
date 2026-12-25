@@ -393,9 +393,11 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
     basisClaimId?: string;
     basisChartFactId?: string;
     notApplicable?: boolean;
+    inlineAnswer?: boolean;
   }
 
   const allDefeaters = new Map<string, InternalDefeater>();
+  const explicitIds = new Set(explicitDefeaters.map((d) => d.id));
 
   for (const d of explicitDefeaters) {
     // Check target existence
@@ -417,15 +419,46 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
       if (id && !known.has(id)) structuralIssues.push({ code: "dangling_reference", nodeId: d.id, details: { field, targetId: id } });
     }
     const isNotApplicable = d.status === "not_applicable" && Boolean(d.statusReason?.trim());
+    // When a writer marks a claim/option defeater status: "answered" with a statusReason AND a basisClaimId/basisChartFactId,
+    // treat that basis as an inline answer (synthesized counter-defeater) rather than the basis of the objection itself.
+    const isInlineAnswer =
+      d.status === "answered" &&
+      d.targetKind !== "defeater" &&
+      Boolean(d.statusReason?.trim()) &&
+      (Boolean(d.basisClaimId) || Boolean(d.basisChartFactId));
+
     allDefeaters.set(d.id, {
       id: d.id,
       kind: d.kind,
       targetKind: d.targetKind,
       targetId: d.targetId,
-      basisClaimId: d.basisClaimId,
-      basisChartFactId: d.basisChartFactId,
+      basisClaimId: isInlineAnswer ? undefined : d.basisClaimId,
+      basisChartFactId: isInlineAnswer ? undefined : d.basisChartFactId,
       notApplicable: isNotApplicable,
+      inlineAnswer: isInlineAnswer,
     });
+
+    if (isInlineAnswer) {
+      const claimNonCircular =
+        Boolean(d.basisClaimId && claimMap.has(d.basisClaimId)) &&
+        !(
+          d.targetKind === "claim" &&
+          (d.basisClaimId === d.targetId ||
+            premiseClosure(graph, [d.targetId]).has(d.basisClaimId!) ||
+            premiseClosure(graph, [d.basisClaimId!]).has(d.targetId))
+        );
+      const hasValidFact = Boolean(d.basisChartFactId && chartFactIds.has(d.basisChartFactId));
+      if (claimNonCircular || hasValidFact) {
+        allDefeaters.set(`__synth:answer:${d.id}`, {
+          id: `__synth:answer:${d.id}`,
+          kind: "undercutting",
+          targetKind: "defeater",
+          targetId: d.id,
+          ...(claimNonCircular ? { basisClaimId: d.basisClaimId } : {}),
+          ...(hasValidFact ? { basisChartFactId: d.basisChartFactId } : {}),
+        });
+      }
+    }
   }
 
   // Synthesize defeaters from conflicts
@@ -530,6 +563,19 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
       addAttack(dKey, `defeater:${d.targetId}`);
     } else if (d.targetKind === "claim" && d.kind === "rebutting" && claimMap.has(d.targetId)) {
       addAttack(dKey, `claim:${d.targetId}`);
+    }
+  }
+
+  // An explicit defeater (rebutting, undercutting, or undermining) on a claim (or its premises)
+  // defeats any counter-defeater / inline answer that rests on that claim via basisClaimId.
+  for (const d of allDefeaters.values()) {
+    if (d.notApplicable || d.targetKind !== "defeater" || !d.basisClaimId || !claimMap.has(d.basisClaimId)) continue;
+    const basisClosure = premiseClosure(graph, [d.basisClaimId]);
+    for (const att of allDefeaters.values()) {
+      if (!explicitIds.has(att.id) || att.notApplicable) continue;
+      if (att.targetKind === "claim" && basisClosure.has(att.targetId)) {
+        addAttack(`defeater:${att.id}`, `defeater:${d.id}`);
+      }
     }
   }
 
@@ -650,8 +696,15 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
     let eff: EvidenceStrength = c.strength ?? (c.premises?.length ? "strong" : "insufficient");
     if (standing === "UNDEC") eff = minStrength(eff, "weak");
     const undercutters = claimActiveUndercutters[claimId] ?? [];
-    // An exploratory subgroup, a secondary source or an unresolved conflict is weak evidence at best. A listed limit costs one grade.
-    if (undercutters.some((id) => id.startsWith("__synth:"))) eff = minStrength(eff, "weak");
+    // Secondary sources and unresolved conflicts are weak evidence at best.
+    if (undercutters.some((id) => id.startsWith("__synth:secondary:") || id.startsWith("__synth:conflict:"))) {
+      eff = minStrength(eff, "weak");
+    }
+    // An exploratory subgroup cannot be "strong"; downgrade if left as "strong", but don't double-penalize
+    // an already-conservative "moderate" or "weak" strength stated by the writer.
+    if (undercutters.some((id) => id.startsWith("__synth:exploratory:")) && c.strength === "strong") {
+      eff = minStrength(eff, "weak");
+    }
     if (undercutters.some((id) => !id.startsWith("__synth:"))) eff = lowerOneGrade(eff);
 
     visiting.add(claimId);
@@ -672,7 +725,6 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
   const optionStandings: Record<string, OptionStanding> = {};
   const optionsOut: Record<string, EvaluatedOption> = {};
 
-  const explicitIds = new Set(explicitDefeaters.map((d) => d.id));
   for (const opt of graph.options) {
     const underlying = premiseClosure(graph, opt.supportingClaimIds);
     const activeSupportingClaimIds: string[] = [];
@@ -707,9 +759,18 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
 
     const optionUndercut = activeUndercuttingDefeaterIds.length > 0;
 
-    // Carry undercutting defeaters from active supporting claims and from every premise under them
+    // Carry undercutting defeaters from active supporting claims and from every premise under them.
+    // Synthetic exploratory/secondary labels only apply to claims actually needed by the conclusion.
+    const neededIds = opt.neededClaimIds?.length ? opt.neededClaimIds : opt.supportingClaimIds;
+    const neededClosure = premiseClosure(
+      graph,
+      neededIds.filter((cid) => activeSupportingClaimIds.includes(cid)),
+    );
     for (const cid of premiseClosure(graph, activeSupportingClaimIds)) {
       for (const did of claimActiveUndercutters[cid] ?? []) {
+        if ((did.startsWith("__synth:exploratory:") || did.startsWith("__synth:secondary:")) && !neededClosure.has(cid)) {
+          continue;
+        }
         if (!activeUndercuttingDefeaterIds.includes(did)) {
           activeUndercuttingDefeaterIds.push(did);
         }
@@ -761,7 +822,6 @@ export function evaluateArgumentGraph(graph: ArgumentGraphInput): GraphEvaluatio
     }
 
     // Weakest needed premise strength
-    const neededIds = opt.neededClaimIds?.length ? opt.neededClaimIds : opt.supportingClaimIds;
     let weakest: EvidenceStrength;
     if (standing === "defeated" || neededIds.length === 0 || activeSupportingClaimIds.length === 0) {
       weakest = "insufficient";

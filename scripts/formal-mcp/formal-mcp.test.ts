@@ -1,5 +1,7 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { createEditionStoreFromData, type RawEditionData } from "./edition-store";
+import { createEditionStoreFromData, loadLocalEditionStore, type RawEditionData } from "./edition-store";
 import { evaluateArgumentGraph, simulateArgumentGraph } from "./evaluator";
 import type { ArgumentGraphInput } from "./graph-schema";
 import { createFormalMcpHandler } from "./server";
@@ -881,5 +883,326 @@ describe("server limits found in review", () => {
     expect(before.length).toBeGreaterThan(0);
     g.safetyGates.push({ ...gate, id: "dpyd", gateKind: "before_first_dose_test", action: "Check DPYD genotype before the first dose" });
     expect(missing().length).toBeLessThan(before.length);
+  });
+});
+
+// ============================================================================
+// 5. VC1 ROOT-CAUSE REGRESSION TESTS
+// ============================================================================
+describe("VC1 root-cause fixes", () => {
+  it("1. handles object intervention entries in get_graph_claims(drug/query) without crashing", () => {
+    const data = makeFixtureData();
+    data.graph.slices.push([
+      "mixed-interventions",
+      {
+        claims: [
+          {
+            id: "claim-mixed-int",
+            statement: "Adjuvant strategy with doxorubicin or epirubicin.",
+            kind: "result",
+            intervention: [
+              { kind: "strategy", id: "doxorubicin-or-epirubicin" },
+              { kind: "radiotherapy", id: "postoperative-breast-radiotherapy" },
+              "capecitabine",
+            ],
+            evidence: [{ result: "crown-5y-pfs", pmid: "38819973" }],
+          },
+        ],
+        defeaters: [],
+        decisions: [],
+      },
+    ]);
+    const store = createEditionStoreFromData(data);
+    const byObjDrug = store.getGraphClaims({ drug: "doxorubicin" });
+    expect(byObjDrug.covered).toBe(true);
+    expect(byObjDrug.claims.some((c) => c.id === "claim-mixed-int")).toBe(true);
+    const byStrDrug = store.getGraphClaims({ drug: "lorlatinib" });
+    expect(byStrDrug.covered).toBe(true);
+    expect(byStrDrug.claims.some((c) => c.id === "claim-crown-pfs")).toBe(true);
+    const byQuery = store.getGraphClaims({ query: "radiotherapy" });
+    expect(byQuery.claims.some((c) => c.id === "claim-mixed-int")).toBe(true);
+  });
+
+  it("2. surfaces cross-slice defeaters in get_graph_claims with 100% parity to verify_argument_graph", () => {
+    const data = makeFixtureData();
+    // Add a later slice with a defeater targeting the claim from the earlier "alk-nsclc" slice
+    data.graph.slices.push([
+      "later-slice",
+      {
+        claims: [],
+        defeaters: [
+          {
+            id: "def-cross-slice",
+            kind: "undercutting",
+            status: "residual",
+            target: { claim: "claim-crown-pfs" },
+            statement: "Cross-slice residual limit on CROWN PFS claim.",
+          },
+        ],
+        decisions: [],
+      },
+    ]);
+    const store = createEditionStoreFromData(data);
+
+    for (const args of [
+      { claimId: "claim-crown-pfs" },
+      { resultId: "crown-5y-pfs" },
+      { pmid: "38819973" },
+      { drug: "lorlatinib" },
+    ]) {
+      const res = store.getGraphClaims(args);
+      const ids = res.openObjections.map((d) => d.id);
+      expect(ids, JSON.stringify(args)).toContain("def-crown-comparator");
+      expect(ids, JSON.stringify(args)).toContain("def-cross-slice");
+    }
+  });
+
+  it("3. allows sensible clinical rounding (42.9% -> 43%, 0.78 -> 0.8) while catching wrong numbers", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+    const makeClaimGraph = (value: string, statement: string, quote = "5-year OS was 42.9% with durvalumab vs 33.4% with placebo (HR 0.78)."): ArgumentGraphInput => ({
+      chartFacts: [],
+      claims: [
+        {
+          id: "c1",
+          statement,
+          source: { kind: "web_primary", pmid: "99000002" },
+          quote,
+          value,
+          endpoint: "Overall survival",
+          strength: "strong",
+        },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["durvalumab"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+    });
+
+    // Valid rounding passes
+    expect(verifyArgumentGraph(store, makeClaimGraph("43%", "About 43% of patients were alive at 5 years.")).status).toBe("verified");
+    expect(verifyArgumentGraph(store, makeClaimGraph("0.8", "HR was about 0.8 for survival.")).status).toBe("verified");
+
+    // Wrong numbers still caught
+    expect(verifyArgumentGraph(store, makeClaimGraph("41%", "About 41% of patients were alive at 5 years.")).checks.number_quote_match.passed).toBe(false);
+    expect(verifyArgumentGraph(store, makeClaimGraph("42%", "About 42% of patients were alive at 5 years.")).checks.number_quote_match.passed).toBe(false);
+    expect(verifyArgumentGraph(store, makeClaimGraph("0.70", "HR was 0.70.")).checks.number_quote_match.passed).toBe(false);
+    // Small integers must not falsely match decimals like 0.41
+    expect(verifyArgumentGraph(store, makeClaimGraph("0", "Rate was 0.", "The HR was 0.41.")).checks.number_quote_match.passed).toBe(false);
+    expect(verifyArgumentGraph(store, makeClaimGraph("1", "Rate was 1.", "The HR was 0.72.")).checks.number_quote_match.passed).toBe(false);
+  });
+
+  it("4. honors answered defeater with distinct undefeated basisClaimId, rejects circular or defeated basis", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+
+    // Valid inline answer with distinct undefeated basisClaimId -> passes
+    const validAnswered: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        { id: "c1", statement: "OS HR 0.52.", source: { kind: "web_primary" }, quote: "OS HR 0.52.", value: "0.52", strength: "strong" },
+        { id: "c2", statement: "Final analysis confirmed 5-year OS 88%.", source: { kind: "web_primary" }, quote: "5-year OS 88%.", value: "88%", strength: "strong" },
+      ],
+      defeaters: [
+        {
+          id: "d1",
+          kind: "undercutting",
+          targetKind: "claim",
+          targetId: "c1",
+          status: "answered",
+          statusReason: "Answered by the final analysis.",
+          basisClaimId: "c2",
+          statement: "Early analysis was immature.",
+        },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["osimertinib"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+    };
+    expect(verifyArgumentGraph(store, validAnswered).status).toBe("verified");
+
+    // Circular self-answer (basisClaimId === targetId) -> rejected
+    const circular = structuredClone(validAnswered);
+    circular.defeaters![0].basisClaimId = "c1";
+    const circRes = verifyArgumentGraph(store, circular);
+    expect(circRes.checks.graph_defeaters_carried.passed).toBe(false);
+    expect(circRes.checks.chained_defeaters.passed).toBe(false);
+
+    // Defeated basis claim (explicit undercutting defeater D3 on c2) -> fails to clear D1
+    const defeatedBasis: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        { id: "c1", statement: "DFS HR 0.27.", source: { kind: "web_primary" }, quote: "DFS HR 0.27.", value: "0.27", strength: "strong" },
+        { id: "c2", statement: "Repeat sequencing shows exon 19 deletion.", source: { kind: "secondary_only" }, strength: "moderate" },
+      ],
+      defeaters: [
+        { id: "d1", kind: "undercutting", targetKind: "claim", targetId: "c1", status: "answered", statusReason: "Repeat sequencing.", statement: "Uncommon variant." },
+        { id: "d2", kind: "undercutting", targetKind: "defeater", targetId: "d1", status: "stands", basisClaimId: "c2", statement: "Repeat report reads exon 19 deletion." },
+        { id: "d3", kind: "undercutting", targetKind: "claim", targetId: "c2", status: "stands", statement: "Sample mislabelled with another patient's ID." },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["osimertinib"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+    };
+    const defRes = verifyArgumentGraph(store, defeatedBasis);
+    expect(defRes.checks.chained_defeaters.passed).toBe(false);
+    expect(defRes.faults.some((f) => f.code === "defeater_declared_answered_but_stands" && f.defeaterId === "d1")).toBe(true);
+  });
+
+  it("5. scopes exploratory label to neededClaimIds and does not double-penalize already-conservative moderate strength", () => {
+    const store = createEditionStoreFromData(makeFixtureData());
+
+    // Exploratory claim outside neededClaimIds must not force a carried limit on a strong recommendation
+    const optionalExploratory: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        { id: "c1", statement: "ITT DFS HR 0.27.", source: { kind: "web_primary" }, quote: "ITT DFS HR 0.27.", value: "0.27", strength: "strong" },
+        { id: "c2", statement: "Stage IB DFS HR 0.41.", source: { kind: "web_primary" }, quote: "Stage IB DFS HR 0.41.", value: "0.41", strength: "weak", subgroupStatus: "exploratory" },
+      ],
+      options: [
+        {
+          id: "o1",
+          label: "Opt",
+          drugs: ["osimertinib"],
+          supportingClaimIds: ["c1", "c2"],
+          neededClaimIds: ["c1"],
+          declaredVerdict: "recommended",
+          conclusionStrength: "strong",
+        },
+      ],
+    };
+    expect(verifyArgumentGraph(store, optionalExploratory).status).toBe("verified");
+
+    // Exploratory claim already conservatively graded moderate supports a moderate caveated conclusion
+    const conservativeModerate: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        { id: "c1", statement: "ITT DFS HR 0.27.", source: { kind: "web_primary" }, quote: "ITT DFS HR 0.27.", value: "0.27", strength: "strong" },
+        { id: "c2", statement: "Stage IB DFS HR 0.41.", source: { kind: "web_primary" }, quote: "Stage IB DFS HR 0.41.", value: "0.41", strength: "moderate", subgroupStatus: "exploratory" },
+      ],
+      options: [
+        {
+          id: "o1",
+          label: "Opt",
+          drugs: ["osimertinib"],
+          supportingClaimIds: ["c1", "c2"],
+          declaredVerdict: "recommended_with_caveats",
+          conclusionStrength: "moderate",
+        },
+      ],
+    };
+    expect(verifyArgumentGraph(store, conservativeModerate).status).toBe("verified");
+  });
+
+  it("6. catches population swaps, contradictory non-pivotal unknowns, and CI-crossing-null graded strong", () => {
+    const data = makeFixtureData();
+    data.paperResults["38819973"].push(
+      {
+        id: "stage-ib-row",
+        kind: "relative-effect",
+        measure: "hazard-ratio",
+        endpoint: "Disease-free survival",
+        population: "Patients with stage IB EGFR L858R NSCLC and stable brain metastases",
+        subgroup: { definition: "Stage IB, EGFR L858R, stable brain metastases" },
+        estimate: 0.41,
+        confidenceInterval: { levelPercent: 95, lower: 0.23, upper: 0.69 },
+        source: { text: "Stage IB HR 0.41 (0.23 to 0.69); stage IIIA HR 0.20 (0.14 to 0.29)." },
+      },
+      {
+        id: "inconclusive-l858r-row",
+        kind: "relative-effect",
+        measure: "hazard-ratio",
+        endpoint: "Overall survival",
+        population: "Patients with EGFR L858R NSCLC",
+        subgroup: { definition: "EGFR L858R" },
+        analysis: "post-hoc",
+        estimate: 0.72,
+        confidenceInterval: { levelPercent: 95, lower: 0.46, upper: 1.11 },
+        source: { text: "OS HR for L858R was 0.72 (95% CI: 0.46-1.11)." },
+      },
+    );
+    const store = createEditionStoreFromData(data);
+
+    // 6a. Population swaps
+    for (const badPop of [
+      "Patients with stage IIIA disease",
+      "Patients with EGFR exon 19 deletion",
+      "Patients with ALK-positive NSCLC",
+      "Patients with active brain metastases",
+    ]) {
+      const g: ArgumentGraphInput = {
+        chartFacts: [],
+        claims: [
+          {
+            id: "c1",
+            statement: "DFS HR 0.41.",
+            source: { kind: "onco", pmid: "38819973", resultId: "stage-ib-row" },
+            quote: "Stage IB HR 0.41 (0.23 to 0.69); stage IIIA HR 0.20 (0.14 to 0.29).",
+            value: "0.41",
+            endpoint: "Disease-free survival",
+            population: badPop,
+            strength: "strong",
+          },
+        ],
+        options: [{ id: "o1", label: "Opt", drugs: ["osimertinib"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+      };
+      const res = verifyArgumentGraph(store, g);
+      expect(res.faults.some((f) => f.check === "number_quote_match" && f.code === "population_mismatch"), badPop).toBe(true);
+    }
+
+    // 6b. Contradictory non-pivotal unknown
+    const contraPivot: ArgumentGraphInput = {
+      chartFacts: [{ id: "f1", text: "EGFR pending", category: "pending_test" }],
+      claims: [{ id: "c1", statement: "DFS HR 0.27.", source: { kind: "web_primary" }, quote: "DFS HR 0.27.", value: "0.27", strength: "strong" }],
+      pivots: [
+        {
+          id: "p1",
+          unknownFact: "EGFR status",
+          chartFactId: "f1",
+          changesPreferredOption: false,
+          nonPivotalReason: "Plan is the same either way.",
+          blocksImmediateStart: false,
+          affectedOptionIds: ["o1"],
+          ifPositive: "Give osimertinib.",
+          ifNegative: "Do not give osimertinib; observe.",
+        },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["osimertinib"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+    };
+    const pvRes = verifyArgumentGraph(store, contraPivot);
+    expect(pvRes.faults.some((f) => f.check === "pivot_unknowns" && f.code === "non_pivotal_pivot_contradicts_branches")).toBe(true);
+
+    // 6c. Inconclusive CI crossing 1.0 graded strong
+    const ciCrossing: ArgumentGraphInput = {
+      chartFacts: [],
+      claims: [
+        {
+          id: "c1",
+          statement: "In L858R tumors osimertinib improved survival (HR 0.72).",
+          source: { kind: "onco", pmid: "38819973", resultId: "inconclusive-l858r-row" },
+          quote: "OS HR for L858R was 0.72 (95% CI: 0.46-1.11).",
+          value: "0.72",
+          endpoint: "Overall survival",
+          population: "Patients with EGFR L858R NSCLC",
+          strength: "strong",
+        },
+      ],
+      options: [{ id: "o1", label: "Opt", drugs: ["osimertinib"], supportingClaimIds: ["c1"], declaredVerdict: "recommended", conclusionStrength: "strong" }],
+    };
+    const ciRes = verifyArgumentGraph(store, ciCrossing);
+    expect(ciRes.faults.some((f) => f.check === "weakest_premise_strength" && f.code === "inconclusive_ci_graded_strong")).toBe(true);
+  });
+
+  it("runs drug lookup and cross-slice limit parity regression checks on local Edition when materialized", () => {
+    const repoRoot = join(import.meta.dirname, "../..");
+    const lockPath = join(repoRoot, "convex-edition.lock.json");
+    if (!existsSync(lockPath)) return;
+    const lock = JSON.parse(readFileSync(lockPath, "utf8"));
+    if (!existsSync(join(repoRoot, ".convex-edition", lock.manifestSha256, "graph.json"))) return;
+
+    const store = loadLocalEditionStore(repoRoot);
+    for (const drug of ["osimertinib", "durvalumab", "alectinib", "olaparib", "pembrolizumab", "capecitabine", "lorlatinib"]) {
+      const res = store.getGraphClaims({ drug });
+      expect(res.covered, drug).toBe(true);
+      expect(res.totalMatched, drug).toBeGreaterThan(0);
+    }
+
+    const pacificIds = store.getGraphClaims({ resultId: "wave9h-pacific-os-5y" }).openObjections.map((d) => d.id);
+    expect(pacificIds).toContain("siii-pacific-schedule");
+    expect(pacificIds).toContain("siii-egfr-limit");
+
+    const lauraIds = store.getGraphClaims({ resultId: "wave9h-laura-pfs-12m" }).openObjections.map((d) => d.id);
+    expect(lauraIds).toContain("siii-laura-variant");
   });
 });

@@ -21,6 +21,7 @@ import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
 import {
   cliAdapter,
   mockAdapter,
@@ -707,14 +708,20 @@ async function runCasesWithConcurrency<T>(
 ): Promise<void> {
   const limit = Math.min(validateAblationConcurrency(concurrency), Math.max(1, items.length));
   let nextIdx = 0;
+  const errors: unknown[] = [];
+  // After a failure no new case starts, but a running case finishes. Closing the proxy under it would fail its calls,
+  // and it would then save those failures as final empty answers.
   const loop = async () => {
-    while (true) {
-      const i = nextIdx++;
-      if (i >= items.length) return;
-      await worker(items[i]);
+    while (errors.length === 0 && nextIdx < items.length) {
+      try {
+        await worker(items[nextIdx++]);
+      } catch (error) {
+        errors.push(error);
+      }
     }
   };
   await Promise.all(Array.from({ length: limit }, () => loop()));
+  if (errors.length) throw errors[0];
 }
 
 function loadValidCompletedArm(
@@ -750,24 +757,15 @@ function loadValidCompletedArm(
   let words = 0;
 
   if (!empty) {
-    if (typeof cp?.answerSha256 === "string") {
-      const blobPath = path.join(outDir, "blobs", `${cp.answerSha256}.txt`);
-      if (existsSync(blobPath)) {
-        const blobText = readFileSync(blobPath, "utf8");
-        if (sha256(blobText) === cp.answerSha256) {
-          answerText = blobText;
-          words = wordCount(blobText);
-        }
-      }
-    }
-    if (!answerText) {
-      const cfg = configs.find((c) => c.arm === arm)!;
-      const fmt = checkMechanicalFormat(finalAttempt.outputText ?? "", cfg.formatConstraints);
-      if (!fmt.ok) return null;
-      answerText = fmt.text;
-      words = fmt.words;
-    }
+    const cfg = configs.find((c) => c.arm === arm)!;
+    const fmt = checkMechanicalFormat(finalAttempt.outputText ?? "", cfg.formatConstraints);
+    if (!fmt.ok) return null;
+    answerText = fmt.text;
+    words = fmt.words;
   }
+  // The checkpoint is written just before the ledger. After a crash between the two it describes a repair that the ledger
+  // never recorded, so the ledger's answer stands and the word-gap check runs again.
+  const inStep = cp?.answerSha256 === sha256(answerText);
 
   const transcriptPath = path.join(outDir, "transcripts", `${caseId}__${arm}__1.jsonl`);
   const transcriptText = existsSync(transcriptPath) ? readFileSync(transcriptPath, "utf8") : "";
@@ -781,10 +779,10 @@ function loadValidCompletedArm(
       wordCount: words,
       reviewRoundsCompleted: typeof cp?.reviewRoundsCompleted === "number" ? cp.reviewRoundsCompleted : 0,
       formatRepairUsed: Boolean(cp?.formatRepairUsed),
-      spreadRepairUsed: Boolean(cp?.spreadRepairUsed),
+      spreadRepairUsed: inStep && Boolean(cp?.spreadRepairUsed),
       transcripts,
     },
-    spreadChecked: Boolean(cp?.spreadChecked),
+    spreadChecked: inStep && Boolean(cp?.spreadChecked),
   };
 }
 
@@ -853,7 +851,7 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   }
   if (!resume) {
     for (const dir of [outDir, blindDir]) {
-      if (existsSync(dir) && readdirSync(dir).length > 0) throw new Error(`${dir} is not empty: a run is never resumed or overwritten`);
+      if (existsSync(dir) && readdirSync(dir).length > 0) throw new Error(`${dir} is not empty: without --resume a run is never resumed or overwritten`);
     }
     if (existsSync(armKeyPath)) throw new Error(`${armKeyPath} already exists: refusing to overwrite an arm key`);
   }
@@ -906,6 +904,14 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
     }
   }
 
+  // configs.json does not cover the questions, so answers to an edited case file would otherwise mix with the old ones.
+  const inputsPath = path.join(outDir, "inputs.json");
+  const inputs = { runId: opts.runId, seed, casesSha256: sha256(JSON.stringify(opts.cases)), maxReviewRounds: opts.maxReviewRounds ?? ARM3_MAX_REVIEW_ROUNDS };
+  if (resume && existsSync(existingConfigsPath)) {
+    const before = existsSync(inputsPath) ? readFileSync(inputsPath, "utf8") : "missing";
+    if (before !== JSON.stringify(inputs, null, 2)) throw new Error(`cannot --resume ${outDir}: the run id, seed, cases or review rounds do not match inputs.json`);
+  }
+
   let adapter: Adapter;
   let proxyToClose: (() => Promise<void>) | null = null;
   if (opts.adapter) {
@@ -940,6 +946,7 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   // Written before the first call, so a crash cannot lose the salt behind ids already in use.
   // On --resume, reuse the exact blindingSalt from armKeyPath so blinded answer IDs stay identical.
   let blindingSalt: string;
+  let createdAt = new Date().toISOString();
   if (resume && existsSync(armKeyPath)) {
     const existingKey = JSON.parse(readFileSync(armKeyPath, "utf8")) as Partial<ArmKeyFile>;
     if (
@@ -951,6 +958,7 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
       throw new Error(`cannot --resume: ${armKeyPath} does not match runId=${opts.runId}, seed=${seed}, or has an invalid blindingSalt`);
     }
     blindingSalt = existingKey.blindingSalt;
+    createdAt = existingKey.createdAt ?? createdAt;
   } else if (resume && existsSync(existingConfigsPath)) {
     throw new Error(`cannot --resume ${outDir}: ${armKeyPath} is missing (blindingSalt cannot be regenerated)`);
   } else {
@@ -958,7 +966,7 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
   }
 
   const writeArmKey = (entries: ArmKeyEntry[], exclusive: boolean): ArmKeyFile => {
-    const key: ArmKeyFile = { runId: opts.runId, createdAt: new Date().toISOString(), seed, blindingSalt, entries };
+    const key: ArmKeyFile = { runId: opts.runId, createdAt, seed, blindingSalt, entries };
     if (exclusive) {
       writeFileSync(armKeyPath, JSON.stringify(key, null, 2), { mode: 0o600, flag: "wx" });
     } else {
@@ -970,6 +978,7 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
     writeArmKey([], true);
   }
   if (!existsSync(existingConfigsPath)) {
+    atomicWriteText(inputsPath, JSON.stringify(inputs, null, 2));
     atomicWriteText(existingConfigsPath, JSON.stringify(configs, null, 2));
   }
 
@@ -978,7 +987,6 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
     atomicWriteText(path.join(outDir, "blobs", `${answerSha256}.txt`), outcome.answerText);
     // The provider's full event streams: the only record of what each tool actually served.
     atomicWriteText(path.join(outDir, "transcripts", `${caseId}__${arm}__1.jsonl`), outcome.transcripts.join("\n"));
-    atomicWriteText(path.join(outDir, "ledgers", `${caseId}__${arm}__1.json`), JSON.stringify(outcome.ledger, null, 2));
     const cp: ArmCheckpoint = {
       caseId,
       arm,
@@ -991,6 +999,8 @@ export async function runFormalAblation(opts: AblationRunOptions): Promise<Ablat
       spreadChecked,
     };
     atomicWriteText(path.join(outDir, "checkpoints", `${caseId}__${arm}__1.json`), JSON.stringify(cp, null, 2));
+    // Last: --resume counts an arm as done when its ledger exists.
+    atomicWriteText(path.join(outDir, "ledgers", `${caseId}__${arm}__1.json`), JSON.stringify(outcome.ledger, null, 2));
   };
 
   const outcomesByCase = new Map<string, Record<FormalAblationArmId, ArmRunOutcome>>();
@@ -1182,6 +1192,8 @@ export interface ReadinessGateReport {
   passed: boolean;
   checks: {
     formalVerifierCompleted: { passed: boolean; actual: number; required: number; failingCaseIds: string[] };
+    /** Line 2: the independent planted-fault receipt for the verifier now in the tree. */
+    verifierCalibration: { passed: boolean; problems: string[] };
     formalGraphRetrieval: { passed: boolean; actual: number; required: number; retrievedCaseIds: string[] };
     capHitsPerArm: {
       passed: boolean;
@@ -1190,6 +1202,7 @@ export interface ReadinessGateReport {
       failingArms: FormalAblationArmId[];
     };
     arm3ReviewPerformed: { passed: boolean; actual: number; required: number; failingCaseIds: string[] };
+    /** Reported, not one of the five lines. */
     wordSpreadCompliance: {
       passed: boolean;
       compliantCases: number;
@@ -1229,6 +1242,42 @@ function attemptHitCap(a: Attempt, budget = FORMAL_ABLATION_BUDGET): boolean {
   return false;
 }
 
+/** The text of a tool result. Claude sends a list of text parts, and stringifying that would escape the JSON inside. */
+function toolResultText(content: unknown): string {
+  if (typeof content === "string") return content;
+  return (Array.isArray(content) ? (content as { text?: unknown }[]) : []).map((p) => (typeof p?.text === "string" ? p.text : "")).join("\n");
+}
+
+const CALIBRATED_FILES = { verifier: "verifier.ts", evaluator: "evaluator.ts", store: "edition-store.ts" } as const;
+
+const VerifierReceipt = z.object({
+  sha256: z.object({ verifier: z.string(), evaluator: z.string(), store: z.string() }),
+  overall: z.object({ caught: z.int(), faults: z.int(), falseAlarms: z.int(), sound: z.int() }),
+  perCheck: z.array(z.object({ name: z.string(), faults: z.int() })),
+});
+
+/**
+ * Section 1.3 line 2: at least 80% of at least 40 planted faults found, at least 5 planted in each of the seven checks,
+ * and false alarms on at most 10% of at least 40 sound items. A receipt for an older verifier says nothing about this one.
+ */
+export function checkVerifierCalibration(receiptPath: string | undefined, formalMcpDir: string): string[] {
+  if (!receiptPath) return ["no verifier calibration receipt given"];
+  const parsed = VerifierReceipt.safeParse(JSON.parse(readFileSync(receiptPath, "utf8")));
+  if (!parsed.success) return parsed.error.issues.map((i) => `receipt ${i.path.join(".")}: ${i.message}`);
+  const { overall, perCheck, sha256: hashes } = parsed.data;
+  const problems: string[] = [];
+  if (overall.faults < 40) problems.push(`${overall.faults} planted faults, needs 40`);
+  if (overall.sound < 40) problems.push(`${overall.sound} sound items, needs 40`);
+  if (overall.caught < 0.8 * overall.faults) problems.push(`found ${overall.caught}/${overall.faults} planted faults, needs 80%`);
+  if (overall.falseAlarms > 0.1 * overall.sound) problems.push(`false alarms on ${overall.falseAlarms}/${overall.sound} sound items, limit 10%`);
+  if (new Set(perCheck.map((c) => c.name)).size !== 7) problems.push("receipt does not cover the seven checks");
+  for (const c of perCheck) if (c.faults < 5) problems.push(`${c.name}: ${c.faults} planted faults, needs 5`);
+  for (const [name, file] of Object.entries(CALIBRATED_FILES) as [keyof typeof CALIBRATED_FILES, string][]) {
+    if (sha256(readFileSync(path.join(formalMcpDir, file), "utf8")) !== hashes[name]) problems.push(`${file} has changed since the calibration`);
+  }
+  return problems;
+}
+
 function transcriptRetrievedGraphObject(transcript: string): boolean {
   const events = transcript.split("\n").flatMap((line) => {
     try {
@@ -1246,27 +1295,28 @@ function transcriptRetrievedGraphObject(transcript: string): boolean {
         graphCallIds.add(part.id);
       }
       if (part.type === "tool_result" && graphCallIds.has(part.tool_use_id) && !part.is_error) {
-        const text = typeof part.content === "string" ? part.content : JSON.stringify(part.content ?? "");
-        // Explicit covered: false means the graph held nothing on the point.
-        if (/"covered"\s*:\s*false\b/i.test(text) || /not covered/i.test(text)) continue;
-        if (/"covered"\s*:\s*true\b/i.test(text) || /"(?:claims|links|supersessions|defeaters|openObjections)"\s*:\s*\[\s*\{/i.test(text)) {
-          return true;
-        }
+        const text = toolResultText(part.content);
+        // The first "covered" key is the reply's own. The quoted evidence below it may say "not covered" about anything.
+        if (/"covered"\s*:\s*(true|false)\b/.exec(text)?.[1] === "true") return true;
       }
     }
   }
   return false;
 }
 
+const READINESS_CASES = 12;
+
 /**
- * Automatically checks all 5 PREREGISTRATION.md Section 1.3 dev-12 readiness gate lines on a run directory:
- *   1. 100% (12/12) of `evidence_plus_formal` runs have a parseable argument and a completed verifier call.
- *   2. >= 8/12 `evidence_plus_formal` runs retrieve >= 1 relevant graph object.
- *   3. <= 1/12 runs per arm hit turn, call, or time caps.
- *   4. 100% (12/12) `evidence_plus_review` runs visibly perform the review pass.
- *   5. Reports actual turns, tool calls, tokens, wall time, and word-spread compliance by arm.
+ * Checks the five lines of PREREGISTRATION.md Section 1.3 on a run directory:
+ *   1. 12/12 `evidence_plus_formal` runs hold a parseable argument and a completed verifier call.
+ *   2. The verifier passed its independent planted-fault calibration (`verifierCalibrationPath`), at its present code.
+ *   3. >= 8/12 `evidence_plus_formal` runs retrieved a graph object. Whether it was relevant to the choice needs a reader.
+ *   4. <= 1/12 runs per arm hit the turn, call or time cap.
+ *   5. 12/12 `evidence_plus_review` runs show the review pass.
+ * It needs exactly 12 cases with all four arms. Use of turns, calls, tokens and time, and word spread, are reported beside it.
  */
-export function checkReadinessGate(runDir: string): ReadinessGateReport {
+export function checkReadinessGate(runDir: string, opts: { verifierCalibrationPath?: string; formalMcpDir?: string } = {}): ReadinessGateReport {
+  const formalMcpDir = opts.formalMcpDir ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../formal-mcp");
   const dir = path.resolve(runDir);
   const ledgersDir = path.join(dir, "ledgers");
   if (!existsSync(ledgersDir)) {
@@ -1292,8 +1342,8 @@ export function checkReadinessGate(runDir: string): ReadinessGateReport {
 
   const caseIds = [...new Set(ledgers.map((l) => l.caseId))].sort();
   const totalCases = caseIds.length;
-  const requiredGraphRetrievals = totalCases === 12 ? 8 : Math.ceil(totalCases * (8 / 12));
-  const maxCapHitsPerArm = totalCases <= 12 ? 1 : Math.floor(totalCases / 12);
+  const requiredGraphRetrievals = 8;
+  const maxCapHitsPerArm = 1;
 
   const ledgerByKey = new Map(ledgers.map((l) => [`${l.caseId}|${l.arm}`, l]));
   const loadCheckpoint = (caseId: string, arm: FormalAblationArmId): Partial<ArmCheckpoint> | null => {
@@ -1317,7 +1367,7 @@ export function checkReadinessGate(runDir: string): ReadinessGateReport {
     return extracted.ok ? normalizeFormat(extracted.answer).text : "";
   };
 
-  // Line 1 & Line 2: evidence_plus_formal verifier + graph retrieval
+  // Lines 1 and 3: the argument, the verifier call and graph retrieval
   const formalVerifierFailing: string[] = [];
   const formalGraphRetrieved: string[] = [];
   for (const caseId of caseIds) {
@@ -1325,11 +1375,18 @@ export function checkReadinessGate(runDir: string): ReadinessGateReport {
     const finalAttempt = l?.attempts.at(-1);
     const hasCompletedVerifier = Boolean(
       finalAttempt?.status === "ok" &&
-        finalAttempt.toolCalls.some((tc) => tc.name === VERIFIER_TOOL && tc.status === "ok" && isParseableJsonObject(tc.input)),
+        finalAttempt.toolCalls.some((tc) => tc.name === VERIFIER_TOOL && tc.status === "ok"),
     );
-    const buildCalls = finalAttempt?.toolCalls.filter((tc) => tc.name === "mcp__onco__build_argument_graph") ?? [];
-    const buildParseable = buildCalls.length === 0 || buildCalls.some((tc) => tc.status === "ok" && isParseableJsonObject(tc.input));
-    if (!hasCompletedVerifier || !buildParseable) {
+    // The server refuses a malformed argument, so one it accepted is parseable. It arrives by either tool.
+    const hasArgument = Boolean(
+      finalAttempt?.toolCalls.some(
+        (tc) =>
+          tc.status === "ok" &&
+          isParseableJsonObject(tc.input) &&
+          (tc.name === "mcp__onco__build_argument_graph" || (tc.name === VERIFIER_TOOL && Boolean((JSON.parse(tc.input) as { graph?: unknown }).graph))),
+      ),
+    );
+    if (!hasCompletedVerifier || !hasArgument) {
       formalVerifierFailing.push(caseId);
     }
 
@@ -1344,7 +1401,7 @@ export function checkReadinessGate(runDir: string): ReadinessGateReport {
     if (retrieved) formalGraphRetrieved.push(caseId);
   }
 
-  // Line 3 & Line 5: cap hits and metrics by arm
+  // Line 4: cap hits and metrics by arm
   const capHitsByArm: Record<FormalAblationArmId, number> = {
     evidence_only: 0,
     evidence_plus_formal: 0,
@@ -1407,7 +1464,7 @@ export function checkReadinessGate(runDir: string): ReadinessGateReport {
 
   const failingCapArms = FORMAL_ABLATION_ARM_IDS.filter((arm) => capHitsByArm[arm] > maxCapHitsPerArm);
 
-  // Line 4: 100% of evidence_plus_review runs visibly perform the review pass
+  // Line 5: 100% of evidence_plus_review runs visibly perform the review pass
   const arm3Failing: string[] = [];
   for (const caseId of caseIds) {
     const l = ledgerByKey.get(`${caseId}|evidence_plus_review`);
@@ -1422,7 +1479,7 @@ export function checkReadinessGate(runDir: string): ReadinessGateReport {
     if (!visiblyReviewed) arm3Failing.push(caseId);
   }
 
-  // Line 5 (word-spread compliance across all cases)
+  // Word-spread compliance across all cases (reported)
   const formatProblems: string[] = [];
   let compliantCases = 0;
   let maxObservedSpread = 0;
@@ -1447,27 +1504,29 @@ export function checkReadinessGate(runDir: string): ReadinessGateReport {
     else formatProblems.push(...probs);
   }
 
+  const calibrationProblems = checkVerifierCalibration(opts.verifierCalibrationPath, formalMcpDir);
   const line1Passed = formalVerifierFailing.length === 0;
-  const line2Passed = formalGraphRetrieved.length >= requiredGraphRetrievals;
-  const line3Passed = failingCapArms.length === 0;
-  const line4Passed = arm3Failing.length === 0;
-  const line5Passed = formatProblems.length === 0;
+  const line2Passed = calibrationProblems.length === 0;
+  const line3Passed = formalGraphRetrieved.length >= requiredGraphRetrievals;
+  const line4Passed = failingCapArms.length === 0;
+  const line5Passed = arm3Failing.length === 0;
 
   const failures: string[] = [];
+  if (totalCases !== READINESS_CASES) failures.push(`the gate needs ${READINESS_CASES} dev cases, found ${totalCases}`);
+  const invalid = configs.length ? checkFormalRuns(ledgers, configs, caseIds, 1) : ["configs.json is missing"];
+  if (invalid.length) failures.push(`run is not valid: ${invalid.join("; ")}`);
   if (!line1Passed) {
-    failures.push(`line 1 (verifier completed): ${totalCases - formalVerifierFailing.length}/${totalCases} passed (failing: ${formalVerifierFailing.join(", ")})`);
+    failures.push(`line 1 (argument and verifier): ${totalCases - formalVerifierFailing.length}/${totalCases} passed (failing: ${formalVerifierFailing.join(", ")})`);
   }
-  if (!line2Passed) {
-    failures.push(`line 2 (graph retrieval): ${formalGraphRetrieved.length}/${totalCases} retrieved a graph object (required >= ${requiredGraphRetrievals})`);
-  }
+  if (!line2Passed) failures.push(`line 2 (verifier calibration): ${calibrationProblems.join("; ")}`);
   if (!line3Passed) {
-    failures.push(`line 3 (cap hits): arms exceeding <= ${maxCapHitsPerArm} cap hits: ${failingCapArms.map((a) => `${a}=${capHitsByArm[a]}`).join(", ")}`);
+    failures.push(`line 3 (graph retrieval): ${formalGraphRetrieved.length}/${totalCases} retrieved a graph object (required >= ${requiredGraphRetrievals})`);
   }
   if (!line4Passed) {
-    failures.push(`line 4 (arm 3 review pass): ${totalCases - arm3Failing.length}/${totalCases} performed review (failing: ${arm3Failing.join(", ")})`);
+    failures.push(`line 4 (cap hits): arms exceeding <= ${maxCapHitsPerArm} cap hits: ${failingCapArms.map((a) => `${a}=${capHitsByArm[a]}`).join(", ")}`);
   }
   if (!line5Passed) {
-    failures.push(`line 5 (word-spread compliance): ${formatProblems.length} format/spread problems (max spread ${maxObservedSpread})`);
+    failures.push(`line 5 (arm 3 review pass): ${totalCases - arm3Failing.length}/${totalCases} performed review (failing: ${arm3Failing.join(", ")})`);
   }
 
   return {
@@ -1481,26 +1540,27 @@ export function checkReadinessGate(runDir: string): ReadinessGateReport {
         required: totalCases,
         failingCaseIds: formalVerifierFailing,
       },
+      verifierCalibration: { passed: line2Passed, problems: calibrationProblems },
       formalGraphRetrieval: {
-        passed: line2Passed,
+        passed: line3Passed,
         actual: formalGraphRetrieved.length,
         required: requiredGraphRetrievals,
         retrievedCaseIds: formalGraphRetrieved,
       },
       capHitsPerArm: {
-        passed: line3Passed,
+        passed: line4Passed,
         maxAllowedPerArm: maxCapHitsPerArm,
         byArm: capHitsByArm,
         failingArms: failingCapArms,
       },
       arm3ReviewPerformed: {
-        passed: line4Passed,
+        passed: line5Passed,
         actual: totalCases - arm3Failing.length,
         required: totalCases,
         failingCaseIds: arm3Failing,
       },
       wordSpreadCompliance: {
-        passed: line5Passed,
+        passed: formatProblems.length === 0,
         compliantCases,
         totalCases,
         maxObservedSpread,
@@ -1521,7 +1581,8 @@ const isMain =
   process.argv[1] &&
   fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 
-if (isMain) {
+// A function, because tsx cannot load a file with a top-level await.
+async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
       cases: { type: "string" },
@@ -1537,6 +1598,7 @@ if (isMain) {
       concurrency: { type: "string", default: String(DEFAULT_ABLATION_CONCURRENCY) },
       resume: { type: "boolean", default: false },
       "check-readiness": { type: "boolean", default: false },
+      "verifier-calibration": { type: "string" },
       proxy: { type: "string" },
       "dry-run": { type: "boolean", default: false },
     },
@@ -1544,10 +1606,10 @@ if (isMain) {
 
   if (values["check-readiness"]) {
     if (!values.out) {
-      console.error("Usage: ablation-runner.ts --check-readiness --out <run-dir>");
+      console.error("Usage: ablation-runner.ts --check-readiness --out <run-dir> --verifier-calibration <receipt.json>");
       process.exit(2);
     }
-    const report = checkReadinessGate(values.out);
+    const report = checkReadinessGate(values.out, { verifierCalibrationPath: values["verifier-calibration"] });
     console.log(JSON.stringify(report, null, 2));
     process.exit(report.passed ? 0 : 1);
   }
@@ -1557,7 +1619,7 @@ if (isMain) {
       "Usage: ablation-runner.ts --run-id <id> --cases <cases.json> --notes <notes.json> --out <run-dir> " +
         "[--arm-key <path>] [--blind-dir <dir>] [--base-prompt <file>] [--formal-protocol <file>] [--review-protocol <file>] " +
         "[--seed <n>] [--concurrency 1..3] [--resume] [--proxy <url>] [--dry-run]\n" +
-        "       ablation-runner.ts --check-readiness --out <run-dir>",
+        "       ablation-runner.ts --check-readiness --out <run-dir> --verifier-calibration <receipt.json>",
     );
     process.exit(2);
   }
@@ -1612,4 +1674,11 @@ if (isMain) {
     ),
   );
   if (result.parityProblems.length || result.formatProblems.length) process.exit(1);
+}
+
+if (isMain) {
+  main().catch((error: Error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
 }

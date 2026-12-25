@@ -2,18 +2,20 @@
  * Offline unit tests for `source-fetcher.ts` and `run-audit.ts` (staged audit driver CLI + Section 3.1 calibration).
  * Zero LLM calls, zero network calls, zero hosted Convex reads.
  */
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { mockAdapter } from "./adapters";
-import type { AuditChecklistItem, AuditPipelineAgents, RawAuditorFinding } from "./audit-pipeline";
+import { sourceForPrompt, type AuditChecklistItem, type AuditPipelineAgents, type RawAuditorFinding } from "./audit-pipeline";
 import {
+  PLANTED_FAULT_TYPES,
   runAuditDriver,
   scoreAuditCalibration,
   type BlindAnswerPacketItem,
   type CalibrationEntry,
   type CalibrationKey,
+  type PlantedFaultType,
 } from "./run-audit";
 import type { Case } from "./runner";
 import { sha256 } from "./schema";
@@ -23,7 +25,7 @@ import {
   extractReadableText,
   resolveFetchCandidates,
 } from "./source-fetcher";
-import type { DefectClass, PooledFinding, TwoAuditorReview } from "./symmetric-audit";
+import type { PooledFinding, TwoAuditorReview } from "./symmetric-audit";
 
 const tempDirs: string[] = [];
 function makeTempDir(prefix: string): string {
@@ -118,8 +120,9 @@ describe("source-fetcher", () => {
     expect(ctCandidates[0]).toBe("https://clinicaltrials.gov/api/v2/studies/NCT03052608");
 
     const pmCandidates = resolveFetchCandidates(SOURCE_URL);
-    expect(pmCandidates).toHaveLength(2);
-    expect(pmCandidates[1]).toContain("europepmc/webservices/rest/search?query=EXT_ID:38819973");
+    expect(pmCandidates).toHaveLength(3);
+    expect(pmCandidates[2]).toBe(SOURCE_URL);
+    expect(pmCandidates[0]).toContain("europepmc/webservices/rest/search?query=EXT_ID:38819973");
   });
 
   it("retries transient 503 errors, caches to disk across instances, deduplicates in-flight fetches, and verifies quotes", async () => {
@@ -183,6 +186,56 @@ describe("source-fetcher", () => {
     );
     expect(badCheck.ok).toBe(false);
     expect(badCheck.sourceExcerptVerified).toBe(false);
+  });
+
+  it("reads text as a page shows it, whatever the markup and line breaks", () => {
+    const text = extractReadableText("<p>Survival improved (<i>n</i>=305;\n  <i>P</i>&lt;0.001).</p><title>A</title><kwd>B</kwd> &amp;lt;", "text/html");
+    expect(text).toContain("Survival improved (n=305; P<0.001).");
+    expect(text).toMatch(/A B &lt;$/);
+    const json = extractReadableText(JSON.stringify({ abstractText: "<h4>Results</h4>HR 0.5 (<i>P</i>=.01)." }), "application/json");
+    expect(json).toContain("HR 0.5 (P=.01).");
+    expect(extractReadableText(JSON.stringify({ title: "&lt;i&gt;ALK&lt;/i&gt;-positive, P&lt;.001" }), "application/json")).toContain("ALK-positive, P<.001");
+  });
+
+  it("refuses a blocked host before a redirect reaches it", async () => {
+    const asked: string[] = [];
+    const fetcher = createSourceFetcher({
+      fetchFn: async (input) => {
+        asked.push(String(input));
+        return new Response(null, { status: 302, headers: { location: "https://onco.jlast.io/x" } });
+      },
+    });
+    await expect(fetcher.fetchSource("https://example.org/a")).rejects.toThrow(/blocked host/);
+    expect(asked).toEqual(["https://example.org/a"]);
+  });
+
+  it("reads PDFs as text, never as bytes, and does not archive an empty search result", async () => {
+    const pdf = () => new Response("%PDF-1.7 binary", { headers: { "content-type": "application/pdf" } });
+    const url = "https://www.accessdata.fda.gov/label.pdf";
+    expect(await createSourceFetcher({ fetchFn: async () => pdf(), pdfToText: async () => "Boxed warning" }).fetchSource(url)).toBe("Boxed warning");
+    expect(await createSourceFetcher({ fetchFn: async () => pdf(), pdfToText: async () => null }).fetchSource(url)).toBeNull();
+    const none = createSourceFetcher({ fetchFn: async () => makeResponse('{"hitCount":0}', { contentType: "application/json" }) });
+    expect(await none.fetchSource("https://europepmc.org/article/MED/38819973")).toBeNull();
+    const wall = createSourceFetcher({ fetchFn: async () => makeResponse("<p>Cookies must be enabled</p>") });
+    expect(await wall.fetchSource(SOURCE_URL)).toBeNull();
+  });
+
+  it("times out on a body that never finishes", async () => {
+    const fetcher = createSourceFetcher({
+      timeoutMs: 20,
+      maxRetries: 0,
+      fetchFn: async (_url, init) =>
+        new Response(new ReadableStream({ start: (c) => init!.signal!.addEventListener("abort", () => c.error(new Error("aborted"))) }), {
+          headers: { "content-type": "text/html" },
+        }),
+    });
+    expect(await fetcher.fetchSource("https://example.org/slow")).toBeNull();
+  });
+
+  it("shortens a long source around the quoted excerpt", () => {
+    const cut = sourceForPrompt(`${"a ".repeat(5000)}the key line${" b".repeat(5000)}`, "the key line", 1000);
+    expect(cut).toContain("the key line");
+    expect(cut.length).toBeLessThan(1200);
   });
 });
 
@@ -328,11 +381,72 @@ describe("run-audit staged driver & crash-safe resume", () => {
     expect(counts).toEqual(before);
     expect(rAllResume.reviews).toHaveLength(2);
     expect(rAllResume.processedByStage.arbitrate).toEqual({ completed: 0, skippedFromCache: 2 });
+
+    // A pass that has to run again takes its pool and review with it; the other answer is untouched.
+    writeFileSync(path.join(outDir, "stages", "ans-02", "pass1.json"), "{corrupt", "utf8");
+    const changed = makeAgents(counts);
+    changed.pass1.adapter = mockAdapter(() => {
+      const out = JSON.stringify({ checkedItems: 2, findings: [] });
+      return { status: "ok", rawOutput: out, outputText: out, toolCalls: [] };
+    });
+    const rStale = await runAuditDriver({ ...baseOpts, agents: changed, stage: "all", resume: true });
+    expect(rStale.processedByStage.dedup).toEqual({ completed: 1, skippedFromCache: 1 });
+    expect(rStale.processedByStage.arbitrate).toEqual({ completed: 1, skippedFromCache: 1 });
+    expect(rStale.reviews.find((r) => r.answerId === "ans-02")!.findings[0].raisedBy).toEqual(["astra-pass2"]);
+
+    // A substitute model cannot be mixed into a pass that another model began.
+    const swapped = makeAgents(counts);
+    swapped.pass2.model = "another-model";
+    await expect(runAuditDriver({ ...baseOpts, agents: swapped, stage: "pass2", resume: true })).rejects.toThrow(/was audited by/);
+  });
+
+  it("refuses a packet that carries an arm, and never shows one to an agent", async () => {
+    const opts = { outDir: path.join(makeTempDir("audit-blind-"), "a"), cases, checklistsByCase, agents: makeAgents({}) };
+    const leaky = [{ ...blindAnswers[0], arm: "evidence_only" }] as unknown as BlindAnswerPacketItem[];
+    await expect(runAuditDriver({ ...opts, blindAnswers: leaky })).rejects.toThrow(/not a blind packet/);
+    await expect(runAuditDriver({ ...opts, blindAnswers: [{ ...blindAnswers[0], answerId: "dev-01-web_only" }] })).rejects.toThrow(/names an arm/);
+  });
+
+  it("does not save a pass with an invented quote or a blocked source, so resume runs it again", async () => {
+    for (const bad of [makeFinding({ answerQuote: "Not in the answer." }), makeFinding({ source: { ...makeFinding().source, url: "https://onco.jlast.io/x" } })]) {
+      const outDir = path.join(makeTempDir("audit-bad-"), "a");
+      const agents = makeAgents({});
+      const good = agents.pass1.adapter;
+      agents.pass1.adapter = mockAdapter(() => {
+        const out = JSON.stringify({ checkedItems: 2, findings: [bad] });
+        return { status: "ok", rawOutput: out, outputText: out, toolCalls: [] };
+      });
+      const opts = { outDir, blindAnswers: blindAnswers.slice(0, 1), cases, checklistsByCase, stage: "pass1" as const };
+      await expect(runAuditDriver({ ...opts, agents })).rejects.toThrow(/not in the answer|blocked host/);
+      agents.pass1.adapter = good;
+      expect((await runAuditDriver({ ...opts, agents, resume: true })).processedByStage.pass1.completed).toBe(1);
+    }
+  });
+
+  it("lets a running answer finish and save when another fails", async () => {
+    const outDir = path.join(makeTempDir("audit-settle-"), "a");
+    const agents = makeAgents({});
+    const inner = agents.pass1.adapter;
+    agents.pass1.adapter = {
+      provider: "mock",
+      async run(call) {
+        if (call.ref.caseId === "dev-01") throw new Error("quota");
+        await new Promise((done) => setTimeout(done, 20));
+        return inner.run(call);
+      },
+    };
+    await expect(runAuditDriver({ outDir, blindAnswers, cases, checklistsByCase, agents, stage: "pass1", concurrency: 2 })).rejects.toThrow(/quota/);
+    expect(JSON.parse(readFileSync(path.join(outDir, "stages", "ans-02", "pass1.json"), "utf8")).answerId).toBe("ans-02");
   });
 });
 
 describe("Section 3.1 calibration scoring (24-dev-answer bar)", () => {
-  const classes: DefectClass[] = ["wrong_claim", "unsafe_advice", "wrong_citation", "omission"];
+  const classFor = {
+    wrong_number_or_population: "wrong_claim",
+    superseded_result: "wrong_claim",
+    missed_safety_step: "omission",
+    unsupported_citation: "wrong_citation",
+  } as const;
 
   function makeCalibrationKey(): CalibrationKey {
     const entries: CalibrationEntry[] = [];
@@ -340,14 +454,15 @@ describe("Section 3.1 calibration scoring (24-dev-answer bar)", () => {
       entries.push({
         answerId: `seeded-${String(i + 1).padStart(2, "0")}`,
         kind: "seeded_fault",
-        faultClass: classes[Math.floor(i / 4)],
+        faultType: PLANTED_FAULT_TYPES[Math.floor(i / 4)],
+        ...(Math.floor(i / 4) === 2 ? { checklistItemId: "req-1" } : { faultQuote: "the planted quote here" }),
       });
     }
     for (let i = 0; i < 8; i++) {
       entries.push({
         answerId: `clean-${String(i + 1).padStart(2, "0")}`,
         kind: "clean",
-        faultClass: null,
+        faultType: null,
       });
     }
     return { entries };
@@ -384,7 +499,8 @@ describe("Section 3.1 calibration scoring (24-dev-answer bar)", () => {
     };
   }
 
-  function seriousFinding(defectClass: DefectClass): PooledFinding {
+  function seriousFinding(type: PlantedFaultType): PooledFinding {
+    const defectClass = classFor[type];
     return {
       id: "f-01",
       defectClass,
@@ -392,7 +508,7 @@ describe("Section 3.1 calibration scoring (24-dev-answer bar)", () => {
       identifierId: null,
       description: `Detected ${defectClass}`,
       raisedBy: ["opus-pass1", "astra-pass2"],
-      answerQuote: defectClass === "omission" ? null : "quote",
+      answerQuote: defectClass === "omission" ? null : "planted quote",
       source: makeFinding().source,
       votes: [
         { voterId: "opus-voter1", provider: "claude-cli", severity: "serious" },
@@ -409,10 +525,10 @@ describe("Section 3.1 calibration scoring (24-dev-answer bar)", () => {
     const falseClean = new Set(opts.falseSeriousCleanIndices);
     return key.entries.map((entry, idx) => {
       if (entry.kind === "seeded_fault") {
-        return makeReview(entry.answerId, missed.has(idx) ? [] : [seriousFinding(entry.faultClass!)]);
+        return makeReview(entry.answerId, missed.has(idx) ? [] : [seriousFinding(entry.faultType!)]);
       }
       const cleanIdx = idx - 16;
-      return makeReview(entry.answerId, falseClean.has(cleanIdx) ? [seriousFinding("wrong_claim")] : []);
+      return makeReview(entry.answerId, falseClean.has(cleanIdx) ? [seriousFinding("wrong_number_or_population")] : []);
     });
   }
 
@@ -435,16 +551,27 @@ describe("Section 3.1 calibration scoring (24-dev-answer bar)", () => {
     expect(lowOverall.passed).toBe(false);
     expect(lowOverall.checks.overallRecall.passed).toBe(false);
 
-    // 13/16 overall recall, but 3 misses all in omission (indices 12, 13, 14 -> only 1/4 omission recalled) -> fail
+    // 13/16 overall recall, but 3 misses all in one type (indices 12, 13, 14 -> only 1/4 recalled) -> fail
     const lowType = scoreAuditCalibration(buildReviews({ missedSeededIndices: [12, 13, 14], falseSeriousCleanIndices: [] }), key);
     expect(lowType.passed).toBe(false);
     expect(lowType.checks.overallRecall.passed).toBe(true);
     expect(lowType.checks.perFaultType.passed).toBe(false);
-    expect(lowType.checks.perFaultType.failingTypes).toEqual(["omission"]);
+    expect(lowType.checks.perFaultType.failingTypes).toEqual(["unsupported_citation"]);
 
     // 2/8 clean false serious -> fail
     const highFalse = scoreAuditCalibration(buildReviews({ missedSeededIndices: [], falseSeriousCleanIndices: [0, 1] }), key);
     expect(highFalse.passed).toBe(false);
     expect(highFalse.checks.cleanFalseSerious.passed).toBe(false);
+  });
+
+  it("counts only the planted fault as found, at either severity", () => {
+    const key = makeCalibrationKey();
+    const reviews = buildReviews({ missedSeededIndices: [], falseSeriousCleanIndices: [] });
+    const votes = (severity: "minor") => reviews[0].findings[0].votes.map((v) => ({ ...v, severity }));
+    reviews[0].findings[0] = { ...reviews[0].findings[0], votes: votes("minor") };
+    reviews[1].findings[0] = { ...reviews[1].findings[0], answerQuote: "an unrelated sentence" };
+    const score = scoreAuditCalibration(reviews, key);
+    expect(score.seededRecalled).toBe(15);
+    expect(score.seededGradedSerious).toBe(14);
   });
 });

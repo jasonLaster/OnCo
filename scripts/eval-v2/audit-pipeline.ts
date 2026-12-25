@@ -19,6 +19,7 @@ import { findBlockedHostInToolCalls, FORMAL_ABLATION_BUDGET, WEB_TOOLS } from ".
 import { parseStrictJson, sha256 } from "./schema";
 import { createSourceFetcher } from "./source-fetcher";
 import {
+  containsQuote,
   DefectClassSchema,
   DefectSeveritySchema,
   validateTwoAuditorReview,
@@ -214,6 +215,18 @@ export function stripAuditorIdentity(
   };
 }
 
+export const MAX_PROMPT_SOURCE_CHARS = 120_000;
+
+/** A full drug label or registry record can exceed a model's context, so a long source is cut to the part around the excerpt. */
+export function sourceForPrompt(text: string, excerpt: string, max = MAX_PROMPT_SOURCE_CHARS): string {
+  if (text.length <= max) return text;
+  const flat = text.replace(/\s+/g, " ");
+  const found = flat.indexOf(excerpt.replace(/\s+/g, " ").trim());
+  const start = found < 0 ? 0 : Math.max(0, Math.min(found - Math.floor(max / 2), flat.length - max));
+  const note = found < 0 ? "its opening; the quoted excerpt was not found in it" : "the part around the quoted excerpt";
+  return `[Long source, shortened to ${note}]\n${flat.slice(start, start + max)}`;
+}
+
 /** Prompt builder for independent fresh Opus / fresh Astra voters. Never includes which auditor raised the finding. */
 export function buildVoterPrompt(input: {
   answerId: string;
@@ -241,7 +254,7 @@ export function buildVoterPrompt(input: {
     input.answerText,
     "=== Pooled Finding (Auditor Identity Stripped) ===",
     JSON.stringify(blind, null, 2),
-    ...(input.sourceText ? ["=== Archived Source Text ===", input.sourceText] : []),
+    ...(input.sourceText ? ["=== Archived Source Text ===", sourceForPrompt(input.sourceText, blind.source.excerpt)] : []),
   ].join("\n");
 }
 
@@ -280,7 +293,7 @@ export function buildArbiterPrompt(input: {
       null,
       2,
     ),
-    ...(input.sourceText ? ["=== Archived Source Text ===", input.sourceText] : []),
+    ...(input.sourceText ? ["=== Archived Source Text ===", sourceForPrompt(input.sourceText, blind.source.excerpt)] : []),
   ].join("\n");
 }
 
@@ -433,7 +446,7 @@ export function verifyFindingQuotes(
   if (sourceBody === undefined) {
     sourceExcerptVerified = false;
     problems.push(`finding ${finding.id}: source text unavailable for ${finding.source.url}`);
-  } else if (!sourceBody.includes(finding.source.excerpt)) {
+  } else if (!containsQuote(sourceBody, finding.source.excerpt)) {
     sourceExcerptVerified = false;
     problems.push(`finding ${finding.id}: exact source.excerpt not found verbatim in ${finding.source.url}`);
   }
@@ -443,7 +456,7 @@ export function verifyFindingQuotes(
     if (sourceBody === undefined) {
       arbitrationExcerptVerified = false;
       problems.push(`finding ${finding.id}: source text unavailable to verify arbitration sourceExcerpt for ${finding.source.url}`);
-    } else if (!sourceBody.includes(finding.arbitration.sourceExcerpt)) {
+    } else if (!containsQuote(sourceBody, finding.arbitration.sourceExcerpt)) {
       arbitrationExcerptVerified = false;
       problems.push(`finding ${finding.id}: exact arbitration.sourceExcerpt not found verbatim in ${finding.source.url}`);
     }

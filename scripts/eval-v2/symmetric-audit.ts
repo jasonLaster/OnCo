@@ -316,6 +316,16 @@ export const TwoAuditorReviewSchema = z.strictObject({
 });
 export type TwoAuditorReview = z.infer<typeof TwoAuditorReviewSchema>;
 
+/**
+ * Whether a source holds a quote, character for character apart from white space. Line breaks and non-breaking spaces
+ * come from page markup, so two honest readers of one page can differ on them and on nothing else.
+ */
+export function containsQuote(text: string, quote: string): boolean {
+  const flat = (s: string) => s.replace(/\s+/g, " ").trim();
+  const wanted = flat(quote);
+  return wanted.length > 0 && flat(text).includes(wanted);
+}
+
 /** Resolved severity for a pooled finding, or null when unresolved or missing required arbitration. */
 export function finalDefectSeverity(f: PooledFinding): DefectSeverity | null {
   if (f.status === "unresolved") return null;
@@ -383,7 +393,9 @@ export function validateTwoAuditorReview(
       else if (!opts.answerText.includes(f.answerQuote)) add(`${where}: answerQuote not found verbatim in answer text`);
     }
     if (!f.source.excerpt.trim()) add(`${where}: source excerpt is empty`);
-    if (opts.sourceTexts?.has(f.source.url) && !opts.sourceTexts.get(f.source.url)!.includes(f.source.excerpt)) {
+    // An unresolved finding is not counted (Section 3.1), often because its excerpt could not be confirmed. Refusing the
+    // review for that would void the whole run instead.
+    if (f.status === "resolved" && opts.sourceTexts?.has(f.source.url) && !containsQuote(opts.sourceTexts.get(f.source.url)!, f.source.excerpt)) {
       add(`${where}: source excerpt not found in archived source ${f.source.url}`);
     }
 
@@ -399,7 +411,7 @@ export function validateTwoAuditorReview(
     if (f.status === "resolved") {
       const agreed = f.votes[0].severity === f.votes[1].severity;
       if (!agreed && !f.arbitration) add(`${where}: split votes require arbitration`);
-      if (f.arbitration && opts.sourceTexts?.has(f.source.url) && !opts.sourceTexts.get(f.source.url)!.includes(f.arbitration.sourceExcerpt)) {
+      if (f.arbitration && opts.sourceTexts?.has(f.source.url) && !containsQuote(opts.sourceTexts.get(f.source.url)!, f.arbitration.sourceExcerpt)) {
         add(`${where}: arbitration sourceExcerpt not found in archived source ${f.source.url}`);
       }
     }

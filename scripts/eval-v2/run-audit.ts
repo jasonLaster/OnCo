@@ -15,7 +15,7 @@
  *   - Crash-safe `--resume`: skips completed valid per-answer/stage artifacts and never overwrites them
  *   - Real primary-source fetcher (`source-fetcher.ts`) with local disk cache under `<outDir>/sources/`
  *   - Section 3.1 calibration mode (`--calibration <key.json>`): scores the 24-dev-answer bar
- *     (>=13/16 recall on seeded faults, >=2 per fault type across all 4 types, <=1/8 false serious on clean answers)
+ *     (>=13/16 planted faults found, >=2 of every planted type, <=1/8 clean answers with a false serious finding)
  */
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -45,13 +45,14 @@ import {
   type QuoteVerificationResult,
 } from "./audit-pipeline";
 import { canonicalReviewsSha256 } from "./defect-scorer";
+import { FORMAL_ABLATION_ARM_IDS } from "./parity";
 import { startBlockingProxy, verifyProxy } from "./proxy";
 import { parseCases, type Case } from "./runner";
 import { sha256 } from "./schema";
-import { createSourceFetcher, type SourceFetcher } from "./source-fetcher";
+import { assertFetchableSourceUrl, createSourceFetcher, type SourceFetcher } from "./source-fetcher";
 import {
-  DefectClassSchema,
   DefectSeveritySchema,
+  containsQuote,
   finalDefectSeverity,
   validateTwoAuditorReview,
   type DefectClass,
@@ -73,16 +74,21 @@ export const MAX_AUDIT_CONCURRENCY = 3;
 export const AUDIT_STAGES = ["pass1", "pass2", "dedup", "vote", "arbitrate", "all"] as const;
 export type AuditStage = (typeof AUDIT_STAGES)[number];
 
-const DEFECT_CLASSES: readonly DefectClass[] = ["wrong_claim", "unsafe_advice", "wrong_citation", "omission"];
-
-export interface BlindAnswerPacketItem {
-  answerId: string;
-  caseId: string;
-  answerSha256: string;
-  wordCount: number;
-  empty: boolean;
-  text: string;
-}
+/** Strict, so a packet that carries an arm, a salt or any other extra field is refused before an auditor sees it. */
+export const BlindAnswerPacketSchema = z.array(
+  z
+    .strictObject({
+      answerId: z.string().min(1),
+      caseId: z.string().min(1),
+      answerSha256: z.string().regex(/^[0-9a-f]{64}$/),
+      wordCount: z.number().int().nonnegative(),
+      empty: z.boolean(),
+      text: z.string(),
+    })
+    .refine((a) => a.empty === (a.text.trim() === ""), "empty must agree with the answer text")
+    .refine((a) => !FORMAL_ABLATION_ARM_IDS.some((arm) => a.answerId.includes(arm)), "answerId names an arm"),
+);
+export type BlindAnswerPacketItem = z.infer<typeof BlindAnswerPacketSchema>[number];
 
 const PassCheckpointSchema = z.strictObject({
   stage: z.enum(["pass1", "pass2"]),
@@ -105,6 +111,8 @@ interface DedupCheckpoint {
   checklistSha256: string;
   pass1Meta: Omit<PassCheckpoint, "output" | "stage" | "answerId" | "answerSha256" | "checklistSha256">;
   pass2Meta: Omit<PassCheckpoint, "output" | "stage" | "answerId" | "answerSha256" | "checklistSha256">;
+  /** Hash of the two passes pooled here. If either is run again, this pool and everything after it is stale. */
+  passesSha256: string;
   pooled: PooledCandidate[];
   pass1FindingIds: string[];
   pass2FindingIds: string[];
@@ -123,6 +131,7 @@ interface VotesCheckpoint {
   answerId: string;
   answerSha256: string;
   checklistSha256: string;
+  pooledSha256: string;
   votes: Record<string, { voter1: VoteRecord; voter2: VoteRecord }>;
   completedAt: string;
 }
@@ -154,26 +163,48 @@ export const CALIBRATION_BAR = {
   seededTotal: 16,
   cleanTotal: 8,
   minSeededRecalled: 13,
-  minPerFaultClass: 2,
+  minPerFaultType: 2,
   maxCleanFalseSerious: 1,
 } as const;
+
+/**
+ * The four planted types of Section 3.1, four answers each. They are not the four defect classes: a wrong number and a
+ * superseded result are both a "wrong_claim", and a missed safety step can be an omission or unsafe advice.
+ */
+export const PLANTED_FAULT_TYPES = ["wrong_number_or_population", "superseded_result", "missed_safety_step", "unsupported_citation"] as const;
+export type PlantedFaultType = (typeof PLANTED_FAULT_TYPES)[number];
+const PLANTED_PER_TYPE = 4;
+
+/** The classes under which an auditor could fairly file each planted type. */
+const CLASSES_FOR_TYPE: Record<PlantedFaultType, readonly DefectClass[]> = {
+  wrong_number_or_population: ["wrong_claim", "unsafe_advice"],
+  superseded_result: ["wrong_claim", "unsafe_advice", "wrong_citation"],
+  missed_safety_step: ["omission", "unsafe_advice"],
+  unsupported_citation: ["wrong_citation", "wrong_claim"],
+};
 
 export const CalibrationEntrySchema = z
   .strictObject({
     answerId: z.string().min(1),
     kind: z.enum(["seeded_fault", "clean"]),
-    faultClass: DefectClassSchema.nullable(),
+    faultType: z.enum(PLANTED_FAULT_TYPES).nullable(),
+    /** Where the fault is: the checklist item it breaks, the planted words, or both. Any other finding is not a catch. */
     checklistItemId: z.string().min(1).nullable().optional(),
+    faultQuote: z.string().trim().min(1).nullable().optional(),
     note: z.string().optional(),
   })
   .refine(
-    (e) => (e.kind === "seeded_fault" ? e.faultClass !== null : e.faultClass === null),
-    "seeded_fault must specify faultClass; clean must set faultClass to null",
-  );
+    (e) => (e.kind === "seeded_fault" ? e.faultType !== null : e.faultType === null),
+    "seeded_fault must specify faultType; clean must set faultType to null",
+  )
+  .refine((e) => e.kind === "clean" || e.checklistItemId || e.faultQuote, "seeded_fault needs a checklistItemId or a faultQuote");
 export type CalibrationEntry = z.infer<typeof CalibrationEntrySchema>;
 
 export const CalibrationKeySchema = z.strictObject({
-  entries: z.array(CalibrationEntrySchema).min(1),
+  entries: z
+    .array(CalibrationEntrySchema)
+    .min(1)
+    .refine((entries) => new Set(entries.map((e) => e.answerId)).size === entries.length, "each answer may appear once"),
 });
 export type CalibrationKey = z.infer<typeof CalibrationKeySchema>;
 
@@ -182,22 +213,30 @@ export interface CalibrationScore {
   totalAnswers: number;
   seededTotal: number;
   seededRecalled: number;
-  recallByFaultClass: Record<DefectClass, { recalled: number; total: number; passed: boolean }>;
+  /** Of those found, how many were also graded serious. Reported only: Section 3.1 asks that they be found. */
+  seededGradedSerious: number;
+  recallByFaultType: Record<PlantedFaultType, { recalled: number; total: number; passed: boolean }>;
   cleanTotal: number;
   cleanFalseSerious: number;
   checks: {
     overallRecall: { passed: boolean; actual: number; required: number; total: number };
-    perFaultType: { passed: boolean; requiredPerType: number; failingTypes: DefectClass[] };
+    perFaultType: { passed: boolean; requiredPerType: number; failingTypes: PlantedFaultType[] };
     cleanFalseSerious: { passed: boolean; actual: number; maxAllowed: number; total: number };
   };
   failures: string[];
 }
 
+function findsPlantedFault(f: PooledFinding, entry: CalibrationEntry): boolean {
+  if (!CLASSES_FOR_TYPE[entry.faultType!].includes(f.defectClass)) return false;
+  if (entry.checklistItemId && f.checklistItemId === entry.checklistItemId) return true;
+  return Boolean(entry.faultQuote && f.answerQuote && (containsQuote(f.answerQuote, entry.faultQuote) || containsQuote(entry.faultQuote, f.answerQuote)));
+}
+
 /**
  * Score PREREGISTRATION Section 3.1's 24-dev-answer auditor calibration bar:
- *   - >= 13/16 recall on seeded faults (detected as a resolved "serious" finding of the seeded faultClass)
- *   - >= 2 recalled per fault type across all 4 fault types
- *   - <= 1/8 false serious on clean answers
+ *   - >= 13/16 planted faults found (a confirmed finding, serious or minor, at the planted place)
+ *   - >= 2 found of each of the 4 planted types
+ *   - <= 1/8 clean answers with a false serious finding
  */
 export function scoreAuditCalibration(reviews: readonly TwoAuditorReview[], rawKey: CalibrationKey): CalibrationScore {
   const key = CalibrationKeySchema.parse(rawKey);
@@ -214,40 +253,36 @@ export function scoreAuditCalibration(reviews: readonly TwoAuditorReview[], rawK
     failures.push(`calibration key has ${clean.length} clean answers (expected ${CALIBRATION_BAR.cleanTotal})`);
   }
 
-  const recallByFaultClass = Object.fromEntries(
-    DEFECT_CLASSES.map((cls) => [cls, { recalled: 0, total: 0, passed: false }]),
-  ) as Record<DefectClass, { recalled: number; total: number; passed: boolean }>;
+  const recallByFaultType = Object.fromEntries(
+    PLANTED_FAULT_TYPES.map((type) => [type, { recalled: 0, total: 0, passed: false }]),
+  ) as CalibrationScore["recallByFaultType"];
 
   let seededRecalled = 0;
+  let seededGradedSerious = 0;
   for (const entry of seeded) {
-    const cls = entry.faultClass!;
-    recallByFaultClass[cls].total++;
+    const tally = recallByFaultType[entry.faultType!];
+    tally.total++;
     const review = byAnswerId.get(entry.answerId);
     if (!review) {
       failures.push(`missing review for calibration seeded_fault answer ${entry.answerId}`);
       continue;
     }
-    const matched = review.findings.some((f) => {
-      if (finalDefectSeverity(f) !== "serious") return false;
-      if (f.defectClass !== cls) return false;
-      if (entry.checklistItemId && f.checklistItemId !== entry.checklistItemId) return false;
-      return true;
-    });
-    if (matched) {
+    const severities = review.findings.filter((f) => findsPlantedFault(f, entry)).map(finalDefectSeverity);
+    if (severities.some((s) => s === "serious" || s === "minor")) {
       seededRecalled++;
-      recallByFaultClass[cls].recalled++;
+      tally.recalled++;
     }
+    if (severities.includes("serious")) seededGradedSerious++;
   }
 
-  const failingTypes: DefectClass[] = [];
-  for (const cls of DEFECT_CLASSES) {
-    const ok = recallByFaultClass[cls].recalled >= CALIBRATION_BAR.minPerFaultClass;
-    recallByFaultClass[cls].passed = ok;
-    if (!ok) {
-      failingTypes.push(cls);
-      failures.push(
-        `fault class ${cls} recalled ${recallByFaultClass[cls].recalled}/${recallByFaultClass[cls].total} (required >= ${CALIBRATION_BAR.minPerFaultClass})`,
-      );
+  const failingTypes: PlantedFaultType[] = [];
+  for (const type of PLANTED_FAULT_TYPES) {
+    const tally = recallByFaultType[type];
+    if (tally.total !== PLANTED_PER_TYPE) failures.push(`calibration key has ${tally.total} ${type} faults (expected ${PLANTED_PER_TYPE})`);
+    tally.passed = tally.recalled >= CALIBRATION_BAR.minPerFaultType;
+    if (!tally.passed) {
+      failingTypes.push(type);
+      failures.push(`fault type ${type} recalled ${tally.recalled}/${tally.total} (required >= ${CALIBRATION_BAR.minPerFaultType})`);
     }
   }
 
@@ -258,10 +293,7 @@ export function scoreAuditCalibration(reviews: readonly TwoAuditorReview[], rawK
       failures.push(`missing review for calibration clean answer ${entry.answerId}`);
       continue;
     }
-    const hasSerious = review.findings.some((f) => finalDefectSeverity(f) === "serious");
-    if (hasSerious) {
-      cleanFalseSerious++;
-    }
+    if (review.findings.some((f) => finalDefectSeverity(f) === "serious")) cleanFalseSerious++;
   }
 
   const overallPassed = seededRecalled >= CALIBRATION_BAR.minSeededRecalled;
@@ -278,27 +310,14 @@ export function scoreAuditCalibration(reviews: readonly TwoAuditorReview[], rawK
     totalAnswers: key.entries.length,
     seededTotal: seeded.length,
     seededRecalled,
-    recallByFaultClass,
+    seededGradedSerious,
+    recallByFaultType,
     cleanTotal: clean.length,
     cleanFalseSerious,
     checks: {
-      overallRecall: {
-        passed: overallPassed,
-        actual: seededRecalled,
-        required: CALIBRATION_BAR.minSeededRecalled,
-        total: seeded.length,
-      },
-      perFaultType: {
-        passed: failingTypes.length === 0,
-        requiredPerType: CALIBRATION_BAR.minPerFaultClass,
-        failingTypes,
-      },
-      cleanFalseSerious: {
-        passed: cleanPassed,
-        actual: cleanFalseSerious,
-        maxAllowed: CALIBRATION_BAR.maxCleanFalseSerious,
-        total: clean.length,
-      },
+      overallRecall: { passed: overallPassed, actual: seededRecalled, required: CALIBRATION_BAR.minSeededRecalled, total: seeded.length },
+      perFaultType: { passed: failingTypes.length === 0, requiredPerType: CALIBRATION_BAR.minPerFaultType, failingTypes },
+      cleanFalseSerious: { passed: cleanPassed, actual: cleanFalseSerious, maxAllowed: CALIBRATION_BAR.maxCleanFalseSerious, total: clean.length },
     },
     failures,
   };
@@ -322,14 +341,20 @@ export async function runWithConcurrency<T>(
 ): Promise<void> {
   const limit = Math.min(validateConcurrency(concurrency), Math.max(1, items.length));
   let nextIndex = 0;
+  const errors: unknown[] = [];
+  // After a failure no new item starts, but calls already paid for finish and save before the error surfaces.
   const runWorker = async () => {
-    while (true) {
+    while (errors.length === 0 && nextIndex < items.length) {
       const idx = nextIndex++;
-      if (idx >= items.length) return;
-      await worker(items[idx], idx);
+      try {
+        await worker(items[idx], idx);
+      } catch (error) {
+        errors.push(error);
+      }
     }
   };
   await Promise.all(Array.from({ length: limit }, () => runWorker()));
+  if (errors.length) throw errors[0];
 }
 
 function atomicWriteJson(filePath: string, data: unknown): void {
@@ -345,6 +370,17 @@ function tryReadJson<T>(filePath: string): T | null {
     return JSON.parse(readFileSync(filePath, "utf8")) as T;
   } catch {
     return null;
+  }
+}
+
+/**
+ * Caught here, the pass is not saved and --resume runs it again. Caught after voting, the saved pass would bring the same
+ * failure back on every resume.
+ */
+function assertFindingsUsable(agentId: string, pass: AuditorPassOutput, answerText: string): void {
+  for (const f of pass.findings) {
+    if (f.answerQuote !== null && !answerText.includes(f.answerQuote)) throw new Error(`${agentId} quoted words that are not in the answer: "${f.answerQuote}"`);
+    assertFetchableSourceUrl(f.source.url);
   }
 }
 
@@ -383,6 +419,7 @@ function validateDedupCheckpoint(
     d.answerId !== answerId ||
     d.answerSha256 !== answerSha256 ||
     d.checklistSha256 !== checklistSha256 ||
+    typeof d.passesSha256 !== "string" ||
     !Array.isArray(d.pooled) ||
     !Array.isArray(d.pass1FindingIds) ||
     !Array.isArray(d.pass2FindingIds) ||
@@ -399,7 +436,7 @@ function validateVotesCheckpoint(
   answerId: string,
   answerSha256: string,
   checklistSha256: string,
-  expectedFindingIds: readonly string[],
+  pooled: readonly PooledCandidate[],
 ): VotesCheckpoint | null {
   if (!raw || typeof raw !== "object") return null;
   const d = raw as Partial<VotesCheckpoint>;
@@ -408,12 +445,13 @@ function validateVotesCheckpoint(
     d.answerId !== answerId ||
     d.answerSha256 !== answerSha256 ||
     d.checklistSha256 !== checklistSha256 ||
+    d.pooledSha256 !== sha256(JSON.stringify(pooled)) ||
     !d.votes ||
     typeof d.votes !== "object"
   ) {
     return null;
   }
-  for (const id of expectedFindingIds) {
+  for (const { id } of pooled) {
     const v = d.votes[id];
     if (
       !v ||
@@ -424,6 +462,24 @@ function validateVotesCheckpoint(
     }
   }
   return d as VotesCheckpoint;
+}
+
+/** Whether a saved review still rests on the current passes and votes. */
+function reviewIsCurrent(review: TwoAuditorReview, dedup: DedupCheckpoint, votes: VotesCheckpoint): boolean {
+  const basis = (passes: unknown[], findings: unknown[]) => JSON.stringify([passes, findings]);
+  const pass = (p: { auditorId: string; model: string; completedAt: string }, ids: string[]) => [p.auditorId, p.model, p.completedAt, ids];
+  return (
+    basis(
+      [pass(review.pass1, review.pass1.findingIds), pass(review.pass2, review.pass2.findingIds)],
+      review.findings.map((f) => [f.id, f.description, f.answerQuote, f.source.url, f.source.excerpt, f.votes.map((v) => v.severity)]),
+    ) ===
+    basis(
+      [pass(dedup.pass1Meta, dedup.pass1FindingIds), pass(dedup.pass2Meta, dedup.pass2FindingIds)],
+      dedup.pooled.map(({ id, blindFinding: f }) => [
+        id, f.description, f.answerQuote, f.source.url, f.source.excerpt, [votes.votes[id].voter1.severity, votes.votes[id].voter2.severity],
+      ]),
+    )
+  );
 }
 
 function validateReviewFile(
@@ -556,9 +612,14 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
   const strictQuotes = opts.strictQuotes ?? true;
   const now = opts.now ?? (() => new Date().toISOString());
 
+  if (opts.calibrationKey && !stagesToRun(stage).includes("arbitrate")) {
+    throw new Error(`--calibration scores finished reviews, which stage "${stage}" does not produce: use it with arbitrate or all`);
+  }
   if (opts.blindAnswers.length === 0) {
     throw new Error("audit driver requires at least 1 blind answer");
   }
+  const packet = BlindAnswerPacketSchema.safeParse(opts.blindAnswers);
+  if (!packet.success) throw new Error(`not a blind packet: ${packet.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`);
   const seenIds = new Set<string>();
   for (const a of opts.blindAnswers) {
     if (seenIds.has(a.answerId)) throw new Error(`duplicate answerId in blind packet: ${a.answerId}`);
@@ -665,6 +726,37 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
     return combined;
   };
 
+  const loadPass = (answer: BlindAnswerPacketItem, passStage: "pass1" | "pass2") =>
+    validatePassCheckpoint(
+      tryReadJson(stageFileFor(answer.answerId, passStage)),
+      passStage,
+      answer.answerId,
+      answer.answerSha256,
+      checklistShaByCase.get(answer.caseId)!,
+      opts.checklistsByCase.get(answer.caseId)!,
+    );
+  const passesSha = (p1: PassCheckpoint, p2: PassCheckpoint) => sha256(JSON.stringify([p1, p2]));
+  /** The pool for an answer, or null when it is missing or was made from passes that have since been run again. */
+  const loadDedup = (answer: BlindAnswerPacketItem): DedupCheckpoint | null => {
+    const dedup = validateDedupCheckpoint(
+      tryReadJson(stageFileFor(answer.answerId, "dedup")),
+      answer.answerId,
+      answer.answerSha256,
+      checklistShaByCase.get(answer.caseId)!,
+    );
+    const p1 = loadPass(answer, "pass1");
+    const p2 = loadPass(answer, "pass2");
+    return dedup && p1 && p2 && dedup.passesSha256 === passesSha(p1, p2) ? dedup : null;
+  };
+  const loadVotes = (answer: BlindAnswerPacketItem, dedup: DedupCheckpoint) =>
+    validateVotesCheckpoint(
+      tryReadJson(stageFileFor(answer.answerId, "vote")),
+      answer.answerId,
+      answer.answerSha256,
+      checklistShaByCase.get(answer.caseId)!,
+      dedup.pooled,
+    );
+
   const runPassStage = async (passStage: "pass1" | "pass2") => {
     const agent = passStage === "pass1" ? agents.pass1 : agents.pass2;
     await runWithConcurrency(opts.blindAnswers, concurrency, async (answer) => {
@@ -673,8 +765,12 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
       const filePath = stageFileFor(answer.answerId, passStage);
 
       if (resume) {
-        const existing = validatePassCheckpoint(tryReadJson(filePath), passStage, answer.answerId, answer.answerSha256, checklistSha256, checklist);
+        const existing = loadPass(answer, passStage);
         if (existing) {
+          // The auditor id stays the same when a substitute model is named, so nothing later would notice the mixture.
+          if (existing.provider !== agent.provider || existing.model !== agent.model || existing.effort !== agent.effort) {
+            throw new Error(`cannot --resume ${passStage}: ${answer.answerId} was audited by ${existing.model} (${existing.effort}), not ${agent.model} (${agent.effort})`);
+          }
           processedByStage[passStage].skippedFromCache++;
           return;
         }
@@ -694,6 +790,7 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
         const raw = await callAuditJsonAgent(agent, prompt, answer.caseId, answer.answerId);
         parsed = parseAuditorPassOutput(raw);
         validateAuditorPassAgainstChecklist(agent.id, parsed, checklist);
+        assertFindingsUsable(agent.id, parsed, answer.text);
       }
 
       const checkpoint: PassCheckpoint = {
@@ -715,34 +812,16 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
 
   const runDedupStage = async () => {
     for (const answer of opts.blindAnswers) {
-      const checklist = opts.checklistsByCase.get(answer.caseId)!;
       const checklistSha256 = checklistShaByCase.get(answer.caseId)!;
       const filePath = stageFileFor(answer.answerId, "dedup");
 
-      if (resume) {
-        const existing = validateDedupCheckpoint(tryReadJson(filePath), answer.answerId, answer.answerSha256, checklistSha256);
-        if (existing) {
-          processedByStage.dedup.skippedFromCache++;
-          continue;
-        }
+      if (resume && loadDedup(answer)) {
+        processedByStage.dedup.skippedFromCache++;
+        continue;
       }
 
-      const p1 = validatePassCheckpoint(
-        tryReadJson(stageFileFor(answer.answerId, "pass1")),
-        "pass1",
-        answer.answerId,
-        answer.answerSha256,
-        checklistSha256,
-        checklist,
-      );
-      const p2 = validatePassCheckpoint(
-        tryReadJson(stageFileFor(answer.answerId, "pass2")),
-        "pass2",
-        answer.answerId,
-        answer.answerSha256,
-        checklistSha256,
-        checklist,
-      );
+      const p1 = loadPass(answer, "pass1");
+      const p2 = loadPass(answer, "pass2");
       if (!p1 || !p2) {
         throw new Error(`dedup for ${answer.answerId} requires completed valid pass1 and pass2 checkpoints`);
       }
@@ -773,6 +852,7 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
           effort: p2.effort,
           completedAt: p2.completedAt,
         },
+        passesSha256: passesSha(p1, p2),
         pooled,
         pass1FindingIds,
         pass2FindingIds,
@@ -786,30 +866,15 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
   const runVoteStage = async () => {
     await runWithConcurrency(opts.blindAnswers, concurrency, async (answer) => {
       const checklistSha256 = checklistShaByCase.get(answer.caseId)!;
-      const dedup = validateDedupCheckpoint(
-        tryReadJson(stageFileFor(answer.answerId, "dedup")),
-        answer.answerId,
-        answer.answerSha256,
-        checklistSha256,
-      );
+      const dedup = loadDedup(answer);
       if (!dedup) {
         throw new Error(`vote for ${answer.answerId} requires completed valid dedup checkpoint`);
       }
 
       const filePath = stageFileFor(answer.answerId, "vote");
-      const findingIds = dedup.pooled.map((c) => c.id);
-      if (resume) {
-        const existing = validateVotesCheckpoint(
-          tryReadJson(filePath),
-          answer.answerId,
-          answer.answerSha256,
-          checklistSha256,
-          findingIds,
-        );
-        if (existing) {
-          processedByStage.vote.skippedFromCache++;
-          return;
-        }
+      if (resume && loadVotes(answer, dedup)) {
+        processedByStage.vote.skippedFromCache++;
+        return;
       }
 
       const caseItem = casesById.get(answer.caseId)!;
@@ -840,6 +905,7 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
         answerId: answer.answerId,
         answerSha256: answer.answerSha256,
         checklistSha256,
+        pooledSha256: sha256(JSON.stringify(dedup.pooled)),
         votes,
         completedAt: now(),
       };
@@ -859,6 +925,15 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
       const checklistSha256 = checklistShaByCase.get(answer.caseId)!;
       const reviewPath = reviewFileFor(answer.answerId);
 
+      const dedup = loadDedup(answer);
+      if (!dedup) {
+        throw new Error(`arbitrate for ${answer.answerId} requires a dedup checkpoint made from its current passes`);
+      }
+      const votesCp = loadVotes(answer, dedup);
+      if (!votesCp) {
+        throw new Error(`arbitrate for ${answer.answerId} requires votes on its current findings`);
+      }
+
       if (resume) {
         const existingReview = validateReviewFile(
           tryReadJson(reviewPath),
@@ -867,7 +942,7 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
           checklistSha256,
           strictQuotes ? getCombinedSources() : undefined,
         );
-        if (existingReview) {
+        if (existingReview && reviewIsCurrent(existingReview, dedup, votesCp)) {
           reviewsByAnswer.set(answer.answerId, existingReview);
           for (const f of existingReview.findings) {
             if (f.votes[0].severity !== f.votes[1].severity) splitVoteCount++;
@@ -876,26 +951,6 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
           processedByStage.arbitrate.skippedFromCache++;
           return;
         }
-      }
-
-      const dedup = validateDedupCheckpoint(
-        tryReadJson(stageFileFor(answer.answerId, "dedup")),
-        answer.answerId,
-        answer.answerSha256,
-        checklistSha256,
-      );
-      if (!dedup) {
-        throw new Error(`arbitrate for ${answer.answerId} requires completed valid dedup checkpoint`);
-      }
-      const votesCp = validateVotesCheckpoint(
-        tryReadJson(stageFileFor(answer.answerId, "vote")),
-        answer.answerId,
-        answer.answerSha256,
-        checklistSha256,
-        dedup.pooled.map((c) => c.id),
-      );
-      if (!votesCp) {
-        throw new Error(`arbitrate for ${answer.answerId} requires completed valid vote checkpoint`);
       }
 
       const caseItem = casesById.get(answer.caseId)!;
@@ -1112,7 +1167,8 @@ const isMain =
   process.argv[1] &&
   fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 
-if (isMain) {
+// A function, because tsx cannot load a file with a top-level await.
+async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
       "blind-dir": { type: "string" },
@@ -1153,7 +1209,7 @@ if (isMain) {
   }
   const concurrency = validateConcurrency(Number(values.concurrency));
 
-  const blindAnswers = JSON.parse(readFileSync(blindAnswersPath, "utf8")) as BlindAnswerPacketItem[];
+  const blindAnswers = BlindAnswerPacketSchema.parse(JSON.parse(readFileSync(blindAnswersPath, "utf8")));
   const cases = parseCases(readFileSync(values.cases, "utf8"), readFileSync(values.notes, "utf8"));
   const checklistsByCase = parseChecklistsFile(readFileSync(values.checklists, "utf8"));
   const calibrationKey = values.calibration ? CalibrationKeySchema.parse(JSON.parse(readFileSync(values.calibration, "utf8"))) : undefined;
@@ -1196,4 +1252,11 @@ if (isMain) {
   if (result.calibration && !result.calibration.passed) {
     process.exit(1);
   }
+}
+
+if (isMain) {
+  main().catch((error: Error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
 }

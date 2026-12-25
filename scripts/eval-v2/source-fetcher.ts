@@ -13,6 +13,7 @@
  *
  * Supports an injected `fetchFn` so all unit tests run 100% offline with zero network calls.
  */
+import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -27,7 +28,7 @@ export const DEFAULT_FETCH_MAX_RETRIES = 2;
 export const DEFAULT_FETCH_RETRY_DELAY_MS = 500;
 export const MAX_SOURCE_BODY_BYTES = 4 * 1024 * 1024; // 4 MiB cap per archived source
 
-const DEFAULT_USER_AGENT = "OnCoEvalAuditor/1.0 (+https://pubmed.ncbi.nlm.nih.gov/; clinical-source-verification)";
+const DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; source-verification/1.0)";
 
 export interface ArchivedSourceRecord {
   url: string;
@@ -50,6 +51,8 @@ export interface SourceFetcherOptions {
   retryDelayMs?: number;
   /** Injectable fetch implementation for offline tests. Defaults to `globalThis.fetch`. */
   fetchFn?: typeof fetch;
+  /** Injectable PDF reader. Defaults to the `pdftotext` command. */
+  pdfToText?: (pdf: Buffer) => Promise<string | null>;
   /** Injectable clock for deterministic tests. */
   now?: () => string;
   /** Optional sleep override for fast unit tests. */
@@ -106,7 +109,6 @@ const HTML_ENTITIES: Record<string, string> = {
   "&lt;": "<",
   "&gt;": ">",
   "&quot;": '"',
-  "&#39;": "'",
   "&apos;": "'",
   "&nbsp;": " ",
   "&ndash;": "–",
@@ -115,20 +117,28 @@ const HTML_ENTITIES: Record<string, string> = {
   "&le;": "≤",
   "&ge;": "≥",
   "&times;": "×",
+  "&minus;": "−",
+  "&middot;": "·",
+  "&lsquo;": "‘",
+  "&rsquo;": "’",
+  "&ldquo;": "“",
+  "&rdquo;": "”",
+  "&alpha;": "α",
+  "&beta;": "β",
+  "&gamma;": "γ",
 };
 
+/** One pass, so text that itself shows an entity (`&amp;lt;`) is decoded once. */
 function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&(?:amp|lt|gt|quot|#39|apos|nbsp|ndash|mdash|plusmn|le|ge|times);/gi, (m) => HTML_ENTITIES[m.toLowerCase()] ?? m)
-    .replace(/&#(\d+);/g, (_, dec) => {
-      const code = Number(dec);
-      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : _;
-    })
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
-      const code = parseInt(hex, 16);
-      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : _;
-    });
+  return text.replace(/&(?:#(\d+)|#x([0-9a-f]+)|[a-z]+);/gi, (m, dec?: string, hex?: string) => {
+    if (!dec && !hex) return HTML_ENTITIES[m.toLowerCase()] ?? m;
+    const code = dec ? Number(dec) : parseInt(hex!, 16);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : m;
+  });
 }
+
+/** Tags that sit inside a word or a phrase: `(<i>n</i>=5)` reads "(n=5)". Any other tag separates words. */
+const INLINE_TAGS = /<\/?(?:a|abbr|b|bold|em|font|i|italic|mark|sc|small|span|strong|sub|sup|u|xref)\b[^>]*>/gi;
 
 /**
  * Convert raw HTTP response body (HTML, XML, JSON, or plain text) into clean searchable text
@@ -143,7 +153,9 @@ export function extractReadableText(body: string, contentType = ""): string {
       const strings: string[] = [];
       const walk = (v: unknown) => {
         if (typeof v === "string") {
-          const trimmed = v.trim();
+          // Europe PMC returns abstracts and titles with markup, sometimes escaped, inside the JSON string.
+          const unescaped = v.replace(/&lt;(\/?[a-z][a-z0-9]*)&gt;/gi, "<$1>");
+          const trimmed = /<\/[a-z][a-z0-9]*>/i.test(unescaped) ? extractReadableText(unescaped, "text/html") : decodeHtmlEntities(v).trim();
           if (trimmed) strings.push(trimmed);
         } else if (Array.isArray(v)) {
           for (const item of v) walk(item);
@@ -167,6 +179,8 @@ export function extractReadableText(body: string, contentType = ""): string {
     .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, " ")
     .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/\s+/g, " ") // a line break in the page source is only a space to a reader
+    .replace(INLINE_TAGS, "")
     .replace(/<\/?(?:p|div|br|li|tr|td|th|h[1-6]|section|article|header|footer|blockquote|pre|dt|dd)\b[^>]*>/gi, "\n")
     .replace(/<[^>]+>/g, " ");
 
@@ -181,33 +195,62 @@ export function extractReadableText(body: string, contentType = ""): string {
 /**
  * Resolve primary + optional API fallback URLs for well-known clinical primary source hosts.
  * - ClinicalTrials.gov study pages are JS SPAs, so the v2 REST API is tried first.
- * - PubMed pages try the exact URL first, then fall back to Europe PMC core JSON if the page is unreachable.
+ * - Europe PMC article pages are script-built too, so its REST API stands in for them.
+ * - PubMed pages refuse scripts, so Europe PMC and then NCBI E-utilities supply the abstract; the page is tried last.
  */
 export function resolveFetchCandidates(rawUrl: string): string[] {
   const parsed = assertFetchableSourceUrl(rawUrl);
+  const europePmc = "https://www.ebi.ac.uk/europepmc/webservices/rest";
+  const abstractOf = (pmid: string) => `${europePmc}/search?query=EXT_ID:${pmid}%20AND%20SRC:MED&resultType=core&format=json`;
   const host = parsed.hostname.toLowerCase();
 
   // ClinicalTrials.gov SPA study page -> official v2 JSON API first, then original URL
   if (host === "clinicaltrials.gov" || host === "www.clinicaltrials.gov") {
-    const nctMatch = /\/study\/(NCT\d{8})\b/i.exec(parsed.pathname);
+    const nctMatch = /\/(?:study|show)\/(NCT\d{8})\b/i.exec(parsed.pathname);
     if (nctMatch) {
       return [`https://clinicaltrials.gov/api/v2/studies/${nctMatch[1].toUpperCase()}`, rawUrl];
     }
   }
 
-  // PubMed -> exact URL first, then Europe PMC core JSON fallback
+  // PubMed answers scripts with a cookie page, so the abstract comes from Europe PMC, then from NCBI's own API
   if (host === "pubmed.ncbi.nlm.nih.gov") {
     const pmidMatch = /^\/(\d{4,9})\/?$/.exec(parsed.pathname);
     if (pmidMatch) {
       return [
+        abstractOf(pmidMatch[1]),
+        `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=${pmidMatch[1]}&retmode=xml`,
         rawUrl,
-        `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:${pmidMatch[1]}&resultType=core&format=json`,
       ];
     }
   }
 
+  // Europe PMC article pages are filled in by script, so the page itself holds no article text.
+  if (host === "europepmc.org" || host === "www.europepmc.org") {
+    const med = /\/(?:article|abstract)\/med\/(\d{4,9})\b/i.exec(parsed.pathname);
+    if (med) return [abstractOf(med[1])];
+    const pmc = /\/(?:article\/pmc|articles)\/(?:pmc)?(\d{4,9})\b/i.exec(parsed.pathname);
+    if (pmc) return [`${europePmc}/PMC${pmc[1]}/fullTextXML`, rawUrl];
+  }
+
   return [rawUrl];
 }
+
+/** FDA labels are PDFs. Null when `pdftotext` is missing or cannot read the file, never the raw bytes. */
+export function pdfToText(pdf: Buffer): Promise<string | null> {
+  return new Promise((resolve) => {
+    const child = execFile("pdftotext", ["-enc", "UTF-8", "-", "-"], { timeout: 30_000, maxBuffer: 4 * MAX_SOURCE_BODY_BYTES }, (error, stdout) =>
+      resolve(error ? null : stdout.replaceAll("\f", "\n")),
+    );
+    child.stdin?.on("error", () => {});
+    child.stdin?.end(pdf);
+  });
+}
+
+const READABLE_TYPE = /^(?:$|text\/|application\/(?:json|xml|xhtml\+xml|[a-z0-9.+-]+\+(?:json|xml))\b)/i;
+/** A cookie, script or robot check served with status 200. Archived as a source, it would fail every true quote. */
+const BOT_WALL = /cookies must be enabled|enable javascript and cookies|checking your browser|just a moment\.\.\.|verify (?:that )?you are (?:a )?human|access denied/i;
+const isBotWall = (text: string) => text.length < 2_000 && BOT_WALL.test(text);
+const MAX_REDIRECTS = 5;
 
 function isRetryableStatus(status: number): boolean {
   return status === 429 || (status >= 500 && status <= 599);
@@ -241,6 +284,7 @@ export function createSourceFetcher(opts: SourceFetcherOptions = {}): SourceFetc
   const maxRetries = opts.maxRetries ?? DEFAULT_FETCH_MAX_RETRIES;
   const retryDelayMs = opts.retryDelayMs ?? DEFAULT_FETCH_RETRY_DELAY_MS;
   const fetchFn = opts.fetchFn ?? globalThis.fetch;
+  const readPdf = opts.pdfToText ?? pdfToText;
   const now = opts.now ?? (() => new Date().toISOString());
   const sleep = opts.sleep ?? defaultSleep;
 
@@ -274,48 +318,52 @@ export function createSourceFetcher(opts: SourceFetcherOptions = {}): SourceFetc
     return path.join(cacheDir, `${sha256(url)}.json`);
   }
 
+  /** Follows redirects one at a time, so a blocked host is refused before it is asked for anything. */
+  async function fetchFollowing(start: string, signal: AbortSignal): Promise<Response> {
+    let url = start;
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      const res = await fetchFn(url, {
+        method: "GET",
+        redirect: "manual",
+        signal,
+        headers: {
+          "User-Agent": DEFAULT_USER_AGENT,
+          Accept: "text/html,application/xhtml+xml,application/xml,application/json,application/pdf,text/plain;q=0.9,*/*;q=0.8",
+        },
+      });
+      const location = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
+      if (!location) {
+        if (res.url) assertFetchableSourceUrl(res.url);
+        return res;
+      }
+      url = assertFetchableSourceUrl(new URL(location, url).href).href;
+    }
+    throw new Error(`too many redirects from ${start}`);
+  }
+
   async function fetchSingleCandidate(candidateUrl: string): Promise<{ status: number; contentType: string; body: string } | null> {
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       const controller = new AbortController();
+      // Runs until the body is read: a server can send headers at once and then stall.
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const res = await fetchFn(candidateUrl, {
-          method: "GET",
-          redirect: "follow",
-          signal: controller.signal,
-          headers: {
-            "User-Agent": DEFAULT_USER_AGENT,
-            Accept: "text/html,application/xhtml+xml,application/xml,application/json,text/plain;q=0.9,*/*;q=0.8",
-          },
-        });
-        clearTimeout(timer);
-
-        // Verify final redirected URL is not a blocked host
-        if (res.url) {
-          assertFetchableSourceUrl(res.url);
-        }
-
+        const res = await fetchFollowing(candidateUrl, controller.signal);
         if (res.ok) {
-          const rawBody = await res.text();
-          const body = rawBody.length > MAX_SOURCE_BODY_BYTES ? rawBody.slice(0, MAX_SOURCE_BODY_BYTES) : rawBody;
-          return {
-            status: res.status,
-            contentType: res.headers.get("content-type") ?? "",
-            body,
-          };
+          const contentType = res.headers.get("content-type") ?? "";
+          const bytes = Buffer.from(await res.arrayBuffer());
+          if (/^application\/pdf\b/i.test(contentType) || bytes.subarray(0, 5).toString("latin1") === "%PDF-") {
+            const text = await readPdf(bytes);
+            return text === null ? null : { status: res.status, contentType: "text/plain", body: text };
+          }
+          if (!READABLE_TYPE.test(contentType)) return null;
+          return { status: res.status, contentType, body: bytes.subarray(0, MAX_SOURCE_BODY_BYTES).toString("utf8") };
         }
-
-        if (!isRetryableStatus(res.status) || attempt === maxRetries) {
-          return null;
-        }
+        if (!isRetryableStatus(res.status) || attempt === maxRetries) return null;
       } catch (err) {
+        if ((err as Error).message?.startsWith("refusing to fetch blocked host")) throw err;
+        if (attempt === maxRetries) return null;
+      } finally {
         clearTimeout(timer);
-        if ((err as Error).message?.startsWith("refusing to fetch blocked host")) {
-          throw err;
-        }
-        if (attempt === maxRetries) {
-          return null;
-        }
       }
 
       if (retryDelayMs > 0) {
@@ -353,7 +401,9 @@ export function createSourceFetcher(opts: SourceFetcherOptions = {}): SourceFetc
         const fetched = await fetchSingleCandidate(candidateUrl);
         if (!fetched) continue;
         const text = extractReadableText(fetched.body, fetched.contentType);
-        if (!text.trim()) continue;
+        if (!text.trim() || isBotWall(text)) continue;
+        // An empty search result is a readable reply but not a source.
+        if (candidateUrl.includes("/europepmc/webservices/rest/search") && /"hitCount"\s*:\s*0\b/.test(fetched.body)) continue;
         const record: ArchivedSourceRecord = {
           url,
           fetchedUrl: candidateUrl,

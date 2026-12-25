@@ -2,7 +2,7 @@
  * Offline unit tests for the 4-arm Formal-Reasoning Ablation runner (`ablation-runner.ts`).
  * Zero LLM calls, zero network calls, zero hosted Convex reads.
  */
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -17,7 +17,7 @@ import {
 } from "./ablation-runner";
 import { FORMAL_ABLATION_ARM_IDS, FORMAL_ABLATION_BUDGET, VERIFIER_TOOL, type FormalAblationArmId } from "./parity";
 import type { Case } from "./runner";
-import { auditAnswerId, saltedAnswerId } from "./schema";
+import { auditAnswerId, saltedAnswerId, sha256 } from "./schema";
 
 const tempDirs: string[] = [];
 function makeTempDir(prefix: string): string {
@@ -641,6 +641,26 @@ describe("bounded concurrency, crash-safe resume, and dev-12 readiness gate", ()
     });
     expect(zeroCalls).toHaveLength(0);
     expect(secondResume.resumedCount).toBe(8);
+
+    // 5. Edited cases cannot join a run begun with the old ones
+    await expect(
+      runFormalAblation({
+        runId: "resume-test", outDir, armKeyPath, cases: [{ ...cases[0], input: "Edited." }, cases[1]], basePrompt: "Base prompt.",
+        formalProtocolText: "Formal protocol.", reviewProtocolText: ARM3_SELF_REVIEW_PROMPT, dryRun: true, resume: true,
+      }),
+    ).rejects.toThrow(/inputs\.json/);
+
+    // 6. A crash between checkpoint and ledger: the ledger's own answer stands, not the unrecorded repair
+    const cpPath = path.join(outDir, "checkpoints", "dev-01__web_only__1.json");
+    const cp = JSON.parse(readFileSync(cpPath, "utf8"));
+    writeFileSync(cpPath, JSON.stringify({ ...cp, answerSha256: sha256("other text"), spreadRepairUsed: true }), "utf8");
+    writeFileSync(path.join(outDir, "blobs", `${sha256("other text")}.txt`), "other text", "utf8");
+    const afterCrash = await runFormalAblation({
+      runId: "resume-test", outDir, armKeyPath, cases, basePrompt: "Base prompt.",
+      formalProtocolText: "Formal protocol.", reviewProtocolText: ARM3_SELF_REVIEW_PROMPT, dryRun: true, resume: true,
+    });
+    expect(afterCrash.blindAnswers).toEqual(secondResume.blindAnswers);
+    expect(afterCrash.armKey.createdAt).toBe(first.armKey.createdAt);
   });
 
   it("checks all 5 dev-12 readiness gate lines (pass and fail cases)", async () => {
@@ -719,7 +739,8 @@ describe("bounded concurrency, crash-safe resume, and dev-12 readiness gate", ()
                       {
                         type: "tool_result",
                         tool_use_id: "g1",
-                        content: retrieved ? '{"covered":true,"claims":[{"id":"c1"}]}' : '{"covered":false,"claims":[]}',
+                        // The CLI sends a list of text parts, and a covered reply may quote "not covered" inside.
+                        content: [{ type: "text", text: retrieved ? '{"covered":true,"claims":[{"id":"c1","statement":"not covered by the label"}]}' : '{"covered":false,"claims":[]}' }],
                       },
                     ],
                   },
@@ -756,7 +777,22 @@ describe("bounded concurrency, crash-safe resume, and dev-12 readiness gate", ()
       adapter: makeDev12Adapter({ graphRetrievedCases: 9 }),
       concurrency: 3,
     });
-    const passGate = checkReadinessGate(passOut);
+    const formalMcpDir = path.join(dir, "formal-mcp");
+    mkdirSync(formalMcpDir);
+    for (const f of ["verifier.ts", "evaluator.ts", "edition-store.ts"]) writeFileSync(path.join(formalMcpDir, f), f);
+    const writeReceipt = (name: string, over: object) => {
+      const file = path.join(dir, name);
+      writeFileSync(file, JSON.stringify({
+        sha256: { verifier: sha256("verifier.ts"), evaluator: sha256("evaluator.ts"), store: sha256("edition-store.ts") },
+        overall: { caught: 32, faults: 40, falseAlarms: 4, sound: 40 },
+        perCheck: Array.from({ length: 7 }, (_, i) => ({ name: `check-${i}`, faults: 5 })),
+        ...over,
+      }));
+      return file;
+    };
+    const verifierCalibrationPath = writeReceipt("receipt.json", {});
+    const passGate = checkReadinessGate(passOut, { verifierCalibrationPath, formalMcpDir });
+    expect(passGate.failures).toEqual([]);
     expect(passGate.passed).toBe(true);
     expect(passGate.totalCases).toBe(12);
     expect(passGate.checks.formalVerifierCompleted).toEqual({ passed: true, actual: 12, required: 12, failingCaseIds: [] });
@@ -768,6 +804,17 @@ describe("bounded concurrency, crash-safe resume, and dev-12 readiness gate", ()
     expect(passGate.metricsByArm.evidence_plus_formal.turns.median).toBeGreaterThan(0);
     expect(passGate.metricsByArm.evidence_plus_formal.outputTokens.total).toBeGreaterThan(0);
 
+    // Without a receipt, with false alarms over 10%, or with a verifier changed since, line 2 fails
+    expect(checkReadinessGate(passOut).failures.join()).toMatch(/line 2 .*no verifier calibration receipt/);
+    const noisy = writeReceipt("noisy.json", { overall: { caught: 53, faults: 57, falseAlarms: 7, sound: 50 } });
+    expect(checkReadinessGate(passOut, { verifierCalibrationPath: noisy, formalMcpDir }).failures.join()).toMatch(/false alarms on 7\/50/);
+    writeFileSync(path.join(formalMcpDir, "verifier.ts"), "changed");
+    expect(checkReadinessGate(passOut, { verifierCalibrationPath, formalMcpDir }).failures.join()).toMatch(/verifier\.ts has changed/);
+
+    // A run that lost a ledger is not twelve complete cases
+    rmSync(path.join(passOut, "ledgers", "dev-12__web_only__1.json"));
+    expect(checkReadinessGate(passOut, { verifierCalibrationPath, formalMcpDir }).failures.join()).toMatch(/dev-12\/web_only\/1: no ledger/);
+
     // Fail case: fails lines 1, 2, 3, 4, and 5 simultaneously
     const failOut = path.join(dir, "fail-run");
     await runFormalAblation({
@@ -778,11 +825,11 @@ describe("bounded concurrency, crash-safe resume, and dev-12 readiness gate", ()
       formalProtocolText: "Formal protocol.",
       reviewProtocolText: ARM3_SELF_REVIEW_PROMPT,
       adapter: makeDev12Adapter({
-        graphRetrievedCases: 7, // < 8/12 -> line 2 fails
+        graphRetrievedCases: 7, // < 8/12 -> line 3 fails
         skipVerifierCase: "dev-01", // 11/12 -> line 1 fails
-        capHitCases: { arm: "web_only", caseIds: ["dev-02", "dev-03"] }, // 2/12 -> line 3 fails
-        skipArm3ReviewCase: "dev-04", // 0 review rounds -> line 4 fails
-        wideSpreadCase: "dev-05", // > 50 word spread -> line 5 fails
+        capHitCases: { arm: "web_only", caseIds: ["dev-02", "dev-03"] }, // 2/12 -> line 4 fails
+        skipArm3ReviewCase: "dev-04", // 0 review rounds -> line 5 fails
+        wideSpreadCase: "dev-05", // > 50 word spread -> reported
       }),
       concurrency: 3,
     });

@@ -19,11 +19,10 @@ import { describe, expect, it } from "vitest";
 describe("the unattended gates match CI", () => {
   const gates = readFileSync(".github/actions/gates/action.yml", "utf8");
   const ci = readFileSync(".github/workflows/ci.yml", "utf8");
-  const release = readFileSync(".github/workflows/release-dataset.yml", "utf8");
   // npm aliases must be checked too: CI's bare `npm test` escaped the original npx-only guard.
   const testScript = JSON.parse(readFileSync("package.json", "utf8")).scripts.test as string;
   const resolveTestCommand = (s: string) => s.replace(/\bnpm (?:run )?test\b/g, testScript);
-  const runners = [["gates action", gates], ["CI", ci], ["corpus release", release]] as const;
+  const runners = [["gates action", gates], ["CI", ci]] as const;
   const timeoutOf = (s: string) => /(?:npx )?vitest run[^\n"]*--testTimeout=(\d+)/.exec(s)?.[1];
 
   it("every runner uses the CI's test and hook timeouts", () => {

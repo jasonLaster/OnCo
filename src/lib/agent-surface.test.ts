@@ -114,11 +114,6 @@ describe("per-record Turtle", () => {
 });
 
 describe("machine tool names stay in step with their registrations", () => {
-  it("MCP tool names match packages/onco-mcp/src/server.ts", () => {
-    const src = readFileSync(new URL("../../packages/onco-mcp/src/server.ts", import.meta.url), "utf8");
-    const registered = [...src.matchAll(/registerTool\("([a-z_]+)"/g)].map((m) => m[1]);
-    expect(registered).toEqual([...MACHINE.mcp.tools]);
-  });
   it("WebMCP tool names match src/lib/webmcp-tools.ts", () => {
     expect(createWebMCPTools().map((t) => t.name)).toEqual([...MACHINE.webmcp.tools]);
   });

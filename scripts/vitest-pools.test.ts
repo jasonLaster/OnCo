@@ -27,8 +27,9 @@ describe("vitest B3.1 shared/isolated pool partition", () => {
   });
 
   it("places a large majority of files in the shared pool and isolates known hazard files", () => {
-    expect(pools.all.length).toBeGreaterThanOrEqual(500);
-    expect(pools.shared.length).toBeGreaterThanOrEqual(450);
+    // 493 root test files after Batch 2 removed 11 obsolete CLI/MCP/static-API test files on 24 Dec 2026 (was 504).
+    expect(pools.all.length).toBeGreaterThanOrEqual(480);
+    expect(pools.shared.length).toBeGreaterThanOrEqual(440);
     expect(pools.isolated).toContain("src/lib/convex-edition.test.ts");
     expect(pools.isolated).toContain("src/lib/pool-bundle.test.ts");
     expect(pools.isolated).toContain("src/lib/reasoning/argument.test.ts");

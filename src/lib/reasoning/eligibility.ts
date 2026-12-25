@@ -99,7 +99,7 @@ export function excludesSubtype(branch: SubtypeBranch, cancer: string, parents?:
   return false;
 }
 
-const POST_SURGERY_PHASES = new Set(["post-neoadjuvant", "adjuvant-after-primary-surgery", "extended-adjuvant"]);
+const POST_SURGERY_PHASES = ["post-neoadjuvant", "adjuvant-after-primary-surgery", "extended-adjuvant"];
 const COMPLETED_BREAST_PROCEDURES = new Set(["conservation", "mastectomy"]);
 
 /**
@@ -107,23 +107,38 @@ const COMPLETED_BREAST_PROCEDURES = new Set(["conservation", "mastectomy"]);
  * intentionally omit `phase` and `breastProcedure` so pre-surgery planning vignettes that omit those
  * dimensions remain eligible. When a patient explicitly states a post-surgery `phase` or an already-completed
  * `breastProcedure` (`conservation`, `mastectomy`), primary mastectomy/conservation choice branches are ruled out.
+ *
+ * `post-neoadjuvant` does not say whether the operation is done. Without surgical pathology or a completed procedure the
+ * choice is `open`: it turns on `breastProcedure`, as it does in `breast-surgery-decision`. After conservation with a close
+ * margin, `evaluateDecision` reopens the choice, because the margin is a chart measurement this file does not see.
  */
-export function excludesPostSurgeryPrimaryBreast(branch: SituationLite, patient: SituationLite): boolean {
-  if (branch.cancer !== "breast-cancer" || branch.phase || branch.breastProcedure) return false;
-  if (!branch.clinicalStage) return false;
-  if (branch.surveillanceContext || branch.fertilityGoal || branch.contralateralRisk || branch.germlineBrca) return false;
+function primaryBreastSurgeryChoice(branch: SituationLite, patient: SituationLite): "past" | "open" | undefined {
+  if (branch.cancer !== "breast-cancer" || branch.phase || branch.breastProcedure) return;
+  if (!branch.clinicalStage) return;
+  if (branch.surveillanceContext || branch.fertilityGoal || branch.contralateralRisk || branch.germlineBrca) return;
   const extraKeys = Object.keys(branch).filter(k => k !== "cancer" && k !== "clinicalStage");
   const isPrimarySurgeryChoice =
     extraKeys.length === 0 ||
     extraKeys.every(k => k === "tumourToNippleDistance" || k === "nippleMargin" || k === "conservationWithRt");
-  if (!isPrimarySurgeryChoice) return false;
-  if (Array.isArray(patient.breastProcedure) && patient.breastProcedure.includes("planning")) return false;
-  const phase = patient.phase;
-  if (Array.isArray(phase) && phase.length > 0 && phase.every(v => POST_SURGERY_PHASES.has(v))) return true;
+  if (!isPrimarySurgeryChoice) return;
+  if (Array.isArray(patient.breastProcedure) && patient.breastProcedure.includes("planning")) return;
   const proc = patient.breastProcedure;
-  if (Array.isArray(proc) && proc.length > 0 && proc.every(v => COMPLETED_BREAST_PROCEDURES.has(v))) return true;
-  return false;
+  if (Array.isArray(proc) && proc.length > 0 && proc.every(v => COMPLETED_BREAST_PROCEDURES.has(v))) return "past";
+  if (statedOperated(patient)) return "past";
+  return !proc && statedWithin(patient.phase, POST_SURGERY_PHASES) ? "open" : undefined;
 }
+
+export const excludesPostSurgeryPrimaryBreast = (branch: SituationLite, patient: SituationLite): boolean =>
+  primaryBreastSurgeryChoice(branch, patient) === "past";
+
+/** A breast surgery choice that turns on whether the operation is done, which the patient's phase leaves open. */
+export const awaitsBreastProcedure = (branch: SituationLite, patient: SituationLite): boolean =>
+  primaryBreastSurgeryChoice(branch, patient) === "open";
+
+/** The phase, with surgical pathology where the phase alone does not settle it, says the operation is done. */
+const statedOperated = (patient: SituationLite): boolean => statedWithin(patient.phase, RESECTED_PHASES)
+  || (statedWithin(patient.phase, POST_SURGERY_PHASES)
+    && Boolean(patient.pathologicResponse || patient.residualNodes || patient.postNeoadjuvantPathNodes));
 
 type EligibilityLite = {
   eligibility: "applies" | "ineligible" | "undetermined";
@@ -342,6 +357,10 @@ const BEFORE_SURGERY_SETTINGS: Readonly<Record<string, readonly string[]>> = {
   stsSetting: ["resectable-retroperitoneal"],
 };
 
+/** Stage III lung cancer treated without an operation: chemoradiotherapy being given with cure in view, or completed. */
+const AFTER_CRT = ["after-concurrent-stable", "after-sequential-stable"];
+const DEFINITIVE_CRT = ["planning-concurrent", ...AFTER_CRT];
+
 const statedWithin = (values: string | readonly string[] | undefined, allowed: readonly string[]): values is readonly string[] =>
   Array.isArray(values) && values.length > 0 && values.every(v => allowed.includes(v));
 
@@ -386,7 +405,7 @@ export function careSettingConflict(branch: SituationLite, patient: SituationLit
   // Written before the first local treatment is chosen, or while it is.
   const beforeSurgery = !branch.phase && (writtenWithin(branch, BEFORE_SURGERY_SETTINGS)
     || (family === "breast-cancer" && statedWithin(branch.breastProcedure, ["planning"]))
-    || (family === "nsclc" && Boolean(branch.lungStage || statedWithin(branch.clinicalStage, ["III"])))
+    || (family === "nsclc" && !statedWithin(branch.nsclcCrt, DEFINITIVE_CRT) && Boolean(branch.lungStage || statedWithin(branch.clinicalStage, ["III"])))
     || (family === "prostate" && !branch.prostateDiseaseState && Boolean(branch.prostateCpg || branch.radicalTreatment)));
 
   const localOnly = beforeSurgery || writtenWithin(branch, LOCAL_SETTINGS)
@@ -394,8 +413,13 @@ export function careSettingConflict(branch: SituationLite, patient: SituationLit
     || (Boolean(family) && (statedWithin(branch.phase, LOCAL_PHASES) || statedWithin(branch.clinicalStage, ["I", "II", "III"])))
     || (family === "breast-cancer" && Boolean(branch.breastProcedure || branch.axillaryFinding));
 
+  // No phase describes stage III disease held stable by definitive chemoradiotherapy, so a chart reader may pick an adjuvant
+  // or metastatic one. The stated chemoradiotherapy result outranks it for stage III care. Stage IV still closes the branch.
+  const phaseIsLoose = family === "nsclc" && !branch.phase && statedWithin(branch.clinicalStage, ["III"])
+    && statedWithin(patient.nsclcCrt, AFTER_CRT);
+
   if (localOnly) {
-    if (statedWithin(patient.phase, SPREAD_PHASES)) return { dimension: "phase", claim: LOCAL_PHASES, result: patient.phase };
+    if (!phaseIsLoose && statedWithin(patient.phase, SPREAD_PHASES)) return { dimension: "phase", claim: LOCAL_PHASES, result: patient.phase };
     // AJCC stage IVA prostate is N1 M0 (regional nodes only); metastatic phase, mHSPC and mCRPC still close localised options below.
     if (family && family !== "prostate" && statedWithin(patient.clinicalStage, ["IV"])) return { dimension: "clinicalStage", claim: ["I", "II", "III"], result: patient.clinicalStage };
     // Hormone-sensitive metastatic and castration-resistant disease are both past the choice of a first local treatment.
@@ -406,11 +430,8 @@ export function careSettingConflict(branch: SituationLite, patient: SituationLit
       return { dimension: "cancer", claim: [branch.cancer], result: [patient.cancer] };
     }
   }
-  if (beforeSurgery && !patient.breastProcedure?.includes("planning")) {
-    const operated = statedWithin(patient.phase, RESECTED_PHASES)
-      || (statedWithin(patient.phase, ["post-neoadjuvant", ...RESECTED_PHASES])
-        && Boolean(patient.pathologicResponse || patient.residualNodes || patient.postNeoadjuvantPathNodes));
-    if (operated) return { dimension: "phase", claim: ["neoadjuvant"], result: patient.phase as readonly string[] };
+  if (beforeSurgery && !phaseIsLoose && !patient.breastProcedure?.includes("planning")) {
+    if (statedOperated(patient)) return { dimension: "phase", claim: ["neoadjuvant"], result: patient.phase as readonly string[] };
   }
 }
 
@@ -486,7 +507,7 @@ function branchEligibilityLite(
 
     const implied = normalizeLite(rule, cancerParents);
     if (careSettingConflict(rule, patient, cancerParents)) continue;
-    const open: string[] = [];
+    const open: string[] = awaitsBreastProcedure(rule, patient) ? ["breastProcedure"] : [];
     for (const d of Object.keys(implied)) {
       const allowed = implied[d];
       if (!allowed) continue;
@@ -506,7 +527,7 @@ function branchEligibilityLite(
     if (open.length === 0) return { eligibility: "applies", missingDimensions: [] };
     undetermined = true;
     openSets?.push(open);
-    const written = open.filter(d => Array.isArray(rule[d]));
+    const written = open.filter(d => Array.isArray(rule[d]) || d === "breastProcedure");
     for (const d of (written.length ? written : open)) missing.add(d);
   }
   return undetermined

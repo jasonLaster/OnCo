@@ -11,8 +11,9 @@ export * from "./decision-schema";
 export { PriorLineSchema, type PriorLine } from "./intervention";
 import type { ArgumentGraph } from "./argument";
 import type { Patient, Source } from "./criterion";
-import { careSettingConflict } from "./eligibility";
+import { awaitsBreastProcedure, careSettingConflict, excludesPostSurgeryPrimaryBreast } from "./eligibility";
 import { invasiveMarginCaveats } from "./invasive-margin-caveat";
+import { closeInvasiveMarginAfterConservation, closestDcisRadialMargin, isUnder } from "./margin-clearance";
 // A cycle with patient-safety.ts, which reads evaluations; each module uses the other only inside functions.
 import { CYTOTOXIC, assayResolvedPatient, optionDrugs, safetyCriteria } from "./patient-safety";
 import {
@@ -227,7 +228,7 @@ function branchEligibility(patient: Situation, appliesTo: Situation | readonly S
     const cancer = cancerRelation(b.cancer, patient.cancer, cancerParents);
     if (cancer !== "match" && cancer !== "narrower") continue;
     if (excludesSubtype(b, patient.cancer, cancerParents, patient.analExtent)) continue;
-    const open: Dimension[] = [];
+    const open: Dimension[] = awaitsBreastProcedure(b, patient) ? ["breastProcedure"] : [];
     let contradicted = Boolean(careSettingConflict(b, patient, cancerParents));
     // A branch binds on what it writes and on what that implies (`normalizeSituation`).
     // Only the dimensions either holds a key for are read: the rest are open on both, and bind nothing.
@@ -250,7 +251,7 @@ function branchEligibility(patient: Situation, appliesTo: Situation | readonly S
     openSets?.push(open);
     // A dimension the branch only implies is settled by supplying the one it is implied from, so it is named only
     // when nothing the branch writes is open.
-    const written = open.filter(d => b[d]);
+    const written = open.filter(d => b[d] || d === "breastProcedure");
     (written.length ? written : open).forEach(d => missing.add(d));
   }
   return undetermined
@@ -374,7 +375,18 @@ export function evaluateDecision(
     const branches = optionSituations(opt);
     // Per option: an indeterminate assay stays for an option whose own trial enrolled the indeterminate group.
     const patient = assayResolvedPatient(assays.patient, assays.atoms, branches).patient;
-    const situational = eligibilityOf(patient, branches, graph.cancerParents);
+    let situational = eligibilityOf(patient, branches, graph.cancerParents);
+    // NICE advises re-excision or mastectomy when a margin is involved or close after conservation, so the first operation
+    // does not settle the choice of surgery. It turns on whether another is planned.
+    if (situational.eligibility === "ineligible" && closeInvasiveMarginAfterConservation(patient, context.patientFacts)) {
+      const surgery = branches.filter(b => excludesPostSurgeryPrimaryBreast(b, patient));
+      const again = eligibilityOf({ ...patient, breastProcedure: ["conservation", "planning"] }, surgery, graph.cancerParents);
+      if (surgery.length && again.eligibility !== "ineligible") {
+        const missing = again.missingDimensions.filter((d): d is Dimension => d !== "cancer");
+        situational = { eligibility: "undetermined", missingDimensions: [
+          ...(again.missingDimensions.includes("cancer") ? ["cancer" as const] : []), ...inDimensionOrder(new Set<Dimension>(["breastProcedure", ...missing])) ] };
+      }
+    }
     const criteria = [...optionCriteria(opt, context), ...safetyCriteria(model, opt, patient, context, graph.cancerParents)];
     const eligibility = worst([situational.eligibility, ...criteria.map(c => c.eligibility)]);
     const missingDimensions = eligibility === "undetermined" ? situational.missingDimensions : [];
@@ -433,7 +445,8 @@ export function evaluateDecision(
       if (marginEval.caveats.length > 0) {
         dcisMarginCaveats.push(...marginEval.caveats);
         const existingAgainst = new Set(argumentsAgainst.map(a => a.claim));
-        const dcisMarginArgs: { claim: string; summary: string }[] = [
+        // NICE's margin advice covers radial margins, not a close anterior (skin) or posterior (chest wall) one.
+        const dcisMarginArgs: { claim: string; summary: string }[] = !isUnder(closestDcisRadialMargin(doubtPatient), 2) ? [] : [
           { claim: "bsurg-margin", summary: "NICE NG101 (1.4.4) considers further surgery (re-excision or mastectomy) for DCIS alone when radial margin clearance is below 2 mm." },
           { claim: "bsurg-margin-change", summary: "NICE retained the 2 mm threshold for DCIS alone when adopting 1 mm for invasive cancer." },
           { claim: "bsurg-share", summary: "NICE NG101 (1.4.6) calls for shared decision-making weighing the benefits and risks of further surgery." },

@@ -4,6 +4,7 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { breastSurgery } from "@/data/reasoning/breast-surgery";
 import { evaluateDecision } from "./decision";
 import type { Situation } from "./situation";
+import { projectChartToPatient } from "./trial-eligibility";
 
 const graph = argumentGraph();
 const model = decisionModels.find(m => m.id === "breast-surgery-decision")!;
@@ -53,12 +54,12 @@ describe("breast surgery choice", () => {
     const dcisBcs: Situation = { cancer: "ductal-carcinoma-in-situ", breastProcedure: ["conservation"], breastRtField: ["whole-breast"] };
     const closeMarginFacts = {
       facts: { [JSON.stringify(["marginClearanceMm", "mm"])]: { min: 1, max: 1 } },
-      factQuotes: { [JSON.stringify(["marginClearanceMm", "mm"])]: "Anterior clearance 1 mm, no ink on DCIS." },
+      factQuotes: { [JSON.stringify(["marginClearanceMm", "mm"])]: "Closest margin 1 mm, no ink on DCIS." },
     };
     const wbi = evaluateDecision(graph, model, dcisBcs, { patientFacts: closeMarginFacts }).find(o => o.id === "whole-breast")!;
     expect(wbi.eligibility).toBe("applies");
     expect(wbi.trialCaveats.map(c => c.ruleId)).toEqual(["sso-astro-asco-dcis-margin-2mm"]);
-    expect(wbi.trialCaveats[0]!.chartQuotes).toEqual(["Anterior clearance 1 mm, no ink on DCIS."]);
+    expect(wbi.trialCaveats[0]!.chartQuotes).toEqual(["Closest margin 1 mm, no ink on DCIS."]);
     expect(wbi.argumentsAgainst.map(a => a.claim)).toEqual(expect.arrayContaining(["bsurg-margin", "bsurg-margin-change", "bsurg-share"]));
 
     // Invasive breast cancer with a 1 mm margin does NOT trigger the DCIS 2 mm caveat.
@@ -79,5 +80,36 @@ describe("breast surgery choice", () => {
     const dcisMastectomy: Situation = { cancer: "ductal-carcinoma-in-situ", breastProcedure: ["mastectomy"], breastRtField: ["whole-breast"] };
     const mastWbi = evaluateDecision(graph, model, dcisMastectomy, { patientFacts: closeMarginFacts }).find(o => o.id === "whole-breast")!;
     expect(mastWbi.trialCaveats).toEqual([]);
+  });
+
+  it("cites NICE for a close radial or unstated DCIS margin, and not for skin or chest wall alone", () => {
+    const dcis: Situation = { cancer: "ductal-carcinoma-in-situ", breastProcedure: ["conservation"], breastRtField: ["whole-breast"] };
+    const read = (...margins: [side: string, value: number, unit?: string, qualifier?: string][]) => {
+      const patientFacts = projectChartToPatient({ id: "t", situation: dcis, facts: margins.map(([side, value, unit = "mm", qualifier]) => ({
+        kind: "number" as const, status: "live" as const, quantity: `${side}-margin-clearance`, value, unit, qualifier, quote: `${side} ${value} ${unit}` })) }, graph.cancerParents);
+      const wbi = evaluateDecision(graph, model, dcis, { patientFacts }).find(o => o.id === "whole-breast")!;
+      expect(wbi.eligibility).toBe("applies");
+      return { caveats: wbi.trialCaveats, reason: wbi.trialCaveats[0]?.reason ?? "", nice: wbi.argumentsAgainst.some(a => a.claim === "bsurg-margin") };
+    };
+    for (const side of ["radial", "closest", "dcis", "medial"]) {
+      expect(read([side, 1]), side).toMatchObject({ nice: true, caveats: [{ ruleId: "sso-astro-asco-dcis-margin-2mm", chartQuotes: [`${side} 1 mm`] }] });
+      expect(read([side, 0]).reason, side).toContain("NICE NG101 1.4.3 offers further surgery");
+      expect(read([side, 2]), side).toMatchObject({ nice: false, caveats: [] });
+    }
+    for (const side of ["anterior", "posterior"]) for (const value of [0, 1]) {
+      const r = read([side, value]);
+      expect(r, side).toMatchObject({ nice: false, caveats: [{ ruleId: "sso-astro-asco-dcis-margin-2mm" }] });
+      expect(r.reason).not.toContain("1.4.");
+      expect(r.reason).toContain("Ask whether any breast tissue remains there");
+    }
+    // A chest wall margin does not hide a close radial one, or make a wide one close.
+    const both = read(["posterior", 0], ["radial", 1.5]);
+    expect(both.nice).toBe(true);
+    expect(both.reason).toContain("A radial margin is also close, at 1.5 mm: NICE NG101 1.4.4 considers");
+    expect(read(["posterior", 0], ["radial", 5]).nice).toBe(false);
+    // Centimetres are converted, and an upper bound at the threshold is below it.
+    expect(read(["closest", 0.1, "cm"])).toMatchObject({ nice: true, caveats: [{ chartQuotes: ["closest 0.1 cm"] }] });
+    expect(read(["closest", 0.2, "cm"]).caveats).toEqual([]);
+    expect(read(["anterior", 2, "mm", "less-than"]).reason).toContain("under 2 mm at an anterior");
   });
 });

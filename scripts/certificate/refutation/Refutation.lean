@@ -176,14 +176,20 @@ structure Definition where
   values : List Name
   all : List Name
 
-/-- Pancreatic cancer: metastatic on the staging scan and stage IV are the same people, read in all four directions. -/
+/-- Pancreatic cancer: metastatic on the staging scan and stage IV are the same people, read in all four directions.
+    GTN: FIGO stage IV implies high-risk/non-low-risk setting (and its contrapositive: low-risk settings exclude stage IV). -/
 def definitions : List Definition :=
   let scan := nm!"resectability"; let stage := nm!"clinicalStage"; let cancer := nm!"pancreatic"
   let scans := [nm!"resectable", nm!"borderline", nm!"locally-advanced", nm!"metastatic"]
   let stages := [nm!"I", nm!"II", nm!"III", nm!"IV"]
   let local' := [nm!"resectable", nm!"borderline", nm!"locally-advanced"]; let early := [nm!"I", nm!"II", nm!"III"]
+  let gtnCancer := nm!"gestational-trophoblastic"; let gtn := nm!"gtnSetting"
+  let gtnAll := [nm!"low", nm!"upper-low", nm!"adverse", nm!"high", nm!"induction", nm!"pstt-local", nm!"pstt-spread", nm!"other"]
+  let gtnHigh := [nm!"high", nm!"induction", nm!"pstt-local", nm!"pstt-spread", nm!"other"]
+  let gtnLow := [nm!"low", nm!"upper-low", nm!"adverse"]
   [⟨cancer, scan, [nm!"metastatic"], stage, [nm!"IV"], stages⟩, ⟨cancer, stage, early, scan, local', scans⟩,
-   ⟨cancer, stage, [nm!"IV"], scan, [nm!"metastatic"], scans⟩, ⟨cancer, scan, local', stage, early, stages⟩]
+   ⟨cancer, stage, [nm!"IV"], scan, [nm!"metastatic"], scans⟩, ⟨cancer, scan, local', stage, early, stages⟩,
+   ⟨gtnCancer, stage, [nm!"IV"], gtn, gtnHigh, gtnAll⟩, ⟨gtnCancer, gtn, gtnLow, stage, early, stages⟩]
 
 /-! ## Populations -/
 
@@ -673,10 +679,13 @@ def Rulebook.agrees (b : Rulebook) : Bool :=
   b.exhaustive.length == exhaustiveDims.length &&
   (exhaustiveDims.all fun d => b.exhaustive.any fun (n, vs) => n == d.dim && sameNames vs d.values) &&
   2 * b.implications.length == definitions.length &&
-  b.implications.all fun (cancers, src, within, tgt, vs, srcAll, tgtAll) => cancers == [nm!"pancreatic"] &&
-    definitions.any (fun d => d.source == src && sameNames d.within within && d.target == tgt && sameNames d.values vs && sameNames d.all tgtAll) &&
-    definitions.any (fun d => d.source == tgt && sameNames d.within (tgtAll.filter fun v => !vs.contains v) && d.target == src &&
-      sameNames d.values (srcAll.filter fun v => !within.contains v) && sameNames d.all srcAll)
+  b.implications.all fun (cancers, src, within, tgt, vs, srcAll, tgtAll) =>
+    match cancers with
+    | [c] =>
+      definitions.any (fun d => d.cancer == c && d.source == src && sameNames d.within within && d.target == tgt && sameNames d.values vs && sameNames d.all tgtAll) &&
+      definitions.any (fun d => d.cancer == c && d.source == tgt && sameNames d.within (tgtAll.filter fun v => !vs.contains v) && d.target == src &&
+        sameNames d.values (srcAll.filter fun v => !within.contains v) && sameNames d.all srcAll)
+    | _ => false
 
 /-! ## What the derivation guarantees, for any facts -/
 

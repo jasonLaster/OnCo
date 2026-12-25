@@ -406,7 +406,7 @@ export function UnifiedDefeaterCard({
   const status = text(b.status) || "open";
   const kind = text(b.kind);
   const statement = text(b.statement);
-  const isDesign = status === "open" && isDesignDefeater({ statement });
+  const isDesign = status === "open" && isDesignDefeater({ kind, status, statement });
   const quiet = status !== "open" || isDesign;
   const target = object(b.target);
   const targetClaim = text(target.claim) || text(b.targetClaim);

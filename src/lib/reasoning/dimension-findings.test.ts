@@ -20,6 +20,10 @@ it("names only findings a checked rule uses, and only real dimension values", ()
     else if (c.atom === "finding") used.add(c.finding);
   };
   for (const rules of g.trialRules.values()) for (const r of rules) if (r.trust === "checked") walk(r.criterion);
+  for (const claim of g.claims.values()) {
+    const sp = claim.safetyProfile;
+    if (sp?.trust === "checked" && !sp.lost.length && sp.elevatedRiskWhen) walk(sp.elevatedRiskWhen);
+  }
   for (const e of DIMENSION_FINDINGS) {
     for (const v of e.values) expect(DIMENSIONS[e.dimension] as readonly string[], e.dimension).toContain(v);
     expect(e.findings.filter(f => !used.has(f)), e.dimension).toEqual([]);

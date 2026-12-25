@@ -11,6 +11,7 @@ import {
   commonClaimWords,
   buildTransferabilityIndex,
   classifySourceConflict,
+  designWarning,
   buildEdgesForEntity,
   buildEntityDoc,
   extractNctId,
@@ -556,22 +557,59 @@ describe("Explorer claim facets and read model", () => {
     expect(doc.conflictKind).toBeUndefined();
   });
 
-  test("separates design from unresolved challenges, including ingestion-pool IDs", () => {
-    const warning = { kind: "undercutting", status: "open", id: "rate-no-control", statement: "There was no control group. Follow-up varied." };
+  test("separates pure design-only notes from bundled or undermining open objections (Audit 07 S4)", () => {
+    const pureDesign = { kind: "undercutting", status: "open", id: "rate-no-control", statement: "There was no control group." };
+    const pureSingleArm = { kind: "uncontrolled", status: "open", id: "typed", statement: "Single-arm study with no control group." };
+    const bundled = { kind: "undercutting", status: "open", id: "bundled-no-control", statement: "There was no control group. Follow-up varied." };
     const doc = buildClaimFacetDoc("sample", "id", "r", { evidence: [{ result: "clean", inference: "single-arm" }] }, {
       ...lookups,
       defeatersForClaim: () => [
-        warning, { ...warning, kind: "uncontrolled", id: "typed" }, { ...warning, id: "closed", status: "resolved" },
-        { ...warning, id: "tox-no-control", statement: "Counting interruptions overstates the risk." },
-        { ...warning, id: "bias", kind: "undermining", statement: "Outcome ascertainment differs." },
+        pureDesign,
+        pureSingleArm,
+        { ...pureDesign, id: "closed", status: "resolved" },
+        bundled,
+        { ...pureDesign, id: "tox-no-control", statement: "Counting interruptions overstates the risk." },
+        { ...pureDesign, id: "bias", kind: "undermining", statement: "Outcome ascertainment differs." },
       ],
     });
     expect(doc.isSingleArmDesign).toBe(true);
-    expect(doc.openDefeatersCount).toBe(4);
-    expect(doc.substantiveOpenDefeatersCount).toBe(2);
-    expect(JSON.parse(doc.defeatersJson!)).toHaveLength(5);
+    expect(doc.openDefeatersCount).toBe(5);
+    expect(doc.substantiveOpenDefeatersCount).toBe(3);
+    expect(JSON.parse(doc.defeatersJson!)).toHaveLength(6);
     expect(build({ evidence: [{ inference: "single-arm" }] }).isSingleArmDesign).toBe(true);
     expect(build({ evidence: [{ inference: "single-arm" }, { inference: "randomized-comparison" }] }).isSingleArmDesign).toBe(false);
+
+    // Audit 07 S4 concrete examples (verbatim corpus statements) must never be demoted to design-only.
+    expect(designWarning({
+      kind: "undercutting",
+      status: "open",
+      statement: "No concurrent control arm in this single-arm or safety run-in study. Small, open-label, non-randomised safety run-in without a control arm or stated median follow-up; the subsequent randomised phase 3 CHRONOS-4 trial missed its primary progression-free survival endpoint with higher serious and fatal toxicity, and copanlisib was later withdrawn.",
+    })).toBe(false);
+    expect(designWarning({
+      kind: "undercutting",
+      status: "open",
+      statement: "There was no control group for the MIBG study. Investigators attributed a fatal case of acute myeloid leukaemia and a fatal case of myelodysplastic syndrome to late radiation toxicity.",
+    })).toBe(false);
+    expect(designWarning({
+      kind: "undermining",
+      status: "open",
+      statement: "There was no concurrent control arm in UNITY-NHL. The intent-to-treat population pooled marginal zone, follicular, and small lymphocytic lymphoma, and United States accelerated approvals of umbralisib were later withdrawn over safety concerns.",
+    })).toBe(false);
+    expect(designWarning({
+      kind: "undermining",
+      status: "open",
+      statement: "Single-arm study with no control group.",
+    })).toBe(false);
+    expect(designWarning({
+      kind: "undercutting",
+      status: "resolved",
+      statement: "Single-arm study with no control group.",
+    })).toBe(false);
+
+    // Pure single-arm / no-control-group statements remain classified as design-only.
+    expect(designWarning({ kind: "undercutting", status: "open", statement: "Single-arm study with no control group." })).toBe(true);
+    expect(designWarning({ kind: "undercutting", status: "open", statement: "There was no concurrent control group." })).toBe(true);
+    expect(designWarning({ kind: "undercutting", status: "open", statement: "This estimate has no control group." })).toBe(true);
   });
 
   test("distinguishes conflict kinds and rolls up the estimate conflict even when it is secondary", () => {

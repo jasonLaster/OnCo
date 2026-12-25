@@ -48,11 +48,24 @@ export function mergeNotes(entries: [string, string][], shown: Set<string> = new
   return [...byText.values()];
 }
 
-/** A defeater that only says the design had no control group. It is a property of the study, not an open dispute. */
-export const isDesignDefeater = (d: Pick<ClaimDefeater, "statement">) =>
-  /\bno (?:concurrent |randomi[sz]ed |internal )?(?:control|comparator)(?: group| arm)?\b|\bsingle[- ]arm\b|\bwithout a (?:control|comparator)\b|\buncontrolled\b/i.test(
-    d.statement,
-  );
+const PURE_DESIGN_STATEMENT_PATTERNS: readonly RegExp[] = [
+  /^(?:(?:there (?:is|was)|(?:this|the) (?:study|trial|cohort|design|estimate|analysis|series) (?:has|had|is|was)) )?(?:no (?:(?:concurrent|randomi[sz]ed|internal|parallel|matched|untreated|direct|separate) )*(?:control|comparison|comparator)(?: (?:group|arm))?|without (?:a |an )?(?:(?:concurrent|randomi[sz]ed|internal|parallel|matched|untreated|direct|separate) )*(?:control|comparison|comparator)(?: (?:group|arm))?)[.!]?$/i,
+  /^(?:(?:this|the|a|an) )?(?:study|trial|cohort|design|estimate|analysis|series) (?:(?:has|had) no|(?:lacks?|lacked)(?: a| an)?|with no|without(?: a| an)?) (?:(?:concurrent|randomi[sz]ed|internal|parallel|matched|untreated|direct|separate) )*(?:control|comparison|comparator)(?: (?:group|arm))?[.!]?$/i,
+  /^(?:(?:this|the) (?:study|trial|cohort|design|estimate|analysis|series) (?:is|was) )?(?:(?:a|an) )?(?:(?:open[- ]label|non[- ]randomi[sz]ed|phase (?:[12]|i{1,2}|1\/2|i\/ii)|uncontrolled|single[- ]arm) )*(?:single[- ]arm|uncontrolled)(?: (?:study|trial|cohort|design|analysis|series))?(?: (?:with no|without(?: a| an)?) (?:(?:concurrent|randomi[sz]ed|internal|parallel|matched|untreated|direct|separate) )*(?:control|comparison|comparator)(?: (?:group|arm))?)?[.!]?$/i,
+];
+
+/**
+ * True only when an open undercutting defeater's entire statement is purely a single-arm / no-control-group
+ * design note. Strictly aligned with `designWarning` in `packages/convex-mirror/src/explorer-sync.ts` so
+ * undermining defeaters and multi-sentence bundled objections are never demoted.
+ */
+export function isDesignDefeater(d: Pick<ClaimDefeater, "kind" | "statement"> & { status?: string }): boolean {
+  if (d.status !== undefined && d.status !== "open") return false;
+  if (d.kind !== "undercutting" && d.kind !== "uncontrolled" && d.kind !== "single-arm") return false;
+  const statement = d.statement.trim().replace(/\s+/g, " ");
+  if (!statement) return false;
+  return PURE_DESIGN_STATEMENT_PATTERNS.some(re => re.test(statement));
+}
 
 /**
  * Open defeaters that are real disputes, using the corpus's count when it has one. Older records fall back to

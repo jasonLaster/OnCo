@@ -652,14 +652,23 @@ export function classifySourceConflict(note: string): Required<ConflictFields> {
   return { conflictKind, conflictAffectsEstimate: conflictKind === "estimate" };
 }
 
-function designWarning(d: ClaimDefeaterSummary) {
-  if (d.kind === "uncontrolled" || d.kind === "single-arm") return true;
-  if (d.kind !== "undercutting") return false;
-  if (/^(?:there (?:is|was) )?no (?:concurrent )?(?:control|comparison) (?:group|arm)[.!]?$/i.test(d.statement.trim())) return true;
-  // ingestion-pool appends -no-control to uncontrolled rows. A few older rows
-  // use that ID for unrelated limitations, so require a design cue too.
-  return d.id.endsWith("-no-control") &&
-    /\b(?:no|without|lacks?) (?:a |an )?(?:(?:concurrent|randomi[sz]ed|treatment|untreated|separate|parallel|matched|direct) )*(?:controls?|comparison|comparator)\b|\b(?:single[- ]arm|one group|uncontrolled|everyone received)\b/i.test(d.statement);
+const PURE_DESIGN_STATEMENT_PATTERNS: readonly RegExp[] = [
+  /^(?:(?:there (?:is|was)|(?:this|the) (?:study|trial|cohort|design|estimate|analysis|series) (?:has|had|is|was)) )?(?:no (?:(?:concurrent|randomi[sz]ed|internal|parallel|matched|untreated|direct|separate) )*(?:control|comparison|comparator)(?: (?:group|arm))?|without (?:a |an )?(?:(?:concurrent|randomi[sz]ed|internal|parallel|matched|untreated|direct|separate) )*(?:control|comparison|comparator)(?: (?:group|arm))?)[.!]?$/i,
+  /^(?:(?:this|the|a|an) )?(?:study|trial|cohort|design|estimate|analysis|series) (?:(?:has|had) no|(?:lacks?|lacked)(?: a| an)?|with no|without(?: a| an)?) (?:(?:concurrent|randomi[sz]ed|internal|parallel|matched|untreated|direct|separate) )*(?:control|comparison|comparator)(?: (?:group|arm))?[.!]?$/i,
+  /^(?:(?:this|the) (?:study|trial|cohort|design|estimate|analysis|series) (?:is|was) )?(?:(?:a|an) )?(?:(?:open[- ]label|non[- ]randomi[sz]ed|phase (?:[12]|i{1,2}|1\/2|i\/ii)|uncontrolled|single[- ]arm) )*(?:single[- ]arm|uncontrolled)(?: (?:study|trial|cohort|design|analysis|series))?(?: (?:with no|without(?: a| an)?) (?:(?:concurrent|randomi[sz]ed|internal|parallel|matched|untreated|direct|separate) )*(?:control|comparison|comparator)(?: (?:group|arm))?)?[.!]?$/i,
+];
+
+/**
+ * True only when an open undercutting defeater's entire statement is purely a single-arm / no-control-group
+ * design note. Strictly aligned with `isDesignDefeater` in `packages/convex-explorer/src/claimView.ts` so
+ * undermining defeaters and multi-sentence bundled objections are never demoted.
+ */
+export function designWarning(d: Pick<ClaimDefeaterSummary, "kind" | "statement"> & { status?: string }): boolean {
+  if (d.status !== undefined && d.status !== "open") return false;
+  if (d.kind !== "undercutting" && d.kind !== "uncontrolled" && d.kind !== "single-arm") return false;
+  const statement = d.statement.trim().replace(/\s+/g, " ");
+  if (!statement) return false;
+  return PURE_DESIGN_STATEMENT_PATTERNS.some(re => re.test(statement));
 }
 
 function uniqueApplicability(raw: unknown) {

@@ -1958,6 +1958,13 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
         { value: "resistant", label: "Less than six months after the last platinum dose, or during it (platinum-resistant)", cancer: "platinum-resistant-ovarian-cancer" },
         NOT_KNOWN,
       ] },
+      { id: "response", label: "Response to platinum chemotherapy", hint: "Used for PARP inhibitor maintenance after platinum-sensitive relapse.", icon: "trend", options: [
+        { value: "response", label: "Complete or partial response", set: { platinumResponse: ["complete-or-partial"] } },
+        { value: "clear", label: "No evidence of disease", set: { platinumResponse: ["no-evidence-of-disease"] } },
+        { value: "stable", label: "Stable disease", set: { platinumResponse: ["stable"] } },
+        { value: "progressed", label: "The cancer grew or came back", set: { platinumResponse: ["progressed"] } },
+        { value: "unknown", label: "Not treated yet or result unknown" },
+      ] },
       { id: "grade", label: "Grade of the ovarian cancer", hint: "MIRASOL enrolled high-grade serous disease.", icon: "shape", options: [
         { value: "high-grade", label: "High-grade", set: { ovarianGrade: ["high-grade"] } },
         { value: "low-grade", label: "Low-grade", set: { ovarianGrade: ["low-grade"] } },

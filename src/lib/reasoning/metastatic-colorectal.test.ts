@@ -51,7 +51,8 @@ describe("metastatic colorectal treatment", () => {
   });
 
   it("uses primary side only within the measured wild-type branch and never substitutes unknown for wild type", () => {
-    const left: Situation = { ...s.wild, primarySide: ["left"] };
+    // State checkpointEligibility explicitly so deleting mismatchRepair isolates mismatchRepair even when dMMR+ineligible branches exist.
+    const left: Situation = { ...s.wild, primarySide: ["left"], checkpointEligibility: ["eligible"] };
     expect(eligible(left)).toEqual(["mcrc-panitumumab"]);
     expect(eligible({ ...left, primarySide: ["right"] })).toEqual(["mcrc-bevacizumab"]);
     expect(eligible({ ...left, rasStatus: ["other-mutant"] })).toEqual(["mcrc-doublet-bev"]);

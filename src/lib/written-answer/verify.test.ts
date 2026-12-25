@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { extractFigures, extractIdentifiers, splitParts } from "./extract";
-import { createSourceReader, type FetchText } from "./sources";
+import { createSourceReader, plainText, type FetchText } from "./sources";
 import { flagged, verifyAnswer } from "./verify";
 
 const paper = (pmid: string, title: string, abstractText: string, extra = {}) => ({ id: pmid, pmid, title, abstractText, pubYear: "2020", ...extra });
@@ -29,6 +29,17 @@ describe("written answer: reading the answer", () => {
     const ids = extractIdentifiers("[PMID 11111111](https://pubmed.ncbi.nlm.nih.gov/22222222/) and NCT00000001, again NCT00000001; PMC7654321; https://doi.org/10.1056/abc.");
     expect(ids.map(i => i.id)).toEqual(["PMID:11111111", "PMID:22222222", "NCT00000001", "PMC7654321", "DOI:10.1056/abc"]);
     expect(ids[0]!.linkTarget).toBe("PMID:22222222");
+  });
+  it("reads the second number of a pair whole, and does not take side effects for a lab marker", () => {
+    const texts = (s: string) => extractFigures(s).map(f => f.text);
+    expect(texts("Severe side effects 24%, progression 31% (PMID 11111111).")).toEqual(["24%", "31%"]);
+    expect(texts("For EF below 50% or ER 10% (PMID 11111111).")).toEqual([]);
+    expect(texts("Severe effects: 58.4% versus 27.9% (PMID 11111111).")).toEqual(["58.4%", "27.9%"]);
+    expect(texts("It lasted 5.4 months versus 2.1 months (PMID 11111111).")).toEqual(["5.4 months", "2.1 months"]);
+    expect(texts("Alive: 72% versus 58 (PMID 11111111).")).toEqual(["72% versus 58"]);
+  });
+  it("keeps the text between two comparison signs, and drops real tags", () => {
+    expect(plainText("lower (81.2%, p<0.001) but 58.4% vs. 27.9%, age (75 vs >80)<h4>Conclusion</h4>Done<!-- x -->")).toBe("lower (81.2%, p<0.001) but 58.4% vs. 27.9%, age (75 vs >80) Conclusion Done");
   });
   it("leaves out the patient's own numbers, schedules and marker cut-offs", () => {
     const figures = extractFigures("Your LVEF is 48%. PD-L1 of 50% or more. Take it for 6 months. Response was 48% (PMID 11111111).", "LVEF 55%");

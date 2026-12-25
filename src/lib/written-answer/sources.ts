@@ -15,7 +15,8 @@ const ENTITIES: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: '"'
 export function plainText(markup: string): string {
   return markup
     .replace(/<(?:ref-list|back|journal-meta)\b[\s\S]*?<\/(?:ref-list|back|journal-meta)>/g, " ")
-    .replace(/<[^>]+>/g, " ")
+    // A tag starts with a letter. "p<0.001 ... age >80" is text, and stripping it deleted real figures.
+    .replace(/<!--[\s\S]*?-->|<[/!?]?[a-z][^>]*>/gi, " ")
     .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
     .replace(/&(\w+);/g, (m, n: string) => ENTITIES[n] ?? m)
@@ -102,7 +103,9 @@ export function createSourceReader(fetchText: FetchText, edition?: EditionRows) 
     if (r.status === 404) return missing(id, "missing", url);
     if (r.status !== 200) return missing(id, "unreachable", url);
     const title = plainText(r.body.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1] ?? "Drug label");
-    return { id, state: "found", title: title.slice(0, 160), journal: "US drug label (DailyMed)", year: r.body.match(/<effectiveTime value="(\d{4})/)?.[1],
+    // A label's own title is a page of boilerplate; the product's name is what a reader can recognise.
+    const drug = plainText(r.body.match(/<manufacturedProduct\b[^>]*>(?:\s*<code\b[^>]*\/>)?\s*<name>([^<]+)/)?.[1] ?? "");
+    return { id, state: "found", title: drug || title.slice(0, 160), journal: "US drug label (DailyMed)", year: r.body.match(/<effectiveTime value="(\d{4})/)?.[1],
       linkedTrials: [], url, readInFull: true, texts: [{ part: "title", text: title }, { part: "full-text", text: plainText(r.body) }] };
   }
 

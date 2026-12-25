@@ -94,8 +94,8 @@ const UNIT = String.raw`(months?|years?|weeks?)`;
 const value = (s: string) => Number(s.replace(/,/g, ""));
 const places = (s: string) => s.split(".")[1]?.length ?? 0;
 const APPROX = /(?:about|around|roughly|nearly|almost|approximately|just (?:over|under)|more than|over|under|some|~|≈)\s*$/i;
-/** Measurements of the patient or a lab cut-off, not of what a study found. */
-const MARKER = /(?:PD-?L1|TPS|CPS|Ki-?67|\bER|\bPR|LVEF|FEV1|DLCO|ejection fraction|EF|blasts?|sideroblasts?|hematocrit|staining|depth|necrosis|cut-?off|threshold)[^.;%]{0,25}$/i;
+/** Measurements of the patient or a lab cut-off, not of what a study found. Whole words: "EF" is also in "side effects". */
+const MARKER = /\b(?:PD-?L1|TPS|CPS|Ki-?67|ER|PR|LVEF|FEV1|DLCO|ejection fraction|EF|blasts?|sideroblasts?|hematocrit|staining|depth|necrosis|cut-?off|threshold)\b[^.;%]{0,25}$/i;
 const STUDY_TIME = /\b(?:median|average|typical(?:ly)?|half (?:of|the)|survival|lived|living|live|surviv\w+|controlled|progress\w*|before (?:it|the cancer|the disease|growing)|longer|held)\b/i;
 const SCHEDULE = /\b(?:at|every|for|within|after|over|in|until|by|first|next|last|past|age|aged|least|up to|lasting)\s+(?:about |around |roughly )?$/i;
 
@@ -169,7 +169,7 @@ export function extractFigures(answer: string, chartText = ""): CitedFigure[] {
   const pct = String.raw`(?:%|percent\b|per cent\b)`;
   const percentAllowed = (at: number, raw: string) =>
     !MARKER.test(text.slice(Math.max(0, at - 40), at)) && !/^\s*(?:CI\b|confidence|or (?:more|higher|less)|of normal|isotope)/i.test(text.slice(at + raw.length, at + raw.length + 16));
-  for (const re of [String.raw`${NUM}\s*${pct}${VERSUS}${NUM}(?!\s*(?:${pct}|months|years|weeks|\w*\s*%))`, String.raw`${NUM}(?:${VERSUS}|\s*-\s*)${NUM}\s*${pct}`])
+  for (const re of [String.raw`${NUM}\s*${pct}${VERSUS}${NUM}(?!\.?\d|\s*(?:${pct}|months|years|weeks|\w*\s*%))`, String.raw`${NUM}(?:${VERSUS}|\s*-\s*)${NUM}\s*${pct}`])
     for (const m of text.matchAll(new RegExp(String.raw`(?<![\d.,-])` + re, "gi")))
       if (percentAllowed(m.index, m[0]) && value(m[1]!) <= 100 && value(m[2]!) <= 100) push("percent", m.index, m[0], [m[1]!, m[2]!], "percent");
   for (const m of text.matchAll(new RegExp(String.raw`(?<![\d.,])${NUM}\s*${pct}`, "gi")))
@@ -189,7 +189,7 @@ export function extractFigures(answer: string, chartText = ""): CitedFigure[] {
     return STUDY_TIME.test(text.slice(s.start, s.end)) && !SCHEDULE.test(lead);
   };
   const unitOf = (u: string) => (u.toLowerCase().replace(/s$/, "") + "s") as "months" | "years" | "weeks";
-  for (const [re, u] of [[String.raw`${NUM}\s*${UNIT}${VERSUS}${NUM}(?!\s*(?:%|\d|months|years|weeks|percent))`, 2], [String.raw`${NUM}${VERSUS}${NUM}\s*${UNIT}\b`, 3]] as const)
+  for (const [re, u] of [[String.raw`${NUM}\s*${UNIT}${VERSUS}${NUM}(?!\.?\d|\s*(?:%|\d|months|years|weeks|percent))`, 2], [String.raw`${NUM}${VERSUS}${NUM}\s*${UNIT}\b`, 3]] as const)
     for (const m of text.matchAll(new RegExp(String.raw`(?<![\d.,-])` + re, "gi"))) {
       const nums = u === 2 ? [m[1]!, m[3]!] : [m[1]!, m[2]!];
       if (timeAllowed(m.index, nums)) push("duration", m.index, m[0], nums, unitOf(m[u]!));

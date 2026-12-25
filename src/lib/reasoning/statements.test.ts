@@ -889,7 +889,7 @@ describe("probe 10: the regulatory chain", () => {
   });
 
   it("keeps vulvar label scope off the decision cards: tumour-agnostic approvals apart from off-label drugs", () => {
-    const vulvar = (id: string) => derivedImpact(registry, byId.get(id)!).claims.filter(c => c.startsWith("vul-"));
+    const vulvar = (id: string) => derivedImpact(registry, byId.get(id)!).claims.filter(c => c.startsWith("vul-reg-"));
     const sources = [
       ["fda-cisplatin-label-2026-06-24", ["us-cisplatin"]],
       ["fda-fluorouracil-label-2026-06-09", ["us-fluorouracil"]],

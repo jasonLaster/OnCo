@@ -807,7 +807,7 @@ export async function runAuditDriver(opts: RunAuditDriverOptions): Promise<RunAu
               throw error;
             }
             const retryNote = isBlockedHost
-              ? 'RETRY NOTE: Your previous attempt reached a blocked host in WebSearch results. Append "-site:onco.cc -site:jlast.io -site:github.com" to EVERY WebSearch query and use primary clinical sources only.'
+              ? "RETRY NOTE: Your previous attempt returned a blocked host in WebSearch results. Scope EVERY WebSearch query with a positive primary-source site: filter (e.g. site:pubmed.ncbi.nlm.nih.gov, site:clinicaltrials.gov, site:accessdata.fda.gov, site:dailymed.nlm.nih.gov, site:nejm.org, site:ascopubs.org, site:thelancet.com) and never type blocked domain names in queries."
               : `RETRY NOTE: Your previous output failed strict JSON/schema validation (${msg}). Return ONLY one raw JSON object (no leading/trailing prose or markdown fences) and use full ISO-8601 UTC timestamps (YYYY-MM-DDTHH:MM:SSZ) for source.retrievedAt.`;
             attemptPrompt = `${basePrompt}\n\n${retryNote}`;
           }

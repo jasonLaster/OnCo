@@ -604,7 +604,7 @@ describe("runPassStage 1-retry behavior", () => {
     };
   }
 
-  it("retries once with -site exclusion note after a blocked-host WebSearch hit and succeeds on attempt 2", async () => {
+  it("retries once with positive primary-source site: filter note after a blocked-host WebSearch hit and succeeds on attempt 2", async () => {
     const outDir = makeTempDir("audit-retry-blocked-");
     const prompts: string[] = [];
     const attempts: number[] = [];
@@ -635,7 +635,8 @@ describe("runPassStage 1-retry behavior", () => {
     expect(res.processedByStage.pass1.completed).toBe(1);
     expect(attempts).toEqual([1, 2]);
     expect(prompts[1]).toContain("RETRY NOTE:");
-    expect(prompts[1]).toContain("-site:onco.cc -site:jlast.io -site:github.com");
+    expect(prompts[1]).toContain("site:pubmed.ncbi.nlm.nih.gov");
+    expect(prompts[1]).not.toContain("onco.cc");
   });
 
   it("retries once quoting the error after a strict JSON / schema parse failure and succeeds on attempt 2", async () => {

@@ -84,7 +84,16 @@ function figureIsGrounded(figure: string, corpusLower: string): boolean {
 
   if (norm.startsWith("hr ")) {
     const n = nums[0]!;
-    return corpusLower.includes(`hazard ratio ${n}`) || corpusLower.includes(`hr ${n}`) || corpusLower.includes(`hr, ${n}`) || corpusLower.includes(`(${n},`);
+    const escaped = n.replace(".", "\\.");
+    // Match natural-English hazard-ratio phrasings in cited claims/results within the same clause
+    // (e.g. "hazard ratio of 1.05", "hazard ratio for treatment failure, relapse or death 0.33",
+    // "HR 0.47", "HR = 0.47", or structured estimate JSON {"measure":"hr","value":0.33}).
+    const hrPhrase = new RegExp(`(?:\\bhazard ratio|\\bhr)\\b[^.;\\n]{0,80}?\\b${escaped}\\b`);
+    return (
+      hrPhrase.test(corpusLower) ||
+      corpusLower.includes(`(${n},`) ||
+      corpusLower.includes(`"value":${n}`)
+    );
   }
   if (norm.endsWith("%")) {
     return corpusLower.includes(norm) || corpusLower.includes(nums[0]! + " %");

@@ -3,7 +3,7 @@
  * read again by the engine, so the engine's answer on a copy is computed and never written here. Most copies first
  * strip the finding to a plain contradiction and then add one departure, so each rule is met on its own.
  */
-import { ArgumentGraph, type ArgumentData, type CitedResult, type Claim, type Cohort, type Defeater, type ResultBinding } from "../../../src/lib/reasoning/argument";
+import { ArgumentGraph, endpointFamily, type ArgumentData, type CitedResult, type Claim, type Cohort, type Defeater, type ResultBinding } from "../../../src/lib/reasoning/argument";
 import { assertionOf, challengeOf } from "../../../src/lib/reasoning/refutation";
 import { situationBranches, type Situation } from "../../../src/lib/reasoning/situation";
 import { engineOf, factsOf, type Engine, type Facts } from "./facts";
@@ -98,9 +98,6 @@ class Edit {
 }
 
 const PS = (...performanceStatus: string[]) => ({ performanceStatus });
-const DEATH = ["overall-survival", "disease-specific-survival", "breast-cancer-mortality", "prostate-cancer-mortality", "early-death"];
-const RESPONSE = ["objective-response", "complete-response", "pathologic-complete-response", "psa-response", "mrd-negativity", "major-pathologic-response"];
-const familyOf = (e: string) => (DEATH.includes(e) ? "death" : RESPONSE.includes(e) ? "response" : "event");
 const endpoint = (e: Edit, x: string) => { e.b.endpoint = x as ResultBinding["endpoint"]; };
 const claimOn = (e: Edit, x: string) => { e.c.outcome!.endpoint = e.wb.endpoint = e.b.endpoint = x as ResultBinding["endpoint"]; };
 
@@ -131,7 +128,10 @@ const FROM_PLAIN: Record<string, (e: Edit) => void> = {
   "stage I to III against a metastatic pancreatic scan": e => { e.c.situation.cancer = "pancreatic"; e.dims({ clinicalStage: ["I", "II", "III"] }, { resectability: ["metastatic"] }); },
   "metastatic scan against stage IV in another cancer": e => { e.c.situation.cancer = "gastric"; e.dims({ resectability: ["metastatic"] }, { clinicalStage: ["IV"] }); },
   "another endpoint of the same family": e => {
-    const own = e.c.outcome!.endpoint, family = familyOf(own);
+    const own = e.c.outcome!.endpoint, family = endpointFamily(own);
+    if (family !== "death" && family !== "event" && family !== "response") {
+      throw new Error(`No comparable endpoint family for ${own}`);
+    }
     endpoint(e, { death: ["overall-survival", "disease-specific-survival"], event: ["progression-free-survival", "event-free-survival"], response: ["objective-response", "complete-response"] }[family].find(x => x !== own)!);
   },
   "opposite finding on a harder endpoint": e => {

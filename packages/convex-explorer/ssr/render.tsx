@@ -440,31 +440,14 @@ export async function renderEvidenceSsr(opts: {
           if (entity !== undefined) fetchedPrimary = true;
           if (entity) {
             const e = entity.entity;
-            const secondary: Promise<void>[] = [];
+            // Skip explorer:searchClaims during SSR for entity graph nodes: each uncached call reads ~1.1-1.6 MB
+            // of Convex DB I/O and drives crawler burn on /graph?node=entity:*. Human readers still receive
+            // all citing claims immediately on hydration via AtlasGraph's live useQuery(api.searchClaims).
             if (e.kind === "paper" && e.pmid) {
               const prArgs = { pmid: e.pmid, onlyConflicts: false, limit: 200 };
-              secondary.push(
-                query("explorer:getPaperResults", prArgs).then(res => record("getPaperResults", prArgs, res)),
-              );
+              const prRes = await query("explorer:getPaperResults", prArgs);
+              record("getPaperResults", prArgs, prRes);
             }
-            const cArgs =
-              e.kind === "paper" && e.pmid
-                ? { pmid: e.pmid, limit: 40 }
-                : e.kind === "drug"
-                  ? { drug: e.entityId, limit: 40 }
-                  : e.kind === "target"
-                    ? { target: e.entityId, limit: 40 }
-                    : e.kind === "cancer"
-                      ? { cancer: e.entityId, limit: 40 }
-                      : e.kind === "trial" && entity.linkedPmids.length
-                        ? { pmids: entity.linkedPmids.slice(0, 10), limit: 40 }
-                        : null;
-            if (cArgs) {
-              secondary.push(
-                query("explorer:searchClaims", cArgs).then(res => record("searchClaims", cArgs, res)),
-              );
-            }
-            if (secondary.length) await Promise.all(secondary);
             meta = {
               title: `${e.name} · Graph · OnCo`,
               description: e.tldr || `Explore references and backlinks for ${e.name} in the OnCo Graph.`,

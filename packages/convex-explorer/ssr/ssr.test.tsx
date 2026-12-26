@@ -737,6 +737,42 @@ describe("SSR handler & renderer", () => {
     expect(called).not.toContain("explorer:searchClaims");
   });
 
+  it("renders /graph?node=entity:* without calling explorer:searchClaims during SSR", async () => {
+    const called: string[] = [];
+    const queryFn = async (path: string) => {
+      called.push(path);
+      if (path === "explorer:overview") return SAMPLE_OVERVIEW as never;
+      if (path === "explorer:getEntity") {
+        return {
+          ...SAMPLE_TRIAL,
+          entity: {
+            ...SAMPLE_TRIAL.entity,
+            kind: "paper",
+            entityId: "35139274",
+            pmid: "35139274",
+            name: "KEYNOTE-522 EFS Paper",
+          },
+        } as never;
+      }
+      if (path === "explorer:getPaperResults") return { rows: [], total: 0 } as never;
+      return undefined;
+    };
+
+    const res = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/graph?node=entity%3A35139274",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.ssrHit).toBe(true);
+    expect(res.html).toContain("KEYNOTE-522 EFS Paper · Graph · OnCo");
+    expect(called).toContain("explorer:getEntity");
+    expect(called).toContain("explorer:getPaperResults");
+    expect(called).not.toContain("explorer:searchClaims");
+  });
+
   it("falls back gracefully to the plain SPA template with no-store when Convex fails", async () => {
     const res = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/entities/trials/keynote-522",

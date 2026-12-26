@@ -960,11 +960,11 @@
     "billedMemoryUsd": 11.14,
     "gpuUsd": 0,
     "gpuSeconds": null,
-    "unfinishedJobs": 66,
-    "unfinishedFloorUsd": 0.78,
-    "unfinishedCeilingUsd": 1.58,
+    "unfinishedJobs": 81,
+    "unfinishedFloorUsd": 0.83,
+    "unfinishedCeilingUsd": 1.64,
     "baseBuildUsd": 0.374,
-    "accountedUsd": 21.94,
+    "accountedUsd": 21.98,
     "billedOverAccounted": 1.11,
     "failedJobs": 226,
     "failedUsd": 6.14,
@@ -5651,7 +5651,7 @@
     {
      "pool": "474",
      "modalMin": 17.1,
-     "interrupted": false,
+     "interrupted": true,
      "agentMin": 24.7,
      "reconstructed": false
     },
@@ -8428,7 +8428,7 @@
   "2026-12-16, 13 trace directories with no meta, so runs that died before starting a sandbox",
   "2026-12-17, 23 jobs in interrupted runs, priced at request from creation to the last traced event, at least 1.1 and at most 1.65 dollars",
   "2026-12-17, billed 9.03 dollars, 34% above the 6.73 the traces explain",
-  "2026-12-18, 66 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.78 and at most 1.58 dollars",
+  "2026-12-18, 81 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.83 and at most 1.64 dollars",
   "2026-12-19, 8 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.05 and at most 0.05 dollars",
   "2026-12-20, 6 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.02 and at most 0.28 dollars",
   "2026-12-21, 10 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.06 and at most 0.25 dollars",
@@ -10734,6 +10734,95 @@
   {
    "atMs": 1798260787712,
    "commit": "c89755690",
+   "since": "2026-12-11",
+   "through": "2026-12-25",
+   "windowDays": [
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "billing": true,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 11.59,
+     "sharePct": 36.3
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 3.27,
+     "sharePct": 5.8
+    },
+    {
+     "title": "Reuse results of a command already run on the same commit",
+     "basis": "dollars",
+     "perWeek": 0.57,
+     "sharePct": 1.8
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 0.37,
+     "sharePct": 1.2
+    },
+    {
+     "title": "Lower the lint memory request",
+     "basis": "dollars",
+     "perWeek": 0.13,
+     "sharePct": 0.4
+    }
+   ],
+   "regressions": [
+    "Failed-job share of dollars"
+   ],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 448.4
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 269.4
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 227.2
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 163.1
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 144.9
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 112.5
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",
+     "seconds": 85.4
+    },
+    {
+     "file": "src/lib/reasoning/zz-audit01b.test.ts",
+     "seconds": 72.9
+    },
+    {
+     "file": "src/lib/ask-reasoning.test.ts",
+     "seconds": 70.9
+    },
+    {
+     "file": "scripts/migrate-paper-results-v3.test.ts",
+     "seconds": 69.5
+    }
+   ]
+  },
+  {
+   "atMs": 1798282431624,
+   "commit": "242518a77",
    "since": "2026-12-11",
    "through": "2026-12-25",
    "windowDays": [

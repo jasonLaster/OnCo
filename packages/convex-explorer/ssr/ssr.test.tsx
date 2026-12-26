@@ -239,11 +239,13 @@ describe("SSR handler & renderer", () => {
   });
 
   it("server-renders an Entity Dossier with SEO metadata, hydration payload, and safe script escaping", async () => {
+    const called: string[] = [];
     const res = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/entities/trials/keynote-522",
       template: TEMPLATE,
       convexUrl: "https://expert-gazelle-103.convex.cloud",
       queryFn: async (path, args) => {
+        called.push(path);
         if (path === "explorer:overview") return SAMPLE_OVERVIEW as never;
         if (path === "explorer:getEntity" && args.entityId === "keynote-522") return SAMPLE_TRIAL as never;
         if (path === "explorer:searchClaims") {
@@ -259,7 +261,7 @@ describe("SSR handler & renderer", () => {
     expect(res.html).toContain("<title>KEYNOTE-522 · Trial · OnCo</title>");
     expect(res.html).toContain('rel="canonical" href="https://onco.jlast.io/entities/trials/keynote-522"');
     expect(res.html).toContain("EFS HR 0.63; OS HR 0.66.");
-    expect(res.html).toContain("1 structured claim");
+    expect(called).not.toContain("explorer:searchClaims");
     expect(res.html).toContain('id="__ONCO_SSR__"');
     // Ensure `</script>` and `$&` inside data never corrupt template injection
     expect(res.html).not.toContain('</script> test."');
@@ -567,7 +569,7 @@ describe("SSR handler & renderer", () => {
     expect(entityGraph.html).toContain('rel="canonical" href="https://onco.jlast.io/graph?node=entity%3Akeynote-522"');
   });
 
-  it("skips explorer:searchClaims on entity overview SSR when claimFacets provides knownTotal or entity has no linked papers", async () => {
+  it("skips explorer:searchClaims on all non-claims-tab entity SSR routes and still calls it on ?tab=claims", async () => {
     let searchClaimsCalls = 0;
     const drugEntity: EntityDetail = {
       entity: {
@@ -605,6 +607,7 @@ describe("SSR handler & renderer", () => {
         if (args.entityId === "pembrolizumab") return drugEntity as never;
         if (args.entityId === "obscure-investigational-drug") return unclaimedDrug as never;
         if (args.entityId === "nct-unlinked") return unlinkedTrial as never;
+        if (args.entityId === "keynote-522") return SAMPLE_TRIAL as never;
       }
       if (path === "explorer:searchClaims") {
         searchClaimsCalls++;
@@ -644,7 +647,26 @@ describe("SSR handler & renderer", () => {
     expect(trialOverview.status).toBe(200);
     expect(searchClaimsCalls).toBe(0);
 
-    // 4. Drug on explicit ?tab=claims DOES call searchClaims to render claim rows
+    // 4. Trial WITH linked papers (knownTotal === undefined) on Overview & Results tabs: 0 searchClaims calls during SSR
+    const linkedTrialOverview = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/entities/trials/keynote-522",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(linkedTrialOverview.status).toBe(200);
+    expect(searchClaimsCalls).toBe(0);
+
+    const linkedTrialResults = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/entities/trials/keynote-522?tab=results",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(linkedTrialResults.status).toBe(200);
+    expect(searchClaimsCalls).toBe(0);
+
+    // 5. Drug on explicit ?tab=claims DOES call searchClaims to render claim rows
     const drugClaimsTab = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/entities/drugs/pembrolizumab?tab=claims",
       template: TEMPLATE,
@@ -654,6 +676,17 @@ describe("SSR handler & renderer", () => {
     expect(drugClaimsTab.status).toBe(200);
     expect(searchClaimsCalls).toBe(1);
     expect(drugClaimsTab.html).toContain("Pembrolizumab improves EFS in stage II");
+
+    // 6. Linked trial on explicit ?tab=claims DOES call searchClaims to render claim rows
+    const trialClaimsTab = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/entities/trials/keynote-522?tab=claims",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(trialClaimsTab.status).toBe(200);
+    expect(searchClaimsCalls).toBe(2);
+    expect(trialClaimsTab.html).toContain("Pembrolizumab improves EFS in stage II");
   });
 
   it("renders /trials and /trials/:id with zero Convex queries", async () => {

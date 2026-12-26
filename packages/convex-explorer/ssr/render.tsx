@@ -238,10 +238,14 @@ export async function renderEvidenceSsr(opts: {
           entity.linkedPmids,
           overview?.stats?.claimFacets,
         );
-        if (claimsSpec && (entitiesState.tab === "claims" || claimsSpec.knownTotal === undefined)) {
+        // Skip explorer:searchClaims during SSR on non-claims tabs (e.g. Overview/Results):
+        // trials, papers, and subtype-filtered cancers have knownTotal === undefined and each
+        // uncached SSR searchClaims call reads ~1.3 MB of Convex DB I/O. Human readers still
+        // receive the live claim count immediately on hydration via EntityDossier's useQuery(api.searchClaims).
+        if (claimsSpec && entitiesState.tab === "claims") {
           const claimsArgs = {
             ...claimsSpec.queryArgs,
-            limit: entitiesState.tab === "claims" ? claimsSpec.queryArgs.limit ?? 40 : 1,
+            limit: claimsSpec.queryArgs.limit ?? 40,
           };
           secondary.push(
             query("explorer:searchClaims", claimsArgs).then(res => {

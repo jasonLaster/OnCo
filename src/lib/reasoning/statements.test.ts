@@ -1094,7 +1094,7 @@ describe("probe 10: the regulatory chain", () => {
     expect(replayRegulatoryAsOf(records, "2024-12-03", TODAY).transitions).toMatchObject([
       { date: "2024-12-04", affectedClaims: ["mnsclc-reg-fda-zenocutuzumab", "panc-nrg-sequence"] },
       { date: "2026-05-08", affectedClaims: ["btc-reg-fda-zenocutuzumab"] },
-      { date: "2026-05-19", affectedClaims: ["btc-reg-us-zenocutuzumab", "btc-zenocutuzumab-boxed-embryo-fetal", "mnsclc-reg-us-zenocutuzumab", "mnsclc-zenocutuzumab-boxed-embryo-fetal", "panc-reg-us-zenocutuzumab", "panc-zenocutuzumab-boxed-embryo-fetal"] },
+      { date: "2026-05-19", affectedClaims: ["btc-reg-us-zenocutuzumab", "btc-zenocutuzumab-boxed-embryo-fetal", "btc-zenocutuzumab-wp-irr-ild-lvef", "mnsclc-reg-us-zenocutuzumab", "mnsclc-zenocutuzumab-boxed-embryo-fetal", "mnsclc-zenocutuzumab-wp-irr-ild-lvef", "panc-reg-us-zenocutuzumab", "panc-zenocutuzumab-boxed-embryo-fetal", "panc-zenocutuzumab-wp-irr-ild-lvef"] },
     ]);
   });
 

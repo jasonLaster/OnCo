@@ -1361,7 +1361,10 @@ export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
       const lm = r && "landmark" in r && r.landmark !== "time-not-stated" ? r.landmark : undefined;
       if (lm) put(lm.value);
     }
-    if (l.quote) statementNumbers(l.quote.text).forEach(put);
+    if (l.quote) {
+      statementNumbers(l.quote.text).forEach(put);
+      statementNumbers(numericText(l.quote.text)).forEach(put);
+    }
   }
   for (const p of claim.premises) { const pc = g.claims.get(p); if (pc) statementNumbers(pc.statement).forEach(put); }
   for (const s of claim.searches) { put(s.found); statementNumbers(numericText(s.reading)).forEach(put); }

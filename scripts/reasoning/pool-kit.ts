@@ -196,30 +196,65 @@ export function describeSlice(name: string, slice: Wiring, match = "", presets: 
   const allTokens = new Set([...bindings, ...claims].flatMap(row =>
     [...(row.intervention ?? []), ...(row.comparator ?? [])].map(interventionKey)));
   const tokens = [...allTokens].filter(token => token.toLowerCase().includes(query));
-  const guide = [
+  const example = situations.length
+    ? situations.map(s => JSON.stringify(s)).sort((a, b) => a.length - b.length)[0]
+    : "(none)";
+  const header = [
     "slice " + name,
-    "situation keys: cancer (corpus ID) and allowed values",
-    ...keys.map(key => key + ": " + DIMENSIONS[key].join("|")),
-    "example: " + (situations.length ? JSON.stringify(situations[0]) : "(none)"),
-    "ENDPOINTS (readings and bindings): " + ENDPOINTS.join(" "),
-    "PaperResult.endpoint is free-form. Use observation for comparatorKind or a typed intervention, never as an endpoint ID.",
-    "applicability (actual gaps only): " + GAP_KEYS.join(" "),
-    "Warning: use a situation key in applicability only if binding.population differs from claim.situation on that key. Otherwise put the note in defeater text to avoid stale keys in gates.test.ts.",
-    "applicability (actual doubts only): " + doubtKeys().join(" "),
-    "defeater kinds: " + DefeaterSchema.shape.kind.options.join(" "),
-    "Use --match TEXT to filter cohorts (ID, trial, description) and intervention tokens.",
-  ].join("\n");
+    "situation keys (cancer = corpus ID):",
+  ];
+  const footer = [
+    "example: " + example,
+    "ENDPOINTS: " + ENDPOINTS.join(" "),
+    "PaperResult.endpoint is free-form; use observation for comparatorKind or typed intervention, never endpoint.",
+    "applicability gaps: " + GAP_KEYS.join(" "),
+    "Warning: use a situation key in applicability only if binding.population differs from claim.situation on that key. Else put it in defeater text to avoid stale keys in gates.test.ts.",
+    "applicability doubts: " + doubtKeys().join(" "),
+    "defeaters: " + DefeaterSchema.shape.kind.options.join(" "),
+    "Filter cohorts/arms: --match TEXT",
+  ];
   // Keep the original sheet budget, with up to 2 KB extra for presets. If the full descriptions
   // crowd out the IDs, list every name and let --match expand a whole preset without truncation.
   const describePreset = (p: Preset) => p.name + ": " + describeSituation(p.situation);
   const examples = presets.map(describePreset).join("\n");
   const budget = 3900 + Math.min(2000, Buffer.byteLength(examples));
+  const fullKeyLines = keys.map(key => key + ": " + DIMENSIONS[key].join("|"));
+  let keyLines = fullKeyLines;
   let presetText = examples ? "\npresets (cancer first)\n" + examples : "";
-  if (examples && Buffer.byteLength(guide + presetText) > budget - 200) {
+  const buildGuide = (kl: string[]) => [...header, ...kl, ...footer].join("\n");
+  if (examples && Buffer.byteLength(buildGuide(keyLines) + presetText) > budget - 200) {
     const selected = presets.find(p => p.name.toLowerCase() === query);
     presetText = "\npresets (Use --match NAME to expand: " + presets.map(p => p.name).join(" ") + ")";
     if (selected) presetText += "\n" + describePreset(selected);
   }
+  // If ENDPOINTS plus all situation keys would starve cohort/intervention lists, keep the keys that fit
+  // (prioritising any --match hit) and list remaining key names compactly on one line.
+  const minListRoom = 200;
+  const targetListRoom = 500;
+  if (Buffer.byteLength(buildGuide(keyLines) + presetText) > budget - minListRoom) {
+    const fixedBytes = Buffer.byteLength(buildGuide([]) + presetText) + 1;
+    const orderedKeys = query
+      ? [...keys.filter(k => k.toLowerCase().includes(query)), ...keys.filter(k => !k.toLowerCase().includes(query))]
+      : keys;
+    const shown: string[] = [];
+    const overflow: string[] = [];
+    let used = 0;
+    const keyBudget = Math.max(0, budget - targetListRoom - fixedBytes);
+    for (const k of orderedKeys) {
+      const line = k + ": " + DIMENSIONS[k].join("|");
+      const need = Buffer.byteLength(line) + 1;
+      // Reserve room for the compact "more keys: ..." summary line of remaining keys.
+      const tailBytes = overflow.length ? 0 : 12 + orderedKeys.slice(shown.length + 1).reduce((n, r) => n + Buffer.byteLength(r) + 1, 0);
+      if (!overflow.length && used + need + tailBytes <= keyBudget) {
+        shown.push(line);
+        used += need;
+      } else {
+        overflow.push(k);
+      }
+    }
+    keyLines = overflow.length ? [...shown, "more keys: " + overflow.join(" ")] : shown;
+  }
+  const guide = buildGuide(keyLines);
   const available = budget - Buffer.byteLength(guide + presetText);
   const arms = compactList(tokens, available * 0.45, allTokens.size);
   return [guide + presetText, "cohort IDs " + compactList(ids, available - Buffer.byteLength(arms), cohorts.length),

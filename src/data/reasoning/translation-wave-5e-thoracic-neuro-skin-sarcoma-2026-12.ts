@@ -308,10 +308,11 @@ export const translationWave5eThoracicNeuroSkinSarcoma = defineTranslationWave({
         outcome: {"endpoint":"progression-free-survival"},
         intervention: ["nivolumab"],
         carries: "direction-only",
+        failsTo: "unknown-direction",
         statement:
-          "Applying CONFIRM's progression-free survival effect of nivolumab in mesothelioma progressing after platinum chemotherapy to people with ECOG 2 performance status assumes the relative effect persists despite poorer baseline fitness and less physiological reserve for treatment toxicity.",
+          "Applying CONFIRM to people with poorer performance status than the trial allowed assumes that nivolumab still improves progression-free survival after platinum chemotherapy.",
         assumptionStatement:
-          "The progression-free survival effect of nivolumab in mesothelioma progressing after platinum chemotherapy holds in people with ECOG 2 performance status, whom CONFIRM did not enrol.",
+          "Nivolumab still improves progression-free survival after platinum chemotherapy in people whose performance status was outside the range studied in CONFIRM.",
         protocolExclusionStatement:
           "CONFIRM enrolled only people with ECOG performance status 0 to 1.",
         protocolBasis: {

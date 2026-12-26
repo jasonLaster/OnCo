@@ -158,6 +158,9 @@ export const translationWave3 = defineTranslationWave({
         },
         outcome: { endpoint: "recurrence-free-survival" },
         intervention: [{ kind: "procedure", id: "retroperitoneal-lymph-node-dissection" }],
+        kind: "baseline-exchangeability",
+        carries: "absolute-risk",
+        failsTo: "source-does-not-apply",
         statement:
           "Extending SEMS surgical recurrence outcomes for primary retroperitoneal lymph node dissection in stage IIA to IIB seminoma to patients with ECOG 2 performance status goes beyond a protocol limited to ECOG 0 to 1.",
         assumptionStatement:

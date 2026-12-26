@@ -928,16 +928,16 @@ describe("probe 10: the regulatory chain", () => {
 
   it("keeps thymic checkpoint safety, biomarker indications and NICE scope separately traceable", () => {
     const sources = [
-      ["fda-keytruda-label-2026-10-16", ["us-pembrolizumab-immune", "us-pembrolizumab-msi-h", "us-pembrolizumab-tmb-h"]],
-      ["ema-keytruda-epar", ["eu-pembrolizumab-msi-h"]],
-      ["ema-keytruda-product-information", ["eu-pembrolizumab-immune"]],
-      ["fda-jemperli-label-2026-10-19", ["us-dostarlimab-dmmr"]],
-      ["ema-jemperli-epar", ["eu-dostarlimab-dmmr"]],
-      ["nice-ta914-2023-09-20", ["nice-pembrolizumab-msi-h"]],
+      ["fda-keytruda-label-2026-10-16", ["tet-pembrolizumab-wp-immune-infusion", "tet-reg-us-pembrolizumab-immune", "tet-reg-us-pembrolizumab-msi-h", "tet-reg-us-pembrolizumab-tmb-h"]],
+      ["ema-keytruda-epar", ["tet-reg-eu-pembrolizumab-msi-h"]],
+      ["ema-keytruda-product-information", ["tet-reg-eu-pembrolizumab-immune"]],
+      ["fda-jemperli-label-2026-10-19", ["tet-reg-us-dostarlimab-dmmr"]],
+      ["ema-jemperli-epar", ["tet-reg-eu-dostarlimab-dmmr"]],
+      ["nice-ta914-2023-09-20", ["tet-reg-nice-pembrolizumab-msi-h"]],
     ] as const;
     for (const [id, claims] of sources) {
       const impact = derivedImpact(registry, byId.get(id)!);
-      expect(impact.claims.filter(c => c.startsWith("tet-")), id).toEqual(claims.map(c => "tet-reg-" + c));
+      expect(impact.claims.filter(c => c.startsWith("tet-")), id).toEqual([...claims]);
       expect(impact.cards.some(c => c.startsWith("thymic-tumours-decision#"))).toBe(false);
     }
     for (const region of ["us", "eu"]) {
@@ -971,7 +971,7 @@ describe("probe 10: the regulatory chain", () => {
   it("keeps penile MSI-H and TMB-H indications separate from each other and from site-specific European guidance", () => {
     const penile = (id: string) => derivedImpact(registry, byId.get(id)!).claims.filter(c => c.startsWith("pscc-"));
     const msi = "pscc-reg-us-pembrolizumab-msi-h", tmb = "pscc-reg-us-pembrolizumab-tmb-h";
-    expect(penile("fda-keytruda-label-2026-10-16")).toEqual([msi, tmb]);
+    expect(penile("fda-keytruda-label-2026-10-16")).toEqual(["pscc-pembrolizumab-wp-immune-infusion", msi, tmb]);
     expect(registry.claimsById.get(msi)!.evidence[0]!.quote!.text).toContain("microsatellite instability-high");
     expect(registry.claimsById.get(tmb)!.evidence[0]!.quote!.text).toContain("≥13 mutations/megabase");
     expect(penile("ema-keytruda-epar")).toEqual(["pscc-reg-eu-pembrolizumab-msi-h"]);
@@ -1017,7 +1017,7 @@ describe("probe 10: the regulatory chain", () => {
     const records = [byId.get("ema-turalio-refused-2020-10-28")!, byId.get("fda-turalio-label-2026-12-04")!];
     expect(replayRegulatoryAsOf(records, "2020-06-25", TODAY).transitions).toMatchObject([
       { date: "2020-10-28", to: "not-recommended", affectedClaims: ["sts-reg-eu-pexidartinib-refusal"] },
-      { date: "2026-12-04", to: "active-label", affectedClaims: ["sts-pexidartinib-boxed-hepato-rems", "sts-reg-us-pexidartinib"] },
+      { date: "2026-12-04", to: "active-label", affectedClaims: ["sts-pexidartinib-boxed-hepato-rems", "sts-pexidartinib-wp-di-liver-food-cyp-ugt", "sts-reg-us-pexidartinib"] },
     ]);
   });
 
@@ -1057,7 +1057,7 @@ describe("probe 10: the regulatory chain", () => {
     const records = REGULATORY_RECORDS.filter(r => r.id.startsWith("fda-inlexzo-"));
     expect(replayRegulatoryAsOf(records, "2025-09-08", TODAY).transitions).toMatchObject([
       { date: "2025-09-09", affectedClaims: ["nmibc-reg-fda-inlexzo"] },
-      { date: "2026-10-26", affectedClaims: ["nmibc-reg-us-inlexzo"] },
+      { date: "2026-10-26", affectedClaims: ["nmibc-gemcitabine-intravesical-wp-bladder-surgery-mri", "nmibc-reg-us-inlexzo"] },
     ]);
   });
 

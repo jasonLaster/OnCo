@@ -11,12 +11,12 @@ const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(va
 
 describe("flat Situation compatibility", () => {
   it("preserves the ordered tuples, scopes and complete strict schema from 99ae95f2a", () => {
-    expect(DIMENSION_NAMES).toHaveLength(375);
+    expect(DIMENSION_NAMES).toHaveLength(376);
     expect(Object.keys(DIMENSIONS)).toEqual(DIMENSION_NAMES);
     expect(Object.keys(SituationSchema.shape)).toEqual(["cancer", ...DIMENSION_NAMES]);
-    expect(digest(DIMENSIONS)).toBe("1f0d15599f2acf96904866c42d946f875a1fe401a49dd0f3dd324fcb8c70c964");
-    expect(digest(DIMENSION_META)).toBe("95ec036c735a04e2d8a84477f0dc1a7c89b334e5662eba4ef779203f08adebab");
-    expect(digest(z.toJSONSchema(SituationSchema))).toBe("d7172cc02ae552efaa841fc5019bdcaddc1808862894a6f5278283a33dd6e22c");
+    expect(digest(DIMENSIONS)).toBe("1a9acea0df6afc736bd5c261930d7ff8bcdb66ba7e59d973503fa5cbddbedf0f");
+    expect(digest(DIMENSION_META)).toBe("cc64b3f1381295f019e25989809ee02b0bf377548c217f8663b67d821cccba21");
+    expect(digest(z.toJSONSchema(SituationSchema))).toBe("c36be9c202e971f106784673ddd1928fe1b85efd876c0823b8b6445ed47dc663");
   });
 
   it("assigns each field to precisely one module", () => {

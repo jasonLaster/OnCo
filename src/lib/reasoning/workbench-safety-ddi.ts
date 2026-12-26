@@ -83,6 +83,7 @@ export const DDI_LITE: DdiIndex = {
     "carbamazepine": "strong",
     "st-johns-wort": "strong",
     "dexamethasone": "moderate",
+    "pexidartinib": "moderate",
     "phenytoin": "strong"
   },
   inhibitor: {

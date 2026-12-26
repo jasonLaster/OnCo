@@ -37,3 +37,9 @@ once left duplicate object properties and broken TypeScript across eleven overla
 
 Recheck the integrated result before pushing. If the remote moves, reconcile and check again.
 Do not force-push over another agent's work.
+
+## Live probes
+
+When checking `onco.jlast.io` or `expert-gazelle-103.convex.{site,cloud}` (for example `/build-id.txt`,
+`/skill.md`, `/mcp`, or route smoke tests), send `-A 'OnCo-Internal-Check/1.0 (<check-name>)'` so internal
+checks stay separated from reader counts. See [Deployment](DEPLOY.md#internal-check-user-agent-and-reader-counts).

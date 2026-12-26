@@ -37,7 +37,7 @@ async function query<T>(path: string, args: Record<string, unknown>): Promise<T>
     try {
       const res = await fetch(`${CONVEX}/api/query`, {
         method: "POST",
-        headers: { "content-type": "application/json", "user-agent": "OnCo search health" },
+        headers: { "content-type": "application/json", "user-agent": "OnCo-Internal-Check/1.0 (search-health)" },
         body: JSON.stringify({ path, args, format: "json" }),
         signal: AbortSignal.timeout(60_000),
       });

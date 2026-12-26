@@ -114,6 +114,7 @@ export function createRpcClient(
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
+            "User-Agent": "OnCo-Internal-Check/1.0 (convex-mirror-client)",
           },
           body,
           signal: controller.signal,
@@ -169,7 +170,10 @@ export function createPublicQueryClient(
       try {
         const res = await fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "User-Agent": "OnCo-Internal-Check/1.0 (convex-mirror-client)",
+          },
           body,
           signal: controller.signal,
         });
@@ -222,7 +226,10 @@ export async function queryPublic<T = unknown>(
   try {
     const res = await fetch(convexUrl.replace(/\/+$/, "") + "/api/query", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "User-Agent": "OnCo-Internal-Check/1.0 (convex-mirror-client)",
+      },
       body: JSON.stringify({ path, args }),
       signal: controller.signal,
     });

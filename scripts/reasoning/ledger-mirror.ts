@@ -32,7 +32,11 @@ export function mirror(config = credentials(), dir = state) {
   async function post<T>(op: string, args: object): Promise<T> {
     const response = await fetch(site + "/mirror", {
       method: "POST", redirect: "error", signal: AbortSignal.timeout(30000),
-      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      headers: {
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json",
+        "User-Agent": "OnCo-Internal-Check/1.0 (ledger-mirror)",
+      },
       body: JSON.stringify({ op, args }),
     });
     if (!response.ok) throw Error(`${op} failed (HTTP ${response.status})`);

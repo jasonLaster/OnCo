@@ -33,7 +33,11 @@ export function rpc(config: Connection, timeout = 30000): Send {
     const url = config.site + "/evals";
     const options: RequestInit = {
       method: "POST", redirect: "error",
-      headers: { "content-type": "application/json", authorization: "Bearer " + config.token },
+      headers: {
+        "content-type": "application/json",
+        authorization: "Bearer " + config.token,
+        "user-agent": "OnCo-Internal-Check/1.0 (evals-store)",
+      },
       body: JSON.stringify({ op, args }),
     };
     const res = ["read", "fingerprints", "verifyBlobs"].includes(op)

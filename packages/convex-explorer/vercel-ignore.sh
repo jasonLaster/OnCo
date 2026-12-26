@@ -10,7 +10,7 @@
 # against it would skip the next push and leave the held change off the site. Elsewhere the base is the
 # branch's last deployment, or its previous commit for a new branch. When the comparison cannot be made, build.
 if [ "${VERCEL_GIT_COMMIT_REF:-}" = main ]; then
-  base=$(curl -fsS --max-time 10 "${ONCO_LIVE_BUILD_ID_URL:-https://onco.jlast.io/build-id.txt}" 2>/dev/null) || exit 1
+  base=$(curl -fsS -A 'OnCo-Internal-Check/1.0 (vercel-ignore)' --max-time 10 "${ONCO_LIVE_BUILD_ID_URL:-https://onco.jlast.io/build-id.txt}" 2>/dev/null) || exit 1
 else
   base=${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}
 fi

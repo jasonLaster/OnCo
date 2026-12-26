@@ -30,7 +30,7 @@ Its URL appears on the commit and the pull request.
 Check a release by ancestry, not equality: a skipped build leaves an older commit in `/build-id.txt`.
 
 ```sh
-live=$(curl -fsS https://onco.jlast.io/build-id.txt)
+live=$(curl -fsS -A 'OnCo-Internal-Check/1.0 (deploy-check)' https://onco.jlast.io/build-id.txt)
 git merge-base --is-ancestor "$live" fork/main && git diff --quiet "$live" fork/main -- packages/convex-explorer
 ```
 
@@ -72,3 +72,27 @@ audit lands on `main`. Read the hosted edition and commit from `explorer:overvie
 
 A pull request needs no release script. Its Vercel preview builds automatically when it changes the
 Explorer. Put labelled before/after screenshots in the description, as [AGENTS.md](../../AGENTS.md) asks.
+
+## Internal check User-Agent and reader counts
+
+Every automated check, deploy probe, smoke test, or manual agent `curl` against `onco.jlast.io` or
+`expert-gazelle-103.convex.{site,cloud}` should send an unmistakable User-Agent header:
+
+```text
+OnCo-Internal-Check/1.0 (<check-name>)
+```
+
+Examples:
+- `curl -fsS -A 'OnCo-Internal-Check/1.0 (deploy-check)' https://onco.jlast.io/build-id.txt`
+- `OnCo-Internal-Check/1.0 (vercel-ignore)` in [vercel-ignore.sh](../../packages/convex-explorer/vercel-ignore.sh)
+- `OnCo-Internal-Check/1.0 (search-health)` in [search-health.ts](../../scripts/search-health.ts)
+
+This keeps internal verification traffic cleanly separated from external readers and bots in Vercel CDN
+request logs. To estimate daily likely real readers without extra Convex reads, paid services, or PII, run:
+
+```sh
+npx tsx scripts/ops/count-readers.ts
+```
+
+It reads production CDN request logs via `vercel logs requests` (free-tier retention is 24 hours; no IP
+addresses, cookies, or personal identifiers are collected or printed).

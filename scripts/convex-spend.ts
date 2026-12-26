@@ -65,7 +65,7 @@ export function summarize(downloads: Download[], days: string[]): Day[] {
 async function spend() {
   const url = process.env.ONCO_CONVEX_URL ?? "https://expert-gazelle-103.convex.cloud";
   const res = await fetch(`${url}/api/query`, {
-    method: "POST", headers: { "content-type": "application/json" },
+    method: "POST", headers: { "content-type": "application/json", "user-agent": "OnCo-Internal-Check/1.0 (convex-spend)" },
     body: JSON.stringify({ path: "opsConvex:dashboard", args: {}, format: "json" }), signal: AbortSignal.timeout(20_000),
   });
   const reply = (await res.json()) as { status: string; value?: Spend };

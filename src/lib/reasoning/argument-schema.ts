@@ -53,6 +53,19 @@ export const ENDPOINTS = [
   // Ovarian recovery, conception and birth are separate outcomes. Imaging performance cannot stand in for survival.
   "premature-ovarian-insufficiency", "menstrual-resumption", "pregnancy-rate", "live-birth", "breast-cancer-free-interval",
   "breast-cancer-detection", "breast-imaging-sensitivity", "breast-biopsy",
+  "disease-control",
+  "stable-disease",
+  "duration-of-response",
+  "tumour-shrinkage",
+  "prescreening-biomarker-positivity",
+  "screening-entry",
+  "cell-product-manufacture",
+  "cell-engraftment",
+  "cell-persistence",
+  "time-to-peak-cells",
+  "time-to-peak-cytokines",
+  "consent-withdrawal",
+  "withdrawal-or-loss-to-follow-up",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 
@@ -61,6 +74,19 @@ export type Endpoint = (typeof ENDPOINTS)[number];
  * a disease event (recurrence, progression, metastasis), a response, a harm, a function or symptom, and care given.
  */
 export const ENDPOINT_FAMILY: Record<Endpoint, string> = {
+  "disease-control": "response",
+  "stable-disease": "response",
+  "duration-of-response": "response",
+  "tumour-shrinkage": "response",
+  "prescreening-biomarker-positivity": "biomarker",
+  "screening-entry": "care",
+  "cell-product-manufacture": "care",
+  "cell-engraftment": "biomarker",
+  "cell-persistence": "biomarker",
+  "time-to-peak-cells": "biomarker",
+  "time-to-peak-cytokines": "biomarker",
+  "consent-withdrawal": "care",
+  "withdrawal-or-loss-to-follow-up": "care",
   "overall-survival": "death", "breast-cancer-mortality": "death", "prostate-cancer-mortality": "death", "disease-specific-survival": "death",
   "event-free-survival": "event", "invasive-disease-free-survival": "event", "disease-free-survival": "event", "distant-disease-free-survival": "event",
   "recurrence-free-survival": "event", "progression-free-survival": "event", "radiographic-progression-free-survival": "event", "local-recurrence": "event",

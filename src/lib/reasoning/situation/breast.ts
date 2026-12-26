@@ -3,6 +3,15 @@ const BREAST = ["breast-cancer"] as const;
 /** Why the specimen-specific receptor dimensions are kept with no situation using them. */
 const CONVERSION_RESERVED = "A patient fact recording receptor conversion between primary and metastatic biopsies; options are written on receptorStatus and none restricts it yet.";
 
+/** monarchE cohort 1 clinicopathological rule (PMC10950161, Methods). Ki-67 is a separate restriction. */
+export function monarchECohort1Risk(nodes: "none" | "1-3" | "4-or-more", grade?: "1" | "2" | "3", sizeMm?: number) {
+  if (nodes === "none") return "outside";
+  if (nodes === "4-or-more" || grade === "3") return "meets";
+  if (sizeMm === undefined || !Number.isFinite(sizeMm) || sizeMm < 0) return undefined;
+  if (sizeMm >= 50) return "meets";
+  return grade === undefined ? undefined : "outside";
+}
+
 export const breast = {
   /** Receptor-defined breast cancer type. */
   receptorStatus: { values: ["triple-negative", "hr-positive-her2-negative", "her2-positive"], cancers: BREAST },
@@ -47,6 +56,11 @@ export const breast = {
   ki67: { values: ["below-20-percent", "20-percent-or-more"], cancers: BREAST },
   /** Histologic grade of the primary tumour: monarchE's cohort 1 admits one to three nodes only with grade 3 (or a tumour of 5 cm or more). */
   histologicGrade: { values: ["1", "2", "3"], cancers: BREAST },
+  // A claim has a single situation. Keep the disjunction intact on both sides of the binding.
+  monarchECohort1Risk: {
+    values: ["meets", "outside"], cancers: BREAST,
+    reservedReason: "For the queued monarchE cohort 1 subgroup binding (PMID 38194616).",
+  },
   // Breast local treatment. Separate planned surgery from pathology known only after it.
   // Clinical response on examination and pathological response at surgery are separate observations.
   baselineNodalStatus: { values: ["cN0", "cN1", "cN2-3"], cancers: BREAST },

@@ -58,7 +58,7 @@ export const DIMENSION_NAMES: Dimension[] = [
   "neoadjuvantPlatinum", "neoadjuvantAnthracyclineTaxane", "germlineBrca", "intrinsicSubtype", "residualNodes",
   "ctdna", "adjuvantImmunotherapy", "disease", "hormoneReceptor", "neoadjuvantHer2Therapy", "adjuvantHer2Therapy",
   "driverAlteration", "pdl1TumourCells", "nsclcCrt", "lungStage", "stagingEdition", "adjuvantChemotherapy",
-  "axillaryNodes", "ki67", "histologicGrade", "primarySite", "stageIIIRiskGroup", "stageIIRisk", "mismatchRepair",
+  "axillaryNodes", "ki67", "histologicGrade", "monarchECohort1Risk", "primarySite", "stageIIIRiskGroup", "stageIIRisk", "mismatchRepair",
   "primarySide", "rasStatus", "brafStatus", "her2Status", "priorCrcLines", "crcMountaineerPrior",
   "crcRaiseProgression", "crcTripletFitness", "priorRafMekEgfr", "priorKrasG12c", "crcChemoRefractory",
   "crcSalvage", "rectalRapidoRisk", "rectalProdige23", "rectalProspect", "rectalResponse", "rectalStageIIIPreop",

@@ -181,17 +181,37 @@ export const CANONICAL_ENDPOINT_TABLE = [
     ["Partial response alone (pr)", "Disease control, which adds stable disease (dcr)"], { isSurrogateFor: ["pfs", "os"] }),
   row("cr", "complete-response", "response", H, "both", "Complete response, or complete remission, by the publication's criteria.",
     ["Complete response with incomplete recovery pooled in (composite-complete-remission)", "Complete response or better (complete-response-or-better)"]),
-  row("dcr", "disease-control", "response", H, "v2", "Complete or partial response, or stable disease.",
+  row("tumour-shrinkage", "tumour-shrinkage", "response", N, "argument", "Measurable tumour shrinkage regardless of response category.",
+    ["Objective response"]),
+  row("prescreening-biomarker-positivity", "prescreening-biomarker-positivity", "biomarker", N, "argument", "Meeting the marker threshold at prescreening.",
+    ["Response after treatment"]),
+  row("screening-entry", "screening-entry", "care", N, "argument", "Entry into further eligibility screening after prescreening.",
+    ["Treatment receipt"]),
+  row("cell-product-manufacture", "cell-product-manufacture", "care", N, "argument", "Production of a cellular therapy product.",
+    ["Infusion"]),
+  row("cell-engraftment", "cell-engraftment", "biomarker", N, "argument", "Engraftment of infused cells as graded by the study.",
+    ["Persistence at follow-up"]),
+  row("cell-persistence", "cell-persistence", "biomarker", N, "argument", "Continued detection of infused cells at follow-up.",
+    ["Initial engraftment"]),
+  row("time-to-peak-cells", "time-to-peak-cells", "biomarker", N, "argument", "Time from infusion to peak circulating cell levels.",
+    ["Time to treatment"]),
+  row("time-to-peak-cytokines", "time-to-peak-cytokines", "biomarker", N, "argument", "Time from administration to peak serum cytokine levels.",
+    ["Graded adverse events"]),
+  row("consent-withdrawal", "consent-withdrawal", "care", N, "argument", "Withdrawal of consent to participate in the study.",
+    ["Treatment discontinuation"]),
+  row("withdrawal-or-loss-to-follow-up", "withdrawal-or-loss-to-follow-up", "care", N, "argument", "Study withdrawal or loss to follow-up as a combined outcome.",
+    ["Death"]),
+  row("dcr", "disease-control", "response", H, "both", "Complete or partial response, or stable disease.",
     ["Stable disease alone (sd)"]),
   row("cbr", "clinical-benefit", "response", H, "v2", "Complete or partial response, or stable disease lasting at least the period the publication sets.",
     ["Disease control without a duration (dcr)"]),
   row("bor", "best-overall-response", "response", N, "v2", "The distribution of best overall response categories.",
     ["A single category (cr, pr, sd, pd)"]),
-  row("dor", "duration-of-response", "response", H, "v2", "Time from first response to progression or death, among responders.",
+  row("dor", "duration-of-response", "response", H, "both", "Time from first response to progression or death, among responders.",
     ["Time to response (time-to-response)"]),
   row("pr", "partial-response", "response", N, "v3", "Partial response (or remission) as its own category, by the publication's criteria.",
     ["Complete or partial response together (orr)", "Very good partial response (vgpr)", "Partial response or better"]),
-  row("sd", "stable-disease", "response", N, "v3", "Stable disease as the best overall response category.",
+  row("sd", "stable-disease", "response", N, "argument", "Stable disease as the best overall response category.",
     ["Stable disease or better (dcr)", "Clinical benefit with a duration (cbr)"]),
   row("pd", "progressive-disease", "response", L, "v3", "Progressive disease as the best overall response category.",
     ["Progression events over follow-up (pfs, ttp, clinical-progression)"]),
@@ -337,8 +357,8 @@ export const slugForCode = (code: CanonicalCode): CanonicalSlug => CODE_TO_SLUG.
 /** The version 2 code for an argument-graph slug (`overall-survival` -> `os`). */
 export const codeForSlug = (slug: CanonicalSlug): CanonicalCode => SLUG_TO_CODE.get(slug)!;
 
-/** Rows neither vocabulary names today, added from the review census of endpoints marked "none". */
-export const V3_ADDED_ENDPOINTS = CANONICAL_ENDPOINT_TABLE.filter(r => r.origin === "v3").map(r => r.code);
+/** Historical census additions. Stable disease has since joined the argument vocabulary. */
+export const V3_ADDED_ENDPOINTS = CANONICAL_ENDPOINT_TABLE.filter(r => r.origin === "v3" || r.code === "sd").map(r => r.code);
 
 // ---------------------------------------------------------------------------------------------------------------
 // Reading an endpoint label that a reviewer marked "none"

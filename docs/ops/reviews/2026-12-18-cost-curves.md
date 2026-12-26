@@ -2670,3 +2670,21 @@ search fallbacks. The last completed CI runs on main failed.
 - Live site (`onco.jlast.io` and `/ops`): HTTP 200, build `8da1ca67cc` (equals `fork/main`, 0 Explorer changes behind), hosted Convex overview ok (`tip.published` Edition 105, stats synced Fri 25 Dec 6:10 PM PT, 40,017 claims, 121,105 paper results, 248,642 evidence rows, 77 decision models), `searchClaims` ok (171.0 KB), `searchEntities` ok (14.4 KB), AI search 0 of 5 fallbacks (1.7–4.0 s, `google/gemini-2.5-flash`; HPV no wrong endpoint; ctDNA `ctdna-detection`).
 - Hosted ops feedback: 136 total (`126 done`, `4 open`, `5 in_progress`, `1 rejected`), 0 new/updated since 2:55 AM PT; queue 0 pending (`5,646` delivered). Local `main` (`db67a81c6f`) is now 159 commits behind `fork/main` (`8da1ca67cc`), 0 ahead (+4 Explorer commits since 2:55 AM PT); flagged drift, Convex pace rise, and this delta to the continual improvement manager.
 
+## Delta, Sat 26 Dec 2:55 PM PT
+
+| Curve, last full hour (1 PM PT) | Value | Median, previous 24 hours (10 active) | 8:55 AM PT run (7 AM PT) |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 0.000 | 0.048 | 0.000 |
+| Failed jobs $ | 0.000 | 0.009 | 0.000 |
+| CPU used % | — | 119.4 | — |
+| Jobs over memory request % | — | 0 | — |
+| Mean job wall seconds | — | 44.4 | — |
+| Full-suite runs | 0 | 0 | 0 |
+
+- Hourly check: 0 regressions (1 PM PT was the 4th consecutive idle hour, 10 AM–1 PM PT: `$0`, 0 jobs, 0 full-suite runs; tokens per verified result insufficient with 0 active hours in last 24). Since 8:55 AM PT, the 8 AM PT hour closed at `$0.0193` (`$0.0004` failed) and 9 AM PT ran `$0.0065` (`$0.0005` failed across 2 runs / 3 jobs / 2 failed on `t3/ed105-ci-fixes`), bringing Sat 26 Dec PT to `$0.0258` (`$0.0009` failed across 5 runs / 8 jobs / 3 failed) against the `$8` hold / `$10` cap.
+- Daily view (trailing 3 days vs 7-day median), unchanged: only `failed-job share` (`41.4%` vs `33.0%`) remains regressed (2+ runs running); all other active daily curves are ok (`billed $4.57/d` vs `$8.27/d`, `billed/traced 1.13`, `typecheck p90 117.4 s` vs `206.7 s`). Uncached/output tokens per verified result remain insufficient (0 ledger runs in trailing 3 days). Largest Modal opportunity remains stopping failed-job waste (`$11.59/wk` upper bound, 36.3% of dollars).
+- Convex spend (`scripts/convex-spend.ts --check`, **exit 1 ALERT**, reversed from 3-run rise) remains the single biggest risk/opportunity: estimated database I/O fell to `414 GB`, `$73` on demand of `$120` limit (down from `462 GB` / `$82` at 8:55 AM PT), pace `0.70 GB/h` against `0.45 GB/h` safe (down from `1.25 GB/h` vs `0.35 GB/h`). Sat 26 Dec PT recorded `1.0 GB` payload downloads (`explorer-sync 0.5 GB`, `local 0.3 GB`, `publish 0.1 GB`, `ci 0.1 GB`). The `/graph?node=claim:*` SSR `searchClaims` skip landed in `2ad562e3b4` and is live; the continual improvement manager re-checks the Edition 106 hold at 3:00 PM PT.
+- Fork CI on `fork/main` (`2ad562e3b4`): `Deploy Convex` (`51987503926`) and `Secret scan` (`51987504045`) passed (`Argument certificate` `51986719058` passed on `91d540af95`); `CI` (`51987504028`) failed solely on the held Edition 106 / hosted site-table updates (0 repo-side failures per continual improvement manager).
+- Live site (`onco.jlast.io` and `/ops`): HTTP 200, build `2ad562e3b4` (equals `fork/main`, 0 Explorer changes behind), hosted Convex overview ok (`tip.published` Edition 105, synced Sat 26 Dec 8:57 AM PT, 40,212 claims, 121,105 paper results, 248,838 evidence rows, 77 decision models), `searchClaims` ok (171.0 KB), `searchEntities` ok (14.4 KB), AI search 0 of 5 fallbacks (2.1–6.9 s, `google/gemini-2.5-flash`; HPV no wrong endpoint; ctDNA `adjuvant-after-primary-surgery`).
+- Hosted ops feedback: 136 total (`126 done`, `4 open`, `5 in_progress`, `1 rejected`), 0 new/updated since 8:55 AM PT; queue 0 pending (`5,660` delivered). Local `main` (`db67a81c6f`) is now 168 commits behind `fork/main` (`2ad562e3b4`), 0 ahead (+9 commits `3c21930004..2ad562e3b4` since 8:55 AM PT); flagged drift and this delta to the continual improvement manager.
+

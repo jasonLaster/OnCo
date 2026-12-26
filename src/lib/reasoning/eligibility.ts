@@ -122,7 +122,7 @@ function primaryBreastSurgeryChoice(branch: SituationLite, patient: SituationLit
     extraKeys.length === 0 ||
     extraKeys.every(k => k === "tumourToNippleDistance" || k === "nippleMargin" || k === "conservationWithRt");
   if (!isPrimarySurgeryChoice) return;
-  if (Array.isArray(patient.breastProcedure) && patient.breastProcedure.includes("planning")) return;
+  if (statedWithin(patient.breastProcedure, ["planning"])) return;
   const proc = patient.breastProcedure;
   if (Array.isArray(proc) && proc.length > 0 && proc.every(v => COMPLETED_BREAST_PROCEDURES.has(v))) return "past";
   if (statedOperated(patient)) return "past";
@@ -442,7 +442,7 @@ export function careSettingConflict(branch: SituationLite, patient: SituationLit
       return { dimension: "cancer", claim: [branch.cancer], result: [patient.cancer] };
     }
   }
-  if (beforeSurgery && !phaseIsLoose && !patient.breastProcedure?.includes("planning")) {
+  if (beforeSurgery && !phaseIsLoose && !statedWithin(patient.breastProcedure, ["planning"])) {
     if (statedOperated(patient)) return { dimension: "phase", claim: ["neoadjuvant"], result: patient.phase as readonly string[] };
   }
 }

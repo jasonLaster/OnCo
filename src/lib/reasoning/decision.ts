@@ -375,7 +375,7 @@ export function evaluateDecision(
     // does not settle the choice of surgery. It turns on whether another is planned.
     if (situational.eligibility === "ineligible" && closeInvasiveMarginAfterConservation(patient, context.patientFacts)) {
       const surgery = branches.filter(b => excludesPostSurgeryPrimaryBreast(b, patient));
-      const again = eligibilityOf({ ...patient, breastProcedure: ["conservation", "planning"] }, surgery, graph.cancerParents);
+      const again = eligibilityOf({ ...patient, breastProcedure: ["planning"] }, surgery, graph.cancerParents);
       if (surgery.length && again.eligibility !== "ineligible") {
         const missing = again.missingDimensions.filter((d): d is Dimension => d !== "cancer");
         situational = { eligibility: "undetermined", missingDimensions: [

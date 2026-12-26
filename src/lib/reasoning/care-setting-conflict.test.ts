@@ -102,6 +102,13 @@ describe("a branch written for a point in care the patient is past", () => {
     // After neoadjuvant treatment but before surgery, and a further operation being planned after a first.
     expect(open("breast-surgery-decision", { cancer: "breast-cancer", phase: ["post-neoadjuvant"], breastProcedure: ["planning"] })).toContain("mastectomy");
     expect(open("breast-surgery-decision", { cancer: "breast-cancer", phase: ["adjuvant-after-primary-surgery"], breastProcedure: ["planning"] })).toContain("mastectomy");
+    // A mixed or uninformative breastProcedure set does not override an already-operated phase.
+    expect(open("breast-surgery-decision", {
+      cancer: "breast-cancer",
+      phase: ["adjuvant-after-primary-surgery"],
+      postMastectomyRisk: ["macro-or-involved-margin", "node-negative-t3-t4-clear"],
+      breastProcedure: ["planning", "conservation", "mastectomy"],
+    })).not.toEqual(expect.arrayContaining(["conserve-rt", "mastectomy"]));
     // Stage IV is not distant spread in head and neck cancer or prostate cancer (AJCC IVA prostate is N1 M0 regional nodes).
     const hn: Situation = { cancer: "hpv-positive-oropharyngeal-cancer", hnsccPathway: ["definitive-radiotherapy"], hnsccCisplatinFitness: ["eligible"], clinicalStage: ["IV"] };
     expect(open("hnscc-treatment-decision", hn)).toContain("hn-radiotherapy-cisplatin");

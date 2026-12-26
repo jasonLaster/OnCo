@@ -17,6 +17,8 @@ async function main() {
   const pmids = new Set(fromBundles.length ? fromBundles : list.split(","));
   const { poolFindings, ratioReview, unreadableNotes } = await import("./gate-diagnostics");
   const { argumentGraph, decisionModels } = await import("@/data/reasoning");
+  const { assertEditionEvidence } = await import("../../src/lib/reasoning/evidence-gates");
+  assertEditionEvidence();
   const g = argumentGraph();
   const { results, matched, strata, numbers, surrogates, stale, superseded, doubts } = poolFindings(g, decisionModels, pmids);
   console.log(`PMIDs ${[...pmids].join(", ")} (${results.size} results)`);

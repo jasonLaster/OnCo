@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { assertEditionEvidence } from "./evidence-gates";
 import { graph } from "@/lib/graph";
 import type { Paper } from "@/lib/schema";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
@@ -23,6 +24,10 @@ import {
  * claims, and each failure is a way a confident page can be wrong: a claim with nothing under it, a number with no
  * source, a trial population silently treated as the reader's, a superseded data cut still carrying a conclusion.
  */
+it("checks crude proportions and comparative support across the edition", () => {
+  assertEditionEvidence();
+});
+
 const corpus = graph();
 const cancerParents = cancerParentsFrom(corpus.kind("cancer"));
 const g = argumentGraph().setCancerParents(cancerParents);

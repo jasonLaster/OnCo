@@ -23,6 +23,8 @@ async function main() {
     import("../src/data/interactions"),
     import("./interaction-findings"),
   ]);
+  const { assertEditionEvidence } = await import("../src/lib/reasoning/evidence-gates");
+  assertEditionEvidence();
   const g = graph();
   const counts = [...g.byKind.entries()].map(([k, v]) => `${k}: ${v.length}`).join(", ");
   const c = makeCtx(g, { ctgovDir: null });

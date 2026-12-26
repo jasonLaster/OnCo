@@ -480,15 +480,15 @@ export async function renderEvidenceSsr(opts: {
           if (pmid) {
             const paperArgs = { entityId: pmid };
             const prArgs = { pmid, onlyConflicts: false, limit: 150 };
-            const claimsArgs = { pmid, limit: 40 };
-            const [pRes, prRes, cRes] = await Promise.all([
+            // Skip explorer:searchClaims during SSR for paper-result nodes: each uncached call reads ~1.1 MB
+            // of Convex DB I/O and drives >95% of crawler burn on /graph?node=result:*. Human readers still
+            // receive all citing claims immediately on hydration via AtlasGraph's live useQuery(api.searchClaims).
+            const [pRes, prRes] = await Promise.all([
               query("explorer:getEntity", paperArgs),
               query("explorer:getPaperResults", prArgs),
-              query("explorer:searchClaims", claimsArgs),
             ]);
             record("getEntity", paperArgs, pRes);
             record("getPaperResults", prArgs, prRes);
-            record("searchClaims", claimsArgs, cRes);
           }
           meta = {
             title: `${text(rev?.body?.endpoint) || "Paper result"} · Graph · OnCo`,

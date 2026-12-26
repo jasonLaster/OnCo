@@ -64,6 +64,13 @@ A result goes against a claim in one of two ways. It **opposes** when it establi
 rests on. Against a claim of no difference, a result opposes only when it establishes a side and lies
 wholly apart from the claim's intervals. Two overlapping intervals settle nothing between them.
 
+Across families, an indirect refuter must establish the opposite direction of benefit after aligning
+the treatment arms. For example, greater ctDNA clearance and fewer deaths both favour treatment.
+The [canonical table](../src/lib/canonical-endpoints.ts) supplies the direction for a named outcome.
+For a survival endpoint, a hazard ratio measures the event ending survival. A risk or odds ratio
+labelled only with a survival duration leaves the counted event unclear. The audit skips ambiguous
+measures, neutral outcomes and comparisons whose arms cannot be distinguished.
+
 The named gaps are `population` (narrower or broader than the claim, read both ways), `endpoint`,
 `comparison`, `clock`, `assay`, `same-study`, `design` and `analysis`. A result from the claim's own
 trial is `same-study`: a difference within one study is not a second study.

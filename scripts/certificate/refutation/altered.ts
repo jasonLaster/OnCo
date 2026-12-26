@@ -98,12 +98,17 @@ class Edit {
 }
 
 const PS = (...performanceStatus: string[]) => ({ performanceStatus });
-const HARDER: Record<string, string> = { response: "progression-free-survival", event: "overall-survival" };
 const DEATH = ["overall-survival", "disease-specific-survival", "breast-cancer-mortality", "prostate-cancer-mortality", "early-death"];
 const RESPONSE = ["objective-response", "complete-response", "pathologic-complete-response", "psa-response", "mrd-negativity", "major-pathologic-response"];
 const familyOf = (e: string) => (DEATH.includes(e) ? "death" : RESPONSE.includes(e) ? "response" : "event");
 const endpoint = (e: Edit, x: string) => { e.b.endpoint = x as ResultBinding["endpoint"]; };
 const claimOn = (e: Edit, x: string) => { e.c.outcome!.endpoint = e.wb.endpoint = e.b.endpoint = x as ResultBinding["endpoint"]; };
+
+function deathAgainstProgression(e: Edit) {
+  claimOn(e, "progression-free-survival");
+  endpoint(e, "overall-survival");
+  e.wr.measure = e.r.measure = "hazard-ratio";
+}
 
 /** Each change starts from the plain contradiction. */
 const FROM_PLAIN: Record<string, (e: Edit) => void> = {
@@ -129,11 +134,15 @@ const FROM_PLAIN: Record<string, (e: Edit) => void> = {
     const own = e.c.outcome!.endpoint, family = familyOf(own);
     endpoint(e, { death: ["overall-survival", "disease-specific-survival"], event: ["progression-free-survival", "event-free-survival"], response: ["objective-response", "complete-response"] }[family].find(x => x !== own)!);
   },
-  "opposite finding on a harder endpoint": e => { claimOn(e, "objective-response"); endpoint(e, HARDER.response); },
-  "opposite finding on death against an event claim": e => { claimOn(e, "progression-free-survival"); endpoint(e, HARDER.event); },
-  "no effect on a harder endpoint": e => { claimOn(e, "progression-free-survival"); endpoint(e, HARDER.event); e.set(1.01, [0.97, 1.05]); },
+  "opposite finding on a harder endpoint": e => {
+    claimOn(e, "ctdna-clearance"); endpoint(e, "all-cause-mortality");
+    e.wr.measure = e.r.measure = "risk-ratio";
+    if (e.side > 0) e.set(1.5, [1.2, 1.9]); else e.set(0.6, [0.5, 0.75]);
+  },
+  "opposite finding on death against an event claim": e => { deathAgainstProgression(e); },
+  "no effect on a harder endpoint": e => { deathAgainstProgression(e); e.set(1.01, [0.97, 1.05]); },
   "opposite finding on a softer endpoint": e => { claimOn(e, "overall-survival"); endpoint(e, "progression-free-survival"); },
-  "harder endpoint, named by the claim": e => { claimOn(e, "progression-free-survival"); endpoint(e, HARDER.event); e.doubt({ claim: e.c.id }, { result: e.b.result }); },
+  "harder endpoint, named by the claim": e => { deathAgainstProgression(e); e.doubt({ claim: e.c.id }, { result: e.b.result }); },
   "another regimen": e => { e.b.regimen = "Six months"; },
   "the claim's own regimen, read from its study": e => { e.wb.regimen = e.b.regimen = "Three months"; },
   "another kind of control": e => {
@@ -223,11 +232,17 @@ export function alteredCopies(g: ArgumentGraph, findings: readonly Finding[]): C
     worlds.set(claim, w);
   }
   const changes = [...Object.entries(FROM_PLAIN).map(([k, f]) => [k, f, true] as const), ...Object.entries(AS_RECORDED).map(([k, f]) => [k, f, false] as const)];
+  // Setting an already matching endpoint leaves the original reading valid. Exercise
+  // this edit on a real endpoint gap, regardless of the ordering of the findings.
+  const differentEndpoints = findings.filter(({ claim, refuter }) =>
+    g.claims.get(claim)!.outcome!.endpoint !== g.bindings.get(refuter)!.endpoint);
   const out: Copy[] = [];
   for (let i = 0; out.length < COPIES; i++) {
     // Rounds walk the findings at a shifted offset, so each change meets different studies.
     const [change, apply, plain] = changes[i % changes.length];
-    const at = findings[(i + Math.floor(i / changes.length) * 7) % findings.length];
+    const eligible = change === "recorded finding, same endpoint" ? differentEndpoints : findings;
+    if (!eligible.length) throw new Error(`No finding available for ${change}`);
+    const at = eligible[(i + Math.floor(i / changes.length) * 7) % eligible.length];
     const w = structuredClone(worlds.get(at.claim)!);
     const e = new Edit(w, `${at.claim}\n${at.refuter}`);
     if (plain) e.plain();

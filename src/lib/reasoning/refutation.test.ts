@@ -11,7 +11,7 @@ import type { Situation } from "./situation";
  */
 type Study = {
   hr: number; ci?: [number, number]; p?: number;
-  population?: Situation; endpoint?: "overall-survival" | "progression-free-survival" | "objective-response" | "adverse-event";
+  population?: Situation; endpoint?: NonNullable<Claim["outcome"]>["endpoint"]; measure?: string;
   intervention?: string[]; comparator?: string[]; comparatorKind?: "active" | "none";
   study?: string; inference?: EvidenceLine["inference"]; groupBasis?: string; subgroup?: boolean; analysis?: string;
   timeOrigin?: string; regimen?: string; supersedes?: string; test?: Record<string, unknown>;
@@ -29,7 +29,7 @@ function corpus(studies: Record<string, Study>, opts: { defeaters?: Defeater[]; 
   const bindings = Object.entries(studies).map(([id, s]) => {
     const endpoint = s.endpoint ?? "overall-survival";
     results.set(id, { pmid: s.study ?? id, result: {
-      kind: "relative-effect", measure: "hazard-ratio", estimate: s.hr, endpoint, cohort: s.study ?? id, group: "Treatment", referenceGroup: "Control",
+      kind: "relative-effect", measure: s.measure ?? "hazard-ratio", estimate: s.hr, endpoint, cohort: s.study ?? id, group: "Treatment", referenceGroup: "Control",
       groupBasis: s.groupBasis ?? "assigned-treatment",
       ...(s.ci ? { confidenceInterval: { lower: s.ci[0], upper: s.ci[1] } } : {}), ...(s.p !== undefined || s.test ? { hypothesisTest: { ...(s.p !== undefined ? { pValue: s.p } : {}), ...s.test } } : {}),
       ...(s.subgroup ? { subgroup: { definition: "A subgroup", basis: "measured-characteristic" } } : {}),
@@ -195,6 +195,34 @@ describe("the rubric", () => {
     // Progression does not refute a claim about death.
     expect(challengeOf(g, "death")?.refuters).toEqual([]);
   });
+
+  const clearance: Study = { ...harm, endpoint: "ctdna-clearance", measure: "risk-ratio" };
+  const mortality: Study = { ...benefit, endpoint: "all-cause-mortality", measure: "risk-ratio" };
+
+  it("compares clearance and mortality by benefit, including reversed arms", () => {
+    expect(challengeOf(corpus({ claim: clearance, mortality }), "claim")).toMatchObject({ status: "unchallenged", refuters: [] });
+    const discordant = corpus({ claim: clearance, mortality: { ...mortality, ...harm } });
+    expect(challengeOf(discordant, "claim")).toMatchObject({ status: "qualified", refuters: [{ tier: "indirect", relation: "opposes" }] });
+    const reversed = corpus({ claim: clearance, mortality: { ...mortality, intervention: ["control"], comparator: ["one"] } });
+    expect(refuter(reversed)).toMatchObject({ tier: "indirect", reading: { establishes: 1 } });
+  });
+
+  it("reads death hazards against clearance odds but skips ambiguous ratios", () => {
+    const claim = { ...clearance, measure: "odds-ratio" };
+    expect(refuter(corpus({ claim, death: harm }))).toMatchObject({ tier: "indirect" });
+    expect(refuter(corpus({ claim, death: benefit }))).toBeUndefined();
+    expect(refuter(corpus({ claim, death: { ...benefit, measure: "risk-ratio" } }))).toBeUndefined();
+    expect(refuter(corpus({ claim: { ...claim, measure: "hazard-ratio" }, mortality }))).toBeUndefined();
+  });
+
+  it.each(["best-overall-response", "partial-response", "time-to-response", "treatment-duration", "relative-dose-intensity"] as const)(
+    "makes no directional inference from %s", endpoint => {
+      const g = corpus({ claim: { ...clearance, endpoint }, mortality });
+      if (endpoint === "treatment-duration" || endpoint === "relative-dose-intensity") {
+        expect(assertionOf(g, g.claims.get("claim")!)).toMatchObject({ unassertable: "endpoint-not-comparable" });
+      } else expect(challengeOf(g, "claim")).toMatchObject({ status: "unchallenged", refuters: [] });
+    },
+  );
 
   it("reads no people the claim does not speak for", () => {
     const g = corpus({ claim: { ...benefit, population: { ...everyone, clinicalStage: ["I"] } }, against: { ...harm, population: { ...everyone, clinicalStage: ["IV"] } }, elsewhere: { ...harm, population: { cancer: "nsclc" } } });

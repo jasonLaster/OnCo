@@ -134,7 +134,8 @@ inductive Family | death | event | response
   deriving DecidableEq, Repr
 
 def deathEndpoints : List Name := [nm!"overall-survival", nm!"breast-cancer-mortality", nm!"prostate-cancer-mortality",
-  nm!"disease-specific-survival", nm!"early-death"]
+  nm!"disease-specific-survival", nm!"early-death",
+  nm!"all-cause-mortality", nm!"cancer-mortality", nm!"other-cause-mortality"]
 def eventEndpoints : List Name := [nm!"progression-free-survival", nm!"event-free-survival", nm!"disease-free-survival",
   nm!"invasive-disease-free-survival", nm!"distant-disease-free-survival", nm!"recurrence-free-survival",
   nm!"radiographic-progression-free-survival", nm!"local-recurrence", nm!"cns-recurrence", nm!"time-to-recurrence",
@@ -143,11 +144,19 @@ def eventEndpoints : List Name := [nm!"progression-free-survival", nm!"event-fre
   nm!"ipsilateral-breast-tumour-recurrence", nm!"locoregional-recurrence-free", nm!"breast-cancer-free-interval",
   nm!"biochemical-or-clinical-failure", nm!"disease-related-treatment-failure", nm!"tme-free-survival",
   nm!"local-regrowth", nm!"local-treatment-failure", nm!"local-treatment-success", nm!"second-primary",
-  nm!"port-site-metastasis"]
+  nm!"port-site-metastasis",
+  nm!"distant-recurrence-free-survival", nm!"metastasis-free-survival", nm!"time-to-progression",
+  nm!"time-to-first-subsequent-therapy", nm!"recurrence", nm!"cancer-incidence",
+  nm!"local-control", nm!"psa-progression", nm!"time-to-psa-progression"]
 def responseEndpoints : List Name := [nm!"objective-response", nm!"complete-response", nm!"complete-response-or-better",
   nm!"stringent-complete-response", nm!"pathologic-complete-response", nm!"major-pathologic-response",
   nm!"clinical-complete-response", nm!"mrd-negativity", nm!"mrd-negative-complete-response", nm!"hcg-normalisation",
-  nm!"psa-response", nm!"ctdna-detection"]
+  nm!"psa-response", nm!"ctdna-detection",
+  nm!"tumour-shrinkage", nm!"disease-control", nm!"clinical-benefit",
+  nm!"best-overall-response", nm!"duration-of-response", nm!"partial-response",
+  nm!"stable-disease", nm!"progressive-disease", nm!"very-good-partial-response-or-better",
+  nm!"major-molecular-response", nm!"ctdna-clearance", nm!"time-to-response",
+  nm!"transfusion-independence", nm!"spleen-volume-response"]
 
 /-- Endpoints that name one event. A harm, a function or care received does not, and has no family here. -/
 def family (e : Name) : Option Family :=
@@ -568,6 +577,41 @@ def comparesArms (f : Facts) (b : Binding) (swap : Bool) : Bool :=
   if swap then !k.isEmpty && sameItems k f.claim.intervention && sameItems i f.claim.comparator
   else sameItems i f.claim.intervention && sameItems k f.claim.comparator
 
+/-- A hazard measures the terminating event. For other ratios a duration alone
+does not specify whether the numerator counts events or event-free people. -/
+def failureTimes : List Name := [
+  nm!"overall-survival", nm!"disease-specific-survival", nm!"progression-free-survival",
+  nm!"radiographic-progression-free-survival", nm!"disease-free-survival", nm!"invasive-disease-free-survival",
+  nm!"distant-disease-free-survival", nm!"event-free-survival", nm!"recurrence-free-survival",
+  nm!"distant-recurrence-free-survival", nm!"locoregional-recurrence-free", nm!"metastasis-free-survival",
+  nm!"time-to-progression", nm!"time-to-recurrence", nm!"time-to-first-subsequent-therapy",
+  nm!"time-to-psa-progression", nm!"invasive-breast-cancer-recurrence-free-interval", nm!"breast-cancer-free-interval",
+  nm!"tme-free-survival", nm!"duration-of-response"]
+def neutralEndpoints : List Name := [
+  nm!"tumour-shrinkage", nm!"best-overall-response", nm!"partial-response",
+  nm!"stable-disease", nm!"time-to-response"]
+def higherOutcomes : List Name := [
+  nm!"local-treatment-success", nm!"local-control", nm!"pathologic-complete-response",
+  nm!"major-pathologic-response", nm!"objective-response", nm!"complete-response",
+  nm!"disease-control", nm!"clinical-benefit", nm!"very-good-partial-response-or-better",
+  nm!"complete-response-or-better", nm!"stringent-complete-response", nm!"mrd-negativity",
+  nm!"mrd-negative-complete-response", nm!"major-molecular-response", nm!"hcg-normalisation",
+  nm!"clinical-complete-response", nm!"psa-response", nm!"ctdna-clearance",
+  nm!"transfusion-independence", nm!"spleen-volume-response"]
+
+/-- Above means benefit, below harm, neither also covers an ambiguous quantity. -/
+def benefitSide (e : Name) (x : Ratio) : Side :=
+  if neutralEndpoints.contains e then .neither
+  else if x.measure == some nm!"hazard-ratio" then
+    if higherOutcomes.contains e then .neither else x.establishes.other
+  else if failureTimes.contains e || ![nm!"risk-ratio", nm!"odds-ratio", nm!"rate-ratio"].contains (x.measure.getD 0) then .neither
+  else if higherOutcomes.contains e then x.establishes else x.establishes.other
+
+def opposesBenefit (f : Facts) (a : Assertion) (e : Name) (x : Ratio) : Bool :=
+  let other := benefitSide e x
+  a.side != .neither && !sameItems f.claim.intervention f.claim.comparator && other != .neither &&
+    a.witnesses.all fun w => w.ratio.establishes == .neither || benefitSide a.endpoint w.ratio == other.other
+
 def judge (f : Facts) (a : Assertion) (b : Binding) (swap : Bool) : Outcome :=
   match f.result b.result, family b.endpoint with
   | none, _ => .unused .notARatio
@@ -583,7 +627,7 @@ def judge (f : Facts) (a : Assertion) (b : Binding) (swap : Bool) : Outcome :=
       | none => .unused .notARatio
       | some x =>
         if replaced f r then .unused .replaced
-        else if harder && (a.side == .neither || x.establishes != a.side.other) then .unused .harderButNotOpposite
+        else if harder && !opposesBenefit f a b.endpoint x then .unused .harderButNotOpposite
         else
           let rel := if harder then .opposes else relation a x
           let independent := a.witnesses.all fun w => !samePeople f w.result r

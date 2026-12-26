@@ -67,7 +67,7 @@ RULES = {
     "doubts on a cited result ignored": ("| none, some r => c.lines.any (·.result == r)", "| none, some _ => false"),
     "a disputing citation is support": ('c.result == result && c.direction == nm!"supports")', "c.result == result)"),
     "softer endpoints counted": ("else if !harder && fam != a.family then", "else if false then"),
-    "a null on a harder endpoint counts": ("x.establishes != a.side.other) then", "x.establishes == a.side) then"),
+    "a null on a harder endpoint counts": ("!opposesBenefit f a b.endpoint x then", "x.establishes != .neither && !opposesBenefit f a b.endpoint x then"),
     "searches ignored": ("if f.claim.searches != 0 then .searched else .unchallenged", ".unchallenged"),
     "corroboration on any endpoint": ("| .weighed .agrees true true true x => some x.result", "| .weighed .agrees true _ true x => some x.result"),
     "mixed sides read as below": ("else if below && above then .error .mixedSides", ""),

@@ -1,3 +1,4 @@
+import { canonicalEndpoint } from "../canonical-endpoints";
 import type { PaperResult } from "../paper-result";
 import { armsOf, endpointFamily, interventionKey, isModelBased, type ArgumentGraph, type Claim, type ResultBinding } from "./argument";
 import type { DecisionModel } from "./decision";
@@ -468,6 +469,33 @@ function answer(g: ArgumentGraph, claim: Claim, result: string): Refuter["answer
 
 type Candidate = { result: string; binding: ResultBinding; reading: Reading; relation: RefuterRelation; independent: boolean; harder: boolean };
 
+// HR counts the terminating event, not the time free of it. A risk or odds ratio on a
+// duration alone does not say whether the authors counted events or event-free people.
+const FAILURE_TIMES = new Set([
+  "overall-survival", "disease-specific-survival", "progression-free-survival", "radiographic-progression-free-survival",
+  "disease-free-survival", "invasive-disease-free-survival", "distant-disease-free-survival", "event-free-survival",
+  "recurrence-free-survival", "distant-recurrence-free-survival", "locoregional-recurrence-free", "metastasis-free-survival",
+  "time-to-progression", "time-to-recurrence", "time-to-first-subsequent-therapy", "time-to-psa-progression",
+  "invasive-breast-cancer-recurrence-free-interval", "breast-cancer-free-interval", "tme-free-survival", "duration-of-response",
+]);
+
+function benefitSide(endpoint: string, reading: Reading): number {
+  const direction = canonicalEndpoint(endpoint)?.directionOfBenefit;
+  if (!direction || direction === "neutral") return 0;
+  if (reading.measure === "hazard-ratio") {
+    return FAILURE_TIMES.has(endpoint) || direction === "lower-is-better" ? -reading.establishes : 0;
+  }
+  if (FAILURE_TIMES.has(endpoint) || !["risk-ratio", "odds-ratio", "rate-ratio"].includes(reading.measure)) return 0;
+  return direction === "higher-is-better" ? reading.establishes : -reading.establishes;
+}
+
+function opposesBenefit(assertion: Assertion, endpoint: string, reading: Reading): boolean {
+  // readingOf already inverted a swapped comparison. Identical arms have no unique orientation.
+  if (assertion.asserts !== "difference" || JSON.stringify(assertion.intervention) === JSON.stringify(assertion.comparator)) return false;
+  const other = benefitSide(endpoint, reading);
+  return other !== 0 && assertion.witnesses.every(w => !w.establishes || benefitSide(assertion.endpoint, w) === -other);
+}
+
 /**
  * Every other result on the claim's comparison that speaks of people the claim speaks for: on its endpoint family, and
  * on each harder one, where only an established opposite finding counts.
@@ -483,7 +511,7 @@ function* candidates(g: ArgumentGraph, claim: Claim, assertion: Assertion): Gene
       if (situationGaps(claim.situation, binding.population, g.cancerParents).some(x => x.kind === "differs")) continue;
       const reading = readingOf(g, result, flip);
       if (!reading || g.supersededForEstimand(result)) continue;
-      if (harder && (assertion.asserts !== "difference" || reading.establishes !== -assertion.side)) continue;
+      if (harder && !opposesBenefit(assertion, binding.endpoint, reading)) continue;
       const independent = !assertion.witnesses.some(w => g.sameProvenance(w.result, result));
       yield { result, binding, reading, relation: harder ? "opposes" : relate(assertion, reading), independent, harder };
     }

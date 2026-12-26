@@ -389,13 +389,12 @@ export async function renderEvidenceSsr(opts: {
             focusedClaim = lookup?.items?.[0];
           }
           if (focusedClaim) {
-            const downArgs = { sliceId: focusedClaim.sliceId, q: focusedClaim.claimId, limit: 50 };
+            // Skip downstream free-text explorer:searchClaims ({ sliceId, q: claimId }) during SSR:
+            // hyphenated claim IDs trigger a slice-wide search index scan (~1.5-3 MB DB I/O per call)
+            // and drive ~75% of remaining crawler burn on /graph?node=claim:*. Human readers still
+            // receive downstream claims immediately on hydration via AtlasGraph's live useQuery(api.searchClaims).
             const decArgs = { sliceId: focusedClaim.sliceId, kind: "decision-model", limit: 150 };
-            const [downRes, decRes] = await Promise.all([
-              query("explorer:searchClaims", downArgs),
-              query("explorer:getSlice", decArgs),
-            ]);
-            record("searchClaims", downArgs, downRes);
+            const decRes = await query("explorer:getSlice", decArgs);
             record("getSlice", decArgs, decRes);
             meta = {
               title: `${focusedClaim.statement.slice(0, 64)} · Graph · OnCo`,

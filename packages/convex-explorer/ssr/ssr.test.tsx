@@ -806,6 +806,40 @@ describe("SSR handler & renderer", () => {
     expect(called).not.toContain("explorer:searchClaims");
   });
 
+  it("renders /graph?node=claim:* with only O(1) claimKey lookup and no downstream free-text searchClaims during SSR", async () => {
+    const searchCalls: Array<Record<string, unknown>> = [];
+    const called: string[] = [];
+    const queryFn = async (path: string, args: Record<string, unknown>) => {
+      called.push(path);
+      if (path === "explorer:overview") return SAMPLE_OVERVIEW as never;
+      if (path === "explorer:searchClaims") {
+        searchCalls.push(args);
+        return {
+          items: [SAMPLE_CLAIM],
+          totalMatched: 1,
+          offset: 0,
+          hasMore: false,
+          truncated: false,
+        } as never;
+      }
+      if (path === "explorer:getSlice") return { sliceId: SAMPLE_CLAIM.sliceId, sections: { "decision-model": [] } } as never;
+      return undefined;
+    };
+
+    const res = await renderEvidenceSsr({
+      requestUrl: `https://onco.jlast.io/graph?node=${encodeURIComponent(`claim:${SAMPLE_CLAIM.key}`)}`,
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.ssrHit).toBe(true);
+    expect(res.html).toContain(SAMPLE_CLAIM.statement.slice(0, 40));
+    expect(called).toContain("explorer:getSlice");
+    expect(searchCalls).toEqual([{ claimKey: SAMPLE_CLAIM.key, limit: 1 }]);
+  });
+
   it("falls back gracefully to the plain SPA template with no-store when Convex fails", async () => {
     const res = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/entities/trials/keynote-522",

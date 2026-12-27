@@ -18,7 +18,7 @@ import {
   safeExternalHref,
   stringList,
 } from "./entityModel";
-import { decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
+import { entitiesHref, entityHref, filterClaimsHref, graphHref } from "./links";
 import { useSsrFallback } from "./ssr";
 import { PaperBackfillSection } from "./PaperBackfillSection";
 import { ProtocolSummarySection, TrialSpecSection } from "./V3Facets";
@@ -1804,8 +1804,8 @@ function EntityClaimsTab({
               <article key={s.id} className="u-card is-decision">
                 <div className="u-card-top">
                   <span className="u-card-kind">{s.id}</span>
-                  <a href={decisionHref(s.id)} className="u-link">
-                    Open decisions <ArrowRight size={13} />
+                  <a href={graphHref(s.id)} className="u-link">
+                    Open graph <ArrowRight size={13} />
                   </a>
                 </div>
                 <h4 className="u-card-title">{s.title}</h4>
@@ -2199,11 +2199,11 @@ export function EntityDossierContent({
 
             {matchingSlices.length > 0 && (
               <div className="entity-bridge-card">
-                <a href={decisionHref(matchingSlices[0]!.id)} className="u-link">
-                  Clinical decision models <ArrowRight size={13} />
+                <a href={graphHref(matchingSlices[0]!.id)} className="u-link">
+                  Reasoning graph slices <ArrowRight size={13} />
                 </a>
                 <p>
-                  {matchingSlices.length} decision {matchingSlices.length === 1 ? "slice" : "slices"} mapped to this
+                  {matchingSlices.length} clinical {matchingSlices.length === 1 ? "slice" : "slices"} mapped to this
                   cancer.
                 </p>
               </div>

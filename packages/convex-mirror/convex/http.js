@@ -51,12 +51,6 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   if (op === "explorerClaimHashes") return Response.json(await ctx.runQuery(anyApi.explorer.claimHashes, args));
   if (op === "explorerUpsertClaims") return Response.json(await ctx.runMutation(anyApi.explorer.upsertClaims, args));
   if (op === "explorerPruneClaims") return Response.json(await ctx.runMutation(anyApi.explorer.pruneClaims, args));
-  if (op === "explorerDecisionHashes") return Response.json(await ctx.runQuery(anyApi.explorer.decisionHashes, args));
-  if (op === "explorerUpsertDecisions") return Response.json(await ctx.runMutation(anyApi.explorer.upsertDecisions, args));
-  if (op === "explorerPruneDecisions") return Response.json(await ctx.runMutation(anyApi.explorer.pruneDecisions, args));
-  if (op === "explorerDecisionCardHashes") return Response.json(await ctx.runQuery(anyApi.explorer.decisionCardHashes, args));
-  if (op === "explorerUpsertDecisionCards") return Response.json(await ctx.runMutation(anyApi.explorer.upsertDecisionCards, args));
-  if (op === "explorerPruneDecisionCards") return Response.json(await ctx.runMutation(anyApi.explorer.pruneDecisionCards, args));
   if (op === "explorerTrialSpecHashes") return Response.json(await ctx.runQuery(anyApi.explorer.trialSpecHashes, args));
   if (op === "explorerUpsertTrialSpecs") return Response.json(await ctx.runMutation(anyApi.explorer.upsertTrialSpecs, args));
   if (op === "explorerPruneTrialSpecs") return Response.json(await ctx.runMutation(anyApi.explorer.pruneTrialSpecs, args));

@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import type { ClaimRow, Row } from "../api";
 import { isDesignDefeater, openDefeaters } from "../claimView";
 import { UnifiedDefeaterCard } from "./Cards";
-import { buildClientDecisionReport } from "./decisionReportModel";
 import { claimStanding } from "./model";
 
 function makeClaim(overrides: Partial<ClaimRow> = {}): ClaimRow {
@@ -86,7 +85,7 @@ describe("Audit 07 S4: design-only defeater classification across Explorer views
     },
   ] as const;
 
-  it("keeps all Audit 07 S4 examples as substantive open objections in standing, UnifiedDefeaterCard, and fallback decision reports", () => {
+  it("keeps all Audit 07 S4 examples as substantive open objections in standing and UnifiedDefeaterCard", () => {
     for (const ex of auditExamples) {
       expect(isDesignDefeater(ex), ex.id).toBe(false);
 
@@ -120,27 +119,6 @@ describe("Audit 07 S4: design-only defeater classification across Explorer views
       expect(html, ex.id).not.toContain("Design limitation");
       expect(html, ex.id).toContain("Open defeater");
       expect(html, ex.id).not.toContain("is-quiet");
-
-      const decisionRow: Row = {
-        key: `${ex.sliceId}/d1`,
-        kind: "decision-model",
-        group: ex.sliceId,
-        rev: "1",
-        body: {
-          id: "d1",
-          title: "Test decision",
-          options: [
-            {
-              id: "opt-1",
-              label: "Option 1",
-              argumentsFor: [{ claim: claim.claimId, summary: "Observed activity." }],
-            },
-          ],
-        },
-      };
-      const report = buildClientDecisionReport(decisionRow, ex.sliceId, [claim]);
-      expect(report?.cards[0]?.openDefeaters.map(d => d.id), ex.id).toContain(ex.id);
-      expect(report?.cards[0]?.claims[0]?.openDoubts, ex.id).toBe(1);
     }
   });
 

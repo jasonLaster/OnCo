@@ -440,7 +440,7 @@ describe("Argument-Graph breadth-first ranking", () => {
     }),
   ];
 
-  it("bubbles core Decisions and flagship in-decision Claims above narrow safety claims and isolated evidence rows", () => {
+  it("bubbles flagship Claims above narrow safety claims and isolated evidence rows", () => {
     const hits = rankArgumentGraphResults({
       query: "triple negative",
       scope: "all",
@@ -450,14 +450,7 @@ describe("Argument-Graph breadth-first ranking", () => {
       evidence: sampleEvidence,
     });
 
-    // Top hit is the core TNBC clinical decision
-    expect(hits[0]?.category).toBe("decision");
-    expect(hits[0]?.id).toBe("decision:tnbc-residual");
-    expect(hits[0]?.kindLabel).toBe("Decision");
-    expect(hits[0]?.description).toContain("2 decision models");
-    expect(hits[0]?.description).toContain("1,641 claims");
-
-    // Flagship in-decision efficacy claim ranks well above the narrow unlinked safety claim
+    // Flagship efficacy claim ranks well above the narrow unlinked safety claim
     const flagshipIdx = hits.findIndex(h => h.id === "claim:tnbc-residual/capecitabine-os-residual-tnbc-without-io");
     const narrowSafetyIdx = hits.findIndex(h => h.id === "claim:tnbc-residual/narrow-subgroup-safety");
     const evidenceIdx = hits.findIndex(h => h.id === "evidence:paper-result:28564564/create-x-os-tnbc");
@@ -469,7 +462,6 @@ describe("Argument-Graph breadth-first ranking", () => {
     expect(flagshipIdx).toBeLessThan(evidenceIdx);
 
     // Rich labels & badges are populated
-    expect(hits[flagshipIdx]?.badges.map(b => b.label)).toContain("In decision");
     expect(hits[flagshipIdx]?.description).toContain("Breast cancer");
     expect(hits[evidenceIdx]?.badges.map(b => b.label)).toContain("Source conflict");
     expect(hits[evidenceIdx]?.description).toContain("PMID 28564564");
@@ -478,7 +470,7 @@ describe("Argument-Graph breadth-first ranking", () => {
     expect(hits.some(h => h.id === "evidence:claim:tnbc-residual/capecitabine-os-residual-tnbc-without-io")).toBe(false);
   });
 
-  it("matches decisions and facets instantaneously at 0ms for acronyms like 'tnbc' and US spelling 'esophageal'", () => {
+  it("matches claim facets instantaneously at 0ms for acronyms like 'tnbc'", () => {
     const tnbcInstant = rankArgumentGraphResults({
       query: "tnbc",
       scope: "all",
@@ -487,29 +479,19 @@ describe("Argument-Graph breadth-first ranking", () => {
       claims: [],
       evidence: [],
     });
-    expect(tnbcInstant[0]?.id).toBe("decision:tnbc-residual");
     expect(tnbcInstant.some(h => h.id === "facet:subtype:triple-negative")).toBe(true);
-
-    const esophInstant = rankArgumentGraphResults({
-      query: "esophageal",
-      scope: "decisions",
-      slices: SAMPLE_SLICES,
-      facets: SAMPLE_FACETS,
-    });
-    expect(esophInstant).toHaveLength(1);
-    expect(esophInstant[0]?.id).toBe("decision:oesophageal-treatment");
   });
 
   it("respects scope filters cleanly", () => {
-    const onlyDecisions = rankArgumentGraphResults({
+    const onlyClaims = rankArgumentGraphResults({
       query: "triple negative",
-      scope: "decisions",
+      scope: "claims",
       slices: SAMPLE_SLICES,
       facets: SAMPLE_FACETS,
       claims: sampleClaims,
       evidence: sampleEvidence,
     });
-    expect(onlyDecisions.every(h => h.category === "decision")).toBe(true);
+    expect(onlyClaims.every(h => h.category === "claim" || h.category === "facet")).toBe(true);
 
     const onlyEvidence = rankArgumentGraphResults({
       query: "triple negative",

@@ -80,7 +80,7 @@ describe("Evaluation reader", () => {
   });
   it("distinguishes exact targets from searches and routes entities/PMIDs to /entities", () => {
     expect(targetHref({ claimId: "a&b", sliceId: "s" })).toBe("/claims?claimId=a%26b&sliceId=s");
-    expect(targetHref({ sliceId: "s", modelId: "x" })).toBe("/decisions/s?decision=x");
+    expect(targetHref({ sliceId: "s", modelId: "x" })).toBe("/graph/s");
     expect(targetHref({ pmid: "39282906" })).toBe("/entities/papers/39282906");
     expect(targetHref({ entityId: "keynote-522" })).toBe("/entities/id/keynote-522");
     expect(targetHref({ query: "tnbc" })).toBe("/entities?q=tnbc");

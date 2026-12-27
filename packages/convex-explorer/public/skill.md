@@ -35,8 +35,7 @@ curl -s https://onco.jlast.io/mcp -H 'content-type: application/json' -d '{
 | `search_claims`, `get_claim` | Find and open claims with their quotes and objections. |
 | `search_entities`, `get_entity`, `get_paper_results` | Find and read trials, drugs, papers and every extracted number. |
 
-The server also has decision models (`search_decisions`, `get_decision`) and session drafts
-(`create_claim`, `create_decision`, `get_session`). Skip them unless the user asks for them.
+The server also has session drafts (`create_claim`, `create_decision`, `get_session`). Skip them unless the user asks for them.
 
 ## Hard rules
 

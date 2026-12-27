@@ -22,7 +22,6 @@ const expected = [
   "searchEvidence",
   "searchClaims",
   "getSlice",
-  "getDecisionReport",
   "getRevisionHistory",
   "getTrialSpec",
 ];

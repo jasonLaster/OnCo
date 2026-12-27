@@ -432,7 +432,6 @@ function DocsIndex() {
         <h2>Explore the live index</h2>
         <div className="cd-live-links">
           <a href="/claims">Claims ledger →</a>
-          <a href="/decisions">Clinical decisions →</a>
           <a href="/graph">Reasoning graph →</a>
           <a href="/entities">Entities directory →</a>
           <a href="/evals">Evaluation registry →</a>

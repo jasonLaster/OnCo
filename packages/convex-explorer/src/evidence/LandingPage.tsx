@@ -39,7 +39,6 @@ import {
   Map as MapIcon,
   Microscope,
   Pill,
-  Scale,
   ScanLine,
   ScrollText,
   Search,
@@ -73,7 +72,7 @@ import {
   type SearchBadge,
   type SearchBadgeIcon,
 } from "./landingSearch";
-import { decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
+import { entitiesHref, entityHref, filterClaimsHref } from "./links";
 
 const KIND_ICONS: Record<string, LucideIcon> = {
   cancer: Microscope,
@@ -100,7 +99,6 @@ const KIND_ICONS: Record<string, LucideIcon> = {
 };
 
 const ARGUMENT_ICONS: Record<ArgumentIconKind, LucideIcon> = {
-  decision: Scale,
   "claim-effect": TrendingUp,
   "claim-translation": ArrowLeftRight,
   "claim-safety": ShieldAlert,
@@ -679,12 +677,7 @@ function ArgumentGraphSearchBox({
     wantsEvidence,
   ]);
 
-  const seeAllHref =
-    scope === "decisions"
-      ? rawQuery
-        ? decisionHref("", undefined, undefined, rawQuery)
-        : "/decisions"
-      : filterClaimsHref({ q: rawQuery });
+  const seeAllHref = filterClaimsHref({ q: rawQuery });
   const footerIndex = hits.length;
 
   useEffect(() => {
@@ -731,12 +724,6 @@ function ArgumentGraphSearchBox({
     }
     setOpen(false);
     setActiveIndex(-1);
-    if (scope === "decisions") {
-      const topDecision = hits.find(h => h.category === "decision");
-      if (topDecision) onNavigate(topDecision.href);
-      else onNavigate(rawQuery ? filterClaimsHref({ q: rawQuery, focus: "decisions" }) : "/decisions");
-      return;
-    }
     onNavigate(rawQuery ? filterClaimsHref({ q: rawQuery }) : "/claims");
   };
 
@@ -788,11 +775,9 @@ function ArgumentGraphSearchBox({
       : undefined;
 
   const placeholder =
-    scope === "decisions"
-      ? "Search clinical decisions by cancer or treatment setting…"
-      : scope === "evidence"
-        ? "Search extracted paper results, estimates, or source conflicts…"
-        : "Search decisions, claims, evidence, cohorts, endpoints or drugs…";
+    scope === "evidence"
+      ? "Search extracted paper results, estimates, or source conflicts…"
+      : "Search claims, evidence, cohorts, endpoints or drugs…";
 
   return (
     <div className="land-search-block" ref={wrapRef}>
@@ -801,7 +786,6 @@ function ArgumentGraphSearchBox({
           [
             ["all", "All graph"],
             ["claims", "Claims"],
-            ["decisions", "Decisions"],
             ["evidence", "Evidence"],
           ] as const
         ).map(([id, text]) => (
@@ -894,12 +878,10 @@ function ArgumentGraphSearchBox({
                 <div className="land-dropdown-bar">
                   <span>
                     {scope === "all"
-                      ? "Decisions, claims & evidence"
-                      : scope === "decisions"
-                        ? "Clinical decisions"
-                        : scope === "claims"
-                          ? "Claims & topics"
-                          : "Extracted evidence"}
+                      ? "Claims & evidence"
+                      : scope === "claims"
+                        ? "Claims & topics"
+                        : "Extracted evidence"}
                   </span>
                   <span className="land-kbd-hints" aria-hidden="true">
                     <kbd className="land-kbd">↑↓</kbd> navigate
@@ -965,11 +947,7 @@ function ArgumentGraphSearchBox({
                 setActiveIndex(-1);
               }}
             >
-              <span>
-                {scope === "decisions"
-                  ? `Browse clinical decisions for “${rawQuery}”`
-                  : `Search all claims for “${rawQuery}”`}
-              </span>
+              <span>{`Search all claims for “${rawQuery}”`}</span>
               <ArrowRight size={13} aria-hidden="true" />
             </a>
           </div>
@@ -1116,20 +1094,18 @@ export function LandingPage({
               </span>
             </a>
 
-            <a href="/decisions" className="land-path-card">
+            <a href="/graph" className="land-path-card">
               <span className="land-path-icon" aria-hidden="true">
-                <Scale size={18} />
+                <GitFork size={18} />
               </span>
               <span className="land-path-body">
-                <strong>Explore clinical decisions</strong>
+                <strong>Explore reasoning graph</strong>
                 <span>
-                  Compare treatment options side by side with trial caveats, doubts, and safety ratings.
+                  Trace claims back to trial results, verbatim quotes, premises, and open objections.
                 </span>
               </span>
               <span className="land-path-meta">
-                {stats?.slices
-                  ? `${count(stats.slices.filter(s => s.decisions > 0).length)} reports`
-                  : "Decision reports"}
+                {stats?.totalSlices ? `${count(stats.totalSlices)} slices` : "Argument graph"}
                 <ArrowRight size={14} aria-hidden="true" />
               </span>
             </a>

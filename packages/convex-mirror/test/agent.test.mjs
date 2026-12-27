@@ -86,7 +86,7 @@ test("initialize, tools/list and notifications follow MCP framing", async () => 
   assert.deepEqual(init.result.capabilities, { tools: {} });
   const list = await tools.handleRpc({ jsonrpc: "2.0", id: 1, method: "tools/list" }, () => {});
   assert.deepEqual(list.result.tools.map(t => t.name), ["get_clinical_dossier", "check_trial_fit_and_safety", "verify_argument", "search_claims", "get_claim", "search_entities", "get_entity", "get_paper_results",
-    "search_decisions", "get_decision", "create_claim", "create_decision", "get_session"]);
+    "create_claim", "create_decision", "get_session"]);
   assert.equal(await tools.handleRpc({ jsonrpc: "2.0", method: "notifications/initialized" }, () => {}), null);
   assert.equal((await tools.handleRpc({ jsonrpc: "2.0", id: 2, method: "resources/list" }, () => {})).error.code, -32601);
   assert.equal((await tools.handleRpc({ id: 2, method: "ping" }, () => {})).error.code, -32600);

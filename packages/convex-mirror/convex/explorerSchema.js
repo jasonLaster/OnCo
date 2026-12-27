@@ -297,6 +297,9 @@ export const explorerTables = {
     schemaCatalogJson: v.optional(v.string()),
   }).index("by_key", ["key"]),
 
+  // Deprecated: decision-report / compiled-card projections are no longer written or queried.
+  // Retained in schema to preserve existing historical documents in hosted Convex without
+  // dropping indexes or causing schema migration churn during Edition 106 cutover.
   explorerDecisions: defineTable({
     decisionId: v.string(),
     sliceId: v.string(),

@@ -54,7 +54,6 @@ import { isDisplayOnlyTrust, parseTrustTier, TRUST_META } from "./trust";
 import { TrustLegendButton, TrustPill } from "./TrustLegend";
 import {
   claimHref,
-  decisionHref,
   entityHref,
   filterClaimsHref,
   graphHref,
@@ -820,18 +819,6 @@ function ContextTab({
             <dd>{row.payloads.map(v => entityLink(v, "term", optionLabel(facets?.payloads, v)))}</dd>
           </>
         )}
-        {row.decisions.length > 0 && (
-          <>
-            <dt>Decision models</dt>
-            <dd>
-              {row.decisions.map(d => (
-                <a key={d.sliceId + d.id} className="u-link" href={decisionHref(d.sliceId, d.id, row.claimId)}>
-                  {d.title} <ArrowRight size={13} />
-                </a>
-              ))}
-            </dd>
-          </>
-        )}
         <dt>Slice</dt>
         <dd>
           {filterLink("sliceId", row.sliceId, row.sliceId)}
@@ -895,7 +882,6 @@ export function Inspector({
 
   const groups = groupEvidence(evItems);
   const shownNotes = new Set(row.defeaters.map(d => noteKey(d.statement)));
-  const primaryDecision = row.decisions[0];
 
   const openPassage = (ann: Annotation) => {
     setSelectedAnn(ann);
@@ -980,18 +966,8 @@ export function Inspector({
             </span>
           </div>
           <div className="standing-cell">
-            <small>Clinical role</small>
-            {primaryDecision ? (
-              <a
-                className="standing-link"
-                href={decisionHref(primaryDecision.sliceId, primaryDecision.id, row.claimId)}
-              >
-                {primaryDecision.title}
-                <ArrowRight size={13} aria-hidden="true" />
-              </a>
-            ) : (
-              <strong>{standing.detail}</strong>
-            )}
+            <small>Evidence base</small>
+            <strong>{standing.detail}</strong>
           </div>
           <div className="standing-cell">
             <small>Identifier</small>

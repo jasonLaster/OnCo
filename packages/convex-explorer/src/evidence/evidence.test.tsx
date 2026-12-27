@@ -36,8 +36,6 @@ import {
   resolveEntitiesSidebarTab,
 } from "./entityModel";
 import { AtlasBranch } from "./AtlasGraph";
-import { DecisionReport } from "./DecisionReport";
-import { buildClientDecisionReport, evaluateCardAgainstFilters } from "./decisionReportModel";
 import {
   clampTraceDockHeight,
   EvalTraceDockBody,
@@ -69,7 +67,6 @@ import { ArticleContent } from "./ArticleView";
 import { docsHref, entitiesHref, entityHref } from "./links";
 import {
   atlasNodeHref,
-  buildCardSelection,
   buildClaimSelection,
   buildDecisionSelection,
   buildEntitySelection,
@@ -459,30 +456,19 @@ describe("Evidence reader rendering", () => {
     expect(html).toContain("Matched in Abstract");
   });
 
-  it("parses canonical top-level and legacy /evidence paths for home, claims, decisions, and graph views", () => {
+  it("parses canonical top-level and legacy /evidence paths for home, claims, and graph views", () => {
     expect(parseEvidencePath("/")).toEqual({ view: "home", sliceId: "" });
     expect(buildEvidencePath("home")).toBe("/");
     expect(parseEvidencePath("/claims")).toEqual({ view: "claims", sliceId: "" });
-    expect(parseEvidencePath("/decisions/dlbcl-treatment")).toEqual({
-      view: "decisions",
-      sliceId: "dlbcl-treatment",
-    });
     expect(parseEvidencePath("/graph/breast-tnbc")).toEqual({
       view: "graph",
       sliceId: "breast-tnbc",
     });
     expect(parseEvidencePath("/evidence")).toEqual({ view: "claims", sliceId: "" });
-    expect(parseEvidencePath("/evidence/decisions/dlbcl-treatment")).toEqual({
-      view: "decisions",
-      sliceId: "dlbcl-treatment",
-    });
     expect(parseEvidencePath("/evidence/graph/breast-tnbc")).toEqual({
       view: "graph",
       sliceId: "breast-tnbc",
     });
-    expect(buildEvidencePath("decisions", "dlbcl-treatment", { decision: "d1", claim: "c1" })).toBe(
-      "/decisions/dlbcl-treatment?decision=d1&claim=c1",
-    );
     expect(buildEvidencePath("graph", "breast-tnbc", { claim: "k522-efs" })).toBe(
       "/graph/breast-tnbc?claim=k522-efs",
     );
@@ -1361,8 +1347,7 @@ describe("Evidence reader rendering", () => {
     expect(optionsHtml).not.toContain("atlas-pager");
   });
 
-  it("synthesizes Decision Report, filters by situation, renders card drill-down, and wires Compiled card graph nodes", () => {
-    // 1. Default landing slice prefers tnbc-residual
+  it("picks default slice and builds graph selection for decision nodes without decision-report panels", () => {
     const slices: Slice[] = [
       { id: "myeloma-treatment", title: "Myeloma", claims: 60, defeaters: 5, bindings: 10, cohorts: 5, decisions: 1, inputs: 0, consumers: 0 },
       { id: "tnbc-residual", title: "TNBC after chemotherapy", claims: 45, defeaters: 8, bindings: 12, cohorts: 4, decisions: 2, inputs: 0, consumers: 0 },
@@ -1370,16 +1355,6 @@ describe("Evidence reader rendering", () => {
     expect(pickDefaultSlice(slices, "")?.id).toBe("tnbc-residual");
     expect(pickDefaultSlice(slices, "myeloma-treatment")?.id).toBe("myeloma-treatment");
 
-    // 2. Card node key parsing
-    const parsedCard = parseAtlasNodeKey("card:tnbc-residual/tnbc-residual-adjuvant-decision/opt-tnbc-adjuvant-capecitabine");
-    expect(parsedCard).toMatchObject({
-      kind: "card",
-      sliceId: "tnbc-residual",
-      decisionId: "tnbc-residual-adjuvant-decision",
-      optionId: "opt-tnbc-adjuvant-capecitabine",
-    });
-
-    // 3. Build report from a decision-model row + slice claims
     const decisionRow: Row = {
       kind: "decision-model",
       key: "tnbc-residual/tnbc-residual-adjuvant-decision",
@@ -1393,69 +1368,22 @@ describe("Evidence reader rendering", () => {
           {
             id: "opt-tnbc-adjuvant-capecitabine",
             label: "Add adjuvant capecitabine",
-            appliesTo: [{ cancer: "breast-cancer", pathologicResponse: ["rcb-ii"] }],
-            intervention: ["capecitabine"],
             argumentsFor: [
               { claim: "capecitabine-dfs-residual-tnbc-without-io", summary: "CREATE-X DFS benefit in chemo-only residual TNBC." },
             ],
             argumentsAgainst: [
               { claim: "capecitabine-toxicity-cbcsg010", summary: "Hand-foot syndrome and neutropenia." },
             ],
-            uncertainties: ["no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab"],
-          },
-          {
-            id: "opt-tnbc-pcr-continue-adjuvant-pembrolizumab",
-            label: "Continue adjuvant pembrolizumab after pCR",
-            appliesTo: [{ cancer: "breast-cancer", pathologicResponse: ["pcr"] }],
-            intervention: ["pembrolizumab"],
-            argumentsFor: [
-              { claim: "pembrolizumab-os-5y-whole-trial", summary: "KEYNOTE-522 whole-trial OS benefit." },
-            ],
-            argumentsAgainst: [],
-            uncertainties: ["no-rct-stopping-pembrolizumab-after-pcr"],
           },
         ],
       },
     };
 
-    const report = buildClientDecisionReport(decisionRow, "tnbc-residual", []);
-    expect(report).not.toBeNull();
-    expect(report!.narrativeStatus).toBe("authored");
-    expect(report!.cards).toHaveLength(2);
-    expect(report!.questions.some(q => q.id === "pathologicResponse")).toBe(true);
-
-    // 4. Situation filter narrows options cleanly
-    const capCard = report!.cards.find(c => c.optionId === "opt-tnbc-adjuvant-capecitabine")!;
-    const pcrCard = report!.cards.find(c => c.optionId === "opt-tnbc-pcr-continue-adjuvant-pembrolizumab")!;
-    expect(evaluateCardAgainstFilters(capCard, report!.questions, { pathologicResponse: "rcb-ii" })).toBe("applies");
-    expect(evaluateCardAgainstFilters(pcrCard, report!.questions, { pathologicResponse: "rcb-ii" })).toBe("ineligible");
-
-    // 5. Graph selection wires Compiled Option Cards on right for decision, and claims -> card -> decision on drill-down
-    const decSel = buildDecisionSelection(decisionRow, "tnbc-residual", [], report);
-    expect(decSel.right.every(r => r.type === "card")).toBe(true);
-    expect(decSel.right[0]?.key).toBe("card:tnbc-residual/tnbc-residual-adjuvant-decision/opt-tnbc-adjuvant-capecitabine");
-
-    const cardSel = buildCardSelection(report!, capCard, []);
-    expect(cardSel.label.type).toBe("card");
-    expect(cardSel.left.some(l => l.relation === "For")).toBe(true);
-    expect(cardSel.left.some(l => l.relation === "Against")).toBe(true);
-    expect(cardSel.right[0]?.type).toBe("decision");
-
-    // 6. Decision report overview renders up-front comparability verdict, comparator diagram, and option cards
-    const reportHtml = renderToStaticMarkup(<DecisionReport report={report!} />);
-    expect(reportHtml).toContain("What treatment after surgery for triple-negative breast cancer?");
-    expect(reportHtml).toContain("What each study actually compared");
-    expect(reportHtml).toContain("Adjuvant capecitabine");
-    expect(reportHtml).toContain("For your next conversation");
-
-    // 7. Single compiled card drill-down renders Back link without redundant option tab strip
-    const drillHtml = renderToStaticMarkup(
-      <DecisionReport report={report!} selectedOptionId="opt-tnbc-adjuvant-capecitabine" />,
-    );
-    expect(drillHtml).toContain("Back to decision report");
-    expect(drillHtml).toContain("Adjuvant capecitabine");
-    expect(drillHtml).toContain("Findings, caveats &amp; open questions");
-    expect(drillHtml).not.toContain("Switch compiled card");
+    const decSel = buildDecisionSelection(decisionRow, "tnbc-residual", []);
+    expect(decSel.label.type).toBe("decision");
+    expect(decSel.left.some(l => l.relation === "For")).toBe(true);
+    expect(decSel.left.some(l => l.relation === "Against")).toBe(true);
+    expect(decSel.dossierHref).toBeUndefined();
   });
 
   it("wires Evals tool traces to the bottom Graph UI trace dock and preserves trace params across navigation", () => {
@@ -1737,7 +1665,7 @@ describe("Evidence reader rendering", () => {
       ],
     );
 
-    expect(rows.map(r => r.id)).toEqual(["ingestion", "evidence", "reasoning", "decisions", "evals"]);
+    expect(rows.map(r => r.id)).toEqual(["ingestion", "evidence", "reasoning", "evals"]);
     // Row 1 (Ingestion) focuses on papers & clinical trials, without extracted result counts or queue jargon
     expect(rows[0]!.metrics.some(m => m.label.includes("indexed papers"))).toBe(true);
     expect(rows[0]!.metrics.some(m => m.label.includes("clinical trials"))).toBe(true);
@@ -1759,10 +1687,9 @@ describe("Evidence reader rendering", () => {
     expect(rows[2]!.metrics[0]!.value).toBe("37,919");
     expect(rows[2]!.metrics[1]!.value).toBe("15,986");
     expect(rows[2]!.chips?.map(c => c.label)).toEqual(["Effect", "Safety", "Translation"]);
-    // Row 4 (Decisions) and Row 5 (Evals: patient-chart cases + suites, no archived runs)
-    expect(rows[3]!.metrics[0]!.value).toBe("77");
-    expect(rows[4]!.metrics[0]!.value).toBe("186");
-    expect(rows[4]!.metrics[1]!.value).toBe("2");
+    // Row 4 (Evals: patient-chart cases + suites, no archived runs)
+    expect(rows[3]!.metrics[0]!.value).toBe("186");
+    expect(rows[3]!.metrics[1]!.value).toBe("2");
 
     const wtHtml = renderToStaticMarkup(<ClaimsWalkthrough />);
     expect(wtHtml).toContain("CREATE-X");
@@ -1804,7 +1731,7 @@ describe("Evidence reader rendering", () => {
       expect(indexHtml).toContain(`href="/docs/${page.slug}"`);
     }
     expect(indexHtml).toContain('href="/claims"');
-    expect(indexHtml).toContain('href="/decisions"');
+    expect(indexHtml).not.toContain('href="/decisions"');
     expect(indexHtml).toContain('href="/graph"');
     expect(indexHtml).toContain('href="/entities"');
     expect(indexHtml).toContain('href="/evals"');

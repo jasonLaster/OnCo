@@ -19,8 +19,6 @@ import {
   PrintVisitHeader,
   PrintVisitSummaryButton,
 } from "./VisitSummaryPrint";
-import { DecisionReport } from "./DecisionReport";
-import type { DecisionReportRow } from "../api";
 
 vi.mock("convex/react", () => ({
   useQuery: () => undefined,
@@ -72,75 +70,6 @@ const SAMPLE_TRIAL_INDEX: TrialSpecIndexPayload = {
       cp: "A",
       cv: 10,
       mv: 2,
-    },
-  ],
-};
-
-const SAMPLE_REPORT: DecisionReportRow = {
-  decisionId: "sample-decision",
-  sliceId: "sample-slice",
-  cancer: "breast",
-  title: "Sample decision",
-  questionTitle: "Verbatim question title for decision report",
-  narrativeStatus: "authored",
-  reviewedOn: "2026-12-20",
-  lede: { text: "Verbatim lede text stays unchanged.", claims: [] },
-  comparabilityMode: "head-to-head",
-  comparabilityHeadline: "Verbatim comparability headline",
-  comparabilityNarrative: { text: "Verbatim comparability narrative.", claims: [] },
-  comparators: [],
-  headToHeadCount: 1,
-  incomparableCount: 0,
-  optionCount: 1,
-  optionGroups: [{ id: "g1", label: "Group 1", options: ["opt-1"] }],
-  visitPrompt: "Verbatim visit prompt.",
-  toolQuestions: [],
-  notes: [],
-  keyClaimIds: [],
-  situation: {},
-  situationText: "Sample situation",
-  cancerParents: {},
-  questions: [
-    {
-      id: "perf",
-      label: "ECOG performance status",
-      unknownValue: "unknown",
-      options: [
-        { value: "0-1", label: "ECOG 0 to 1", set: { performanceStatus: ["0-1"] } },
-        { value: "2", label: "ECOG 2", set: { performanceStatus: ["2"] } },
-      ],
-    },
-  ],
-  cards: [
-    {
-      cardKey: "card:sample-decision/opt-1",
-      decisionId: "sample-decision",
-      optionId: "opt-1",
-      sliceId: "sample-slice",
-      shortName: "Regimen A",
-      label: "Regimen A",
-      studyLabel: "STUDY-1",
-      comparisonLabel: "vs standard",
-      comparisonMode: "head-to-head",
-      tier: "high",
-      tierDisplay: "high",
-      tierRule: "direct-rct",
-      benefitVerdict: "supported",
-      cardSummary: { text: "Verbatim summary: OS HR 0.72 (95% CI 0.58-0.89).", claims: [] },
-      detailNarrative: { text: "Verbatim detail narrative.", claims: [] },
-      branches: [],
-      appliesTo: ["ECOG 0-1"],
-      intervention: ["regimen-a"],
-      requiresPrior: [],
-      conflictsWith: [],
-      claims: [],
-      quotes: [],
-      papers: [{ pmid: "35657079", url: "https://pubmed.ncbi.nlm.nih.gov/35657079/" }],
-      trials: [{ nctId: "NCT01234567", url: "https://clinicaltrials.gov/study/NCT01234567" }],
-      openDefeaters: [],
-      setAsideDoubts: [],
-      trialCaveats: [],
-      hasAuthoredNarrative: true,
     },
   ],
 };
@@ -265,31 +194,16 @@ describe("Printable visit summary controls and @media print CSS", () => {
     expect(html).toContain("Verbatim Protocol Title With ECOG 0-1 And CrCl &gt;= 45");
   });
 
-  it("wires clinical terms guide, term tips, and print summary into DecisionReport without altering verbatim report copy", () => {
-    const html = renderToStaticMarkup(<DecisionReport report={SAMPLE_REPORT} />);
-    expect(html).toContain('data-testid="clinical-terms-trigger"');
-    expect(html).toContain('data-testid="print-visit-summary"');
-    expect(html).toContain('data-testid="term-tip-ecog"');
-    expect(html).toContain('data-testid="print-visit-header"');
-    expect(html).toContain('data-testid="print-visit-footer"');
-    // Verbatim report record content remains untouched.
-    expect(html).toContain("Verbatim question title for decision report");
-    expect(html).toContain("Verbatim summary: OS HR 0.72 (95% CI 0.58-0.89).");
-  });
-
   it("defines @media print rules hiding app chrome and showing print header/footer", () => {
     const styleCss = readRel("./style.css");
-    const drCss = readRel("./decisionReport.css");
 
     expect(styleCss).toContain("@media print");
     expect(styleCss).toContain(".print-visit-header");
     expect(styleCss).toContain(".print-visit-footer");
     expect(styleCss).toContain(".app-pane-sidebar");
     expect(styleCss).toContain(".app-pane-list");
-    expect(styleCss).toContain(".dr-sit-panel");
     expect(styleCss).toContain(".ts-inspector-nav");
     expect(styleCss).toContain(".ts-feedback-link");
     expect(styleCss).toContain(".print-visit-btn");
-    expect(drCss).toContain("@media print");
   });
 });

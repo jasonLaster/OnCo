@@ -11,7 +11,7 @@
  * edition and writes derived tables only. Evidence promotion is opt-in (`--promote-evidence`) so `edition-cutover.ts`
  * owns the published edition.
  */
-import { forgetSyncManifests, openSyncManifest } from "./sync-manifest";
+import { openSyncManifest } from "./sync-manifest";
 import { recordDownload } from "./shared-cache";
 import { buildSchemaCatalog } from "./schema-catalog";
 import { loadLocalBackfillProvenance, loadLocalBackfillSidecars } from "./backfill-sync";
@@ -24,8 +24,6 @@ import { convexEdition, readLock } from "../../../src/lib/convex-edition";
 import type { ArgumentGraph, AssumptionRef, AssumptionStatus, Claim, ModelInput } from "../../../src/lib/reasoning/argument";
 import { STRATEGY_COMPONENTS } from "../../../src/lib/reasoning/intervention";
 import { dimensionLabel, dimensionValueLabel } from "../../../src/lib/reasoning/reasoning-labels";
-import { compileDecisionReport, type CompiledOptionCard } from "../../../src/lib/reasoning/decision-report-schema";
-import { verifyDecisionNarrative } from "../../../src/lib/reasoning/decision-report-verify";
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import {
@@ -110,54 +108,6 @@ const MEMBER_KEY: Record<CollectionName, (m: Record<string, string>) => [key: st
   bindings: m => [m.result, m.result],
   consumers: m => [`${m.tool}#${m.card}`, ""],
 };
-
-export type ExplorerDecisionCardDoc = {
-  cardKey: string;
-  decisionId: string;
-  optionId: string;
-  sliceId: string;
-  label: string;
-  shortName: string;
-  tier: string;
-  tierDisplay: string;
-  studyLabel: string;
-  comparisonLabel: string;
-  searchText: string;
-  sha256: string;
-  payloadJson: string;
-};
-
-/** Build one `explorerDecisionCards` document from a compiled card (additive Q4 benefit + tolerability inside `payloadJson`). */
-export function buildExplorerDecisionCardDoc(card: CompiledOptionCard): ExplorerDecisionCardDoc {
-  const cardJson = JSON.stringify(card);
-  const cardBase = {
-    cardKey: card.cardKey,
-    decisionId: card.decisionId,
-    optionId: card.optionId,
-    sliceId: card.sliceId,
-    label: card.label,
-    shortName: card.shortName,
-    tier: card.tier,
-    tierDisplay: card.tierDisplay,
-    studyLabel: card.studyLabel,
-    comparisonLabel: card.comparisonLabel,
-    searchText: cleanText(
-      [
-        card.cardKey,
-        card.shortName,
-        card.label,
-        card.studyLabel,
-        card.comparisonLabel,
-        card.cardSummary.text,
-        ...card.intervention,
-        ...card.claims.map(c => c.id),
-      ],
-      3000,
-    ),
-    payloadJson: cardJson,
-  };
-  return { ...cardBase, sha256: sha256Hex(canonical(cardBase)) };
-}
 
 export type ExplorerEdge = {
   toId: string;
@@ -2346,108 +2296,6 @@ export async function buildCorpusInMemory() {
     nonZeroNewestMap,
   };
 
-  // 4c. Precomputed Decision Reports & Compiled Option Cards (all 77 models + 837 cards)
-  const { DECISION_REPORT_NARRATIVES } = await import("../../../src/data/reasoning/reports");
-  const { compiledToolConfig, COMPILED_MODEL_IDS } = await import("../../../src/lib/compiled-decision-tools");
-  const argGraph = reasoning.argumentGraph();
-  const modelToSlice = new Map<string, string>();
-  for (const [sId, data] of reasoning.namedSlices) {
-    for (const d of data.decisions ?? []) modelToSlice.set(d.id, sId);
-  }
-  const configForModel = (modelId: string) => {
-    const direct = compiledToolConfig(modelId);
-    if (direct) return direct;
-    for (const id of COMPILED_MODEL_IDS) {
-      const cfg = compiledToolConfig(id);
-      if (cfg?.models?.includes(modelId)) return cfg;
-    }
-    return undefined;
-  };
-
-  type ExplorerDecisionDoc = {
-    decisionId: string;
-    sliceId: string;
-    cancer: string;
-    title: string;
-    questionTitle: string;
-    narrativeStatus: string;
-    comparabilityMode: string;
-    optionCount: number;
-    headToHeadCount: number;
-    incomparableCount: number;
-    evidenceDigest: string;
-    searchText: string;
-    sha256: string;
-    payloadJson: string;
-  };
-  type ExplorerDecisionCardDoc = {
-    cardKey: string;
-    decisionId: string;
-    optionId: string;
-    sliceId: string;
-    label: string;
-    shortName: string;
-    tier: string;
-    tierDisplay: string;
-    studyLabel: string;
-    comparisonLabel: string;
-    searchText: string;
-    sha256: string;
-    payloadJson: string;
-  };
-
-  const decisionDocs: ExplorerDecisionDoc[] = [];
-  const decisionCardDocs: ExplorerDecisionCardDoc[] = [];
-
-  for (const model of reasoning.decisionModels) {
-    const sId = modelToSlice.get(model.id) ?? "unassigned";
-    const narrative = DECISION_REPORT_NARRATIVES[model.id];
-    if (narrative) {
-      const issues = verifyDecisionNarrative(argGraph, model, narrative);
-      if (issues.length > 0) {
-        throw new Error(`Decision report narrative verification failed for ${model.id}: ${JSON.stringify(issues)}`);
-      }
-    }
-    const compiled = compileDecisionReport(argGraph, model, sId, configForModel(model.id), narrative);
-    const { cards, ...reportMeta } = compiled;
-    const reportPayload = {
-      ...reportMeta,
-      cardOrder: cards.map(c => c.optionId),
-    };
-    const payloadJson = JSON.stringify(reportPayload);
-    const decDocBase = {
-      decisionId: compiled.decisionId,
-      sliceId: compiled.sliceId,
-      cancer: compiled.cancer,
-      title: compiled.title,
-      questionTitle: compiled.questionTitle,
-      narrativeStatus: compiled.narrativeStatus,
-      comparabilityMode: compiled.comparabilityMode,
-      optionCount: compiled.optionCount,
-      headToHeadCount: compiled.headToHeadCount,
-      incomparableCount: compiled.incomparableCount,
-      evidenceDigest: compiled.evidenceDigest,
-      searchText: cleanText(
-        [
-          compiled.decisionId,
-          compiled.sliceId,
-          compiled.cancer,
-          compiled.title,
-          compiled.questionTitle,
-          compiled.situationText,
-          ...cards.map(c => `${c.shortName} ${c.studyLabel}`),
-        ],
-        3500,
-      ),
-      payloadJson,
-    };
-    decisionDocs.push({ ...decDocBase, sha256: sha256Hex(canonical(decDocBase)) });
-
-    for (const card of cards) {
-      decisionCardDocs.push(buildExplorerDecisionCardDoc(card));
-    }
-  }
-
   const stats: Record<string, unknown> = {
     commit,
     syncedAt: new Date().toISOString(),
@@ -2506,8 +2354,6 @@ export async function buildCorpusInMemory() {
     evidenceRows,
     evidenceIndex,
     claimDocs,
-    decisionDocs,
-    decisionCardDocs,
     stats,
   };
 }
@@ -2700,59 +2546,6 @@ async function cmdSync(opts: {
       `(inserted=${claimsInserted}, updated=${claimsUpdated}, pruned=${claimsPruned})`,
   );
 
-  // 4c. Precomputed Decision Reports & Compiled Option Cards (incremental by sha256)
-  const tDec = performance.now();
-  const existingDecRows = await manifest.rows("decisions", () => fetchAllPages<{ decisionId: string; sha256: string }>(
-    mirror,
-    "explorerDecisionHashes",
-    500,
-  ));
-  const existingDecs = new Map(existingDecRows.map(r => [r.decisionId, r.sha256]));
-  const desiredDecIds = new Set(corpus.decisionDocs.map(d => d.decisionId));
-  const decsToUpsert = corpus.decisionDocs.filter(d => existingDecs.get(d.decisionId) !== d.sha256);
-  const decsStale = [...existingDecs.keys()].filter(k => !desiredDecIds.has(k)).sort();
-
-  let decsInserted = 0;
-  let decsUpdated = 0;
-  for (const batch of byteBatches(decsToUpsert, 30, 750_000)) {
-    const res = await mirror<{ inserted: number; updated: number }>("explorerUpsertDecisions", { entries: batch });
-    decsInserted += res.inserted;
-    decsUpdated += res.updated;
-  }
-  let decsPruned = 0;
-  for (const batch of byteBatches(decsStale, 100, 200_000)) {
-    const res = await mirror<{ deleted: number }>("explorerPruneDecisions", { decisionIds: batch });
-    decsPruned += res.deleted;
-  }
-
-  const existingCardRows = await manifest.rows("cards", () => fetchAllPages<{ cardKey: string; sha256: string }>(
-    mirror,
-    "explorerDecisionCardHashes",
-    1000,
-  ));
-  const existingCards = new Map(existingCardRows.map(r => [r.cardKey, r.sha256]));
-  const desiredCardKeys = new Set(corpus.decisionCardDocs.map(c => c.cardKey));
-  const cardsToUpsert = corpus.decisionCardDocs.filter(c => existingCards.get(c.cardKey) !== c.sha256);
-  const cardsStale = [...existingCards.keys()].filter(k => !desiredCardKeys.has(k)).sort();
-
-  let cardsInserted = 0;
-  let cardsUpdated = 0;
-  await mapPool(byteBatches(cardsToUpsert, 60, 750_000), opts.workers, async batch => {
-    const res = await mirror<{ inserted: number; updated: number }>("explorerUpsertDecisionCards", { entries: batch });
-    cardsInserted += res.inserted;
-    cardsUpdated += res.updated;
-  });
-  let cardsPruned = 0;
-  for (const batch of byteBatches(cardsStale, 150, 200_000)) {
-    const res = await mirror<{ deleted: number }>("explorerPruneDecisionCards", { cardKeys: batch });
-    cardsPruned += res.deleted;
-  }
-  console.log(
-    `[catalog] decision reports synced in ${((performance.now() - tDec) / 1000).toFixed(1)}s ` +
-      `(decisions=${corpus.decisionDocs.length} [ins=${decsInserted}, upd=${decsUpdated}, pruned=${decsPruned}], ` +
-      `cards=${corpus.decisionCardDocs.length} [ins=${cardsInserted}, upd=${cardsUpdated}, pruned=${cardsPruned}])`,
-  );
-
   // 5. Atomic Stats Update
   const pub = evidenceSummary.published as EditionSummary | null | undefined;
   const statsPayload = { ...corpus.stats };
@@ -2764,7 +2557,7 @@ async function cmdSync(opts: {
   await mirror("explorerSetStats", statsPayload);
   if (!manifest.trusted) {
     // Listing the hashes read every live document, about the size of the documents just synced.
-    const docs = [corpus.entities, corpus.evidenceIndex, corpus.claimDocs, corpus.decisionDocs, corpus.decisionCardDocs].flat();
+    const docs = [corpus.entities, corpus.evidenceIndex, corpus.claimDocs].flat();
     const bytes = docs.reduce((n, doc) => n + Buffer.byteLength(JSON.stringify(doc)), 0);
     console.log(`[sync] listing hashes read about ${(bytes / 1e6).toFixed(0)} MB`);
     recordDownload({ dataset: "explorer-sync", sha: corpus.commit, bytes, rows: docs.length });
@@ -2774,8 +2567,6 @@ async function cmdSync(opts: {
     evidenceIndex: corpus.evidenceIndex.map(({ kind, key, rev, conflictKind, conflictAffectsEstimate, facetSig }) =>
       ({ kind, key, rev, conflictKind, conflictAffectsEstimate, facetSig })),
     claims: corpus.claimDocs.map(({ claimKey, sha256 }) => ({ claimKey, sha256 })),
-    decisions: corpus.decisionDocs.map(({ decisionId, sha256 }) => ({ decisionId, sha256 })),
-    cards: corpus.decisionCardDocs.map(({ cardKey, sha256 }) => ({ cardKey, sha256 })),
   });
 
   const receipt = {
@@ -2802,237 +2593,6 @@ async function cmdSync(opts: {
     },
   };
   console.log(JSON.stringify(receipt, null, 2));
-}
-
-async function loadDecisionReportDocs() {
-  const t0 = performance.now();
-  const reasoning = await import("../../../src/data/reasoning");
-  const { DECISION_REPORT_NARRATIVES } = await import("../../../src/data/reasoning/reports");
-  const { compiledToolConfig, COMPILED_MODEL_IDS } = await import("../../../src/lib/compiled-decision-tools");
-  const argGraph = reasoning.argumentGraph();
-  const modelToSlice = new Map<string, string>();
-  for (const [sId, data] of reasoning.namedSlices) {
-    for (const d of data.decisions ?? []) modelToSlice.set(d.id, sId);
-  }
-  const configForModel = (modelId: string) => {
-    const direct = compiledToolConfig(modelId);
-    if (direct) return direct;
-    for (const id of COMPILED_MODEL_IDS) {
-      const cfg = compiledToolConfig(id);
-      if (cfg?.models?.includes(modelId)) return cfg;
-    }
-    return undefined;
-  };
-
-  type ExplorerDecisionDoc = {
-    decisionId: string;
-    sliceId: string;
-    cancer: string;
-    title: string;
-    questionTitle: string;
-    narrativeStatus: string;
-    comparabilityMode: string;
-    optionCount: number;
-    headToHeadCount: number;
-    incomparableCount: number;
-    evidenceDigest: string;
-    searchText: string;
-    sha256: string;
-    payloadJson: string;
-  };
-  type ExplorerDecisionCardDoc = {
-    cardKey: string;
-    decisionId: string;
-    optionId: string;
-    sliceId: string;
-    label: string;
-    shortName: string;
-    tier: string;
-    tierDisplay: string;
-    studyLabel: string;
-    comparisonLabel: string;
-    searchText: string;
-    sha256: string;
-    payloadJson: string;
-  };
-
-  const decisionDocs: ExplorerDecisionDoc[] = [];
-  const decisionCardDocs: ExplorerDecisionCardDoc[] = [];
-
-  for (const model of reasoning.decisionModels) {
-    const sId = modelToSlice.get(model.id) ?? "unassigned";
-    const narrative = DECISION_REPORT_NARRATIVES[model.id];
-    if (narrative) {
-      const issues = verifyDecisionNarrative(argGraph, model, narrative);
-      if (issues.length > 0) {
-        throw new Error(`Decision report narrative verification failed for ${model.id}: ${JSON.stringify(issues)}`);
-      }
-    }
-    const compiled = compileDecisionReport(argGraph, model, sId, configForModel(model.id), narrative);
-    const { cards, ...reportMeta } = compiled;
-    const reportPayload = {
-      ...reportMeta,
-      cardOrder: cards.map(c => c.optionId),
-    };
-    const payloadJson = JSON.stringify(reportPayload);
-    const decDocBase = {
-      decisionId: compiled.decisionId,
-      sliceId: compiled.sliceId,
-      cancer: compiled.cancer,
-      title: compiled.title,
-      questionTitle: compiled.questionTitle,
-      narrativeStatus: compiled.narrativeStatus,
-      comparabilityMode: compiled.comparabilityMode,
-      optionCount: compiled.optionCount,
-      headToHeadCount: compiled.headToHeadCount,
-      incomparableCount: compiled.incomparableCount,
-      evidenceDigest: compiled.evidenceDigest,
-      searchText: cleanText(
-        [
-          compiled.decisionId,
-          compiled.sliceId,
-          compiled.cancer,
-          compiled.title,
-          compiled.questionTitle,
-          compiled.situationText,
-          ...cards.map(c => `${c.shortName} ${c.studyLabel}`),
-        ],
-        3500,
-      ),
-      payloadJson,
-    };
-    decisionDocs.push({ ...decDocBase, sha256: sha256Hex(canonical(decDocBase)) });
-
-    for (const card of cards) {
-      decisionCardDocs.push(buildExplorerDecisionCardDoc(card));
-    }
-  }
-
-  return {
-    loadMs: Math.round(performance.now() - t0),
-    decisionDocs,
-    decisionCardDocs,
-  };
-}
-
-async function runConvexCliFn<T>(fnName: string, args: Record<string, unknown>, prod: boolean): Promise<T> {
-  const mirrorDir = path.resolve(import.meta.dir, "..");
-  const cliBin = path.join(mirrorDir, "node_modules", ".bin", "convex");
-  const cliArgs = ["run", fnName, JSON.stringify(args)];
-  if (prod) cliArgs.push("--prod");
-  const proc = Bun.spawnSync([cliBin, ...cliArgs], {
-    cwd: mirrorDir,
-    env: process.env,
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  const out = proc.stdout.toString("utf8").trim();
-  if (proc.exitCode !== 0) {
-    throw new Error(`convex run ${fnName} failed (${proc.exitCode}): ${proc.stderr.toString("utf8") || out}`);
-  }
-  return new Function(`return (${out})`)() as T;
-}
-
-async function cmdSyncDecisions(opts: {
-  config?: string;
-  allowRemote: boolean;
-  workers: number;
-  viaConvexCli?: boolean;
-  prod?: boolean;
-}) {
-  const started = performance.now();
-  const { loadMs, decisionDocs, decisionCardDocs } = await loadDecisionReportDocs();
-
-  let mirror: RpcClient;
-  let targetLabel: string;
-  if (opts.viaConvexCli) {
-    const fnMap: Record<string, string> = {
-      explorerDecisionHashes: "explorer:decisionHashes",
-      explorerUpsertDecisions: "explorer:upsertDecisions",
-      explorerPruneDecisions: "explorer:pruneDecisions",
-      explorerDecisionCardHashes: "explorer:decisionCardHashes",
-      explorerUpsertDecisionCards: "explorer:upsertDecisionCards",
-      explorerPruneDecisionCards: "explorer:pruneDecisionCards",
-    };
-    targetLabel = opts.prod ? `convex-cli (${process.env.CONVEX_DEPLOYMENT || "prod"})` : "convex-cli (dev)";
-    mirror = (async <T>(op: string, args: Record<string, unknown> = {}): Promise<T> => {
-      const fn = fnMap[op];
-      if (!fn) throw new Error(`Unsupported CLI op: ${op}`);
-      return runConvexCliFn<T>(fn, args, Boolean(opts.prod));
-    }) as RpcClient;
-  } else {
-    const cfg = loadConfig(opts.config);
-    targetLabel = cfg.site;
-    mirror = createRpcClient(cfg.site, cfg.token, "/mirror", { allowRemote: opts.allowRemote });
-  }
-
-  // This command changes decision tables without stamping syncedAt, so the full sync must read them again.
-  forgetSyncManifests();
-
-  const maxBatchBytes = opts.viaConvexCli ? 120_000 : 750_000;
-  const maxDecCount = opts.viaConvexCli ? 10 : 30;
-  const maxCardCount = opts.viaConvexCli ? 25 : 60;
-
-  const existingDecRows = await fetchAllPages<{ decisionId: string; sha256: string }>(
-    mirror,
-    "explorerDecisionHashes",
-    500,
-  );
-  const existingDecs = new Map(existingDecRows.map(r => [r.decisionId, r.sha256]));
-  const desiredDecIds = new Set(decisionDocs.map(d => d.decisionId));
-  const decsToUpsert = decisionDocs.filter(d => existingDecs.get(d.decisionId) !== d.sha256);
-  const decsStale = [...existingDecs.keys()].filter(k => !desiredDecIds.has(k)).sort();
-
-  let decsInserted = 0;
-  let decsUpdated = 0;
-  for (const batch of byteBatches(decsToUpsert, maxDecCount, maxBatchBytes)) {
-    const res = await mirror<{ inserted: number; updated: number }>("explorerUpsertDecisions", { entries: batch });
-    decsInserted += res.inserted;
-    decsUpdated += res.updated;
-  }
-  let decsPruned = 0;
-  for (const batch of byteBatches(decsStale, 100, maxBatchBytes)) {
-    const res = await mirror<{ deleted: number }>("explorerPruneDecisions", { decisionIds: batch });
-    decsPruned += res.deleted;
-  }
-
-  const existingCardRows = await fetchAllPages<{ cardKey: string; sha256: string }>(
-    mirror,
-    "explorerDecisionCardHashes",
-    1000,
-  );
-  const existingCards = new Map(existingCardRows.map(r => [r.cardKey, r.sha256]));
-  const desiredCardKeys = new Set(decisionCardDocs.map(c => c.cardKey));
-  const cardsToUpsert = decisionCardDocs.filter(c => existingCards.get(c.cardKey) !== c.sha256);
-  const cardsStale = [...existingCards.keys()].filter(k => !desiredCardKeys.has(k)).sort();
-
-  let cardsInserted = 0;
-  let cardsUpdated = 0;
-  await mapPool(byteBatches(cardsToUpsert, maxCardCount, maxBatchBytes), opts.workers, async batch => {
-    const res = await mirror<{ inserted: number; updated: number }>("explorerUpsertDecisionCards", { entries: batch });
-    cardsInserted += res.inserted;
-    cardsUpdated += res.updated;
-  });
-  let cardsPruned = 0;
-  for (const batch of byteBatches(cardsStale, 150, maxBatchBytes)) {
-    const res = await mirror<{ deleted: number }>("explorerPruneDecisionCards", { cardKeys: batch });
-    cardsPruned += res.deleted;
-  }
-
-  console.log(
-    JSON.stringify(
-      {
-        ok: true,
-        target: targetLabel,
-        loadMs,
-        seconds: Number(((performance.now() - started) / 1000).toFixed(2)),
-        decisions: { total: decisionDocs.length, authored: decisionDocs.filter(d => d.narrativeStatus === "authored").length, inserted: decsInserted, updated: decsUpdated, pruned: decsPruned },
-        cards: { total: decisionCardDocs.length, inserted: cardsInserted, updated: cardsUpdated, pruned: cardsPruned },
-      },
-      null,
-      2,
-    ),
-  );
 }
 
 async function cmdStatus(opts: { config?: string; convexUrl?: string }) {
@@ -3220,14 +2780,6 @@ async function main() {
       skipEdges: Boolean(values["skip-edges"]),
       allEdges: Boolean(values["all-edges"]),
       workers: Math.max(1, Number(values.workers) || 4),
-    });
-  } else if (cmd === "sync-decisions") {
-    await cmdSyncDecisions({
-      config: values.config,
-      allowRemote: Boolean(values["allow-remote"]),
-      workers: Math.max(1, Number(values.workers) || 4),
-      viaConvexCli: Boolean(values["via-convex-cli"]),
-      prod: Boolean(values.prod),
     });
   } else if (cmd === "status") {
     await cmdStatus({ config: values.config, convexUrl: values["convex-url"] });

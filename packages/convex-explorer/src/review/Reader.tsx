@@ -11,7 +11,7 @@ import type {
 } from "../EvalRunPage";
 import type { EvalInput } from "../evalData";
 import { graphLinksForCase } from "../evalGraphLinks";
-import { claimHref, decisionHref } from "../evidence/links";
+import { claimHref, graphHref } from "../evidence/links";
 import { graphTraceHref, initialGraphTargetForCase, isGraphArm } from "../evidence/evalTraceModel";
 import { InlineRecordMeta, RecordLink } from "./Preview";
 import { CaseJudgeSummaryCard } from "./JudgeSummary";
@@ -521,7 +521,7 @@ function Trace({
           <p className="note">
             These links describe the case. Only the log below records which tools this answer used.
           </p>
-          <a className="record" href={decisionHref(links.sliceId, links.decisionId)}>
+          <a className="record" href={graphHref(links.sliceId)}>
             {links.decisionLabel} <ArrowRight size={15} />
           </a>
           {links.claims.map((c) => (

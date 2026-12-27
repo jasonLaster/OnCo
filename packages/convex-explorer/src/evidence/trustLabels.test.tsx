@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { ClaimRow, DecisionCardRow, DecisionReportRow, EntityDetail, HeadRow } from "../api";
+import type { ClaimRow, EntityDetail, HeadRow } from "../api";
 import type { Annotation } from "../annotations";
 
 vi.mock("convex/react", () => ({
@@ -9,7 +9,6 @@ vi.mock("convex/react", () => ({
 }));
 
 import { ArticleContent } from "./ArticleView";
-import { DecisionReport } from "./DecisionReport";
 import { EntityPaperResultsSection } from "./EntityResults";
 import { Inspector } from "./Inspector";
 import { PaperBackfillSection } from "./PaperBackfillSection";
@@ -237,128 +236,6 @@ describe("EntityResults non-checked trust tiers", () => {
     expect(entityHtml).toContain('data-trust="inferred"');
     expect(entityHtml).toContain('data-testid="result-trust-badge"');
     expect(entityHtml).toContain("Inferred · display-only");
-  });
-});
-
-describe("DecisionReport trust pills and tolerability source provenance", () => {
-  const card: DecisionCardRow = {
-    cardKey: "demo-decision/opt-a",
-    decisionId: "demo-decision",
-    optionId: "opt-a",
-    sliceId: "demo",
-    label: "Option A",
-    shortName: "Option A",
-    studyLabel: "DEMO-1",
-    comparisonLabel: "vs Control",
-    comparisonMode: "controlled",
-    tier: "moderate",
-    tierDisplay: "moderate",
-    tierRule: "strongest-argument-for",
-    cardSummary: { text: "Summary", claims: [] },
-    detailNarrative: { text: "Detail", claims: [] },
-    branches: [{ cancer: "breast-cancer" }],
-    appliesTo: ["Breast cancer"],
-    intervention: ["Drug A"],
-    requiresPrior: [],
-    conflictsWith: [],
-    claims: [],
-    openDefeaters: [
-      {
-        id: "open-quoted-doubt",
-        kind: "undercutting",
-        statement: "Unverified scope objection.",
-        appliesWhen: {
-          id: "rule-q",
-          subject: { kind: "doubt", id: "open-quoted-doubt" },
-          statedAs: "required",
-          criterion: { atom: "dimension", dimension: "line", values: ["first"] },
-          reach: { kind: "all" },
-          source: { kind: "authored-judgement", note: "Draft" },
-          trust: "quoted",
-          lost: [],
-        },
-      },
-    ],
-    setAsideDoubts: [
-      {
-        id: "set-aside-1",
-        kind: "undercutting",
-        statement: "Prior IO objection set aside.",
-        ruleId: "rule-checked",
-        reason: "Applies only to prior IO.",
-        witness: { ruleIds: ["rule-checked"], atoms: [] },
-        source: { kind: "paper", ref: "PMID:40691143", path: "p", quote: "Excluded prior IO.", quoteSha256: "abc" },
-      },
-    ],
-    tolerability: {
-      standing: "manageable",
-      pricedInBenefit: "priced-in-itt",
-      claims: {
-        favorable: [],
-        manageable: [
-          {
-            claimId: "c-tox",
-            statement: "Grade 3 fatigue occurred in 8%.",
-            summary: "8% grade 3 fatigue",
-            tier: "moderate",
-            category: "uncomfortable-manageable",
-            standing: "manageable",
-            pricedInBenefit: "priced-in-itt",
-            trust: "checked",
-            source: {
-              ref: "PMID 38825627",
-              url: "https://pubmed.ncbi.nlm.nih.gov/38825627/",
-              quote: "Grade 3 fatigue was reported in 8% of patients.",
-              quoteSha256: "def",
-            },
-          },
-        ],
-        tolerability: [],
-        severeHarm: [],
-      },
-      quotedClaims: [],
-      patientRiskWitnesses: [],
-    },
-    papers: [],
-    trials: [],
-    quotes: [],
-    hasAuthoredNarrative: false,
-  };
-
-  const report: DecisionReportRow = {
-    decisionId: "demo-decision",
-    sliceId: "demo",
-    cancer: "breast-cancer",
-    title: "Demo Decision",
-    questionTitle: "Demo Decision?",
-    situation: { cancer: "breast-cancer" },
-    situationText: "Breast cancer",
-    cancerParents: {},
-    narrativeStatus: "compiled",
-    lede: { text: "Lede", claims: [] },
-    comparabilityMode: "controlled" as never,
-    comparabilityHeadline: "Headline",
-    comparabilityNarrative: { text: "Narrative", claims: [] },
-    comparators: [],
-    headToHeadCount: 0,
-    incomparableCount: 0,
-    optionGroups: [{ id: "g1", label: "Options", options: ["opt-a"] }],
-    questions: [],
-    visitPrompt: "Ask.",
-    toolQuestions: [],
-    notes: [],
-    keyClaimIds: [],
-    optionCount: 1,
-    cards: [card],
-  };
-
-  it("renders checked trust pill on set-aside doubts, scope trust on open defeaters, and source quote on tolerability", () => {
-    const html = renderToStaticMarkup(<DecisionReport report={report} selectedOptionId="opt-a" />);
-    expect(html).toContain('data-testid="set-aside-trust"');
-    expect(html).toContain('data-testid="open-defeater-trust"');
-    expect(html).toContain('data-testid="tolerability-source"');
-    expect(html).toContain("Grade 3 fatigue was reported in 8% of patients.");
-    expect(html).toContain("https://pubmed.ncbi.nlm.nih.gov/38825627/");
   });
 });
 

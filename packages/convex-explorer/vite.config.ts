@@ -6,7 +6,6 @@ import { buildIdPlugin } from "./build-id";
 import { resolveLegacyEvalRedirect } from "./src/review/model";
 
 const LEGACY_REDIRECTS: [RegExp, (m: RegExpMatchArray) => string][] = [
-  [/^\/evidence\/decisions(?:\/(.*))?$/, m => `/decisions${m[1] ? "/" + m[1] : ""}`],
   [/^\/evidence\/graph(?:\/(.*))?$/, m => `/graph${m[1] ? "/" + m[1] : ""}`],
   [/^\/evidence\/entities(?:\/(.*))?$/, m => `/entities${m[1] ? "/" + m[1] : ""}`],
   [/^\/evidence\/?$/, () => "/claims"],
@@ -65,7 +64,7 @@ export default defineConfig({
             return next();
           }
 
-          if (pathname === "/" || /^\/(?:claims|decisions|graph|entities|trials|docs|blog)(?:\/|$)/.test(pathname)) {
+          if (pathname === "/" || /^\/(?:claims|graph|entities|trials|docs|blog)(?:\/|$)/.test(pathname)) {
             const accept = String(req.headers.accept ?? "");
             if (req.method === "GET" && (!accept || accept.includes("text/html") || accept.includes("*/*"))) {
               try {

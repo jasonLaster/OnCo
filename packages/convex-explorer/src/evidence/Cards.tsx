@@ -4,7 +4,7 @@ import type { ClaimRow, Fields, Json, Row } from "../api";
 import { defeaterKind, defeaterStatus, humanize, isDesignDefeater } from "../claimView";
 import { label, object, text } from "../format";
 import type { DecisionCitation, DecisionCitationRole } from "../sliceGraph";
-import { claimHref, decisionHref, entityHref, graphHref } from "./links";
+import { claimHref, entityHref, graphHref } from "./links";
 import { claimStanding, headlineFigure } from "./model";
 
 function asArray(v: Json | undefined): Json[] {
@@ -370,8 +370,8 @@ export function DecisionCitationCard({
     <article className="u-card is-decision">
       <div className="u-card-top">
         <span className="u-card-kind">Decision model</span>
-        <a className="u-link" href={decisionHref(sliceId, citation.decisionId, claimId)}>
-          Open decision <ArrowRight size={13} />
+        <a className="u-link" href={graphHref(sliceId, claimId)}>
+          View in graph <ArrowRight size={13} />
         </a>
       </div>
       <h4 className="u-card-title">{citation.title}</h4>

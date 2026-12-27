@@ -2,15 +2,14 @@ import type { ClaimFacets, ClaimRow, Entity, Evidence, FacetOption, Slice, Stats
 import { humanize, mergeSettings } from "../claimView";
 import { count, estimateParts, label } from "../format";
 import { kindLabel, paperTypeDisplay, phaseDisplay } from "./entityModel";
-import { claimHref, decisionHref, entityHref, filterClaimsHref } from "./links";
+import { claimHref, entityHref, filterClaimsHref } from "./links";
 import { claimStanding, headlineFigure, optionLabel, primaryStudyCaption } from "./model";
 
-export type GraphSearchScope = "all" | "claims" | "decisions" | "evidence";
+export type GraphSearchScope = "all" | "claims" | "evidence";
 
-export type ArgumentHitCategory = "decision" | "claim" | "evidence" | "facet";
+export type ArgumentHitCategory = "claim" | "evidence" | "facet";
 
 export type ArgumentIconKind =
-  | "decision"
   | "claim-effect"
   | "claim-translation"
   | "claim-safety"
@@ -61,7 +60,7 @@ export interface ArgumentSearchHit {
   category: ArgumentHitCategory;
   iconKind: ArgumentIconKind;
   kindLabel: string;
-  tone: "decision" | "claim" | "evidence" | "facet" | "conflict" | "conditional";
+  tone: "claim" | "evidence" | "facet" | "conflict" | "conditional";
   title: string;
   description: string;
   badges: SearchBadge[];
@@ -930,39 +929,6 @@ function evidenceIconKind(ev: Evidence): ArgumentIconKind {
   return "evidence";
 }
 
-function formatSliceHit(slice: Slice, score: number): ArgumentSearchHit {
-  const parts: string[] = [
-    `${count(slice.decisions)} ${slice.decisions === 1 ? "decision model" : "decision models"}`,
-    `${count(slice.claims)} claims`,
-  ];
-  if (slice.cohorts > 0) parts.push(`${count(slice.cohorts)} cohorts`);
-  if (typeof slice.openDefeaters === "number" && slice.openDefeaters > 0) {
-    parts.push(`${count(slice.openDefeaters)} open doubts`);
-  }
-
-  const badges: SearchBadge[] = [
-    {
-      label: `${count(slice.decisions)} ${slice.decisions === 1 ? "model" : "models"}`,
-      tone: "green",
-      icon: "branch",
-    },
-    { label: `${count(slice.claims)} claims`, tone: "neutral", icon: "layers" },
-  ];
-
-  return {
-    id: `decision:${slice.id}`,
-    category: "decision",
-    iconKind: "decision",
-    kindLabel: "Decision",
-    tone: "decision",
-    title: slice.title,
-    description: `Clinical decision slice · ${parts.join(" · ")}`,
-    badges,
-    href: decisionHref(slice.id),
-    score,
-  };
-}
-
 function formatClaimHit(row: ClaimRow, facets: ClaimFacets | null | undefined, score: number): ArgumentSearchHit {
   const standing = claimStanding(row);
   const cancerLabel = row.cancer ? optionLabel(facets?.cancers, row.cancer) : "";
@@ -1041,9 +1007,7 @@ function formatEvidenceHit(ev: Evidence, activeQuery: string, score: number): Ar
         : `/graph?node=${encodeURIComponent(`result:${ev.key}`)}`
       : ev.kind === "claim"
         ? claimHref({ claimKey: ev.key })
-        : ev.kind === "decision-model" && ev.group
-          ? decisionHref(ev.group)
-          : filterClaimsHref({ q: activeQuery });
+        : filterClaimsHref({ q: activeQuery });
 
   const kindText = ev.kind === "paper-result" ? "Evidence" : label(ev.kind);
 
@@ -1122,40 +1086,17 @@ export function rankArgumentGraphResults(input: ArgumentGraphRankInput): Argumen
 
   const limit = input.limit ?? 9;
   const scope = input.scope;
-  const slices = input.slices ?? [];
   const facets = input.facets ?? null;
   const claims = input.claims ?? [];
   const evidence = input.evidence ?? [];
 
-  const decisionHits: ArgumentSearchHit[] = [];
   const facetHits: ArgumentSearchHit[] = [];
   const claimHits: ArgumentSearchHit[] = [];
   const evidenceHits: ArgumentSearchHit[] = [];
 
-  const seenDecisionSliceIds = new Set<string>();
   const seenClaimKeys = new Set<string>();
 
-  // 1. Clinical Decisions (stats.slices — 0ms local fuzzy matching, highest breadth tier)
-  if (scope === "all" || scope === "decisions") {
-    for (const s of slices) {
-      if (s.decisions <= 0) continue;
-      const matchScore = scoreFuzzyMatch(trimmed, {
-        title: s.title,
-        id: s.id,
-        aliases: [humanize(s.id)],
-      });
-      if (matchScore === 0) continue;
-      const hubAuthority = Math.round(
-        Math.log10(1 + Math.max(0, s.claims)) * 75 + Math.min(s.decisions, 4) * 25,
-      );
-      const total = matchScore + 320 + hubAuthority;
-      seenDecisionSliceIds.add(s.id);
-      decisionHits.push(formatSliceHit(s, total));
-    }
-    decisionHits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
-  }
-
-  // 2. Instant Claim Facet / Topic Jumps (stats.claimFacets — 0ms broad ledger coverage)
+  // 1. Instant Claim Facet / Topic Jumps (stats.claimFacets — 0ms broad ledger coverage)
   if (scope === "all" || scope === "claims") {
     for (const spec of collectFacetCandidates(facets)) {
       const matchScore = scoreFuzzyMatch(trimmed, {
@@ -1254,9 +1195,9 @@ export function rankArgumentGraphResults(input: ArgumentGraphRankInput): Argumen
     const seenEvidence = new Set<string>();
     for (const ev of evidence) {
       if (!ev?.key) continue;
-      // Avoid duplicating claims or decision models already surfaced in richer slots
+      // Avoid duplicating claims already surfaced in richer slots
       if (scope === "all" && ev.kind === "claim" && seenClaimKeys.has(ev.key)) continue;
-      if (scope === "all" && ev.kind === "decision-model" && ev.group && seenDecisionSliceIds.has(ev.group)) continue;
+      if (ev.kind === "decision-model") continue;
       // Skip raw slug-only cohort rows in unified mode when better paper results exist
       const dedupeKey = `${ev.kind}:${ev.key}`;
       if (seenEvidence.has(dedupeKey)) continue;
@@ -1295,7 +1236,6 @@ export function rankArgumentGraphResults(input: ArgumentGraphRankInput): Argumen
     evidenceHits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
   }
 
-  if (scope === "decisions") return decisionHits.slice(0, limit);
   if (scope === "evidence") return evidenceHits.slice(0, limit);
   if (scope === "claims") {
     // Lead with top flagship claims, plus at most 1-2 instant facet jumps (especially while claims load)
@@ -1305,7 +1245,7 @@ export function rankArgumentGraphResults(input: ArgumentGraphRankInput): Argumen
   }
 
   // Unified "all" mode: breadth-first ranked blend with balanced representation across
-  // Decisions, Claims, Evidence, and top instant Facets so no single type crowds out the others.
+  // Claims, Evidence, and top instant Facets so no single type crowds out the others.
   const picked: ArgumentSearchHit[] = [];
   const used = new Set<string>();
   const take = (list: readonly ArgumentSearchHit[], max: number) => {
@@ -1320,13 +1260,12 @@ export function rankArgumentGraphResults(input: ArgumentGraphRankInput): Argumen
   };
 
   // Reserve high-signal breadth-first slots, then fill remaining slots by pure score
-  take(decisionHits, 3);
-  take(facetHits, claimHits.length > 0 || decisionHits.length > 0 ? 1 : 2);
-  take(claimHits, 4);
-  take(evidenceHits, 2);
+  take(facetHits, claimHits.length > 0 ? 1 : 2);
+  take(claimHits, 5);
+  take(evidenceHits, 3);
 
   if (picked.length < limit) {
-    const rest = [...decisionHits, ...claimHits, ...evidenceHits]
+    const rest = [...claimHits, ...evidenceHits]
       .filter(item => !used.has(item.id))
       .sort((a, b) => b.score - a.score);
     for (const item of rest) {

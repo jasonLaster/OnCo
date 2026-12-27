@@ -3,7 +3,6 @@ import { useQuery } from "convex/react";
 import { Check, Copy, MessageSquareWarning, Moon, Sun } from "lucide-react";
 import { api, type ClaimRow, type ClaimSearchArgs } from "../api";
 import { AtlasGraphView } from "./AtlasGraph";
-import { DecisionsView } from "./DecisionsView";
 import { DocsPage } from "./DocsPage";
 import { BlogPage } from "./BlogPage";
 import { findBlogPost } from "./blogData";
@@ -26,7 +25,6 @@ import {
   searchArgsFromState,
   type InspectorTab,
 } from "./model";
-import { decisionHref } from "./links";
 import { useSsrFallback } from "./ssr";
 import { useTheme } from "../useTheme";
 
@@ -210,8 +208,6 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         : route.blogSlug
           ? "Post not found · OnCo Blog"
           : "Blog · OnCo";
-    } else if (route.view === "decisions") {
-      document.title = "Clinical Decisions · OnCo Evidence";
     } else if (route.view === "graph") {
       document.title = "Reasoning Graph · OnCo Evidence";
     } else if (route.view === "trials") {
@@ -276,8 +272,6 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
     pathname.startsWith("/docs/") ||
     pathname === "/claims" ||
     pathname.startsWith("/claims/") ||
-    pathname === "/decisions" ||
-    pathname.startsWith("/decisions/") ||
     pathname === "/graph" ||
     pathname.startsWith("/graph/") ||
     pathname === "/entities" ||
@@ -310,10 +304,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
 
   const inspecting = Boolean(selectedRow);
   const showFullDossier = isClaims && inspecting && state.full;
-  // Claims, entities, trials and decisions share the full-width three-pane application layout.
+  // Claims, entities, and trials share the full-width three-pane application layout.
   const appLayout =
     (isClaims && !showFullDossier) ||
-    route.view === "decisions" ||
     route.view === "entities" ||
     route.view === "trials";
   const wideBar = appLayout || route.view === "graph";
@@ -371,9 +364,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         ? { recordKind: route.entityKind || "Entity", recordId: route.entityId }
         : route.view === "claims" && selectedRow
           ? { recordKind: "Claim", recordId: selectedRow.claimId, recordLabel: selectedRow.statement.slice(0, 140) }
-          : route.view === "decisions" && (url.searchParams.get("decision") || route.sliceId)
-            ? { recordKind: "Decision", recordId: url.searchParams.get("decision") || route.sliceId || undefined }
-            : { defaultCategory: "other" as const }),
+          : { defaultCategory: "other" as const }),
   };
 
   return (
@@ -395,9 +386,6 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             </span>
             <a href="/claims" aria-current={route.view === "claims" ? "page" : undefined}>
               Claims
-            </a>
-            <a href="/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
-              Decisions
             </a>
             <span className="nav-sep" aria-hidden="true">
               ·
@@ -459,40 +447,6 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             state={entitiesState}
             onNavigate={go}
           />
-        ) : route.view === "decisions" ? (
-          !stats ? (
-            <div className="shell loading" role="status">
-              Reading clinical decisions…
-            </div>
-          ) : (
-            <DecisionsView
-              stats={stats}
-              sliceId={route.sliceId}
-              decisionId={url.searchParams.get("decision") ?? ""}
-              traceClaimId={url.searchParams.get("claim") ?? ""}
-              compareParam={url.searchParams.get("compare") ?? ""}
-              initialQ={url.searchParams.get("q") ?? ""}
-              onQueryChange={q =>
-                go(
-                  decisionHref(
-                    route.sliceId,
-                    url.searchParams.get("decision") || undefined,
-                    url.searchParams.get("claim") || undefined,
-                    q.trim() || undefined,
-                    url.searchParams.get("compare") || undefined,
-                  ),
-                  true,
-                )
-              }
-              onCompareChange={compare => {
-                const nextParams = new URLSearchParams(url.searchParams);
-                if (compare) nextParams.set("compare", compare);
-                else nextParams.delete("compare");
-                const qs = nextParams.toString();
-                go(`${url.pathname}${qs ? `?${qs}` : ""}`, true);
-              }}
-            />
-          )
         ) : route.view === "graph" ? (
           !stats ? (
             <div className="shell loading" role="status">

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import type { ClaimFacets, OverviewData } from "../api";
-import { decisionHref, graphHref } from "../evidence/links";
+import { graphHref } from "../evidence/links";
 import { count } from "../format";
 import type { IngestSummary } from "../Ingest";
 import { buildUrl } from "../router";
@@ -216,12 +216,6 @@ export function OpsCoveragePage({
                       )}
                     </td>
                     <td style={{ whiteSpace: "nowrap" }}>
-                      {s.decisions > 0 && (
-                        <>
-                          <a href={decisionHref(s.id)}>Decisions</a>
-                          {" · "}
-                        </>
-                      )}
                       <a href={graphHref(s.id)}>Graph</a>
                     </td>
                   </tr>

@@ -12,7 +12,7 @@ import { bridgeSummary, humanize, mergeSettings, openDefeaters } from "../claimV
 import { estimateParts, label, object, percentOf, printedNumber, text } from "../format";
 import { kindFromSlug } from "./entityModel";
 
-export type EvidenceView = "home" | "claims" | "decisions" | "graph" | "entities" | "trials" | "docs" | "blog";
+export type EvidenceView = "home" | "claims" | "graph" | "entities" | "trials" | "docs" | "blog";
 export type FocusMode = "all" | "decisions" | "contested" | "safety" | "transfer";
 export type InspectorTab = "evidence" | "reasoning" | "article" | "context";
 export type StandingTone = "supported" | "contested" | "conditional" | "neutral";
@@ -43,10 +43,6 @@ export function parseEvidencePath(pathname: string): EvidenceRoute {
   if (clean === "/claims" || clean.startsWith("/claims/")) {
     return { view: "claims", sliceId: "" };
   }
-  if (clean === "/decisions" || clean.startsWith("/decisions/")) {
-    const rest = clean.replace(/^\/decisions\/?/, "");
-    return { view: "decisions", sliceId: rest ? decodeURIComponent(rest) : "" };
-  }
   if (clean === "/graph" || clean.startsWith("/graph/")) {
     const rest = clean.replace(/^\/graph\/?/, "");
     return { view: "graph", sliceId: rest ? decodeURIComponent(rest) : "" };
@@ -73,7 +69,6 @@ export function parseEvidencePath(pathname: string): EvidenceRoute {
   if (!rest) return { view: "claims", sliceId: "" };
   const [head = "", ...tail] = rest.split("/");
   const sliceId = tail.length ? decodeURIComponent(tail.join("/")) : "";
-  if (head === "decisions") return { view: "decisions", sliceId };
   if (head === "graph") return { view: "graph", sliceId };
   if (head === "entities") {
     const [sub1 = "", ...subTail] = tail;

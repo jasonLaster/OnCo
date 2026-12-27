@@ -93,7 +93,6 @@ describe("atlas tokens keep AA contrast in light and dark themes", () => {
 describe("editorial stylesheets avoid hardcoded hex colors outside token declarations", () => {
   const themedSheets = [
     "./evidence/style.css",
-    "./evidence/decisionReport.css",
     "./review/style.css",
     "./ops/ops.css",
     "./evals.css",

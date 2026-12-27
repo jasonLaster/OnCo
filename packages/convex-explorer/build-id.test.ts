@@ -81,7 +81,7 @@ describe("Explorer build id", () => {
     expect(matches("/unknown-route")).toBe(true);
     expect(vercel.rewrites.find(r => r.source === "/")?.destination).toBe("/api/ssr?__ssr_path=/");
     expect(vercel.rewrites.find(r => r.source === "/claims")?.destination).toBe("/api/ssr?__ssr_path=/claims");
-    expect(vercel.rewrites.find(r => r.source === "/decisions")?.destination).toBe("/api/ssr?__ssr_path=/decisions");
+    expect(vercel.rewrites.find(r => r.source === "/decisions")).toBeUndefined();
     expect(vercel.rewrites.find(r => r.source === "/graph")?.destination).toBe("/api/ssr?__ssr_path=/graph");
     expect(vercel.rewrites.find(r => r.source === "/entities")?.destination).toBe("/api/ssr?__ssr_path=/entities");
     expect(vercel.rewrites.find(r => r.source === "/evals" && r.destination === "/evals.html")).toBeTruthy();

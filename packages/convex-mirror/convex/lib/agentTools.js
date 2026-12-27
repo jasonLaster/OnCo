@@ -125,20 +125,6 @@ export const TOOLS = [
     } },
   },
   {
-    name: "search_decisions",
-    description: "Find compiled decision models (treatment and surgery choices with their options) by keywords.",
-    inputSchema: { type: "object", additionalProperties: false, required: ["query"], properties: {
-      query: str("Keywords.", { maxLength: 200 }), limit: { ...limit, maximum: 20 },
-    } },
-  },
-  {
-    name: "get_decision",
-    description: "Read a compiled decision model by decisionId: the situation it covers, each option's evidence tier, head-to-head comparisons, " +
-      "what cannot be compared and the questions to raise. It is a reference comparison, not an assessment of any patient." + PAGED,
-    paged: true,
-    inputSchema: { type: "object", additionalProperties: false, required: ["id"], properties: { id: str("decisionId from search_decisions."), ...page } },
-  },
-  {
     name: "create_claim",
     description: "Save a session inference built from claims you opened. Use a unique draft- prefixed kebab-case id, cite 1-6 existing claim ids " +
       "(or your own drafts) as premises and state the strongest limitation. Statement and limitation stay under 600 characters. " +
@@ -272,8 +258,6 @@ export function checkArgs(name, raw) {
       include_provenance: bool(args.include_provenance, "include_provenance"),
       ...paging,
     };
-    case "search_decisions": return { query: text(args.query, "query", 200), limit: int(args.limit, "limit", 1, 20, 6) };
-    case "get_decision": return { id: text(args.id, "id", 180), ...paging };
     case "create_claim": return {
       session: sessionId(args.session, false),
       draft: { id: draftId(args.id, "id"), statement: text(args.statement, "statement"),

@@ -164,12 +164,6 @@ export async function callTool(ctx, name, args) {
       if (!res?.rows?.length) throw new ToolError("No extracted results for PMID " + args.pmid + ".");
       return res;
     }
-    case "search_decisions": return q("searchDecisions", { q: args.query, limit: args.limit });
-    case "get_decision": {
-      const res = await q("getDecisionReport", { decisionId: args.id });
-      if (!res) throw new ToolError("No decision model " + args.id + ". Use a decisionId from search_decisions.");
-      return res;
-    }
     case "create_claim": return save(ctx, "claim", args);
     case "create_decision": return save(ctx, "decision", args);
     case "get_session": {

@@ -1,7 +1,5 @@
 import type {
   ClaimRow,
-  DecisionCardRow,
-  DecisionReportRow,
   Edge,
   EntityDetail,
   Fields,
@@ -12,7 +10,7 @@ import type {
 import { isDesignDefeater } from "../claimView";
 import { estimateParts, formatPaperResultEstimate, label, object, text } from "../format";
 import type { DecisionCitation, IndirectDecisionCitation } from "../sliceGraph";
-import { claimHref, decisionHref, entityHref } from "./links";
+import { claimHref, entityHref } from "./links";
 import { claimStanding, type ClaimStanding } from "./model";
 
 export type AtlasNodeKind = "claim" | "decision" | "card" | "entity" | "result";
@@ -418,24 +416,16 @@ export function buildDecisionSelection(
   decisionRow: Row,
   sliceId: string,
   sliceClaims: ClaimRow[],
-  report?: DecisionReportRow | null,
-  activeOptionIds?: ReadonlySet<string>,
 ): AtlasSelection {
   const b = decisionRow.body ?? {};
   const decisionId = text(b.id) || decisionRow.key.split("/").pop() || decisionRow.key;
-  const title = report?.questionTitle || text(b.title) || humanizeAtlas(decisionId);
+  const title = text(b.title) || humanizeAtlas(decisionId);
   const options = Array.isArray(b.options) ? b.options.map(object) : [];
   const claimMap = new Map(sliceClaims.map(c => [c.claimId, c]));
 
   const left: AtlasLabel[] = [];
-  const right: AtlasLabel[] = [];
-  const filteredOptions = activeOptionIds?.size
-    ? options.filter(o => activeOptionIds.has(text(o.id)))
-    : options;
 
-  for (const opt of filteredOptions) {
-    const optId = text(opt.id);
-    const optLabel = text(opt.label) || humanizeAtlas(optId);
+  for (const opt of options) {
     const args: [string, string][] = [
       ["argumentsFor", "For"],
       ["argumentsAgainst", "Against"],
@@ -458,26 +448,6 @@ export function buildDecisionSelection(
         });
       }
     }
-
-    const compiledCard = report?.cards.find(c => c.optionId === optId);
-    const tierVal = compiledCard
-      ? compiledCard.tierDisplay === "guideline"
-        ? "Guideline"
-        : compiledCard.tierDisplay === "untested"
-          ? "Unmeasured"
-          : `${humanizeAtlas(compiledCard.tierDisplay)}`
-      : undefined;
-    right.push({
-      key: `card:${sliceId}/${decisionId}/${optId}`,
-      type: "card",
-      title: compiledCard?.shortName || optLabel,
-      detail: compiledCard
-        ? `${compiledCard.studyLabel} · ${compiledCard.comparisonLabel}`
-        : `${Array.isArray(opt.argumentsFor) ? opt.argumentsFor.length : 0} for · ${Array.isArray(opt.argumentsAgainst) ? opt.argumentsAgainst.length : 0} against`,
-      value: tierVal,
-      relation: "Compiled card",
-      sliceId,
-    });
   }
 
   return {
@@ -485,83 +455,14 @@ export function buildDecisionSelection(
       key: `decision:${sliceId}/${decisionId}`,
       type: "decision",
       title,
-      detail: `${filteredOptions.length} compiled ${filteredOptions.length === 1 ? "card" : "cards"} · ${sliceId}`,
+      detail: `${options.length} ${options.length === 1 ? "option" : "options"} · ${sliceId}`,
       sliceId,
     },
     left: dedupeByKey(left),
-    right: dedupeByKey(right),
+    right: [],
     siblings: [],
     body: b,
     sliceId,
-    dossierHref: decisionHref(sliceId, decisionId),
-    dossierLabel: "Open in Decisions",
-  };
-}
-
-export function buildCardSelection(
-  report: DecisionReportRow,
-  card: DecisionCardRow,
-  sliceClaims: ClaimRow[],
-): AtlasSelection {
-  const claimMap = new Map(sliceClaims.map(c => [c.claimId, c]));
-  const left: AtlasLabel[] = card.claims.map(c => {
-    const matched = claimMap.get(c.id);
-    const rel = c.role === "for" ? "For" : c.role === "against" ? "Against" : "Uncertain";
-    return {
-      key: `claim:${matched ? matched.key : `${card.sliceId}/${c.id}`}`,
-      type: "claim",
-      title: matched?.statement || c.statement || humanizeAtlas(c.id),
-      detail: c.summary || c.id,
-      value: c.tierDisplay === "guideline" ? "Guideline" : c.tierDisplay === "untested" ? "Unmeasured" : humanizeAtlas(c.tierDisplay),
-      relation: rel,
-      sliceId: matched?.sliceId || card.sliceId,
-    };
-  });
-
-  const right: AtlasLabel[] = [
-    {
-      key: `decision:${card.sliceId}/${card.decisionId}`,
-      type: "decision",
-      title: report.questionTitle || report.title,
-      detail: `Parent decision · ${report.optionCount} compiled cards`,
-      relation: "Decision",
-      sliceId: card.sliceId,
-    },
-  ];
-
-  for (const p of card.papers.slice(0, 6)) {
-    right.push({
-      key: `entity:${p.pmid}`,
-      type: "paper",
-      title: `PMID ${p.pmid}`,
-      detail: "Source publication",
-      relation: "Source",
-      pmid: p.pmid,
-    });
-  }
-
-  const tierWord =
-    card.tierDisplay === "guideline"
-      ? "Guideline pathway"
-      : card.tierDisplay === "untested"
-        ? "Unmeasured"
-        : `${humanizeAtlas(card.tierDisplay)} certainty`;
-
-  return {
-    label: {
-      key: `card:${card.sliceId}/${card.decisionId}/${card.optionId}`,
-      type: "card",
-      title: card.shortName,
-      detail: `${card.studyLabel} · ${card.comparisonLabel} · ${tierWord}`,
-      sliceId: card.sliceId,
-    },
-    left: dedupeByKey(left),
-    right: dedupeByKey(right),
-    siblings: [],
-    body: card as unknown as Fields,
-    sliceId: card.sliceId,
-    dossierHref: decisionHref(card.sliceId, card.decisionId),
-    dossierLabel: "Open in Decisions",
   };
 }
 

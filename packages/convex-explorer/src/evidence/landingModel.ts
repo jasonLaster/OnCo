@@ -125,7 +125,7 @@ export interface PipelineLink {
 }
 
 export interface PipelineRow {
-  id: "ingestion" | "evidence" | "reasoning" | "decisions" | "evals";
+  id: "ingestion" | "evidence" | "reasoning" | "evals";
   step: number;
   title: string;
   subtitle: string;
@@ -273,31 +273,8 @@ export function buildPipelineRows(
       ],
     },
     {
-      id: "decisions",
-      step: 4,
-      title: "Decisions",
-      subtitle: "Compare your options",
-      summary:
-        "Compare treatment choices for a specific diagnosis and stage in one view: see which options were tested head-to-head, the arguments for and against each choice, and the open questions worth discussing.",
-      metrics: stats
-        ? [
-            {
-              value: count(stats.totalDecisionModels),
-              label: "clinical decisions comparing treatment options",
-            },
-          ]
-        : [],
-      links: [
-        { label: "All clinical decisions", href: "/decisions" },
-        { label: "Residual TNBC", href: "/decisions/tnbc-residual" },
-        { label: "Multiple myeloma", href: "/decisions/myeloma-treatment" },
-        { label: "Claims in decisions", href: filterClaimsHref({ focus: "decisions" }) },
-        { label: "Decision graph", href: "/graph" },
-      ],
-    },
-    {
       id: "evals",
-      step: 5,
+      step: 4,
       title: "Evals",
       subtitle: "Verify answer quality",
       summary:
@@ -395,8 +372,8 @@ export const WALKTHROUGH_DECISION = {
   subtitle: "Arguments for and against",
   detail:
     "Weighs CREATE-X survival and recurrence gains against GEICAM/CIBOMA's null result, 73.4% hand-foot syndrome in CREATE-X, and the open post-immunotherapy gap.",
-  href: "/decisions/tnbc-residual",
-  graphHref: "/graph?node=decision%3Atnbc-residual%2Ftnbc-residual-adjuvant-decision",
+  href: "/claims?sliceId=tnbc-residual",
+  graphHref: "/graph?node=claim%3Atnbc-residual%2Fcapecitabine-os-residual-tnbc-without-io",
 };
 
 /**

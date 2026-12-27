@@ -6,8 +6,6 @@
   "ignoreCommand": "sh vercel-ignore.sh",
   "redirects": [
     { "source": "/evidence", "destination": "/claims", "permanent": true },
-    { "source": "/evidence/decisions", "destination": "/decisions", "permanent": true },
-    { "source": "/evidence/decisions/:path*", "destination": "/decisions/:path*", "permanent": true },
     { "source": "/evidence/graph", "destination": "/graph", "permanent": true },
     { "source": "/evidence/graph/:path*", "destination": "/graph/:path*", "permanent": true },
     { "source": "/evidence/entities", "destination": "/entities", "permanent": true },
@@ -58,8 +56,6 @@
     { "source": "/blog/:ssrpath*", "destination": "/api/ssr?__ssr_path=/blog/:ssrpath*" },
     { "source": "/claims", "destination": "/api/ssr?__ssr_path=/claims" },
     { "source": "/claims/:ssrpath*", "destination": "/api/ssr?__ssr_path=/claims/:ssrpath*" },
-    { "source": "/decisions", "destination": "/api/ssr?__ssr_path=/decisions" },
-    { "source": "/decisions/:ssrpath*", "destination": "/api/ssr?__ssr_path=/decisions/:ssrpath*" },
     { "source": "/graph", "destination": "/api/ssr?__ssr_path=/graph" },
     { "source": "/graph/:ssrpath*", "destination": "/api/ssr?__ssr_path=/graph/:ssrpath*" },
     { "source": "/entities", "destination": "/api/ssr?__ssr_path=/entities" },

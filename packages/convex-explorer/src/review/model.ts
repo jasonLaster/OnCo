@@ -1,6 +1,6 @@
 import type { InspectedRunSummary, InspectedToolStep } from "../EvalRunPage";
 import type { Metric, Run } from "../evalData";
-import { claimHref, decisionHref, entitiesHref, entityHref } from "../evidence/links";
+import { claimHref, entitiesHref, entityHref, graphHref } from "../evidence/links";
 
 export type Scenario = NonNullable<InspectedRunSummary["cases"]>[number];
 
@@ -171,7 +171,7 @@ export function entityRecordHref(raw: string): string {
 export function targetHref(t: InspectedToolStep["target"]) {
   if (!t) return;
   const { sliceId, modelId, claimId } = t;
-  if (sliceId && modelId) return decisionHref(sliceId, modelId);
+  if (sliceId && modelId) return graphHref(sliceId);
   if (claimId) return claimHref({ claimId, sliceId });
   if (t.pmid) return entityRecordHref(t.pmid);
   if (t.entityId) return entityRecordHref(t.entityId);

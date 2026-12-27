@@ -19,7 +19,6 @@ import {
   FileText,
   FlaskConical,
   GitFork,
-  Layers,
   MessagesSquare,
   PanelRight,
   Search,
@@ -36,7 +35,6 @@ import {
 import {
   atlasKindLabel,
   atlasNodeHref,
-  buildCardSelection,
   buildClaimSelection,
   buildDecisionSelection,
   buildEntitySelection,
@@ -49,8 +47,6 @@ import {
   type AtlasLabel,
   type AtlasSelection,
 } from "./atlasModel";
-import { DecisionReport } from "./DecisionReport";
-import { buildClientDecisionReport, evaluateCardAgainstFilters } from "./decisionReportModel";
 import { EvalTraceDock } from "./EvalTraceDock";
 import { isAtlasKeyInTrace, parseGraphTraceParams } from "./evalTraceModel";
 import { useSsrFallback } from "./ssr";
@@ -885,9 +881,6 @@ export function AtlasGraphView({
     }
   };
 
-  const [situationAnswers, setSituationAnswers] = useState<Record<string, string>>({});
-  const [litClaimId, setLitClaimId] = useState<string | null>(null);
-  const [mobilePane, setMobilePane] = useState<"report" | "graph">("report");
   const traceParams = useMemo(() => parseGraphTraceParams(params), [params]);
   const [traceRecordIds, setTraceRecordIds] = useState<Set<string>>(() => new Set());
   useEffect(() => {
@@ -898,7 +891,6 @@ export function AtlasGraphView({
     () =>
       [...stats.slices].sort(
         (a, b) =>
-          Number(b.decisions > 0) - Number(a.decisions > 0) ||
           b.claims - a.claims ||
           a.id.localeCompare(b.id),
       ),
@@ -908,26 +900,8 @@ export function AtlasGraphView({
   const explicitKey = resolveAtlasNodeKey(routeSliceId, params);
   const parsedExplicit = explicitKey ? parseAtlasNodeKey(explicitKey, defaultSlice?.id || "") : null;
 
-  // When no explicit node is given, prefer the slice's primary decision model (opening the Decision Report),
-  // falling back to a focal claim only if the slice has no decision model.
-  const defaultSliceHasDecision = Boolean(!parsedExplicit && defaultSlice && defaultSlice.decisions > 0);
-  const defaultSliceDecisionsArgs = defaultSliceHasDecision
-    ? { sliceId: defaultSlice!.id, kind: "decision-model", limit: 150 }
-    : ("skip" as const);
-  const liveDefaultSliceDecisions = useQuery(api.getSlice, defaultSliceDecisionsArgs);
-  const defaultSliceDecisions = useSsrFallback(liveDefaultSliceDecisions, "getSlice", defaultSliceDecisionsArgs);
-
-  const defaultDecisionRow = useMemo(() => {
-    const list = defaultSliceDecisions?.sections["decision-model"] ?? [];
-    if (!list.length) return undefined;
-    if (defaultSlice?.id === "tnbc-residual") {
-      return list.find(r => text(r.body?.id) === "tnbc-residual-adjuvant-decision") ?? list[0];
-    }
-    return list[0];
-  }, [defaultSliceDecisions, defaultSlice?.id]);
-
   const defaultSliceClaimsArgs =
-    !parsedExplicit && defaultSlice && !defaultSliceHasDecision
+    !parsedExplicit && defaultSlice
       ? { sliceId: defaultSlice.id, sort: "priority" as const, limit: 20 }
       : ("skip" as const);
   const liveDefaultSliceClaims = useQuery(api.searchClaims, defaultSliceClaimsArgs);
@@ -935,24 +909,18 @@ export function AtlasGraphView({
 
   const defaultClaim = useMemo(() => {
     const list = defaultSliceClaims?.items ?? [];
-    return list.find(c => c.evidenceItems.length > 0 && c.decisions.length > 0) ?? list[0];
+    return list.find(c => c.evidenceItems.length > 0) ?? list[0];
   }, [defaultSliceClaims]);
 
   const parsed = useMemo(() => {
     if (parsedExplicit) return parsedExplicit;
-    if (defaultDecisionRow && defaultSlice) {
-      const decId = text(defaultDecisionRow.body?.id) || defaultDecisionRow.key.split("/").pop() || defaultDecisionRow.key;
-      return parseAtlasNodeKey(`decision:${defaultSlice.id}/${decId}`);
-    }
     if (defaultClaim) return parseAtlasNodeKey(`claim:${defaultClaim.key}`);
     return null;
-  }, [parsedExplicit, defaultDecisionRow, defaultSlice, defaultClaim]);
+  }, [parsedExplicit, defaultClaim]);
 
   // --- Claim queries ---
   const isClaim = parsed?.kind === "claim";
-  const isCard = parsed?.kind === "card";
   const isDecision = parsed?.kind === "decision";
-  const isDecisionOrCard = isDecision || isCard;
 
   const claimLookupArgs = isClaim
     ? parsed.sliceId && parsed.claimId
@@ -968,7 +936,7 @@ export function AtlasGraphView({
 
   const activeSliceId =
     focusedClaim?.sliceId ||
-    (isDecisionOrCard ? parsed?.sliceId : undefined) ||
+    (isDecision ? parsed?.sliceId : undefined) ||
     defaultSlice?.id ||
     "";
 
@@ -980,26 +948,19 @@ export function AtlasGraphView({
   const claimDown = useSsrFallback(liveClaimDown, "searchClaims", claimDownArgs);
 
   const sliceDecisionsArgs =
-    (isClaim && focusedClaim) || (isDecisionOrCard && activeSliceId)
+    (isClaim && focusedClaim) || (isDecision && activeSliceId)
       ? { sliceId: isClaim && focusedClaim ? focusedClaim.sliceId : activeSliceId, kind: "decision-model", limit: 150 }
       : ("skip" as const);
   const liveSliceDecisions = useQuery(api.getSlice, sliceDecisionsArgs);
   const sliceDecisions = useSsrFallback(liveSliceDecisions, "getSlice", sliceDecisionsArgs);
 
-  // --- Decision & Card claims query ---
+  // --- Decision claims query ---
   const decisionSliceClaimsArgs =
-    isDecisionOrCard && activeSliceId
+    isDecision && activeSliceId
       ? { sliceId: activeSliceId, sort: "priority" as const, limit: 120 }
       : ("skip" as const);
   const liveDecisionSliceClaims = useQuery(api.searchClaims, decisionSliceClaimsArgs);
   const decisionSliceClaims = useSsrFallback(liveDecisionSliceClaims, "searchClaims", decisionSliceClaimsArgs);
-
-  // Reset situation filter when switching to a different decision model.
-  const activeDecisionId = isDecisionOrCard ? parsed?.decisionId || "" : "";
-  useEffect(() => {
-    setSituationAnswers({});
-    setLitClaimId(null);
-  }, [activeDecisionId]);
 
   // --- Entity queries ---
   const isEntity = parsed?.kind === "entity";
@@ -1051,61 +1012,17 @@ export function AtlasGraphView({
   const liveResultClaims = useQuery(api.searchClaims, resultClaimsArgs);
   const resultClaims = useSsrFallback(liveResultClaims, "searchClaims", resultClaimsArgs);
 
-  // --- Synthesize active Decision Report (for decision & card nodes) ---
+  // --- Active decision row (for legacy decision node links) ---
   const activeDecisionRow = useMemo(() => {
-    if (!parsed || !isDecisionOrCard) return null;
-    const decisionRows =
-      sliceDecisions?.sections["decision-model"] ??
-      defaultSliceDecisions?.sections["decision-model"] ??
-      [];
+    if (!parsed || !isDecision) return null;
+    const decisionRows = sliceDecisions?.sections["decision-model"] ?? [];
     const targetId = parsed.decisionId || parsed.id;
     return (
       decisionRows.find(
         r => r.key === parsed.id || r.key.endsWith("/" + targetId) || text(r.body?.id) === targetId,
       ) ?? decisionRows[0] ?? null
     );
-  }, [parsed, isDecisionOrCard, sliceDecisions, defaultSliceDecisions]);
-
-  // --- Live Convex Decision Report (prefers server-compiled GRADE + downgrades + trials; instant client fallback) ---
-  const resolvedDecisionId =
-    (activeDecisionRow && text(activeDecisionRow.body?.id)) ||
-    (isDecisionOrCard ? parsed?.decisionId || parsed?.id || "" : "");
-  const serverReportArgs =
-    isDecisionOrCard && resolvedDecisionId
-      ? { decisionId: resolvedDecisionId }
-      : isDecisionOrCard && activeSliceId
-        ? { sliceId: activeSliceId }
-        : ("skip" as const);
-  const liveServerReport = useQuery(api.getDecisionReport, serverReportArgs);
-  const serverReport = useSsrFallback(liveServerReport, "getDecisionReport", serverReportArgs);
-
-  const clientDecisionReport = useMemo(() => {
-    if (!activeDecisionRow || !activeSliceId) return null;
-    return buildClientDecisionReport(activeDecisionRow, activeSliceId, decisionSliceClaims?.items ?? []);
-  }, [activeDecisionRow, activeSliceId, decisionSliceClaims]);
-
-  const decisionReport = serverReport ?? clientDecisionReport;
-
-  const activeFilteredOptionIds = useMemo(() => {
-    if (!decisionReport) return undefined;
-    const hasFilter = Object.values(situationAnswers).some(Boolean);
-    if (!hasFilter) return undefined;
-    const kept = new Set<string>();
-    for (const c of decisionReport.cards) {
-      if (
-        evaluateCardAgainstFilters(
-          c,
-          decisionReport.questions,
-          situationAnswers,
-          decisionReport.situation,
-          decisionReport.cancerParents,
-        ) !== "ineligible"
-      ) {
-        kept.add(c.optionId);
-      }
-    }
-    return kept;
-  }, [decisionReport, situationAnswers]);
+  }, [parsed, isDecision, sliceDecisions]);
 
   // --- Build unified AtlasSelection ---
   const selection: AtlasSelection | null = useMemo(() => {
@@ -1124,16 +1041,7 @@ export function AtlasGraphView({
         activeDecisionRow,
         activeSliceId,
         decisionSliceClaims?.items ?? [],
-        decisionReport,
-        activeFilteredOptionIds,
       );
-    }
-    if (parsed.kind === "card") {
-      if (!decisionReport) return null;
-      const card =
-        decisionReport.cards.find(c => c.optionId === parsed.optionId) ?? decisionReport.cards[0];
-      if (!card) return null;
-      return buildCardSelection(decisionReport, card, decisionSliceClaims?.items ?? []);
     }
     if (parsed.kind === "entity") {
       if (!entityDetail) return null;
@@ -1163,8 +1071,6 @@ export function AtlasGraphView({
     activeDecisionRow,
     activeSliceId,
     decisionSliceClaims,
-    decisionReport,
-    activeFilteredOptionIds,
     entityDetail,
     entityClaims,
     entityPaperResults,
@@ -1175,9 +1081,9 @@ export function AtlasGraphView({
   ]);
 
   const loading =
-    (!parsed && (defaultSliceHasDecision ? defaultSliceDecisions === undefined : defaultSliceClaims === undefined)) ||
+    (!parsed && defaultSliceClaims === undefined) ||
     (isClaim && claimLookup === undefined && !focusedClaim) ||
-    (isDecisionOrCard && sliceDecisions === undefined && defaultSliceDecisions === undefined) ||
+    (isDecision && sliceDecisions === undefined) ||
     (isEntity && entityDetail === undefined) ||
     (isResult && resultRev === undefined);
 
@@ -1229,10 +1135,6 @@ export function AtlasGraphView({
 
   const activeTab = params.get("tab") || "";
   const isJsonTab = activeTab === "json";
-  const isEvidenceTab = activeTab === "evidence";
-  const hasDecisionReport = Boolean(decisionReport && (selection?.label.type === "decision" || selection?.label.type === "card"));
-  const selectedCardOptionId =
-    selection?.label.type === "card" ? parsed?.optionId || optionId || null : optionId || null;
 
   const viewKey = [
     selection?.label.key,
@@ -1243,7 +1145,6 @@ export function AtlasGraphView({
     params.get("afterType"),
     params.get("afterFilter"),
     optionId,
-    JSON.stringify(situationAnswers),
     leftItems.length,
     selection?.right.length,
   ].join("|");
@@ -1309,50 +1210,21 @@ export function AtlasGraphView({
           Record not found in the live index. Use search above or pick a clinical slice.
         </div>
       ) : (
-        <div
-          className={
-            "atlas-workspace" +
-            (hasDecisionReport ? " is-report" : "") +
-            (hasDecisionReport && mobilePane === "report" ? " mobile-report" : "")
-          }
-        >
-          {hasDecisionReport && (
-            <div className="atlas-mobile-switch" role="tablist" aria-label="Switch between decision report and graph">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mobilePane === "report"}
-                onClick={() => setMobilePane("report")}
-              >
-                <BookOpen size={14} /> Decision report
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mobilePane === "graph"}
-                onClick={() => setMobilePane("graph")}
-              >
-                <GitFork size={14} /> Reasoning graph
-              </button>
-            </div>
-          )}
-
+        <div className="atlas-workspace">
           <div className="atlas-canvas">
             <div className="atlas-map-scroll">
               <div className="atlas-plot">
-                <AtlasWires nodeKey={selection.label.key} viewKey={viewKey} litRecordKey={litClaimId} />
+                <AtlasWires nodeKey={selection.label.key} viewKey={viewKey} />
 
                 <AtlasBranch
                   key={selection.label.key + ":before"}
                   items={leftItems}
                   side={
-                    selection.label.type === "card"
-                      ? "Card claims"
-                      : selection.label.type === "decision"
-                        ? selectedOption
-                          ? "Option inputs"
-                          : "Claims"
-                        : "References"
+                    selection.label.type === "decision"
+                      ? selectedOption
+                        ? "Option inputs"
+                        : "Claims"
+                      : "References"
                   }
                   position="left"
                   local={selection.label.type === "paper"}
@@ -1367,7 +1239,6 @@ export function AtlasGraphView({
                   filter={params.get("beforeFilter") || ""}
                   chooseFilter={s => updateParam({ before: undefined, beforeFilter: s || undefined })}
                   params={params}
-                  litRecordKey={litClaimId}
                   traceRecordIds={traceRecordIds}
                 />
 
@@ -1405,13 +1276,7 @@ export function AtlasGraphView({
                 <AtlasBranch
                   key={selection.label.key + ":after"}
                   items={selection.right}
-                  side={
-                    selection.label.type === "decision"
-                      ? "Compiled cards"
-                      : selection.label.type === "card"
-                        ? "Decision & sources"
-                        : "Referenced by"
-                  }
+                  side="Referenced by"
                   position="right"
                   local={selection.label.type === "paper"}
                   type={params.get("afterType") || ""}
@@ -1425,7 +1290,6 @@ export function AtlasGraphView({
                   filter={params.get("afterFilter") || ""}
                   chooseFilter={s => updateParam({ after: undefined, afterFilter: s || undefined })}
                   params={params}
-                  litRecordKey={litClaimId}
                   traceRecordIds={traceRecordIds}
                 />
               </div>
@@ -1467,95 +1331,29 @@ export function AtlasGraphView({
           <aside className="atlas-aside" aria-label="Selected record inspector">
             <SidebarDivider onResize={handleResize} />
             <div className="atlas-aside-nav">
-              {hasDecisionReport ? (
-                <>
-                  <button
-                    type="button"
-                    aria-pressed={!isJsonTab && !isEvidenceTab}
-                    onClick={() => updateParam({ tab: undefined })}
-                  >
-                    <BookOpen size={15} />
-                    Decision report
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={isEvidenceTab}
-                    onClick={() => updateParam({ tab: "evidence" })}
-                  >
-                    <Layers size={15} />
-                    Evidence
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={isJsonTab}
-                    onClick={() => updateParam({ tab: "json" })}
-                  >
-                    <Braces size={15} />
-                    JSON
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    aria-pressed={!isJsonTab}
-                    onClick={() => updateParam({ tab: undefined })}
-                  >
-                    <PanelRight size={15} />
-                    Summary
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={isJsonTab}
-                    onClick={() => updateParam({ tab: "json" })}
-                  >
-                    <Braces size={15} />
-                    JSON
-                  </button>
-                </>
-              )}
+              <button
+                type="button"
+                aria-pressed={!isJsonTab}
+                onClick={() => updateParam({ tab: undefined })}
+              >
+                <PanelRight size={15} />
+                Summary
+              </button>
+              <button
+                type="button"
+                aria-pressed={isJsonTab}
+                onClick={() => updateParam({ tab: "json" })}
+              >
+                <Braces size={15} />
+                JSON
+              </button>
             </div>
 
             <article
-              className={"atlas-article" + (hasDecisionReport && !isJsonTab ? " is-report-article" : "")}
+              className="atlas-article"
               key={selection.label.key + ":" + activeTab}
             >
-              {hasDecisionReport && decisionReport && !isJsonTab ? (
-                <DecisionReport
-                  report={decisionReport}
-                  mode={isEvidenceTab ? "evidence" : "report"}
-                  selectedOptionId={selectedCardOptionId}
-                  situationAnswers={situationAnswers}
-                  onSituationChange={setSituationAnswers}
-                  optionHref={optId =>
-                    atlasNodeHref(`card:${decisionReport.sliceId}/${decisionReport.decisionId}/${optId}`, params)
-                  }
-                  decisionBackHref={atlasNodeHref(
-                    `decision:${decisionReport.sliceId}/${decisionReport.decisionId}`,
-                    params,
-                    { option: undefined, tab: undefined },
-                  )}
-                  onSelectOption={optId =>
-                    onNavigate(
-                      atlasNodeHref(`card:${decisionReport.sliceId}/${decisionReport.decisionId}/${optId}`, params, {
-                        option: undefined,
-                      }),
-                    )
-                  }
-                  onBackToReport={() =>
-                    onNavigate(
-                      atlasNodeHref(`decision:${decisionReport.sliceId}/${decisionReport.decisionId}`, params, {
-                        option: undefined,
-                        tab: undefined,
-                      }),
-                    )
-                  }
-                  claimLinkHref={cid => atlasNodeHref(`claim:${decisionReport.sliceId}/${cid}`, params)}
-                  litClaimId={litClaimId}
-                  onHighlightClaim={setLitClaimId}
-                />
-              ) : (
-                <>
+              <>
                   <div className="atlas-kinds">
                     <KindBadge type={selection.label.type} />
                     {selection.standing && (
@@ -1570,15 +1368,7 @@ export function AtlasGraphView({
                   {isJsonTab ? (
                     <>
                       <small>Convex · {selection.label.key}</small>
-                      <SyntaxJson
-                        data={
-                          hasDecisionReport && decisionReport
-                            ? selectedCardOptionId
-                              ? decisionReport.cards.find(c => c.optionId === selectedCardOptionId) ?? decisionReport
-                              : decisionReport
-                            : selection.body ?? selection.label
-                        }
-                      />
+                      <SyntaxJson data={selection.body ?? selection.label} />
                     </>
                   ) : (
                     <>
@@ -1684,7 +1474,6 @@ export function AtlasGraphView({
                     </>
                   )}
                 </>
-              )}
             </article>
           </aside>
         </div>

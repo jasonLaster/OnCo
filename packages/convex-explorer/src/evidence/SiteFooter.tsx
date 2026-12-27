@@ -54,7 +54,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
     ],
   },
   {
-    heading: "Claims & decisions",
+    heading: "Claims & evidence",
     links: [
       { label: "Claims ledger", href: "/claims" },
       { label: "Effect claims", href: filterClaimsHref({ claimKind: "effect" }) },
@@ -63,10 +63,6 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "Prognosis claims", href: filterClaimsHref({ claimKind: "prognosis" }) },
       { label: "Translation assumptions", href: filterClaimsHref({ focus: "transfer" }) },
       { label: "Open objections", href: filterClaimsHref({ focus: "contested" }) },
-      { label: "Clinical decisions", href: "/decisions" },
-      { label: "Residual TNBC decision", href: "/decisions/tnbc-residual" },
-      { label: "Myeloma decision", href: "/decisions/myeloma-treatment" },
-      { label: "HER2 residual decision", href: "/decisions/her2-residual" },
     ],
   },
   {
@@ -134,7 +130,6 @@ export function SiteFooter() {
           <div className="site-footer-bottom-links">
             <a href="/entities">Entities</a>
             <a href="/claims">Claims</a>
-            <a href="/decisions">Decisions</a>
             <a href="/graph">Graph</a>
             <a href="/evals">Evals</a>
             <a href="/docs">Docs</a>

@@ -127,7 +127,7 @@ export function SkillMcpDoc() {
       <p>
         <strong>In plain words:</strong> instead of scraping web pages, your agent or script calls named functions over
         HTTPS and gets back structured JSON. You can search claims, open a claim's objections and quotes, inspect
-        extracted paper results by PubMed ID, read compiled decision models and save draft reasoning to a session.
+        extracted paper results by PubMed ID, check trial fit and safety, verify arguments and save draft reasoning to a session.
       </p>
 
       <h2 id="connect">Connect in one step</h2>

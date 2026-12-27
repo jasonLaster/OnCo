@@ -53,7 +53,7 @@ export const ARCHITECTURE_HEADINGS: readonly DocSectionHeading[] = [
   { id: "mapping-with-result-binding", label: "Mapping it with a ResultBinding" },
   { id: "building-the-argument-graph", label: "Claims, assumptions, and defeaters" },
   { id: "reasoning-kernel", label: "Grading certainty deterministically" },
-  { id: "decision-compiler", label: "Compiling into a browser card" },
+  { id: "decision-compiler", label: "Archived: compiling into a browser card" },
   { id: "go-deeper", label: "Go deeper" },
 ];
 
@@ -63,7 +63,7 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     source: "docs/ARCHITECTURE.md",
     title: "OnCo architecture",
     summary:
-      "The map: sources, ingestion, the argument graph, the reasoning kernel, the decision compiler and the surfaces that read them, with the measured size of each part.",
+      "The map: sources, ingestion, the argument graph, the reasoning kernel and the surfaces that read them, with the measured size of each part.",
     sections: ARCHITECTURE_HEADINGS,
   },
   {
@@ -71,7 +71,7 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     source: "src/lib/schema.ts",
     title: SCHEMA_DOC_TITLE,
     summary:
-      "The data model in plain language and exact fields: records, trials, paper results, evidence links, claims, decision aids and editions.",
+      "The data model in plain language and exact fields: records, trials, paper results, evidence links, claims, decision models and editions.",
     sections: SCHEMA_HEADINGS,
     folder: "schema",
     evergreen: true,
@@ -142,10 +142,10 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
   },
   {
     slug: "compiler",
-    source: "docs/COMPILER.md",
-    title: "The decision compiler",
+    source: "docs/KERNEL.md",
+    title: "The decision compiler (archived)",
     summary:
-      "How a decision model becomes an interactive decision aid whose cards quote their sources, and what makes a compile fail.",
+      "Historical design note (removed from this fork on 27 December 2026): how decision models were compiled into interactive browser aids; decision models remain in the graph and kernel.",
     sections: DOCS_HTML_HEADINGS["compiler"] ?? [],
   },
   {
@@ -1143,18 +1143,18 @@ export const DOC_VALUE_REFS: Readonly<Record<string, DocRefMeta>> = {
     "Challenges the link from evidence or assumption to conclusion without claiming the opposite effect (25,320 of 26,220 defeaters).",
   ),
   "opt-tnbc-adjuvant-capecitabine": ref(
-    "/decisions/tnbc-residual",
+    "/graph/tnbc-residual",
     "DecisionOption",
     "Add adjuvant capecitabine",
     "One of 8 options in tnbc-residual-adjuvant-decision; cites both pre-IO and translation claims alongside 6 opposing claims.",
-    "Open decision report →",
+    "Open slice in Graph →",
   ),
   "tnbc-residual-adjuvant-decision": ref(
-    "/decisions/tnbc-residual",
+    "/graph/tnbc-residual",
     "DecisionModel · 8 options",
     "Adjuvant therapy for residual TNBC",
     "Groups 8 adjuvant options (capecitabine, olaparib, pembrolizumab, radiotherapy, ctDNA, observation); 0 of 28 pairs are head-to-head.",
-    "Open decision report →",
+    "Open slice in Graph →",
   ),
   "capecitabine-plus-pembrolizumab-toxicity": ref(
     "/claims?claim=tnbc-residual%2Fcapecitabine-plus-pembrolizumab-toxicity",
@@ -1180,7 +1180,7 @@ export const DOC_VALUE_REFS: Readonly<Record<string, DocRefMeta>> = {
     docsBlobUrl("src/lib/reasoning/projection.ts", "L125-L151"),
     "Claim Projection Kernel",
     "projectClaim(graph, claimId)",
-    "Computes one cached ClaimProjection per claim so the API, record pages, Ask, and compiled decision aids always agree.",
+    "Computes one cached ClaimProjection per claim so the reasoning API, Ask evaluations and proof bundles always agree.",
   ),
   eligibilityOf: ref(
     docsBlobUrl("src/lib/reasoning/decision.ts"),

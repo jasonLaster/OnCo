@@ -916,12 +916,19 @@ export function ArchitectureWalkthrough() {
         GRADE distribution on <DocLink href="/docs/kernel">The reasoning kernel</DocLink>.
       </p>
 
-      <ChapterTag tone="rose">Stage 5 · Decision compiler</ChapterTag>
-      <h2 id="decision-compiler">Compiling into a browser card</h2>
+      <ChapterTag tone="rose">Stage 5 · Decision compiler (archived)</ChapterTag>
+      <h2 id="decision-compiler">Archived: compiling into a browser card</h2>
+      <p>
+        <strong>Archived design note:</strong> Interactive decision aids and{" "}
+        <RefToken id="decision-compiler.ts" /> were removed from this fork on 27 December 2026;
+        decision models and options remain in the argument graph for the reasoning kernel, proof
+        bundles, Lean certificates and evaluations. The walkthrough below preserves the historical
+        stage from commit <code>36f4e04d4</code>.
+      </p>
       <p>
         A patient’s browser shouldn’t have to download 70,579 paper results or 26,879 claims just to
         answer three questions (<code>response</code>, <code>brca</code>, and <code>pembro</code>).
-        At build time, <RefToken id="decision-compiler.ts" /> lowers{" "}
+        At build time, <RefToken id="decision-compiler.ts" /> lowered{" "}
         <RefToken id="tnbc-residual-adjuvant-decision" /> and its cached projections into a
         self-contained <strong>2,323-byte</strong> browser program for{" "}
         <RefToken id="tnbc-after-chemotherapy" /> with <strong>zero graph imports</strong>.

@@ -12,7 +12,7 @@ Three boundaries hold across every surface:
 
 - **Not medical advice.** OnCo is a cited reference, not clinical guidance for an individual patient, and it does not replace a conversation with a clinical team.
 - **No personalisation or stored patient data.** OnCo is a signed-out public site (`docs/HEALTH-DATA-COMPLIANCE.md`). Saved table views, watched pages, region and reading-layer settings stay in the reader's own browser; no personal or patient data is sent to or stored in this repository.
-- **No claim of completeness.** Every corpus is unfinished. Coverage against named external catalogues is published openly at `/completeness/` and `/gaps/`, and confirmed factual errors are logged publicly in [CORRECTIONS.md](../CORRECTIONS.md) and at `/corrections/`.
+- **No claim of completeness.** Every corpus is unfinished. Coverage against named external catalogues is computed by `src/lib/completeness.ts` and `npm run content:gaps` (the `/completeness/`, `/gaps/` and `/corrections/` pages remain on upstream `onco.cc`), and confirmed factual errors are logged publicly in [CORRECTIONS.md](../CORRECTIONS.md).
 
 ## One source of truth, live Explorer and public MCP
 
@@ -44,11 +44,11 @@ The corpus organises oncology into 21 entity kinds (`src/lib/kinds.ts`: cancers,
 
 The Explorer (`onco.jlast.io`) serves **no on-site model answers** and runs no paid model API. Readers who want to ask clinical or research questions bring their own Claude session, load the hosted skill (`https://onco.jlast.io/skill.md`), and connect to OnCo's Convex-backed public MCP endpoint (`https://onco.jlast.io/mcp`). Old `/ask` links redirect to **Getting started** (`/#getting-started`).
 
-The deterministic retrieval library (`src/lib/ask*.ts`) remains in the repository for the CLI (`onco-cli`), local MCP server (`onco-mcp`) and evaluation suites:
+The deterministic retrieval library (`src/lib/ask*.ts`) remains in the repository for the evaluation suites and retrieval benchmarks:
 
 - **No language model is involved.** Retrieval fuses lexical search and concept search, then assembles answers deterministically from record text and reviewed structured rows.
 - **Every sentence carries a citation.** Intent templates cover twelve question shapes (define, treatments, approval, mechanism, side effects, trials, results, compare, prognosis, who, cost and biomarkers), putting the plain-English TL;DR first and one level deeper after. When no template applies, extractive sentence retrieval returns the highest-scoring sentences from the retrieved records with their source links.
-- **Structured reasoning sits beside the answer, never in place of it.** On `/ask/`, a build-time index distilled from the argument graph (`src/lib/reasoning/ask-reasoning-build.ts`) surfaces computed GRADE tiers, downgrades, open defeaters, latest data cuts, ongoing registry trials and head-to-head or incomparable verdicts across decision-model options.
+- **Structured reasoning sits beside the answer, never in place of it.** In the deterministic retrieval library and its evaluation suites, a build-time index distilled from the argument graph (`src/lib/reasoning/ask-reasoning-build.ts`) surfaces computed GRADE tiers, downgrades, open defeaters, latest data cuts, ongoing registry trials and head-to-head or incomparable verdicts across decision-model options (on the live Explorer, `/ask` redirects to `/#getting-started`).
 - **Built to say nothing rather than say something doubtful.** The reasoning matcher fires only when the question names a trial, two drugs, or a drug with a cancer and an evidence cue; it never fires on definitions, approvals, cost, people, companies or journals. Claims restricted to one phase of treatment or population stratum are not shown for another, matching runs on whole tokens longest-first so fragments cannot collide inside unrelated words, and unselected strata are listed in `otherPopulations` rather than hidden.
 - **Source conflicts travel with their figures.** When a publication itself prints two conflicting readings (`sourceConflict`), Ask carries that disagreement alongside any cited answer sentence that states the affected figure.
 

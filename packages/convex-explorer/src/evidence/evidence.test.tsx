@@ -1743,7 +1743,7 @@ describe("Evidence reader rendering", () => {
     expect(archHtml).toContain("ratio-holds-after-io");
     expect(archHtml).toContain("dmmmdmdmmmmm");
     expect(archHtml).toContain("/claims?claim=tnbc-residual%2Fcapecitabine-os-residual-tnbc-without-io");
-    expect(archHtml).toContain("/decisions/tnbc-residual");
+    expect(archHtml).toContain("/graph/tnbc-residual");
     expect(archHtml).toContain('href="#the-five-parts"');
 
     const kernelHtml = renderToStaticMarkup(<DocsPage slug="kernel" />);

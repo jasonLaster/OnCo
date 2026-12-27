@@ -333,16 +333,16 @@ function DocsIndex() {
       <h1 id="docs-title">How OnCo is built.</h1>
       <p className="cd-lede">
         The documentation behind OnCo: how to use the evidence graph with an agent or API, how the
-        data model fits together, and how papers become verified claims and compiled decision aids.
+        data model fits together, and how papers become verified claims, defeaters and evaluated decision models.
       </p>
 
       <div className="cd-start-banner">
         <div>
           <span className="cd-start-kicker">Recommended starting point</span>
-          <strong>End-to-end walkthrough: CREATE-X from paper quote to compiled card</strong>
+          <strong>End-to-end walkthrough: CREATE-X from paper quote to reasoning kernel</strong>
           <p>
-            Follow one clinical question across all five stages: Ingestion, Evidence IR, Argument
-            Graph, Reasoning Kernel and Decision Compiler, with real JSON records at every step.
+            Follow one clinical question across Ingestion, Evidence IR, Argument Graph and Reasoning
+            Kernel, with real JSON records at every step (plus an archived note on the retired browser compiler).
           </p>
         </div>
         <a href="/docs/architecture" className="cd-start-cta">

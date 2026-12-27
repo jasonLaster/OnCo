@@ -11098,6 +11098,180 @@
      "seconds": 69.5
     }
    ]
+  },
+  {
+   "atMs": 1798390422863,
+   "commit": "74d981d8e",
+   "since": "2026-12-11",
+   "through": "2026-12-26",
+   "windowDays": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26"
+   ],
+   "billing": false,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 6.48,
+     "sharePct": 32.9
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 3.31,
+     "sharePct": 7.6
+    },
+    {
+     "title": "Reuse results of a command already run on the same commit",
+     "basis": "dollars",
+     "perWeek": 0.48,
+     "sharePct": 2.4
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 0.14,
+     "sharePct": 0.7
+    },
+    {
+     "title": "Lower the lint memory request",
+     "basis": "dollars",
+     "perWeek": 0.11,
+     "sharePct": 0.6
+    }
+   ],
+   "regressions": [],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 448.4
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 269.4
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 227.2
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 163.1
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 144.9
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 93.6
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",
+     "seconds": 85.4
+    },
+    {
+     "file": "src/lib/reasoning/zz-audit01b.test.ts",
+     "seconds": 72.9
+    },
+    {
+     "file": "src/lib/ask-reasoning.test.ts",
+     "seconds": 70.9
+    },
+    {
+     "file": "scripts/migrate-paper-results-v3.test.ts",
+     "seconds": 69.5
+    }
+   ]
+  },
+  {
+   "atMs": 1798390447994,
+   "commit": "74d981d8e",
+   "since": "2026-12-11",
+   "through": "2026-12-26",
+   "windowDays": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26"
+   ],
+   "billing": true,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 6.48,
+     "sharePct": 30.2
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 3.31,
+     "sharePct": 7.6
+    },
+    {
+     "title": "Reuse results of a command already run on the same commit",
+     "basis": "dollars",
+     "perWeek": 0.48,
+     "sharePct": 2.2
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 0.14,
+     "sharePct": 0.7
+    },
+    {
+     "title": "Lower the lint memory request",
+     "basis": "dollars",
+     "perWeek": 0.11,
+     "sharePct": 0.5
+    }
+   ],
+   "regressions": [],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 448.4
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 269.4
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 227.2
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 163.1
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 144.9
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 93.6
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",
+     "seconds": 85.4
+    },
+    {
+     "file": "src/lib/reasoning/zz-audit01b.test.ts",
+     "seconds": 72.9
+    },
+    {
+     "file": "src/lib/ask-reasoning.test.ts",
+     "seconds": 70.9
+    },
+    {
+     "file": "scripts/migrate-paper-results-v3.test.ts",
+     "seconds": 69.5
+    }
+   ]
   }
  ]
 }

@@ -1981,6 +1981,109 @@
    },
    "tokens": null,
    "tokensByModel": []
+  },
+  {
+   "day": "2026-12-26",
+   "modal": {
+    "jobs": 76,
+    "estUsd": 0.45,
+    "billedUsd": 0.5,
+    "billedCpuUsd": 0.39,
+    "billedMemoryUsd": 0.11,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 0,
+    "unfinishedFloorUsd": 0,
+    "unfinishedCeilingUsd": 0,
+    "baseBuildUsd": 0.005,
+    "accountedUsd": 0.45,
+    "billedOverAccounted": 1.11,
+    "failedJobs": 19,
+    "failedUsd": 0.1,
+    "failedSharePct": 21.6,
+    "knownFailureJobs": 13,
+    "knownFailureUsd": 0.048,
+    "knownFailureSharePct": 10.7,
+    "refusedReruns": 5,
+    "requestedCoreS": 7695,
+    "usedCoreS": 5877,
+    "cpuUtilPct": 76.4,
+    "requestedGibS": 14941,
+    "rssGibS": 7426,
+    "memUtilPct": 49.7,
+    "memOver90Pct": 0
+   },
+   "runs": 31,
+   "emptyTraceDirs": 0,
+   "wall": {
+    "lint": {
+     "jobs": 16,
+     "p50S": 40.8,
+     "p90S": 46,
+     "hours": 0.17
+    },
+    "other": {
+     "jobs": 7,
+     "p50S": 5.7,
+     "p90S": 203.2,
+     "hours": 0.14
+    },
+    "typecheck": {
+     "jobs": 17,
+     "p50S": 61.5,
+     "p90S": 87.1,
+     "hours": 0.31
+    },
+    "validate": {
+     "jobs": 6,
+     "p50S": 17.3,
+     "p90S": 24.9,
+     "hours": 0.03
+    },
+    "vitest": {
+     "jobs": 30,
+     "p50S": 13.7,
+     "p90S": 87.3,
+     "hours": 0.29
+    }
+   },
+   "tests": {
+    "files": 78,
+    "slowest": [
+     {
+      "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",
+      "runs": 2,
+      "medianS": 34.3,
+      "totalS": 68.6
+     },
+     {
+      "file": "src/lib/reasoning/gates.test.ts",
+      "runs": 19,
+      "medianS": 24.2,
+      "totalS": 389.8
+     },
+     {
+      "file": "src/lib/reasoning/eligibility.test.ts",
+      "runs": 4,
+      "medianS": 10.6,
+      "totalS": 47.7
+     },
+     {
+      "file": "scripts/reasoning/quote-debris.test.ts",
+      "runs": 3,
+      "medianS": 3.3,
+      "totalS": 7.9
+     },
+     {
+      "file": "src/lib/reasoning/statements.test.ts",
+      "runs": 10,
+      "medianS": 3.1,
+      "totalS": 30.8
+     }
+    ]
+   },
+   "tokens": null,
+   "tokensByModel": []
   }
  ],
  "waves": [
@@ -10890,6 +10993,93 @@
     {
      "file": "src/lib/reasoning/eval-v4-bias.test.ts",
      "seconds": 112.5
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",
+     "seconds": 85.4
+    },
+    {
+     "file": "src/lib/reasoning/zz-audit01b.test.ts",
+     "seconds": 72.9
+    },
+    {
+     "file": "src/lib/ask-reasoning.test.ts",
+     "seconds": 70.9
+    },
+    {
+     "file": "scripts/migrate-paper-results-v3.test.ts",
+     "seconds": 69.5
+    }
+   ]
+  },
+  {
+   "atMs": 1798368884780,
+   "commit": "a43049055",
+   "since": "2026-12-11",
+   "through": "2026-12-26",
+   "windowDays": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26"
+   ],
+   "billing": true,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 6.48,
+     "sharePct": 30.2
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 3.31,
+     "sharePct": 7.6
+    },
+    {
+     "title": "Reuse results of a command already run on the same commit",
+     "basis": "dollars",
+     "perWeek": 0.48,
+     "sharePct": 2.2
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 0.14,
+     "sharePct": 0.7
+    },
+    {
+     "title": "Lower the lint memory request",
+     "basis": "dollars",
+     "perWeek": 0.11,
+     "sharePct": 0.5
+    }
+   ],
+   "regressions": [],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 448.4
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 269.4
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 227.2
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 163.1
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 144.9
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 93.6
     },
     {
      "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",

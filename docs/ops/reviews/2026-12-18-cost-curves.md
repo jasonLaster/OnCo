@@ -2707,3 +2707,24 @@ search fallbacks. The last completed CI runs on main failed.
 - Live site (`onco.jlast.io` and `/ops`): HTTP 200, build `2ad562e3b4` (equals `fork/main`, 0 Explorer changes behind), hosted Convex overview ok (`tip.published` Edition 105, stats synced Sat 26 Dec 8:57 AM PT, 40,212 claims, 121,105 paper results, 248,838 evidence rows, 77 decision models), `searchClaims` ok (171.0 KB), `searchEntities` ok (14.4 KB), AI search 0 of 5 fallbacks (2.4–4.1 s, `google/gemini-2.5-flash`; HPV no wrong endpoint; ctDNA `ctdna-detection`).
 - Hosted ops feedback: 136 total (`126 done`, `4 open`, `5 in_progress`, `1 rejected`), 0 new/updated since 2:55 PM PT; queue 0 pending (`5,682` delivered). Local `main` (`db67a81c6f`) remains 168 commits behind `fork/main` (`2ad562e3b4`), 0 ahead (unchanged since 2:55 PM PT; not re-flagged).
 
+## Delta, Sun 27 Dec 2:55 AM PT
+
+| Curve, last full hour (1 AM PT) | Value | Median, previous 24 hours (6 active) | 8:55 PM PT run (7 PM PT) |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 0.116 | 0.014 | 0.092 |
+| Failed jobs $ | 0.078 | 0.003 | 0.038 |
+| CPU used % | 62.3 | 121.1 | 154.1 |
+| Jobs over memory request % | 0.0 | 0.0 | 9.5 |
+| Mean job wall seconds | 83.2 | 34.4 | 41.5 |
+| Modal $ per job | 0.0065 | 0.0030 | 0.0044 |
+| Failed share of Modal $ (%) | 67.2 | 24.6 | 41.5 |
+| Full-suite runs | 0 | 0 | 0 |
+
+- Hourly check (`--hours 24 --check`, exit 1): 6 of 9 metrics regressed, with 5 rising for a 2nd consecutive run (`Estimated Modal $`, `Failed jobs $`, `Failed share`, `Modal $ per job`, `Mean job wall seconds`; `CPU used %` regressed 1st run; `Jobs over memory request %` cleared to `0%`; tokens per verified result insufficient with 0 active hours in last 24). All activity since 8:55 PM PT was `t3/content-cut` verification for Editions 108–109 and Phase 1 decision-models removal; 81% of 1 AM PT failed spend came from a single `reasoning` job exit-137 OOM/timeout (`958 s`, `$0.0635` on 4 GiB), followed in partial 2 AM PT by two `api-export.test.ts` exit-137 OOMs (`$0.0593` on 4 GiB and `$0.0395` on 8 GiB) — the same graph-copy issue awaiting the owner (`fb-daaba4d30a1bb6865a1b2734`). Sat 26 Dec PT closed at `$0.207` traced (`$0.114` failed); Sun 27 Dec PT is `$0.228` traced (`$0.177` failed across 24 jobs / 9 failed) against the `$8` hold / `$10` cap.
+- Daily view (`--daily --check`, **exit 0**): all 12 active daily curves remain `ok` (`billed $3.06/d` vs `$5.01/d`, `traced $2.77/d` vs `$4.63/d`, `billed/traced 1.10`, `failed-job share 29.83%` vs `33.0%`, `known-failure share 13.63%` vs `14.7%`, `typecheck p90 101.6 s` vs `134.6 s`). Largest Modal opportunity remains stopping failed-job waste (`$6.48/wk` upper bound, `30.2%` of dollars), alongside reasoning-eval graph-copy speed (`fb-daaba4d30a1bb6865a1b2734`, awaiting owner).
+- Convex spend (`scripts/convex-spend.ts --check`, **exit 0**): estimated database I/O fell further to `383 GB`, `$67` on demand of `$120` limit (down from `391 GB` / `$68` at 8:55 PM PT). Payload downloads: Sat 26 Dec PT closed at `1.6 GB`; Sun 27 Dec PT is `1.6 GB` (`publish 0.4 GB`, `local 0.3 GB`, `explorer-sync 0.5 GB`, `ci 0.4 GB`).
+- Fork CI on `fork/main`: Edition 109 (`66d96967ee`) passed all four workflows (`CI` `#52086493577`, `Argument certificate` `#52086493635`, `Deploy Convex` `#52086493599`, `Secret scan` `#52086493606`). On Phase 1 decision-models removal (`4defd27e99`), `Deploy Convex` (`#52095598645`), `Secret scan` (`#52095598611`), and `Argument certificate` (`#52095598535`) passed, while `CI` (`#52095598610`) failed (`check` and 7 test shards `2, 4, 5, 9, 10, 14, 15`); owned by the continual improvement manager (3:15 AM PT wake).
+- Live site (`https://onco.jlast.io/` and `https://onco.jlast.io/ops`): HTTP 200, build `4defd27e99` (equals `fork/main`, 0 Explorer changes behind), hosted Convex overview ok (`tip.published` Edition 109, stats synced Sun 27 Dec 1:14 AM PT, `40,215` claims, `121,105` paper results, `248,841` evidence rows), `searchClaims` ok (`167.0 KB`), `searchEntities` ok (`14.1 KB`), AI search `0` of `5` fallbacks (`1.6–3.5 s`, `google/gemini-2.5-flash`; HPV no wrong endpoint; ctDNA `adjuvant`).
+- Hosted ops feedback: `136` total (`126 done`, `4 open`, `5 in_progress`, `1 rejected`), `0` new/updated since 8:55 PM PT; queue `0` pending (`5,704` delivered). Local `main` (`db67a81c6f`) is now `175` commits behind `fork/main` (`4defd27e99`), `0` ahead (`+7` commits `755f4959bc..4defd27e99` since 8:55 PM PT); flagged drift, CI `#52095598610` failure, and this delta to the continual improvement manager.
+
+

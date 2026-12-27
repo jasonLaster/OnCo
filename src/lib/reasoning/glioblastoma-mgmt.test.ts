@@ -38,7 +38,8 @@ describe("first-line glioblastoma", () => {
     expect(g.validatePlan(model, s, ["fields"], ["temozolomide"]).valid).toBe(true);
     expect(g.validatePlan(model, { ...s, ...M }, ["fields"], ["temozolomide"]).valid).toBe(false);
     const binding = g.bindings.get("gbm-ef-os")!;
-    expect(binding.intervention).toEqual(binding.comparator);
+    expect(binding.intervention).toEqual([{ kind: "procedure", id: "tumour-treating-fields" }, "temozolomide"]);
+    expect(binding.comparator).toEqual(["temozolomide"]);
     expect(binding.regimen).toContain("TTFields");
   });
 

@@ -425,7 +425,8 @@ export const translationWave5eThoracicNeuroSkinSarcoma = defineTranslationWave({
         premiseSituation: {"cancer":"glioblastoma","gbmSetting":["initial"]},
         premiseClaimId: "gbm-stupp",
         outcome: {"endpoint":"overall-survival"},
-        intervention: ["temozolomide"],
+        intervention: ["temozolomide", { kind: "radiotherapy", id: "brain-radiotherapy" }],
+        comparator: [{ kind: "radiotherapy", id: "brain-radiotherapy" }],
         regimen: "conventional radiation with or without temozolomide",
         statement:
           "Applying EORTC 26981's overall survival benefit of adding temozolomide to radiotherapy in newly diagnosed glioblastoma to adults older than the trial's upper age limit assumes the relative effect and the tolerability of treatment persist in older age.",

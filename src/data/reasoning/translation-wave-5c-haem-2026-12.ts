@@ -522,6 +522,7 @@ export const translationWave5cHaem = defineTranslationWave({
           timeOrigin: "randomization",
         },
         intervention: ["ciltacabtagene-autoleucel"],
+        comparator: [{ kind: "strategy", id: "pvd-or-dpd-standard-care" }],
         premises: ["mm-cartitude-pfs", "mm-no-first-line-cilta-result"],
         absencePremises: ["mm-no-first-line-cilta-result"],
         assumptions: [
@@ -633,6 +634,7 @@ export const translationWave5cHaem = defineTranslationWave({
           timeOrigin: "randomization",
         },
         intervention: ["idecabtagene-vicleucel"],
+        comparator: [{ kind: "strategy", id: "choice-of-five-standard-regimens" }],
         statement:
           "Extending the progression-free survival benefit of idecabtagene vicleucel over standard regimens in triple-class-exposed relapsed myeloma to patients with ECOG 2 performance status goes beyond a protocol restricted to ECOG 0 to 1.",
         assumptionStatement:
@@ -666,6 +668,7 @@ export const translationWave5cHaem = defineTranslationWave({
           timeOrigin: "randomization",
         },
         intervention: ["idecabtagene-vicleucel"],
+        comparator: [{ kind: "strategy", id: "choice-of-five-standard-regimens" }],
         statement:
           "Extending the progression-free survival benefit of idecabtagene vicleucel over standard regimens in triple-class-exposed relapsed myeloma to patients with active central nervous system involvement goes beyond a protocol that excluded such involvement.",
         assumptionStatement:
@@ -1025,7 +1028,7 @@ export const translationWave5cHaem = defineTranslationWave({
           cancer: "cml-chronic-phase",
           cmlSetting: ["newly-diagnosed"],
         },
-        outcome: { endpoint: "objective-response" },
+        outcome: { endpoint: "major-molecular-response" },
         intervention: ["bosutinib"],
         comparator: ["imatinib"],
         statement:
@@ -1051,7 +1054,7 @@ export const translationWave5cHaem = defineTranslationWave({
           cancer: "cml-chronic-phase",
           cmlSetting: ["newly-diagnosed"],
         },
-        outcome: { endpoint: "objective-response" },
+        outcome: { endpoint: "major-molecular-response" },
         intervention: ["asciminib"],
         comparator: [
           { kind: "strategy", id: "investigator-selected-first-line-tki" },
@@ -1079,7 +1082,7 @@ export const translationWave5cHaem = defineTranslationWave({
           cancer: "cml-chronic-phase",
           cmlSetting: ["newly-diagnosed"],
         },
-        outcome: { endpoint: "objective-response" },
+        outcome: { endpoint: "major-molecular-response" },
         intervention: ["asciminib"],
         comparator: [
           { kind: "strategy", id: "investigator-selected-first-line-tki" },
@@ -1107,7 +1110,7 @@ export const translationWave5cHaem = defineTranslationWave({
           cancer: "cml-chronic-phase",
           cmlSetting: ["newly-diagnosed"],
         },
-        outcome: { endpoint: "objective-response" },
+        outcome: { endpoint: "major-molecular-response" },
         intervention: ["asciminib"],
         comparator: ["imatinib"],
         statement:

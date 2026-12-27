@@ -514,7 +514,7 @@ export const translationWave3 = defineTranslationWave({
           mfPriorJak: ["naive"],
           mfPlatelets: ["50-to-99"],
         },
-        outcome: { endpoint: "objective-response" },
+        outcome: { endpoint: "spleen-volume-response" },
         intervention: ["momelotinib"],
         comparator: ["ruxolitinib"],
         premises: ["mpn-simplify1-spleen", "mpn-no-momelotinib-vs-ruxolitinib-cytopenic"],
@@ -597,7 +597,7 @@ export const translationWave3 = defineTranslationWave({
           mfPriorJak: ["naive"],
           mfPlatelets: ["50-to-99", "100-or-more"],
         },
-        outcome: { endpoint: "objective-response" },
+        outcome: { endpoint: "spleen-volume-response" },
         intervention: ["momelotinib"],
         comparator: ["ruxolitinib"],
         statement:

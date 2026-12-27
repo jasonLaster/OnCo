@@ -793,7 +793,7 @@ export const translationWave6hEnvelope = defineTranslationWave({
         "the higher major molecular response rate with asciminib versus preselected imatinib applies", {
           premiseClaimId: "cml-asc4first-imatinib",
           premiseSituation: {cancer: "cml-chronic-phase", cmlSetting: ["newly-diagnosed"]},
-          outcome: {endpoint: "objective-response"},
+          outcome: {endpoint: "major-molecular-response"},
           intervention: ["asciminib"],
           comparator: ["imatinib"],
         }),
@@ -908,14 +908,14 @@ export const translationWave6hEnvelope = defineTranslationWave({
         "the observation of partial responses with lenvatinib applies", {
           premiseClaimId: "sgc-len",
           premiseSituation: {cancer: "salivary-gland", salivarySetting: ["acc-progressive", "acc-symptoms"]},
-          outcome: {endpoint: "objective-response"},
+          outcome: {endpoint: "partial-response"},
           intervention: ["lenvatinib"],
         }, true),
       ...translate([hoAxitinibCns, hoAxitinibRenal],
         "the observation of partial responses with axitinib in the Ho study applies", {
           premiseClaimId: "sgc-axi",
           premiseSituation: {cancer: "salivary-gland", salivarySetting: ["acc-progressive", "acc-symptoms"]},
-          outcome: {endpoint: "objective-response"},
+          outcome: {endpoint: "partial-response"},
           intervention: ["axitinib"],
         }, true),
       ...translate([kangAxitinibEcog],

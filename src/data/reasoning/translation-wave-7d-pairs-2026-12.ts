@@ -241,7 +241,7 @@ export const translationWave7dPairs = defineTranslationWave({
           salivarySetting: ["acc-progressive", "acc-symptoms"]
         },
         outcome: {
-          endpoint: "objective-response"
+          endpoint: "partial-response"
         },
         intervention: ["lenvatinib"],
         comparator: ["axitinib"],
@@ -602,7 +602,7 @@ export const translationWave7dPairs = defineTranslationWave({
           mfPlatelets: ["50-to-99", "100-or-more"]
         },
         outcome: {
-          endpoint: "objective-response"
+          endpoint: "spleen-volume-response"
         },
         intervention: ["ruxolitinib"],
         comparator: ["fedratinib"],
@@ -634,7 +634,7 @@ export const translationWave7dPairs = defineTranslationWave({
           mfPriorJak: ["naive"]
         },
         outcome: {
-          endpoint: "objective-response"
+          endpoint: "spleen-volume-response"
         },
         intervention: ["pelabresib", "ruxolitinib"],
         comparator: ["fedratinib"],
@@ -667,7 +667,7 @@ export const translationWave7dPairs = defineTranslationWave({
           mfAnaemia: ["anaemic"]
         },
         outcome: {
-          endpoint: "objective-response"
+          endpoint: "spleen-volume-response"
         },
         intervention: ["pelabresib", "ruxolitinib"],
         comparator: ["momelotinib"],
@@ -700,7 +700,7 @@ export const translationWave7dPairs = defineTranslationWave({
           mfAnaemia: ["anaemic"]
         },
         outcome: {
-          endpoint: "objective-response"
+          endpoint: "spleen-volume-response"
         },
         intervention: ["fedratinib"],
         comparator: ["momelotinib"],

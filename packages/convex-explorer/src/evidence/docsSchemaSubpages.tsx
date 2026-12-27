@@ -350,7 +350,7 @@ export function SchemaReasoningDoc({
     <div className="cd-rich">
       <p className="cd-lede-inline">
         The main constants for <a href="/docs/schema#claim">claims, assumptions and defeaters</a> and{" "}
-        <a href="/docs/schema#decision-aid">decision aids</a>: <strong>{REASONING_ENUMS.length} constant sets</strong>{" "}
+        <a href="/docs/schema#decision-aid">decision models</a>: <strong>{REASONING_ENUMS.length} constant sets</strong>{" "}
         totalling <strong>{totalValues} values</strong>.
       </p>
       <h2 id="summary">Overview</h2>

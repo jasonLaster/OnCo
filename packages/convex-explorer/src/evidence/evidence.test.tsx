@@ -1745,6 +1745,11 @@ describe("Evidence reader rendering", () => {
     expect(archHtml).toContain("/claims?claim=tnbc-residual%2Fcapecitabine-os-residual-tnbc-without-io");
     expect(archHtml).toContain("/graph/tnbc-residual");
     expect(archHtml).toContain('href="#the-five-parts"');
+    expect(archHtml).toContain("Decision compiler (archived)");
+    expect(archHtml).toContain("The decision compiler (archived)");
+    expect(archHtml).toContain("feeds the reasoning API");
+    expect(archHtml).not.toContain("feeds the API, record pages, Ask, and the decision compiler");
+    expect(archHtml).not.toContain("claims, decision aids and editions");
 
     const kernelHtml = renderToStaticMarkup(<DocsPage slug="kernel" />);
     expect(kernelHtml).toContain("The reasoning kernel");

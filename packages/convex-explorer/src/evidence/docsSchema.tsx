@@ -61,7 +61,7 @@ export const SCHEMA_HEADINGS: readonly DocSectionHeading[] = [
   { id: "paper-result", label: "Paper result" },
   { id: "evidence-link", label: "Evidence link" },
   { id: "claim", label: "Claim, assumption and defeater" },
-  { id: "decision-aid", label: "Decision aid" },
+  { id: "decision-aid", label: "Decision model" },
   { id: "edition", label: "Edition" },
   { id: "constant-catalogues", label: "Constant catalogues" },
 ];
@@ -72,7 +72,7 @@ function SchemaDiagram() {
       <svg
         viewBox="0 0 820 340"
         role="img"
-        aria-label="Diagram showing how Records, Trials, Papers, PaperResults, ResultBindings, EvidenceLines, Claims, Defeaters, DecisionModels, DecisionTools and Editions connect in OnCo"
+        aria-label="Diagram showing how Records, Trials, Papers, PaperResults, ResultBindings, EvidenceLines, Claims, Defeaters, DecisionModels and Editions connect in OnCo"
         className="cd-schema-svg"
       >
         <defs>
@@ -152,11 +152,11 @@ function SchemaDiagram() {
         <line x1="535" y1="245" x2="576" y2="245" className="cd-sd-edge" markerEnd="url(#cd-arrow)" />
 
         <rect x="580" y="188" width="210" height="114" rx="10" className="cd-sd-box is-rose" />
-        <text x="594" y="212" className="cd-sd-title">Decision aid</text>
+        <text x="594" y="212" className="cd-sd-title">Decision model</text>
         <text x="594" y="232" className="cd-sd-sub">DecisionModel options for</text>
-        <text x="594" y="248" className="cd-sd-sub">a clinical choice, compiled</text>
-        <text x="594" y="264" className="cd-sd-sub">into a browser DecisionTool</text>
-        <text x="594" y="280" className="cd-sd-sub">with quoted cards.</text>
+        <text x="594" y="248" className="cd-sd-sub">a clinical choice, evaluated</text>
+        <text x="594" y="264" className="cd-sd-sub">by the reasoning kernel,</text>
+        <text x="594" y="280" className="cd-sd-sub">proofs and evaluations.</text>
       </svg>
       <figcaption>
         Numbers on a decision card trace back through claims and evidence lines to a paper result or a quoted
@@ -177,7 +177,7 @@ export function SchemaDoc() {
       <h2 id="big-picture">The model in one minute</h2>
       <p>
         Think of OnCo as a chain of receipts. At one end sits a published study or guideline. At the other end sits a
-        plain answer or an interactive decision aid.
+        checked claim, an evaluated decision model or a verified MCP answer.
       </p>
       <p>
         Nothing jumps straight from a paper to a patient screen. Each step has its own small schema with strict rules:
@@ -204,8 +204,8 @@ export function SchemaDoc() {
           with its assumptions and objections.
         </li>
         <li>
-          <strong>Decision aid</strong>: a clinical choice modelled as options and arguments, compiled into questions
-          and source-quoted cards for the browser.
+          <strong>Decision model</strong>: a clinical choice modelled as options, eligibility rules and cited
+          arguments for the reasoning kernel, proof bundles and evaluations.
         </li>
         <li>
           <strong>Edition</strong>: a numbered, tamper-checked snapshot of the whole dataset in Convex so every page
@@ -652,11 +652,12 @@ export function SchemaDoc() {
         </li>
       </ul>
 
-      <h2 id="decision-aid">Decision aid</h2>
+      <h2 id="decision-aid">Decision model</h2>
       <p>
-        <strong>In plain words:</strong> a decision aid starts as a structured list of treatment options for one
-        clinical choice (a <code>DecisionModel</code>). A compiler checks every rule and turns it into an interactive
-        browser guide (a <code>DecisionTool</code>) whose cards quote their sources word for word.
+        <strong>In plain words:</strong> a <code>DecisionModel</code> is a structured list of treatment options for one
+        clinical choice, with eligibility rules, supporting and opposing claims, and sequencing constraints read by the
+        reasoning kernel, proof bundles, Lean certificates and evaluations. (Interactive browser decision aids /{" "}
+        <code>DecisionTool</code> were removed from this fork on 27 December 2026.)
       </p>
       <p>
         If a required patient fact is missing, the model never guesses "no". It returns <code>undetermined</code> and
@@ -705,7 +706,7 @@ export function SchemaDoc() {
         </table>
       </div>
 
-      <h3>Compiled browser aid (<code>src/lib/decision-tool-core.ts</code>)</h3>
+      <h3>Archived compiled browser aid (<code>src/lib/decision-tool-core.ts</code>, removed 27 Dec 2026)</h3>
       <ul>
         <li>
           <code>ToolInput</code> and <code>ToolOption</code>: the questions shown to the reader and their selectable

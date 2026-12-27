@@ -867,7 +867,7 @@ export const KERNEL_MODULES: readonly KernelModuleSpec[] = [
     file: "projection.ts",
     href: docsBlobUrl("src/lib/reasoning/projection.ts"),
     stat: "1 cached view / claim",
-    role: 'The one file carrying "kernel" in its header: computes a single cached ClaimProjection and ModelOverview so API, record pages, Ask, and compiler agree.',
+    role: 'The one file carrying "kernel" in its header: computes a single cached ClaimProjection and ModelOverview for the reasoning API, entity reasoning views, and Convex parity checks (static record pages and the decision compiler were removed in December 2026).',
     keyExports: ["projectClaim", "projectModelOverview", "modelOpenQuestions"],
     invariant: "Grades nothing itself; pure read over ArgumentGraph cached per graph instance.",
   },
@@ -1180,7 +1180,7 @@ export const DOC_VALUE_REFS: Readonly<Record<string, DocRefMeta>> = {
     docsBlobUrl("src/lib/reasoning/projection.ts", "L125-L151"),
     "Claim Projection Kernel",
     "projectClaim(graph, claimId)",
-    "Computes one cached ClaimProjection per claim so the reasoning API, Ask evaluations and proof bundles always agree.",
+    "Computes one cached ClaimProjection per claim for the reasoning API, entity reasoning views, and Convex parity checks.",
   ),
   eligibilityOf: ref(
     docsBlobUrl("src/lib/reasoning/decision.ts"),
@@ -1190,9 +1190,9 @@ export const DOC_VALUE_REFS: Readonly<Record<string, DocRefMeta>> = {
   ),
   "decision-compiler.ts": ref(
     docsBlobUrl("src/lib/reasoning/decision-compiler.ts"),
-    "Decision Compiler",
+    "Decision Compiler (archived)",
     "decision-compiler.ts",
-    "Lowers a DecisionModel and its cached ClaimProjections into a browser-safe EligibilityProgram, enforcing 64 compile-time gates.",
+    "Removed from this fork on 27 December 2026. Previously lowered a DecisionModel and its cached ClaimProjections into a browser-safe EligibilityProgram, enforcing 64 compile-time gates.",
   ),
   "very-low": ref(
     "/docs/kernel",
@@ -1220,16 +1220,16 @@ export const DOC_VALUE_REFS: Readonly<Record<string, DocRefMeta>> = {
   ),
   "tnbc-after-chemotherapy": ref(
     docsBlobUrl("src/data/compiled-tools/tnbc-after-chemotherapy.ts"),
-    "Compiled Decision Aid",
+    "Compiled Decision Aid (archived)",
     "TNBC after chemotherapy (CardSpec aid)",
-    "One of 9 compiled aids replacing a hand-written reference with proved 24/24 parity (11 cards, 2,323-byte program).",
+    "Removed from this fork on 27 December 2026; was one of 9 compiled aids replacing a hand-written reference with proved 24/24 parity (11 cards, 2,323-byte program).",
   ),
   dmmmdmdmmmmm: ref(
     "/docs/compiler#decision-compiler",
-    "EligibilityProgram row",
+    "EligibilityProgram row (archived)",
     "12-char m/d/o branch string (capecitabine)",
     "Encodes response (dmmm), brca (dmd), pembro (mm), plus 3 derived io slots (mmm) for browser-side evaluation.",
-    "Try the live m/d/o evaluator on Compiler →",
+    "Try the interactive m/d/o demo on Compiler (archived) →",
   ),
   "weakest-claim": ref(
     docsBlobUrl("src/lib/reasoning/decision-compiler.ts", "L210-L224"),

@@ -333,10 +333,10 @@ export function CompilerArchitectureSection() {
         <div className="ca-viz-head">
           <span className="ca-viz-title">
             <Layers size={16} aria-hidden="true" />
-            Decision compiler: 77 models → 76 compiled aids (0 hand-written served)
+            Archived decision compiler (commit {DOCS_COMMIT}): 77 models → 76 compiled aids (removed 27 Dec 2026)
           </span>
           <span className="ca-viz-meta">
-            943 cards · 2,571 quotes · 0 browser graph imports
+            Historical snapshot: 943 cards · 2,571 quotes · 0 browser graph imports
           </span>
         </div>
 
@@ -353,7 +353,8 @@ export function CompilerArchitectureSection() {
         <div className="ca-eval">
           <div className="ca-eval-head">
             <strong>
-              Live browser program: <code>siii-pacific</code> in <code>nsclc-stage3-decision</code>
+              Interactive demo of retired browser program: <code>siii-pacific</code> in{" "}
+              <code>nsclc-stage3-decision</code>
             </strong>
             <div className="ca-presets">
               <button
@@ -488,10 +489,11 @@ export function ArchitectureWalkthrough() {
   return (
     <>
       <p>
-        OnCo turns published clinical papers into browser-ready treatment decisions where every
-        figure traces back to the exact sentence it was read from. Rather than asking a language
-        model to summarize trials on the fly, OnCo moves evidence through five explicit, checkable
-        stages.
+        OnCo turns published clinical papers into checkable claims, defeaters, and evaluated
+        decision models where every figure traces back to the exact sentence it was read from.
+        Rather than asking a language model to summarize trials on the fly, OnCo moves evidence
+        through four active, checkable stages (Stage 5 below is an archived design note from commit{" "}
+        <code>{DOCS_COMMIT}</code>).
       </p>
 
       <h2 id="the-five-parts">The five parts</h2>
@@ -532,11 +534,11 @@ export function ArchitectureWalkthrough() {
         </li>
         <li>
           <strong>
-            <DocLink href="/docs/compiler">Decision compiler</DocLink>
+            <DocLink href="/docs/compiler">Decision compiler (archived)</DocLink>
           </strong>{" "}
-          — Lowers a decision model and its projected claims at build time into a compact browser
-          program with zero graph imports, verifying every quote verbatim and proving every card
-          reachable.
+          — Removed from this fork on 27 December 2026. Previously lowered a decision model and its
+          projected claims at build time into a compact browser program with zero graph imports,
+          verifying every quote verbatim and proving every card reachable.
         </li>
       </ol>
       <p>
@@ -898,8 +900,10 @@ export function ArchitectureWalkthrough() {
         <RefToken id="contested" /> (while <RefToken id="dfs-benefit-points-to-survival" /> remains{" "}
         <RefToken id="unchallenged" />), and rolls up <code>3</code> open doubts and <code>32</code>{" "}
         accepted residual doubts across the claim and its premises. One cached{" "}
-        <code>ClaimProjection</code> feeds the API, record pages, Ask, and the decision compiler so
-        every surface agrees:
+        <code>ClaimProjection</code> feeds the reasoning API (<code>api-export.ts</code>), entity
+        reasoning views (<code>entity-views.ts</code>), and Convex parity checks so those surfaces
+        agree (Ask’s reasoning index reads <code>gradeClaim</code> directly; static record pages and
+        the decision compiler were removed in December 2026):
       </p>
       <CodeRecordCard
         title={kernel.projectionTitle}
@@ -1007,7 +1011,7 @@ export function ArchitectureWalkthrough() {
           <strong>OnCo data schema →</strong>
           <span>
             Plain-language guide and exact fields for records, trials, paper results, evidence
-            links, claims, decision aids and editions.
+            links, claims, decision models and editions.
           </span>
         </a>
         <a className="ca-deep-card" href="/docs/skills">
@@ -1024,9 +1028,10 @@ export function ArchitectureWalkthrough() {
           </span>
         </a>
         <a className="ca-deep-card" href="/docs/compiler#decision-compiler">
-          <strong>The decision compiler →</strong>
+          <strong>The decision compiler (archived) →</strong>
           <span>
-            Try the live m/d/o browser program evaluator and inspect the compile-time gates.
+            Archived design note (removed on 27 December 2026) with an interactive m/d/o
+            demonstration of the retired EligibilityProgram evaluator and compile-time gates.
           </span>
         </a>
         <a className="ca-deep-card" href="/docs/explorer#measured-scale">

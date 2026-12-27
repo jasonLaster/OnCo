@@ -1,6 +1,6 @@
 # OnCo product overview
 
-OnCo (`https://onco.cc`) is a public, cited knowledge graph of oncology maintained in the open. Readers are patients and the people caring for them, alongside clinicians, scientists, advocates, policymakers, builders and AI agents who need primary sources they can verify directly.
+OnCo (served in this fork at `https://onco.jlast.io`; upstream at `https://onco.cc`) is a public, cited knowledge graph of oncology maintained in the open. Readers are patients and the people caring for them, alongside clinicians, scientists, advocates, policymakers, builders and AI agents who need primary sources they can verify directly.
 
 This document states what OnCo is, how the Explorer and public MCP surface work, what the argument graph guarantees, and how changes are governed. It carries no corpus counts: live counts print from `npm run validate`, and the single dated scale table lives in [System architecture](ARCHITECTURE.md).
 

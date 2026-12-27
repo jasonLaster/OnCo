@@ -4,7 +4,7 @@
  * See docs/evals/EVIDENCE.md for study locations and modeling assumptions.
  */
 import { bank, ref } from "./evidence";
-import { num, pick } from "./decisions";
+import { num, pick } from "./scenario-grader";
 
 const unknown = (label: string, decimals = 2) => ({ label, decimals });
 const prior = 0.28, positive = prior * 0.82 + (1 - prior) * 0.10;

@@ -5,7 +5,6 @@ import { decisionId } from "@/data/reasoning/pleural-mesothelioma/decision";
 import { epi, first, mars, non, relapse } from "@/data/reasoning/pleural-mesothelioma/situations";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
-import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
 import { compareOptions } from "./reasoner";
 import { DIMENSIONS, type Situation } from "./situation";
 
@@ -38,28 +37,6 @@ describe("Pleural mesothelioma", () => {
       const cohort = "cohort" in result && result.cohort ? g.cohorts.get(result.cohort) : undefined;
       expect(cohort?.n, id).toBeGreaterThan(0);
       expect(graph().get(cohort!.trial!), id).toHaveProperty("nct", expect.stringMatching(/^NCT\d{8}$/));
-    }
-  });
-
-  it("compiles a reachable card with verbatim evidence for every option", () => {
-    const tool = compileDecisionModelToTool(g, model, {
-      cancerId: model.situation.cancer, entityIds: [], title: model.title, short: model.title, lede: model.title,
-      icon: "layers", asOf: "2026-12-11", toolQuestions: [], unasked: [], notes: [], links: [],
-      guideline: { label: "Trial registry", url: "https://clinicaltrials.gov/" },
-      questions: distinguishingDimensions(model).map(d => ({
-        id: d, label: d, icon: "question",
-        options: DIMENSIONS[d].map(value => ({ value, label: value, set: { [d]: [value] } })),
-      })),
-    });
-    for (const o of model.options) {
-      const cited = [...o.argumentsFor, ...o.argumentsAgainst].flatMap(a =>
-        g.claims.get(a.claim)!.evidence.map(l => l.quote?.text ?? (l.result && g.results.get(l.result)?.result.source.text)));
-      const card = tool.cards.find(c => c.id === o.id)!;
-      expect(card.quotes.length, o.id).toBeGreaterThan(0);
-      for (const quote of card.quotes) {
-        expect(cited).toContain(quote.text);
-        expect(quote.source.url).toMatch(/^https:\/\//);
-      }
     }
   });
 

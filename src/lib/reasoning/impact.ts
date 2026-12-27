@@ -1,12 +1,10 @@
 import { graph } from "../graph";
 import { interventionDrugs } from "./intervention";
-import type { DecisionTool } from "../decision-tool-core";
 import type { ArgumentGraph } from "./argument";
-import { bindingModel, bindingOptions, type CompiledCardBinding } from "./decision-compiler";
 import { buildProofBundleV2ForToolCard, proofContextV2, type ReleaseManifestV2 } from "./proof-v2";
-import { regulatoryForPassage } from "./lineage";
+import { regulatoryForPassage, type LineageTool } from "./lineage";
 
-type Tools = readonly DecisionTool[];
+type Tools = readonly LineageTool[];
 type Kind = "result" | "binding" | "claim" | "defeater" | "option" | "input" | "card" | "regulatory";
 type Node = `${Kind}:${string}`;
 
@@ -88,10 +86,7 @@ function propagate(g: ArgumentGraph, tools: Tools, seeds: Node[]) {
         for (const c of u.claims) link(`claim:${c}`, to);
       continue;
     }
-    const model = bindingModel(tool.compiled, card.id);
-    const binding = tool.compiled.cards?.[card.id] as CompiledCardBinding | undefined;
-    for (const o of binding ? bindingOptions(binding) : [card.id]) link(`option:${model}/${o}`, to);
-    for (const c of binding?.claims ?? []) link(`claim:${c}`, to);
+    link(`option:${tool.compiled.model}/${card.id}`, to);
   }
 
   const reached = new Set(seeds);
@@ -159,9 +154,9 @@ export function traceRegulatoryWithdrawal(recordId: string, g: ArgumentGraph, to
   const affectedTools = new Set(impact.cardIds.map(id => id.split("#")[0]));
   for (const tool of tools) if (affectedTools.has(tool.id)) {
     routes.add(`/tools/${tool.id}/`);
-    addCancer(tool.cancerId);
-    for (const id of tool.entityIds) if (corpus.get(id)?.kind === "cancer") addCancer(id);
-    addDrugs(tool.entityIds);
+    if (tool.cancerId) addCancer(tool.cancerId);
+    for (const id of tool.entityIds ?? []) if (corpus.get(id)?.kind === "cancer") addCancer(id);
+    addDrugs([...(tool.entityIds ?? [])]);
   }
   return { ...impact, withdrawn: [recordId], routes: [...routes].sort() };
 }

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { pancreaticFirstTreatmentTool } from "@/data/decision-tools/pancreatic-first-treatment";
 import { ADJUVANT, BORDERLINE, LOCAL, MET, RESECTABLE, fit, goodPS, jaundiced, lessFit, noCombination } from "@/data/reasoning/pancreatic-first/situations";
 import { evaluateDecision } from "./decision";
 import type { Situation } from "./situation";
@@ -10,11 +9,10 @@ const model = decisionModels.find(m => m.id === "pancreatic-first-decision")!;
 const options = (s: Situation) => evaluateDecision(graph, model, s).filter(o => o.applies).map(o => o.id);
 
 describe("pancreatic first treatment", () => {
-  it("links each card once and connects every card number to its consumer or a named gap", () => {
-    const tool = pancreaticFirstTreatmentTool;
-    const cards = graph.consumers.filter(c => c.tool === tool.id);
-    expect(cards.map(c => c.card).sort()).toEqual(tool.cards.map(c => c.id).sort());
-    for (const input of graph.inputs.filter(i => i.use.startsWith(tool.id + "#"))) {
+  it("connects every card number to its consumer or a named gap", () => {
+    const toolId = "pancreatic-first-treatment";
+    const cards = graph.consumers.filter(c => c.tool === toolId);
+    for (const input of graph.inputs.filter(i => i.use.startsWith(toolId + "#"))) {
       const card = cards.find(c => c.card === input.use.split("#")[1]);
       expect(card).toBeDefined();
       if (input.claim) expect(card!.claims).toContain(input.claim);

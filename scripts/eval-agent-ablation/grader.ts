@@ -1,6 +1,6 @@
 import type { Chart } from "./charts";
 import { labelled, negatable, type Task, type Category } from "./tasks";
-import { clinicalCase, type Decision } from "./decisions";
+import { clinicalCase, type Decision } from "./scenario-grader";
 import { arms } from "./mcp-server";
 import { conditions, type Condition } from "./conditions";
 import { isAgyModel, modelLabel } from "./models";

@@ -1,6 +1,5 @@
 import { gradeFixtures } from "./eval-grade-fixtures";
 import { graph as corpusGraph } from "@/lib/graph";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
 import type { PaperResult } from "@/lib/paper-result";
 // Namespace imports on purpose: a probe that calls an API the engine does not have fails as that probe, with the name
@@ -15,7 +14,6 @@ import { runV3Probes } from "./eval-v3";
 import { runV4BiasProbes } from "./eval-v4-bias";
 import { runV4TumorBoardProbes } from "./eval-v4-tumor-board";
 import { runV4StressProbes, runV4SurfacesProbes } from "./eval-v4-surfaces-stress";
-import { runV4ToolSafetyProbes } from "./eval-v4-tool-safety";
 import type { ArgumentData, ArgumentGraph, Claim, CitedResult, Defeater, EvidenceLine, ResultBinding } from "./argument";
 import type { DecisionModel } from "./decision";
 import type { Dimension, Situation } from "./situation";
@@ -536,12 +534,7 @@ export function runReasoningEval(options: {
   // AXIS 3: PATTERNS
   // =====================================================================================================================
 
-  const cardText = (use: string) => {
-    const [tool, card] = use.split("#");
-    const c = DECISION_TOOLS.find(t => t.id === tool)?.cards.find(x => x.id === card) as { title?: string; meaning?: string; quotes?: { text: string }[]; questions?: string[] } | undefined;
-    return c ? [c.title ?? "", c.meaning ?? "", ...(c.quotes ?? []).map(q => q.text), ...(c.questions ?? [])].join(" ") : undefined;
-  };
-  const pat = P.auditPatterns(g, { cardText });
+  const pat = P.auditPatterns(g);
 
   probe("patterns", "pat-absence-ncts", "Absence claims with registry trials expose structured NCT ids (>=12)", L => {
     const n = claims.filter(c => c.kind === "absence" && c.searches.some(s => (s.ongoingTrials?.length ?? 0) > 0)).length;
@@ -566,14 +559,12 @@ export function runReasoningEval(options: {
   });
 
   probe("patterns", "pat-card-integrity", "A card printing no figure is owed no model input; a card printing figures with none is still flagged", L => {
-    const spurious = pat.gaps.filter(x => x.slot === "model-inputs" && A.statementNumbers(cardText(x.subject) ?? "1").length === 0);
-    L.check(spurious.length === 0, `${spurious.length} model-inputs gaps on cards with no figure (${spurious.slice(0, 3).map(x => x.subject).join(", ")})`);
     const remaining = pat.gaps.filter(x => x.slot === "model-inputs").length;
     // Synthetic: a consumer card whose text prints a figure, with no input, must still be flagged.
     const G = mutate(g, d => { d.consumers = [...d.consumers, { tool: "eval-tool", card: "eval-card", claims: [claims[0].id] }]; });
-    const synthetic = P.auditPatterns(G, { cardText: use => (use === "eval-tool#eval-card" ? "Recurrence fell from 30% to 20%." : cardText(use)) });
+    const synthetic = P.auditPatterns(G, { cardText: use => (use === "eval-tool#eval-card" ? "Recurrence fell from 30% to 20%." : undefined) });
     L.check(synthetic.gaps.some(x => x.subject === "eval-tool#eval-card" && x.slot === "model-inputs"), "a card printing figures with no input is not flagged");
-    const silent = P.auditPatterns(G, { cardText: use => (use === "eval-tool#eval-card" ? "Ask your team which option suits you." : cardText(use)) });
+    const silent = P.auditPatterns(G, { cardText: use => (use === "eval-tool#eval-card" ? "Ask your team which option suits you." : undefined) });
     L.check(!silent.gaps.some(x => x.subject === "eval-tool#eval-card"), "a card printing no figure is flagged");
     L.note(`${remaining} model-inputs gaps remain on cards that print figures`);
   });
@@ -1057,7 +1048,6 @@ export function runReasoningEval(options: {
   runV4BiasProbes(v4);
   runV4TumorBoardProbes({ g, decisionModels, probe, model, rng });
   runV4SurfacesProbes(v4);
-  runV4ToolSafetyProbes({ g, probe: (_axis, id, label, run) => probe("tool-safety", id, label, run) });
   runV4StressProbes(v4);
 
   // ---------------------------------------------------------------------------------------------------------------------

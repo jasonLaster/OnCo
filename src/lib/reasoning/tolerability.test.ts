@@ -11,7 +11,6 @@ import {
   type SafetyProfile,
 } from "./argument";
 import { DecisionModelSchema } from "./decision";
-import { compileDecisionReport } from "./decision-report-schema";
 import { compareOptions, dominates, isCheckedSafetyClaim } from "./reasoner";
 import { situationBranches } from "./situation";
 
@@ -290,29 +289,6 @@ describe("Q4 benefit + tolerability separation", () => {
     expect(dominates(winner, loser, {})).toBe(false);
     // With head-to-head effect superiority favouring winner: allowed
     expect(dominates(winner, loser, { favours: ["opt-risky"] })).toBe(true);
-  });
-
-  it("persists safetyProfile on ClaimSchema and compiles benefitVerdict + tolerability into CompiledOptionCard automatically", () => {
-    const { g, model } = makeFixtureGraph({
-      category: "severe-organ-risk",
-      tolerabilityStanding: "severe-organ-risk",
-      pricedInBenefit: "priced-in-itt",
-      discontinuationRate: "18%",
-      trust: "checked",
-      lost: [],
-    });
-
-    const compiled = compileDecisionReport(g, model, "test-slice");
-    expect(compiled.cards).toHaveLength(1);
-    const card = compiled.cards[0]!;
-
-    expect(card.benefitVerdict).toBe("supported");
-    expect(card.tolerability?.standing).toBe("severe-organ-risk");
-    expect(card.tolerability?.pricedInBenefit).toBe("priced-in-itt");
-    expect(card.tolerability?.claims.severeHarm[0]?.discontinuationRate).toBe("18%");
-    const safetyCardClaim = card.claims.find(c => c.id === "claim-tdxd-ild");
-    expect(safetyCardClaim?.safetyProfile?.trust).toBe("checked");
-    expect(safetyCardClaim?.safetyProfile?.category).toBe("severe-organ-risk");
   });
 
   it("matches exact Release 1 narrow-rollback shadow parity (207/485/314/4 -> 207/485/314/4) and both T-DXd options", async () => {

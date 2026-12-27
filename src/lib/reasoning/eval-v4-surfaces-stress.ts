@@ -2,7 +2,6 @@ import { unpackClaims } from "./claim-index";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
 import { REGULATORY_RECORDS, type RegulatoryRecord } from "@/data/reasoning/regulatory";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 // Namespace imports on purpose, as in eval-v3.ts: a probe that calls an API the engine does not have yet fails as that
 // probe, with the name of what is missing, instead of failing the whole run at load time. That is how the v4 baseline
 // was measured on the unchanged engine.
@@ -717,7 +716,7 @@ function surfaces(ctx: ProbeContext) {
     const data = (): { claims: Claim[]; defeaters: Defeater[]; consumers: ArgumentData["consumers"]; inputs: A.ModelInput[] } =>
       ({ claims: [...g.claims.values()], defeaters: [...g.defeaters], consumers: [...g.consumers], inputs: [...g.inputs] });
     const shuffle = <T,>(xs: T[]) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = r.int(i + 1); [a[i], a[j]] = [a[j]!, a[i]!]; } return a; };
-    const reg = St.buildStatementRegistry(g, DECISION_TOOLS);
+    const reg = St.buildStatementRegistry(g, []);
     const canon = (x: St.StatementRegistry) => J([x.records.map(s => [s.id, s.sha256, s.url, s.section ?? "", s.checkedOn, s.text]), [...x.links].sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, l]) => [id, [...l.citedByClaims].sort(), [...l.citedByDefeaters].sort(), [...l.citedByToolCards].sort(), [...l.mirrors].sort(), [...l.labels].sort()])]);
     const want = canon(reg);
     // 1. Permutation: claims, their lines, defeaters and tools read in any order give the same ids and the same links.
@@ -725,13 +724,13 @@ function surfaces(ctx: ProbeContext) {
     for (let k = 0; k < 4; k++) {
       const d = data();
       const permuted = { ...d, claims: shuffle(d.claims).map(c => ({ ...c, evidence: shuffle(c.evidence) })), defeaters: shuffle(d.defeaters) };
-      const other = St.buildStatementRegistry(permuted, shuffle([...DECISION_TOOLS]).map(t => ({ ...t, cards: shuffle(t.cards).map(c => ({ ...c, quotes: shuffle(c.quotes) })) })));
+      const other = St.buildStatementRegistry(permuted, []);
       if (canon(other) !== want) {
         const a = new Set(reg.records.map(x => x.id)), b = new Set(other.records.map(x => x.id));
         perm.push(`order ${k}: ${[...a].filter(x => !b.has(x)).length} ids moved, e.g. ${first([...a].filter(x => !b.has(x)), 2)}`);
       }
     }
-    const reversed = St.buildStatementRegistry({ ...data(), claims: data().claims.reverse().map(c => ({ ...c, evidence: [...c.evidence].reverse() })), defeaters: data().defeaters.reverse() }, [...DECISION_TOOLS].reverse());
+    const reversed = St.buildStatementRegistry({ ...data(), claims: data().claims.reverse().map(c => ({ ...c, evidence: [...c.evidence].reverse() })), defeaters: data().defeaters.reverse() }, []);
     const moved = reg.records.filter(x => !reversed.byId.has(x.id)).map(x => x.id);
     if (moved.length) perm.push(`reversed: ${moved.length} ids moved, e.g. ${first(moved, 2)}`);
     none(L, perm, 5, "readings of the same quotations in another order that move a statement id");
@@ -757,7 +756,7 @@ function surfaces(ctx: ProbeContext) {
     }
     none(L, diffBad, sample.length, "statements whose edit class is read wrongly");
     // 3. One digit edited: exactly that statement changes, and what goes stale is what the raw quotations say rests on it.
-    const quotes = St.collectQuotes(g, DECISION_TOOLS);
+    const quotes = St.collectQuotes(g, []);
     const staleOracle = (sha: string) => {
       const claimsHit = new Set(quotes.filter(q => q.where === "claim" && hash(q.text) === sha).map(q => q.owner));
       const defHit = new Set(quotes.filter(q => (q.where === "defeater-basis" || q.where === "defeater-resolution") && hash(q.text) === sha).map(q => q.owner));
@@ -785,7 +784,7 @@ function surfaces(ctx: ProbeContext) {
     const d0 = data();
     const rebuilt = St.buildStatementRegistry(
       { ...d0, claims: d0.claims.map(c => ({ ...c, evidence: c.evidence.map(l => (l.quote ? { ...l, quote: swap(l.quote) as typeof l.quote } : l)) })), defeaters: d0.defeaters.map(d => ({ ...d, basis: "quote" in d.basis ? { quote: swap(d.basis.quote) as typeof d.basis.quote } : d.basis, ...(d.resolution ? { resolution: { ...d.resolution, basis: "quote" in d.resolution.basis ? { quote: swap(d.resolution.basis.quote) as typeof d.resolution.basis.quote } : d.resolution.basis } } : {}) })) as Defeater[] },
-      DECISION_TOOLS.map(t => ({ ...t, cards: t.cards.map(c => ({ ...c, quotes: c.quotes.map(q => (hash(q.text) === rec.sha256 ? { ...q, text: edited } : q)) })) })),
+      [],
     );
     const gone = reg.records.filter(x => !rebuilt.byId.has(x.id)).map(x => x.id), added = rebuilt.records.filter(x => !reg.byId.has(x.id)).map(x => x.id);
     if (gone.length !== 1 || added.length !== 1 || gone[0] !== rec.id) local.push(`rebuilding over one edited quotation changed ${gone.length} ids and added ${added.length}`);
@@ -799,7 +798,7 @@ function surfaces(ctx: ProbeContext) {
   // =====================================================================================================================
   probe("surfaces", "v4-e2e-regulatory-replay", "A replay over (a, c] is the replay over (a, b] and (b, c]; an empty window is empty; the real chain audits clean and a tampered one does not", L => {
     const r = rng(40091);
-    const reg = St.buildStatementRegistry(g, DECISION_TOOLS);
+    const reg = St.buildStatementRegistry(g, []);
     const audit = St.auditRegulatoryRecords(REGULATORY_RECORDS, reg);
     L.check(audit.problems.length === 0, `the real regulatory chain has ${audit.problems.length} problems: ${first(audit.problems, 2)}`);
     // Negative controls: the audit is not vacuous.

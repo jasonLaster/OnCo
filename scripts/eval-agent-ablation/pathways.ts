@@ -4,7 +4,7 @@
  * Labels A–D refer to the options in a single vignette, never tool arms.
  */
 import { bank, ref } from "./evidence";
-import { pick } from "./decisions";
+import { pick } from "./scenario-grader";
 
 const sets = ["none", "A", "B", "C", "D", "AB", "AC", "AD", "BC", "BD", "CD", "ABC", "ABD", "ACD", "BCD", "ABCD"] as const;
 const keep = (question: string, value: typeof sets[number]) =>

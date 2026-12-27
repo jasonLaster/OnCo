@@ -17,8 +17,7 @@ import { reversals } from "../eval-agent-ablation/reversal";
 import { charts } from "../eval-agent-ablation/charts";
 import { judgment } from "../eval-agent-ablation/judgment";
 import { plans } from "../eval-agent-ablation/plans";
-import { decisions } from "../eval-agent-ablation/decisions";
-import { fieldPrompts } from "../eval-agent-ablation/decision-grader";
+import { fieldPrompts } from "../eval-agent-ablation/scenario-grader";
 import { CHECKS } from "../mobile-audit";
 import { questions } from "./claim-search";
 import { unpack, type BlobData, type CatalogEntry } from "./model";
@@ -99,7 +98,7 @@ export function inputs({ item: { id, restricted }, blob }: Definition): Input[] 
     case "agent-ablation":
       return [
         ...tasks.map(t => ({ id: t.id, group: t.category, title: t.question, records: t.checks.allowedCitations })),
-        ...[...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
+        ...[...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
           records: t.sources.map(id => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: fieldPrompts(t).map(field => [field]) })),
         ...(files.some(f => f.file.endsWith("/reversal-bank.ts")) ? bank.map(t => ({

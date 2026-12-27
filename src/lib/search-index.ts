@@ -6,7 +6,6 @@ import { routeFor, type Kind } from "./kinds";
 import { approvalDates } from "./ask-index";
 import { nonMedicineClass, type ProductClass } from "./product-class";
 import { engineRoute, FORMATS, modalityRoute } from "./modular-formats";
-import { DECISION_TOOLS, toolRoute } from "./decision-tools";
 import { COMPARE_SETS, compareRoute } from "./cancer-compare";
 import { autoCountryCodes, autoCountry, COUNTRY_PAGES, countryRoute } from "./country-pages";
 import { GLOBOCAN } from "./globocan";
@@ -33,7 +32,6 @@ function pageDocs(): SearchDoc[] {
   const modalityPages = FORMATS.map((f) => ({ href: modalityRoute(f.id), label: `${f.name}: modality hub`, blurb: `Everything OnCo records about ${f.name.toLowerCase()}: how they work, approved medicines, phase 3, parts, companies, trials, side effects, resistance, papers, roadmaps, ideas and manufacturing. ${f.blurb}` }));
   // Decision aids and side-by-side comparisons, so "gallbladder polyp" reaches the aid and not only the glossary term.
   const toolPages = [
-    ...DECISION_TOOLS.map((t) => ({ href: toolRoute(t.id), label: `${t.short}: ${t.title}`, blurb: t.lede })),
     ...COMPARE_SETS.map((s) => ({ href: compareRoute(s.anchorId), label: `${graph().must(s.anchorId).name} compared with its neighbours`, blurb: s.title })),
   ];
   // Country deep dives are not in the menu (it is in every page; see src/lib/country-pages.ts), so they are listed

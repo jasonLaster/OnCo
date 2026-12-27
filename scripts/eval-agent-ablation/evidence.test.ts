@@ -9,9 +9,8 @@ import { plans } from "./plans";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { decisions } from "./decisions";
 import { tasks } from "./tasks";
-import { decisionPrompt, fieldPrompts, scoreDecision } from "./decision-grader";
+import { decisionPrompt, fieldPrompts, scoreDecision } from "./scenario-grader";
 import { summarizeRun } from "./grader";
 import { arms, handle, identifiersInRead, listTools, lookupBudget } from "./mcp-server";
 import { cliArgs, selectTasks } from "./run";
@@ -97,7 +96,7 @@ test("Graph always includes the skill and legacy arm names never add a duplicate
   const jobs = schedule(evidence, [...available("evidence")], true);
   expect(new Set(jobs.map(j => j.task.id + j.arm)).size).toBe(64);
   expect(jobs.slice(0, 16).filter((_, i) => i % 4 === 0).map(j => j.arm)).toEqual(arms);
-  for (const set of ["core","decisions","evidence"]) expect(available(set)).toEqual(arms);
+  for (const set of ["core", "evidence"]) expect(available(set)).toEqual(arms);
 });
 
 test("early decision drafting stays confined to writable Graph sessions", () => {
@@ -129,7 +128,7 @@ test("a scientific check has no dependency on tool activity", () => {
 });
 
 test("version, sample detection and question independence", () => {
-  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => t.id)).size).toBe(112);
+  expect(new Set([...tasks, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => t.id)).size).toBe(94);
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain(".claude/skills/use-onco-graph/SKILL.md");
   expect(settings(suite, ["--set=evidence"])).toEqual({ variant: "Opus", mode: "Evidence challenge" });
@@ -301,7 +300,7 @@ test("sharp death fractions use compatible denominators in both arms", () => {
 test("the transfer questions use new publications with the same grade and tool conditions", () => {
   const previous = new Set([
     ...tasks.flatMap(t => t.checks.allowedCitations),
-    ...[...decisions, ...evidence, ...research, ...briefs].flatMap(t => t.sources),
+    ...[...evidence, ...research, ...briefs].flatMap(t => t.sources),
   ]);
   const ids = new Set(transfer.flatMap(t => t.sources));
   expect(ids.size).toBe(18);

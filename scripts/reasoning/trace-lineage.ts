@@ -14,7 +14,6 @@
 import { recordEval } from "../evals/capture";
 import { argumentGraph, decisionModels } from "../../src/data/reasoning";
 import { REGULATORY_RECORDS } from "../../src/data/reasoning/regulatory";
-import { DECISION_TOOLS } from "../../src/lib/decision-tools";
 import { auditLineage, buildLineageContext, serializeLineage, traceLineage, type LineageNode, type LineageTarget } from "../../src/lib/reasoning/lineage";
 import { lineageCorpus } from "../../src/lib/reasoning/lineage-export";
 
@@ -63,7 +62,7 @@ function print(n: LineageNode, indent = "") {
 
 function audit() {
   const t0 = Date.now();
-  const a = auditLineage(g, decisionModels, DECISION_TOOLS, corpus, { regulatory: REGULATORY_RECORDS });
+  const a = auditLineage(g, decisionModels, [], corpus, { regulatory: REGULATORY_RECORDS });
   recordEval(a);
   process.exitCode = a.broken.length ? 1 : 0;
   if (json) { console.log(JSON.stringify(a, null, 2)); return; }
@@ -101,7 +100,7 @@ function traceOne() {
   else if (arg("--figure")) { const [claimId, number] = pair(arg("--figure")!, "--figure"); target = { kind: "figure", claimId, number }; }
   if (!target) { console.error("Give one of --claim, --option, --card, --input, --figure or --audit"); process.exit(2); }
 
-  const context = buildLineageContext(g, { models: decisionModels, tools: DECISION_TOOLS, corpus, regulatory: REGULATORY_RECORDS });
+  const context = buildLineageContext(g, { models: decisionModels, tools: [], corpus, regulatory: REGULATORY_RECORDS });
   const trace = traceLineage(g, target, { context });
   if (json) console.log(JSON.stringify(serializeLineage(trace), null, 2));
   else {

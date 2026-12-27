@@ -44,7 +44,7 @@ export const suites: Suite[] = [
     "scripts/evals/claim-search.ts", ["packages/convex-mirror/convex/aiSearch.js"]),
   suite("agent-ablation", "Agent benchmark", "Agents", "Compare four tool sets and test graph guidance on patient charts, clinical judgment, care pathways, combined decisions, new studies, decision briefs, open research, named studies, decision scenarios and the original benchmark.",
     ablation + "run.ts", ["one-question.ts", "reversal-bank.ts", "one-question.test.ts", "ablation.test.ts", "tasks.ts", "grader.ts", "argument-tools.ts", "session-graph.ts", "user-sessions.ts", "corpus.ts", "mcp-server.ts",
-      "decisions.ts", "decision-grader.ts", "decision-replay.ts", "decisions.test.ts", "models.ts",
+      "scenario-grader.ts", "models.ts",
       "evidence.ts", "research.ts", "briefs.ts", "transfer.ts", "plans.ts", "judgment.ts", "pathways.ts", "charts.ts", "complex.ts", "holdout.ts", "reversal.ts", "reversal-replay.ts", "chart-grader.ts", "conditions.ts", "evidence.test.ts"].map(f => ablation + f)
       // The judgment snapshot's study notes, formerly ablation/protocols.ts.
       .concat(".claude/skills/use-onco-graph/SKILL.md", "src/data/reasoning/protocol-specs-pilot.ts")),
@@ -64,7 +64,7 @@ export const suites: Suite[] = [
     steps + "check-freshness-ratchet.ts", [lib + "trial-outcomes.ts"]),
   suite("reasoning", "Reasoning composite", "Reasoning", "Multi-axis check of the argument graph, including bias, tumour board, tool safety and surface stress tests.",
     steps + "eval.ts", [lib + "eval.ts", lib + "eval-v3.ts", lib + "eval-selection.test.ts",
-      ...["bias", "tumor-board", "tool-safety", "surfaces-stress"].flatMap(f => [lib + "eval-v4-" + f + ".ts", lib + "eval-v4-" + f + ".test.ts"])]),
+      ...["bias", "tumor-board", "surfaces-stress"].flatMap(f => [lib + "eval-v4-" + f + ".ts", lib + "eval-v4-" + f + ".test.ts"])]),
   reasoning("real-world", "Breast cancer reasoning", "Scores decisions, claims, sources and answers. The mean and the number of fully correct cases measure different things."),
   reasoning("real-world-multicancer", "Multi-cancer reasoning", "Measures answers across cancers and looks for leakage into negative controls."),
   reasoning("multicancer-specialty", "Specialty benchmark", "Compares question families by specialty, including critical safety misses and agreement across interfaces."),
@@ -81,8 +81,6 @@ export const suites: Suite[] = [
     "v" + n + (n < 17 ? "-clinical-safety" : ""), "Safety")),
   suite("indirect-backtest", "Indirect comparison back-test", "Reasoning", "Measures how often an interval supplies a standard error. Within-trial checks test arithmetic. Across-trial matches need separate review.",
     steps + "indirect-backtest.ts", [steps + "indirect-backtest.test.ts", lib + "interval-math.ts"]),
-  suite("diff-tools", "Tool and model agreement", "Reasoning", "Compares decision tools and models for the same answers. A mismatch identifies a disagreement to review.",
-    steps + "diff-tools.ts", [lib + "tool-differential.ts", lib + "tool-differential.test.ts"]),
   suite("ingestion-audit", "Extraction yield", "Evidence", "Scores how much of a paper was extracted and linked to evidence. A paper with no extracted results has no score.",
     steps + "ingestion-audit.ts", [steps + "yield-baseline.ts", steps + "ingestion-audit.test.ts", lib + "ingestion-yield.ts", lib + "ingestion-corpus.ts", lib + "ingestion-yield.test.ts"]),
   suite("check-results", "Publication result checks", "Evidence", "Checks structured results against their schema and source quotations. Advisory warnings are recorded separately.",

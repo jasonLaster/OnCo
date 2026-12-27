@@ -4,7 +4,7 @@
  * Only the questions and field descriptions are shown to model sessions.
  */
 import { bank, ref } from "./evidence";
-import { num, pick } from "./decisions";
+import { num, pick } from "./scenario-grader";
 
 const unknown = (label: string, decimals = 2) => ({ label, decimals });
 const local = ref("Korean series after neoadjuvant chemotherapy with immediate reconstruction", "32209903");

@@ -1,7 +1,6 @@
 import { testMeasurement } from "../../../scripts/evals/test-report";
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { ArgumentGraph, type ArgumentData } from "./argument";
 import {
   auditLineage, claimFigures, regulatoryForPassage, serializeLineage, traceLineage, walkLineage, SERIALIZE_DEFAULTS, type LineageNode, type LineageNodeData, type LineageTarget,
@@ -9,7 +8,6 @@ import {
 import { corpusLineageContext, decisionLineageBundle, lineageCorpus, sliceLineageBundle } from "./lineage-export";
 import { hashStatement } from "./statements";
 import { impactOfRegulatoryChange } from "./impact";
-import { buildProofBundleV2ForToolCard } from "./proof-v2";
 import { evaluateEnrolmentEnvelope } from "./enrolment-envelope";
 import { compareOptionsForBoard } from "./tumor-board";
 import type { Situation } from "./situation";
@@ -71,23 +69,6 @@ describe("lineage: one target of each kind, in every slice", () => {
     }
   });
 
-  it("traces every card of every tool, the hand-written and the compiled", () => {
-    expect(DECISION_TOOLS.length).toBeGreaterThanOrEqual(40);
-    expect(DECISION_TOOLS.filter(t => t.compiled).length).toBeGreaterThanOrEqual(31);
-    for (const tool of DECISION_TOOLS) for (const card of tool.cards) {
-      const t = trace({ kind: "tool-card", toolId: tool.id, cardId: card.id });
-      expect(t.summary.broken, `${tool.id}#${card.id}`).toEqual([]);
-      const gap = t.root.issues.some(i => i.code === "gap-card");
-      if (!gap) expect(t.summary.reachesPrimary, `${tool.id}#${card.id}`).toBe(true);
-      // Every quote on a card is a statement node whose hash is the hash of the words on the card.
-      const statements = nodesOf(t.root, "statement").filter(s => card.quotes.some(q => hashStatement(q.text) === s.sha256));
-      expect(new Set(statements.map(s => s.sha256)).size, `${tool.id}#${card.id} quotes`).toBe(new Set(card.quotes.map(q => hashStatement(q.text))).size);
-      // A companion card (src/lib/reasoning/decision-compiler.ts, CardSpec) is not an option: it reaches its source through its quotes and claims.
-      const companion = Boolean(tool.compiled?.cards?.[card.id] && "companion" in tool.compiled.cards[card.id]);
-      if (tool.compiled && !gap && !companion) expect(kinds(t.root).has("decision-option")).toBe(true);
-    }
-  });
-
   it("traces every model input: a claim-backed one to a source, a judgment to its stated reason", () => {
     expect(g.inputs.length).toBeGreaterThanOrEqual(607);
     for (const input of g.inputs) {
@@ -101,7 +82,7 @@ describe("lineage: one target of each kind, in every slice", () => {
   it("reports a target that does not resolve as a broken hop, never a throw", () => {
     expect(trace({ kind: "claim", claimId: "no-such-claim" }).summary.broken.map(i => i.code)).toContain("missing-claim");
     expect(trace({ kind: "decision-option", modelId: "no-such-model", optionId: "x" }).summary.broken.map(i => i.code)).toContain("missing-model");
-    expect(trace({ kind: "tool-card", toolId: DECISION_TOOLS[0]!.id, cardId: "no-such-card" }).summary.broken.map(i => i.code)).toContain("missing-card");
+    expect(trace({ kind: "tool-card", toolId: "no-such-tool", cardId: "no-such-card" }).summary.broken.map(i => i.code)).toContain("missing-tool");
     expect(trace({ kind: "model-input", inputId: "no-such-input" }).summary.broken.map(i => i.code)).toContain("missing-input");
   });
 });
@@ -128,29 +109,22 @@ describe("lineage: source scope", () => {
     expect(regulatoryForPassage({ ...context, regulatory: [{ ...row, authority: "EMA" }] }, row.url, quote.text)).toEqual([]);
   });
 
-  it("isolates FDA withdrawal rows in both directions and keeps unrelated card roots stable after an MCL edit", () => {
+  it("isolates FDA withdrawal rows in both directions after an MCL edit", () => {
     const mcl = "fda-ibrutinib-2023-05-18", mclClaim = "iml-fda-ibrutinib-withdrawal-date";
     const rows = [
-      ["sclc-us-relapse-withdrawn", "fda-zepzelca-relapse-withdrawn-2026-09-30", "sclc-treatment-decision", "sclc-lurbinectedin-relapse-evidence"],
-      ["tcl-reg-fda-romidepsin-ptcl-withdrawn", "fda-romidepsin-ptcl-withdrawn-2021-07-30", "t-cell-lymphoma-decision", "tcl-romidepsin"],
+      ["sclc-us-relapse-withdrawn", "fda-zepzelca-relapse-withdrawn-2026-09-30"],
+      ["tcl-reg-fda-romidepsin-ptcl-withdrawn", "fda-romidepsin-ptcl-withdrawn-2021-07-30"],
     ];
     const edited = { ...context, regulatory: context.regulatory.map(r => r.id === mcl ? { ...r, summary: r.summary + " [test edit]" } : r) };
     const regulatory = (claimId: string, ctx = context) =>
       nodesOf(traceLineage(g, { kind: "claim", claimId }, { context: ctx }).root, "regulatory");
     expect(regulatory(mclClaim).map(r => r.recordId)).toEqual([mcl]);
     expect(regulatory(mclClaim, edited)[0].summary).toBe(regulatory(mclClaim)[0].summary + " [test edit]");
-    const impact = impactOfRegulatoryChange(g, DECISION_TOOLS, mcl);
+    const impact = impactOfRegulatoryChange(g, [], mcl);
     expect(impact.claimIds).toEqual([mclClaim]);
-    for (const [claim, record, tool, card] of rows) {
+    for (const [claim, record] of rows) {
       expect(regulatory(claim).map(r => r.recordId)).toEqual([record]);
       expect(regulatory(claim, edited)).toEqual(regulatory(claim));
-      expect(impact.cardIds).not.toContain(tool + "#" + card);
-      const before = buildProofBundleV2ForToolCard(g, tool, card, context);
-      expect(before.dependencies).toHaveProperty("regulatory:" + record);
-      expect(before.dependencies).not.toHaveProperty("regulatory:" + mcl);
-      const after = buildProofBundleV2ForToolCard(g, tool, card, edited);
-      expect(after.dependencies).toEqual(before.dependencies);
-      expect(after.contentRoot).toBe(before.contentRoot);
     }
   });
 });
@@ -220,17 +194,17 @@ describe("lineage: the premise DAG is cycle-free, and a cycle is caught", () => 
 
 describe("lineage: the audit", () => {
   const record = testMeasurement("trace-lineage");
-  const audit = auditLineage(g, decisionModels, DECISION_TOOLS, lineageCorpus(), { context });
+  const audit = auditLineage(g, decisionModels, [], lineageCorpus(), { context });
   record(audit);
 
-  it("walks every claim, option, input and card", () => {
+  it("walks every claim, option and input", () => {
     expect(audit.claims.total).toBe(g.claims.size);
     expect(audit.claims.total).toBeGreaterThanOrEqual(787);
     expect(audit.options.models).toBe(decisionModels.length);
     expect(audit.options.total).toBe(decisionModels.reduce((n, m) => n + m.options.length, 0));
     expect(audit.inputs.total).toBe(g.inputs.length);
-    expect(audit.toolCards.tools).toBe(DECISION_TOOLS.length);
-    expect(audit.toolCards.total).toBe(DECISION_TOOLS.reduce((n, t) => n + t.cards.length, 0));
+    expect(audit.toolCards.tools).toBe(0);
+    expect(audit.toolCards.total).toBe(0);
   });
 
   it("finds 0 broken hops", () => {

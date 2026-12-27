@@ -3,7 +3,6 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { cmlTreatment } from "@/data/reasoning/cml-treatment";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
-import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
 import { trialReasoningView } from "./entity-views";
 import { interventionDrugs } from "./intervention";
 import { compareOptions } from "./reasoner";
@@ -126,22 +125,12 @@ describe("Chronic-phase CML treatment", () => {
     expect(bound).toEqual(new Set([...pmids, "40334072"]));
   });
 
-  it("compiles sourced cards with explicit interventions and no active drug during observation", () => {
-    const tool = compileDecisionModelToTool(g, model, {
-      cancerId: first.cancer, entityIds: [], title: model.title, short: "CML", lede: model.title, icon: "question",
-      guideline: { label: "IRIS follow-up", url: "https://pubmed.ncbi.nlm.nih.gov/28273028/" },
-      questions: distinguishingDimensions(model).map(d => ({
-        id: d, label: d, icon: "question",
-        options: [...DIMENSIONS[d].map(value => ({ value, label: value, set: { [d]: [value] } })), { value: "unknown", label: "Unknown" }],
-      })),
-      unasked: [], toolQuestions: [], notes: [], links: [], asOf: "2026-12-12",
-    });
+  it("uses explicit interventions and no active drug during observation", () => {
     for (const o of model.options) {
       expect(o.intervention.length, o.id).toBeGreaterThan(0);
       const drugs = interventionDrugs(o.intervention);
       expect(drugs, o.id).toHaveLength(o.id.startsWith("cml-tfr") ? 0 : 1);
       for (const drug of drugs) expect(graph().get(drug)?.kind).toBe("drug");
-      expect(tool.cards.find(c => c.id === o.id)!.quotes.length, o.id).toBeGreaterThan(0);
     }
   });
 

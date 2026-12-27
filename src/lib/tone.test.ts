@@ -25,7 +25,6 @@
  */
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
-import { DECISION_TOOLS } from "./decision-tools";
 import { simple } from "@/data/simple";
 import { questions } from "@/data/questions";
 import { hairQuestions } from "@/data/hair-questions";
@@ -155,7 +154,6 @@ describe("tone", () => {
     failures.push(...findingsFor("questions:hair", hairQuestions));
     for (const set of [GENERAL_RED_FLAGS, ...redFlagSets]) failures.push(...findingsFor(`red-flags:${set.id}`, set));
     for (const [id, items] of Object.entries(FIRST_60_DAYS_CHECKLISTS)) failures.push(...findingsFor(`first-60-days:${id}`, items));
-    for (const tool of DECISION_TOOLS) failures.push(...findingsFor(`tool:${tool.id}`, tool));
     expect(failures).toEqual([]);
   });
 

@@ -4,7 +4,6 @@
  */
 import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";
 import { interventionKey, type ArgumentGraph } from "./argument";
 import { projectCareState, type CareEvent } from "./care-timeline";
@@ -324,7 +323,7 @@ function discordantGtn(g: ArgumentGraph) {
 
 // D. The signer owns a fresh key. No signature or key bytes enter the report.
 async function signTime(g: ArgumentGraph) {
-  const tool = DECISION_TOOLS.find(t => t.id === "nsclc-stage3-decision");
+  const tool = undefined as unknown as import("./lineage").LineageTool | undefined;
   requireFixture(tool, "stage III NSCLC");
   const ctx = proofContextV2(g, [tool]);
   const honest = buildProofBundleV2ForToolCard(g, tool.id, "siii-alk", ctx);
@@ -368,7 +367,7 @@ function rowLineage(g: ArgumentGraph) {
     { tool: "sclc-treatment-decision", card: "sclc-lurbinectedin-relapse-evidence", claim: "sclc-us-relapse-withdrawn" },
     { tool: "t-cell-lymphoma-decision", card: "tcl-romidepsin", claim: "tcl-reg-fda-romidepsin-ptcl-withdrawn" },
   ];
-  const tools = DECISION_TOOLS.filter(t => neighbours.some(n => t.id === n.tool));
+  const tools: import("./lineage").LineageTool[] = [];
   const ctx = proofContextV2(g, tools), row = ctx.regulatory.find(r => r.id === ROW);
   requireFixture(row && row.url.endsWith("/withdrawn-cancer-accelerated-approvals") && g.claims.has(claim) && tools.length === 2, ROW);
   const edited = { ...ctx, regulatory: ctx.regulatory.map(r => r.id === ROW ? { ...r, summary: r.summary + " [synthetic row edit]" } : r) };

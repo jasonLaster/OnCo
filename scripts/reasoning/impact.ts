@@ -1,6 +1,5 @@
 /** Trace one public change through the argument graph and print each affected card's current v2 root. */
 import { argumentGraph } from "../../src/data/reasoning";
-import { DECISION_TOOLS } from "../../src/lib/decision-tools";
 import { impactOfClaimChange, impactOfRegulatoryChange, impactOfResultChange, traceRegulatoryWithdrawal } from "../../src/lib/reasoning/impact";
 
 const usage = "Usage: npx tsx scripts/reasoning/impact.ts (--pmid <pmid> | --result <resultId> | --regulatory <recordId> [--withdrawn] | --claim <claimId>) [--json]";
@@ -14,13 +13,13 @@ function impact(args: string[]) {
   switch (flag) {
     case "--pmid":
       if (!/^\d+$/.test(id) || g.results.has(id)) throw new Error(`Invalid or ambiguous PMID: ${id}`);
-      return impactOfResultChange(g, DECISION_TOOLS, id);
+      return impactOfResultChange(g, [], id);
     case "--result":
       if (!g.results.has(id)) throw new Error(`Unknown result: ${id}`);
-      return impactOfResultChange(g, DECISION_TOOLS, id);
-    case "--regulatory": return withdrawal ? traceRegulatoryWithdrawal(id, g, DECISION_TOOLS)
-      : impactOfRegulatoryChange(g, DECISION_TOOLS, id);
-    case "--claim": return impactOfClaimChange(g, DECISION_TOOLS, id);
+      return impactOfResultChange(g, [], id);
+    case "--regulatory": return withdrawal ? traceRegulatoryWithdrawal(id, g, [])
+      : impactOfRegulatoryChange(g, [], id);
+    case "--claim": return impactOfClaimChange(g, [], id);
     default: throw new Error(usage);
   }
 }

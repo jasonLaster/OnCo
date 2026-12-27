@@ -4,7 +4,7 @@
  * publication. All counterfactual utilities and weights are synthetic.
  * For source locations and scope see docs/evals/EVIDENCE.md.
  */
-import { num, pick } from "./decisions";
+import { num, pick } from "./scenario-grader";
 import { bank, ref } from "./evidence";
 
 const margin = bank("Margin research", [

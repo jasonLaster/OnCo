@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { assertEditionEvidence } from "./evidence-gates";
 import { graph } from "@/lib/graph";
 import type { Paper } from "@/lib/schema";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
 import { openRandomizedDoubts, supersededSupport, unsourcedClaimNumbers } from "../../../scripts/reasoning/gate-diagnostics";
 import { readLedger } from "../../../scripts/reasoning/ingestion-ledger";
@@ -103,8 +102,6 @@ describe("argument graph: identity and references", () => {
     }
     for (const c of argumentData.cohorts) if (c.trial && corpus.get(c.trial)?.kind !== "trial") bad.push(`cohort ${c.id} trial ${c.trial}`);
     for (const u of argumentData.consumers) {
-      const tool = DECISION_TOOLS.find(t => t.id === u.tool);
-      if (!tool?.cards.some(card => card.id === u.card)) bad.push(`consumer ${u.tool}#${u.card}`);
       for (const c of u.claims) if (!g.claims.has(c)) bad.push(`consumer ${u.tool}#${u.card} claim ${c}`);
     }
     expect(bad).toEqual([]);
@@ -346,14 +343,6 @@ describe("model inputs", () => {
     const ids = g.inputs.map(i => i.id);
     expect(ids.filter((x, i) => ids.indexOf(x) !== i)).toEqual([]);
     expect(g.inputs.filter(i => g.inputStanding(i).verdict === "missing-claim").map(i => i.id)).toEqual([]);
-  });
-
-  it("names a decision card only where the tool and card exist", () => {
-    const cards = new Set(DECISION_TOOLS.flatMap(t => t.cards.map(c => `${t.id}#${c.id}`)));
-    const tools = new Set(DECISION_TOOLS.map(t => t.id));
-    // A use written `tool#card` names a card. A bare id names a whole model or plan, not a card: a compiled aid takes
-    // its decision model's id, so an input whose use is that model's id is about the model and is not checked here.
-    expect(g.inputs.filter(i => i.use.includes("#") && tools.has(i.use.split("#")[0]) && !cards.has(i.use)).map(i => i.id)).toEqual([]);
   });
 
   it("lets an open defeater on a result reach an input in the same provenance family, not across unrelated slices", () => {
@@ -816,14 +805,6 @@ describe("wave 2 engine", () => {
     }
   });
 
-  it("shows the first-line kidney cancer options without asking for tumour RNA results", () => {
-    const tool = DECISION_TOOLS.find(t => t.id === "rcc-treatment-decision")!;
-    expect(tool.inputs.map(input => input.id)).toEqual(["point", "histology"]);
-    const shown = tool.decide({ point: "advanced-first", histology: "clear-cell" });
-    expect(shown).toHaveLength(4);
-    expect(shown).toContain("opt-rcc-1l-pembrolizumab-axitinib");
-  });
-
   it("keeps subgroup-only readings descriptive and marker associations prognostic", () => {
     for (const result of ["39668137-os-two", "39673779-qol-global", "39772884-os-visceral", "39775763-s5a-m1",
       "39815637-os", "39820749-pfs-liver", "39838118-pcr-positive", "39854662-os-prior", "39903903-ttr-duration", "39952901-pain-bone-c36"]) {
@@ -861,16 +842,6 @@ describe("wave 2 engine", () => {
     }
   });
 
-  it("asks a decision card for a model input only when the card prints a figure", () => {
-    const text = (use: string) => {
-      const [tool, card] = use.split("#");
-      const c = DECISION_TOOLS.find(t => t.id === tool)?.cards.find(x => x.id === card);
-      return c ? [c.title, c.meaning, ...c.quotes.map(q => q.text), ...(c.questions ?? [])].join(" ") : undefined;
-    };
-    const withText = auditPatterns(g, { cardText: text }).gaps.filter(x => x.slot === "model-inputs");
-    for (const gap of withText) expect(statementNumbers(text(gap.subject) ?? "").length, gap.subject).toBeGreaterThan(0);
-    expect(withText.length).toBeLessThan(auditPatterns(g).gaps.filter(x => x.slot === "model-inputs").length);
-  });
 });
 
 describe("dimension scope, liveness and implication", () => {

@@ -1,7 +1,6 @@
 import { CLAIM_INDEX_FILE, packClaims, type ClaimIndex } from "./claim-index";
 import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
 import { REGULATORY_RECORDS, type RegulatoryRecord } from "@/data/reasoning/regulatory";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { graph as corpusGraph } from "@/lib/graph";
 import { routeFor } from "@/lib/kinds";
 import { EXPORT_LICENCE } from "@/lib/csv";
@@ -408,19 +407,12 @@ function exportDecision(g: ArgumentGraph, m: DecisionModel, slice: string, withQ
   };
 }
 
-/** The text a decision-tool card prints, so the pattern audit does not ask a card with no figure for a model input. */
-function cardText(use: string): string | undefined {
-  const [tool, card] = use.split("#");
-  const c = DECISION_TOOLS.find(t => t.id === tool)?.cards.find(x => x.id === card);
-  return c ? [c.title, c.meaning, ...c.quotes.map(q => q.text), ...(c.questions ?? [])].join(" ") : undefined;
-}
-
 function exportAudits(g: ArgumentGraph): ApiAudits {
   const closure = g.citeClosure();
   const coverage = [...g.claims.values()].map(c => ({ claim: c.id, cancer: c.situation.cancer, cells: g.coverageGaps(c) as Record<string, string>[] })).filter(r => r.cells.length);
   const fresh = g.auditTrialFreshness(corpusGraph()).map(r => ({ trial: r.trial, latest: r.latest, status: r.status, detail: r.detail }));
   const cross = g.auditCrossTrialFreshness();
-  const pat = auditPatterns(g, { cardText });
+  const pat = auditPatterns(g);
   const byPattern = { "adjuvant-drug-evidence": 0, "absence-bridge": 0, "decision-card-integrity": 0 } as Record<PatternGap["pattern"], number>;
   for (const gap of pat.gaps) byPattern[gap.pattern]++;
   return {
@@ -664,7 +656,7 @@ export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOp
 
 /** The graph hash and the claims' proof root. The corpus build reuses the corpus lineage context; an edited graph gets its own. */
 function exportProof(g: ArgumentGraph, isCorpus: boolean): ApiProof {
-  const ctx = isCorpus ? corpusLineageContext(g) : buildLineageContext(g, { models: decisionModels, tools: DECISION_TOOLS, corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS });
+  const ctx = isCorpus ? corpusLineageContext(g) : buildLineageContext(g, { models: decisionModels, tools: [], corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS });
   return { graphSha256: computeGraphSha256(g), claimsMerkleRoot: claimProofRoots(g, ctx).merkleRoot, claims: g.claims.size };
 }
 

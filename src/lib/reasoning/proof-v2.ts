@@ -7,7 +7,6 @@ import { agents } from "@/data/interactions";
 import { decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { siteAuxData } from "@/lib/convex-site";
-import { clientTool, DECISION_TOOLS, enumerateAnswers, type DecisionTool } from "@/lib/decision-tools";
 
 const ledger = siteAuxData<{
   papers: Array<{
@@ -20,7 +19,7 @@ const ledger = siteAuxData<{
 }>("recheck/source-snapshots");
 import { graph } from "@/lib/graph";
 import type { ArgumentGraph, CitedResult } from "./argument";
-import { buildLineageContext, pubmedUrl, regulatoryForPassage, traceLineage, walkLineage, type LineageContext } from "./lineage";
+import { buildLineageContext, pubmedUrl, regulatoryForPassage, traceLineage, walkLineage, type LineageContext, type LineageTool } from "./lineage";
 import {
   CYTOTOXIC, PLATINUMS, ANTHRACYCLINES, ANTI_CD20, ANTI_VEGF, BLEEDING_HIGH_RISK_LABELLED, BLEEDING_LABELLED, BTK_INHIBITORS, CARDIAC_LVEF_LABELLED_DRUGS,
   CHECKPOINT_INHIBITORS, CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED,
@@ -51,7 +50,7 @@ const digest = (x: unknown) => sha256Hex(canonicalJson(x));
 let corpus: ReturnType<typeof lineageCorpus> | undefined;
 
 /** Rebuild the statement registry for edited graphs, retaining the public model and trial indices. */
-export function proofContextV2(g: ArgumentGraph, tools: readonly DecisionTool[] = DECISION_TOOLS): LineageContext {
+export function proofContextV2(g: ArgumentGraph, tools: readonly LineageTool[] = []): LineageContext {
   return buildLineageContext(g, { tools, models: decisionModels, regulatory: REGULATORY_RECORDS, corpus: corpus ??= lineageCorpus() });
 }
 
@@ -162,11 +161,11 @@ function resultCells(resultId: string, r: CitedResult["result"]): ResultCell[] {
 /** Only compiler-generated witnesses (or the first matching finite table row) can enter a receipt. */
 export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, cardId: string, ctx = proofContextV2(g)): ProofBundleV2 {
   const target = { kind: "tool-card" as const, toolId, cardId };
+  const tool = ctx.tools.find(t => t.id === toolId);
+  if (!tool) throw new Error(`Decision tool ${toolId} is not available (decision tools removed)`);
   const { output, claims, results, statements, sources, builtFrom } = buildProofBundle(g, target, ctx);
-  const tool = ctx.tools.find(t => t.id === toolId)!;
-  const card = tool.cards.find(c => c.id === cardId)!;
-  const witness = tool.compiled ? tool.compiled.witnesses[cardId] : enumerateAnswers(tool).find(a => tool.decide(a).includes(cardId));
-  if (!witness || !tool.decide(witness).includes(cardId)) throw new Error(`No public witness for ${output.id}`);
+  const card = tool.cards.find(c => c.id === cardId);
+  if (!card) throw new Error(`No card ${cardId} on ${toolId}`);
   const trace = traceLineage(g, target, { context: ctx });
   if (trace.summary.broken.length) throw new Error(`Broken lineage for ${output.id}: ${trace.summary.broken[0].detail}`);
   const dependencies: Record<string, string> = {};
@@ -186,7 +185,6 @@ export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, 
         if (def.status !== "resolved") caveats.set(def.id, { id: def.id, status: def.status, text: def.statement });
       }
     } else if (d.kind === "statement") {
-      // A single normalised statement can appear at multiple URLs or with different raw whitespace.
       const rawSha256 = sha256Hex(d.text);
       const id = `statement:${d.statementId}:${digest([d.url, rawSha256, d.checkedOn])}`;
       if (!seen.has(id)) {
@@ -209,7 +207,6 @@ export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, 
     if (source.url) for (const record of regulatoryForPassage(ctx, source.url, source.text)) {
       if (record.status !== "superseded") dependencies[`regulatory:${record.id}`] = digest(record);
     }
-    // Earlier data cuts are audit dependencies, not current sources. A correction to one travels forward.
     let id: string | undefined = r.id;
     const chain = new Set<string>();
     while (id && !chain.has(id)) {
@@ -222,7 +219,6 @@ export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, 
       id = "supersedes" in row ? row.supersedes : undefined;
     }
   }
-  tool.notes.forEach((text, i) => caveats.set(`note:${i}`, { id: `note:${i}`, status: "note", text }));
   const replay: Replay = {
     quoteCells: card.quotes.map(q => results.flatMap(({ id, pmid }) => {
       const { result } = g.results.get(id)!;
@@ -231,17 +227,16 @@ export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, 
       return (result.source.url ?? pubmedUrl(pmid)) === q.source.url && (text.includes(quote) || quote.includes(text))
         ? resultCells(id, result) : [];
     })),
-    toolId, card, witness, caveats: [...caveats.values()],
-    branchPredicates: { inputs: tool.inputs, logic: clientTool(tool).logic, cardIds: tool.cards.map(c => c.id) },
+    toolId, card: { id: card.id, title: card.title, tone: "info", quotes: [...card.quotes], meaning: "" },
+    witness: {}, caveats: [...caveats.values()],
+    branchPredicates: { inputs: [], logic: { kind: "table", rows: [[0]], table: [0] }, cardIds: tool.cards.map(c => c.id) },
   };
-  const status = tool.compiled?.status(witness)[cardId] ?? { eligibility: "applies", dependsOn: [] };
-  const { text, ordered } = projectRendering(replay, tool.decide(witness), status);
+  const { text, ordered } = projectRendering(replay, [card.id], { eligibility: "applies", dependsOn: [] });
   const body = {
     schemaVersion: "onco.proof.v2" as const, graphSha256: builtFrom.graphSha256,
     output, claims, results, statements, sources, dependencies, sourceLocators, replay,
     rendering: { ...ordered, visibleTextHash: sha256Hex(text) },
   };
-  // A caller editing its JSON receipt must never mutate the compiler's cached program or witness.
   return JSON.parse(JSON.stringify({ ...body, contentRoot: contentRootV2(body) }));
 }
 

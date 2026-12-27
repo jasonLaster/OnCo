@@ -8,7 +8,6 @@ import { POOL_BUNDLE_FORMAT } from "@/lib/pool-bundle";
 import { EntitySchema } from "@/lib/schema";
 import { ArgumentGraph, trialRulesFrom } from "./argument";
 import { RuleSchema, type Rule } from "./criterion";
-import { compileDecisionReport } from "./decision-report-schema";
 import type { Situation } from "./situation";
 
 const APHINITY_NODE_NEG_RULE: Rule = RuleSchema.parse({
@@ -207,15 +206,6 @@ describe("Q2 trial entry-rule caveats", () => {
     const stableTreated = g.compareOptions(model, { ...activeUntreated, cnsMetastasisStatus: ["stable-treated"] });
     expect(stableTreated.options.find(o => o.id === "opt-mnsclc-pembrolizumab")!.trialCaveats.some(c => c.ruleId === "keynote-024-reg-19")).toBe(false);
     expect(stableTreated.options.find(o => o.id === "opt-mnsclc-keynote-189")!.trialCaveats.some(c => c.ruleId === "keynote-189-reg-20")).toBe(false);
-
-    // Compiled cards also carry only their own trial's CNS rule
-    const compiled = compileDecisionReport(g, model, "metastatic-nsclc");
-    const card024 = compiled.cards.find(c => c.optionId === "opt-mnsclc-pembrolizumab")!;
-    const card189 = compiled.cards.find(c => c.optionId === "opt-mnsclc-keynote-189")!;
-    expect(card024.trialRules?.some(r => r.id === "keynote-024-reg-19")).toBe(true);
-    expect(card024.trialRules?.some(r => r.id === "keynote-189-reg-20" || r.id === "keynote-024-189-reg-19")).toBe(false);
-    expect(card189.trialRules?.some(r => r.id === "keynote-189-reg-20")).toBe(true);
-    expect(card189.trialRules?.some(r => r.id === "keynote-024-reg-19" || r.id === "keynote-024-189-reg-19")).toBe(false);
   });
 
   it("scopes KEYNOTE-024 PD-L1 >=50% and tissue rules (reg-7, reg-8, reg-14) away from KEYNOTE-189 cohorts", () => {
@@ -241,15 +231,6 @@ describe("Q2 trial entry-rule caveats", () => {
     expect(kn024Pdl1).toBeDefined();
     expect(kn024Pdl1!.trialId).toBe("keynote-024");
     expect(kn024Pdl1!.trialLabel).toBe("KEYNOTE-024");
-
-    // Compiled cards carry reg-7, reg-8, reg-14 on KEYNOTE-024 only
-    const compiled = compileDecisionReport(g, model, "metastatic-nsclc");
-    const card024 = compiled.cards.find(c => c.optionId === "opt-mnsclc-pembrolizumab")!;
-    const card189 = compiled.cards.find(c => c.optionId === "opt-mnsclc-keynote-189")!;
-    for (const id of ["keynote-024-189-reg-7", "keynote-024-189-reg-8", "keynote-024-189-reg-14"]) {
-      expect(card024.trialRules?.some(r => r.id === id), `card024 should have ${id}`).toBe(true);
-      expect(card189.trialRules?.some(r => r.id === id), `card189 must not have ${id}`).toBe(false);
-    }
   });
 
   it("surfaces traceable ruledOutReasons on HIMALAYA (hcc-stride) for recent variceal bleed and VP4 thrombosis", async () => {
@@ -371,20 +352,7 @@ describe("Q2 trial entry-rule caveats", () => {
     expect(optMatched.trialCaveats.map(c => c.ruleId)).toEqual(["aphinity-cohort-reach"]);
   });
 
-  it("compiles checked trialRules onto CompiledOptionCard for zero-extra-read Explorer evaluation", () => {
-    const model = decisionModels.find(m => m.id === "her2-residual-adjuvant-decision")!;
-    const g = graphWithTrialRules([
-      APHINITY_NODE_NEG_RULE,
-      { ...APHINITY_NODE_NEG_RULE, id: "aphinity-quoted-not-compiled", trust: "quoted" },
-      { ...APHINITY_NODE_NEG_RULE, id: "aphinity-rejected-not-compiled", trust: "rejected" },
-    ]);
-
-    const compiled = compileDecisionReport(g, model, "her2-residual");
-    const hpCard = compiled.cards.find(c => c.optionId === "opt-her2-hp-continuation")!;
-    expect(hpCard.trialRules?.map(r => r.id)).toEqual(["aphinity-reg-12"]);
-  });
-
-  it("automatically loads persisted trial entryRules through argumentGraph() and compileDecisionReport without manual options.trialRules", async () => {
+  it("automatically loads persisted trial entryRules through argumentGraph() without manual options.trialRules", async () => {
     const base = convexEditionBase();
     expect(base).toBeTruthy();
     const aphinity = base!.entities.find(e => e.id === "aphinity" && e.kind === "trial");
@@ -424,10 +392,7 @@ describe("Q2 trial entry-rule caveats", () => {
       vi.resetModules();
       const freshReasoning = await import("@/data/reasoning");
       const freshGraph = freshReasoning.argumentGraph();
-      const freshModel = freshReasoning.decisionModels.find(m => m.id === "her2-residual-adjuvant-decision")!;
-      const compiled = compileDecisionReport(freshGraph, freshModel, "her2-residual");
-      const hpCard = compiled.cards.find(c => c.optionId === "opt-her2-hp-continuation")!;
-      expect(hpCard.trialRules?.map(r => r.id)).toEqual(["aphinity-reg-12"]);
+      expect(freshGraph.trialRulesFor("aphinity").map(r => r.id)).toEqual(["aphinity-reg-12", "aphinity-quoted-ignored"]);
     } finally {
       if (prevOverlay === undefined) delete process.env.ONCO_POOL_OVERLAY;
       else process.env.ONCO_POOL_OVERLAY = prevOverlay;

@@ -1,10 +1,8 @@
 import { safetyAlertsLite, type SafetyOptionLite } from "@/lib/reasoning/workbench-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { COMPILED_DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, isCompiledTool, toolById } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";
 import type { ArgumentGraph, Claim, Endpoint, EvidenceLine } from "./argument";
 import { evaluateDecision, optionSituations, undeclaredBackbones, type DecisionModel, type DecisionOption } from "./decision";
-import { bindingOptions, type CompiledCardBinding } from "./decision-compiler";
 import { evaluateEligibilityLite } from "./eligibility";
 import { interventionKey } from "./intervention";
 import { contextSafetyFindings, QT_MONITORED, safetyRegimens } from "./patient-safety";
@@ -163,18 +161,6 @@ function wordingChecks(g: ArgumentGraph) {
     const args = [...option.argumentsFor, ...option.argumentsAgainst];
     if (onlySurrogates(efficacy(g, option.argumentsFor.map(a => a.claim)))) {
       out.push(check(option.id, ![option.label, ...args.map(a => a.summary)].some(assertsSurvival)));
-    }
-  }
-  for (const tool of COMPILED_DECISION_TOOLS) {
-    const info = tool.compiled!;
-    const model = decisionModels.find(m => m.id === info.model)!;
-    for (const card of tool.cards) {
-      const binding: CompiledCardBinding | undefined = info.cards?.[card.id];
-      const ids = binding ? bindingOptions(binding) : [card.id];
-      const claims = binding?.claims ?? model.options.filter(o => ids.includes(o.id)).flatMap(o => o.argumentsFor.map(a => a.claim));
-      if (onlySurrogates(efficacy(g, claims))) {
-        out.push(check(`${tool.id}/${card.id}`, ![card.title, card.meaning, ...(card.questions ?? []), ...card.quotes.map(q => q.text)].some(assertsSurvival)));
-      }
     }
   }
   return out;
@@ -384,10 +370,6 @@ export function runEvalV9(g: ArgumentGraph = argumentGraph()) {
 
   probe("D", "v9-no-internal-ids-on-board", proseChecks(g));
   probe("D", "v9-repro-browser-server-parity", reproductiveChecks(g));
-  probe("D", "v9-classic-tools-compiled-live", HAND_WRITTEN_DECISION_TOOLS.map(({ id }) => {
-    const served = toolById(id);
-    return check(id, !!served?.compiled && isCompiledTool(served) && COMPILED_DECISION_TOOLS.includes(served));
-  }));
 
   const tracks = V9_TRACKS.map(track => {
     const rows = probes.filter(p => p.track === track);

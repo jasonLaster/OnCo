@@ -1,8 +1,6 @@
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { optionSituations } from "@/lib/reasoning/decision";
-import { bindingModel, bindingOptions, type CompiledCardBinding } from "@/lib/reasoning/decision-compiler";
 import { canonicalJson, computeGraphSha256 } from "@/lib/reasoning/proof";
 import { normalizeSituation } from "@/lib/reasoning/situation";
 import { trialsOfResult } from "@/lib/reasoning/trial-outcomes";
@@ -94,16 +92,7 @@ export function buildManifest() {
     claims: [...i.claim ? [i.claim] : [], ...i.composition ? [i.composition.baseline, ...i.composition.modifiers]
       .flatMap(c => [c.claim, ...c.via.map(v => v.claim)]) : []],
   }));
-  const cards = DECISION_TOOLS.flatMap(tool => tool.cards.map(card => {
-    const id = tool.id + "#" + card.id;
-    const b = tool.compiled?.cards?.[card.id] as CompiledCardBinding | undefined;
-    const model = tool.compiled && bindingModel(tool.compiled, card.id);
-    return {
-      id, options: model ? (b ? bindingOptions(b) : [card.id]).map(o => model + "/" + o) : [],
-      claims: [...b?.claims ?? [], ...card.supportingClaim ? [card.supportingClaim] : [],
-        ...tool.compiled ? [] : g.consumers.filter(u => u.tool + "#" + u.card === id).flatMap(u => u.claims)],
-    };
-  }));
+  const cards: { id: string; options: string[]; claims: string[] }[] = [];
   function reach(claims: Set<string>) {
     const touches = (id: string) => claims.has(id);
     const relevant = options.filter(o => o.claims.some(touches));

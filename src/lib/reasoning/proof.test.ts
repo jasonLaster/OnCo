@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentData, argumentGraph, citableResults, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { ArgumentGraph, type ArgumentData, type CitedResult } from "./argument";
 import { buildLineageContext } from "./lineage";
 import { corpusLineageContext, lineageCorpus } from "./lineage-export";
@@ -37,7 +36,7 @@ function edited(edit: (d: ArgumentData, results: Map<string, CitedResult>) => vo
   const results = new Map(g.results);
   edit(d, results);
   const eg = new ArgumentGraph(d, results, { cancerParents: g.cancerParents });
-  return { eg, ectx: buildLineageContext(eg, { models: decisionModels, tools: DECISION_TOOLS, corpus, regulatory: REGULATORY_RECORDS }) };
+  return { eg, ectx: buildLineageContext(eg, { models: decisionModels, tools: [], corpus, regulatory: REGULATORY_RECORDS }) };
 }
 
 describe("proof: hashing primitives", () => {
@@ -90,8 +89,7 @@ describe("proof: every output of the corpus carries a verified proof", () => {
     expect(all.options.length).toBeGreaterThanOrEqual(370);
     expect(all.inputs.length).toBe(g.inputs.filter(i => i.basis === "claim").length);
     expect(all.inputs.length).toBeGreaterThanOrEqual(788);
-    expect(all.toolCards.length).toBe(DECISION_TOOLS.reduce((n, t) => n + t.cards.length, 0));
-    expect(all.toolCards.length).toBeGreaterThanOrEqual(400);
+    expect(all.toolCards.length).toBe(0);
     // Each root names one output: no two outputs share a proof file.
     expect(new Set(every.map(b => b.merkleRoot)).size).toBe(every.length);
   });
@@ -109,8 +107,7 @@ describe("proof: every output of the corpus carries a verified proof", () => {
   it("reaches a hashed source from every output except a coverage card", () => {
     for (const b of all.claims) expect(b.claims.some(c => c.id === b.output.id), b.output.id).toBe(true);
     for (const b of every) {
-      const gap = b.output.surface === "tool-card" && DECISION_TOOLS.some(t => t.compiled && `${t.id}#${t.compiled.gapCard}` === b.output.id);
-      if (!gap) expect(b.results.length + b.statements.length + b.sources.length, `${b.output.surface} ${b.output.id}`).toBeGreaterThan(0);
+      expect(b.results.length + b.statements.length + b.sources.length, `${b.output.surface} ${b.output.id}`).toBeGreaterThan(0);
     }
     // Every statement a bundle carries is a stored copy whose text still hashes to its identity.
     expect(every.flatMap(b => b.statements).filter(s => !s.storedCopyIntact)).toEqual([]);

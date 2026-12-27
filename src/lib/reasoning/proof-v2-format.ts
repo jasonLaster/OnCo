@@ -1,7 +1,108 @@
-/** Public wire format and verdict policy. Only the portable decision program runs here. */
-import { answerIndex, runProgram, TONE_LABEL } from "../decision-tool-core";
-import type { Answers, CardStatus, ClientTool, ToolCard } from "../decision-tool-core";
+/** Public wire format and verdict policy. Self-contained portable decision program replay. */
 import type { ProofBundle } from "./proof";
+
+export type Answers = Record<string, string>;
+export type CardStatus = { eligibility: "applies" | "undetermined"; dependsOn: string[] };
+export type ToolTone = "surgery" | "watch" | "stop" | "discuss" | "refer" | "info";
+export type ToolCard = {
+  id: string;
+  title: string;
+  tone: ToolTone;
+  quotes: { text: string; grade?: string; source: { label: string; url: string } }[];
+  meaning: string;
+  links?: { label: string; href: string }[];
+  questions?: string[];
+};
+type ToolInput = { id: string; label?: string; options: { value: string; label?: string }[] };
+type EligibilityProgram = {
+  labels: string[];
+  answers: { drugs: string[]; priorUnknown: boolean }[][];
+  options: { card: number; requiresPrior: string[]; branches: { rel: string; fixed: number[] }[]; companion?: true; lead?: { rel: string }[] }[];
+  gapCard?: number;
+  derived?: { from: number[]; size: number; table: number[] }[];
+  inOrder?: true;
+};
+export type ClientTool = {
+  inputs: ToolInput[];
+  logic: { kind: "table"; rows: number[][]; table: number[] } | ({ kind: "program" } & EligibilityProgram);
+};
+
+const TONE_LABEL: Record<ToolTone, string> = {
+  surgery: "Operation recommended",
+  watch: "Follow-up scans",
+  stop: "No follow-up needed",
+  discuss: "For discussion",
+  refer: "Specialist referral",
+  info: "Context",
+};
+
+const APPLIES: CardStatus = { eligibility: "applies", dependsOn: [] };
+const priorMet = (req: string, prior: readonly string[]) => prior.includes(req) || prior.some(p => p.startsWith(`${req}-`));
+const relMatches = (rel: string, offsets: readonly number[], picked: readonly number[]) => picked.every((k, q) => rel[offsets[q] + k] !== "d");
+
+function answerIndex(tool: Pick<ClientTool, "inputs">, a: Answers): number | undefined {
+  let index = 0;
+  for (const i of tool.inputs) {
+    const k = i.options.findIndex(o => o.value === a[i.id]);
+    if (k < 0) return undefined;
+    index = index * i.options.length + k;
+  }
+  return index;
+}
+
+function runProgram(program: EligibilityProgram, inputs: ToolInput[], a: Answers): { card: number; status: CardStatus }[] {
+  const picked = inputs.map(q => q.options.findIndex(o => o.value === a[q.id]));
+  if (picked.some(k => k < 0)) return [];
+  for (const d of program.derived ?? []) picked.push(d.table[d.from.reduce((n, q) => n * inputs[q].options.length + picked[q], 0)]);
+  const widths = [...inputs.map(q => q.options.length), ...(program.derived ?? []).map(d => d.size)];
+  const offsets = widths.map((_, i) => widths.slice(0, i).reduce((n, w) => n + w, 0));
+  const real = picked.slice(0, inputs.length);
+  const prior = [...new Set(real.flatMap((k, q) => program.answers[q][k].drugs))];
+  const unknownPrior = real.map((k, q) => (program.answers[q][k].priorUnknown ? q : -1)).filter(q => q >= 0);
+  type Shown = { card: number; status: CardStatus; at: number };
+  const applies: Shown[] = [], maybe: Shown[] = [], leads: Shown[] = [], trailing: Shown[] = [];
+  for (const [at, o] of program.options.entries()) {
+    if (o.companion) {
+      if (!o.branches.some(b => relMatches(b.rel, offsets, picked))) continue;
+      (o.lead?.some(l => relMatches(l.rel, offsets, picked)) ? leads : trailing).push({ card: o.card, status: APPLIES, at });
+      continue;
+    }
+    let state: "ineligible" | "undetermined" | "applies" = "ineligible";
+    const missing = new Set<number>();
+    for (const b of o.branches) {
+      let contradicted = false;
+      const open: number[] = [];
+      for (let q = 0; q < picked.length; q++) {
+        const r = b.rel[offsets[q] + picked[q]];
+        if (r === "d") { contradicted = true; break; }
+        if (r === "o") open.push(q);
+      }
+      if (contradicted) continue;
+      open.push(...b.fixed);
+      if (!open.length) { state = "applies"; break; }
+      state = "undetermined";
+      open.forEach(x => missing.add(x));
+    }
+    if (state === "ineligible") continue;
+    if (state === "applies") missing.clear();
+    const lacking = o.requiresPrior.filter(req => !priorMet(req, prior));
+    if (lacking.length) {
+      const could = lacking.map(req => unknownPrior.find(q => program.answers[q].some(x => x.drugs.some(d => d === req || d.startsWith(`${req}-`)))));
+      if (could.some(q => q === undefined)) continue;
+      state = "undetermined";
+      could.forEach(q => missing.add(q!));
+    }
+    const dependsOn = [...missing].sort((x, y) => x - y).map(i => program.labels[i]);
+    (state === "applies" ? applies : maybe).push({ card: o.card, status: state === "applies" ? APPLIES : { eligibility: "undetermined", dependsOn }, at });
+  }
+  const strip = (xs: Shown[]) => xs.map(({ card, status }) => ({ card, status }));
+  if (!applies.length && !maybe.length) {
+    const gap = program.gapCard === undefined ? [] : [{ card: program.gapCard, status: APPLIES, at: -1 }];
+    return strip([...leads, ...gap, ...trailing]);
+  }
+  const body = program.inOrder ? [...applies, ...maybe, ...trailing].sort((x, y) => x.at - y.at) : [...applies, ...maybe, ...trailing];
+  return strip([...leads, ...body]);
+}
 
 export type SourceLocator = {
   id: string;

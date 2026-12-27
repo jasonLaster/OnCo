@@ -4,7 +4,6 @@ import { gistTreatment } from "@/data/reasoning/gist-treatment";
 import * as s from "@/data/reasoning/gist-treatment/situations";
 import { graph } from "@/lib/graph";
 import { evaluateDecision, optionSituations } from "./decision";
-import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
 import { evaluateEligibilityLite } from "./eligibility";
 import { interventionDrugs } from "./intervention";
 import { compareOptions } from "./reasoner";
@@ -156,30 +155,13 @@ describe("GIST treatment by mutation and setting", () => {
     }
   });
 
-  it("compiles every option with verbatim evidence, drug identity and distinct arguments on each side", () => {
-    const tool = compileDecisionModelToTool(g, model, {
-      cancerId: "gist", entityIds: [], title: model.title, short: "GIST", lede: model.title, icon: "question",
-      guideline: { label: "GEIS", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10467260/" },
-      questions: distinguishingDimensions(model).map(d => ({
-        id: d, label: d, icon: "question",
-        options: [...DIMENSIONS[d].map(value => ({ value, label: value, set: { [d]: [value] } })), { value: "unknown", label: "Unknown" }],
-      })),
-      unasked: [], toolQuestions: [], notes: [], links: [], asOf: "2026-12-12",
-    });
+  it("gives every option drug identity and distinct arguments on each side", () => {
     for (const o of model.options) {
       const drugs = interventionDrugs(o.intervention);
       expect(drugs, o.id).toHaveLength(1);
       expect(graph().get(drugs[0])?.kind).toBe("drug");
       const against = new Set(o.argumentsAgainst.map(a => a.claim));
       expect(o.argumentsFor.filter(a => against.has(a.claim)), o.id).toEqual([]);
-      const sources = new Set([...o.argumentsFor, ...o.argumentsAgainst].flatMap(a =>
-        g.claims.get(a.claim)!.evidence.map(line => line.quote?.text ?? g.results.get(line.result!)?.result.source.text)));
-      const card = tool.cards.find(c => c.id === o.id)!;
-      expect(card.quotes.length, o.id).toBeGreaterThan(0);
-      for (const q of card.quotes) {
-        expect(sources.has(q.text), o.id).toBe(true);
-        expect(q.source.url).toMatch(/^https:\/\//);
-      }
     }
   });
 });

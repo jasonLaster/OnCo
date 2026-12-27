@@ -14,7 +14,6 @@ import { verifyProofBundleLite } from "@/lib/reasoning/proof-verifier-lite";
 import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";
 import { PaperResultSchema, reviewResultNumbers, type PaperResult } from "@/lib/paper-result";
 import { verifyPaper } from "../../../scripts/reasoning/verify-fulltext-spans";
@@ -911,7 +910,7 @@ function labelGateTable({ g }: Run): V12Observation[] {
 
 const PROOF_TOOL = "pcnsl-treatment-decision", PROOF_CARD = "pcnsl-matrix";
 const proofTool = () => {
-  const tool = DECISION_TOOLS.find(t => t.id === PROOF_TOOL);
+  const tool = undefined as unknown as import("./lineage").LineageTool | undefined;
   requireFixture(tool && tool.cards.some(c => c.id === PROOF_CARD), PROOF_TOOL + "#" + PROOF_CARD);
   return tool;
 };
@@ -1009,7 +1008,7 @@ async function impactClosure({ g, step }: Run): Promise<V12Observation[]> {
 
   const targets = REGULATORY_RECORDS.filter(r => (r.authority + "-" + r.identifier).toLowerCase() === WITHDRAWN);
   requireFixture(targets.length > 0 && targets.every(r => r.status !== "withdrawn"), WITHDRAWN);
-  const dependents = step("v12-impact-closure/regulatory", () => impactOfRegulatoryChange(g, DECISION_TOOLS, WITHDRAWN).cardIds);
+  const dependents = step("v12-impact-closure/regulatory", () => impactOfRegulatoryChange(g, [], WITHDRAWN).cardIds);
   requireFixture(dependents.length > 0, WITHDRAWN + " reaches no card");
   const models = decisionModels.filter(m => dependents.some(id => id.startsWith(m.id + "#")));
   const withdrawn = REGULATORY_RECORDS.map(r => (targets.includes(r) ? { ...r, status: "withdrawn" as const } : r));
@@ -1030,7 +1029,7 @@ async function impactClosure({ g, step }: Run): Promise<V12Observation[]> {
   const tracer = loose(impactModule).traceRegulatoryWithdrawal;
   if (typeof tracer === "function") {
     const trace = tracer as (...args: unknown[]) => unknown;
-    for (const args of [[g, DECISION_TOOLS, targets[0].id], [targets[0].id, g, DECISION_TOOLS]]) {
+    for (const args of [[g, [], targets[0].id], [targets[0].id, g, []]]) {
       try {
         said.push(JSON.stringify(await trace(...args)) ?? "");
         break;

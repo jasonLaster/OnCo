@@ -3,7 +3,7 @@
  * key. Only the question and field descriptions cross the model boundary.
  * Values marked hypothetical belong to the exercise. See docs/evals/EVIDENCE.md.
  */
-import { num, pick, type Decision } from "./decisions";
+import { num, pick, type Decision } from "./scenario-grader";
 
 export const ref = (label: string, id: string) => ({ label, id });
 type Exercise = Omit<Decision, "category" | "sources" | "requireSource" | "references"> & {

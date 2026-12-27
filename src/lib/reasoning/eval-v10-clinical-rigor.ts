@@ -4,7 +4,6 @@ import weights from "@/data/page-weight.json";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { enrolmentEnvelopesWave16 } from "@/data/reasoning/enrolment-envelopes-wave16";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
-import { COMPILED_DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, isCompiledTool, toolById } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";
 import type { ArgumentGraph } from "./argument";
 import { auditContradictions } from "./contradictions";
@@ -276,14 +275,8 @@ function coverage(g: ArgumentGraph) {
 function residual(g: ArgumentGraph) {
   const v6 = runEvalV6(g).checks;
   const breast = runRealWorldEval();
-  // The exact v9 live-route predicate, without rerunning its unrelated board sweeps.
-  const classic = HAND_WRITTEN_DECISION_TOOLS.filter(({ id }) => {
-    const served = toolById(id);
-    return !!served?.compiled && isCompiledTool(served) && COMPILED_DECISION_TOOLS.includes(served);
-  });
   const suites: [string, number, number, number][] = [["v6 longitudinal", v6.filter(c => c.pass).length, v6.length, 270],
     ["Breast Real-World strict", breast.passed, breast.total, 15],
-    ["v9 classic tools live", classic.length, HAND_WRITTEN_DECISION_TOOLS.length, 9],
   ];
   return suites.map(([name, passed, total, floor]) => check(`${name} ${passed}/${total}`, total >= floor && passed === total));
 }

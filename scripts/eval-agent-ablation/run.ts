@@ -11,7 +11,7 @@ import { listTools } from "./mcp-server";
 import { available, conditions, selectedArms, isEvidenceSet, permission, researchLimit, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
 import { createHash, randomUUID } from "node:crypto";
 import { tasks, type Task } from "./tasks";
-import { clinicalCase, decisions, type Decision } from "./decisions";
+import { clinicalCase, decisionPrompt, scoreDecision, type Decision } from "./scenario-grader";
 import { evidence } from "./evidence";
 import { research } from "./research";
 import { briefs } from "./briefs";
@@ -24,7 +24,6 @@ import { charts, chartPrompt, type Chart } from "./charts";
 import { gradeChart, judgePrompt, judgeSystem, readJudgment } from "./chart-grader";
 import { judgment } from "./judgment";
 import { plans } from "./plans";
-import { decisionPrompt, scoreDecision } from "./decision-grader";
 import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
 
 const server = fileURLToPath(new URL("./mcp-server.ts", import.meta.url));
@@ -48,8 +47,8 @@ const response = z.object({
 });
 
 export function selectTasks(set: string, only?: string): (Task | Decision | Chart)[] {
-  const banks = { reversal: reversals, core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex, holdout };
-  if (!Object.hasOwn(banks, set)) throw Error("Choose --set reversal, core, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex or holdout");
+  const banks = { reversal: reversals, core: tasks, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex, holdout };
+  if (!Object.hasOwn(banks, set)) throw Error("Choose --set reversal, core, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex or holdout");
   const bank = banks[set as keyof typeof banks];
   if (only === undefined) return bank;
   const ids = new Set(only.split(",").map(s => s.trim()).filter(Boolean));
@@ -238,12 +237,7 @@ async function main() {
   if (v.unlimited && v.set !== "research") throw Error("Use --unlimited only with --set research");
   const lookups = v.set === "research" && !v.unlimited ? researchLimit : undefined;
   if (v["from-run"] && v.set !== "reversal") {
-    if (v["session-graph"] || v.set !== "decisions" || v.case || v.limit || v.out || process.argv.slice(2).some(arg =>
-      /^--(?:model|arms|concurrency)(=|$)/.test(arg))) throw Error("Use --set decisions --from-run KEY by itself");
-    const report = await (await import("./decision-replay")).fromRun(v["from-run"]);
-    recordEval(report);
-    console.log("Regraded", report.results.length, report.model, "answers", report.summary.table.map(t => [t.arm, t.passed]));
-    return;
+    throw Error("Use --from-run only with --set reversal");
   }
   const model = z.enum(models).parse(v.model);
   if (v.set === "question" || v.set === "question-reserve") {
@@ -292,7 +286,7 @@ async function main() {
   const results: Awaited<ReturnType<typeof runOne>>[] = [];
   let next = 0;
   const meta = { replayOf: v["from-run"], revision: revision.trim(), model, set: v.set, planned: jobs.length, sessionKind: "eval", sessionGraph: v["session-graph"], graphSkill: selected.includes("full-graph"),
-    lookupLimit: lookups, citationPolicy: v.set === "reversal" || v.set === "complex" || v.set === "holdout" || v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
+    lookupLimit: lookups, citationPolicy: v.set === "reversal" || v.set === "complex" || v.set === "holdout" || v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : "task-allowlist" };
   console.log("Output", out);
   if (v.set === "research") console.log("Evidence calls per answer", lookups ?? "unlimited");
   if (runKey) console.error("Eval receipt", runKey);

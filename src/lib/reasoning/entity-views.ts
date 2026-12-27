@@ -1,9 +1,7 @@
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
-import { COMPILED_DECISION_TOOLS, toolById } from "@/lib/decision-tools";
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
-import { compiledModelIds } from "./decision-compiler";
 import { interventionDrugs } from "./intervention";
 import { emptyTierCounts, modelCitations, modelOpenQuestions, projectClaim, type ClaimProjection, type DefeaterRef, type LedgerStep } from "./projection";
 import type { ClosureGap, GradeTier, ResolutionTarget, TrialFreshness } from "./reasoner";
@@ -176,14 +174,8 @@ function build(): Index {
   // A decision model names a drug through its options; an option's unanswered questions are absence claims about it.
   const models: ModelRef[] = [];
   const drugModels = new Map<string, ModelRef[]>();
-  const consumers = g.consumers;
   for (const m of decisionModels) {
-    const cited = new Set(modelCitations(m).claims);
-    // An aid compiled from several models (G4) is the compiled aid of each of them, after any aid of the model's own.
-    const compiledTool = COMPILED_DECISION_TOOLS.find(t => t.compiled?.model === m.id) ?? COMPILED_DECISION_TOOLS.find(t => t.compiled && compiledModelIds(t.compiled).includes(m.id));
-    const toolId = consumers.find(u => u.claims.some(cl => cited.has(cl)))?.tool;
-    const tool = compiledTool ?? (toolId ? toolById(toolId) : undefined);
-    const ref: ModelRef = { id: m.id, title: m.title, cancer: m.situation.cancer, options: m.options.length, ...(tool ? { tool: { id: tool.id, href: `/tools/${tool.id}/`, name: tool.title } } : {}) };
+    const ref: ModelRef = { id: m.id, title: m.title, cancer: m.situation.cancer, options: m.options.length };
     models.push(ref);
     for (const o of m.options) {
       for (const d of interventionDrugs(o.intervention)) push(drugModels, d, ref);

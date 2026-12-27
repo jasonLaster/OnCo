@@ -1,11 +1,17 @@
 import verifiedHeaders from "./lineage-headers.json";
 import { numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
-import type { DecisionTool } from "@/lib/decision-tool-core";
+export type LineageTool = {
+  id: string;
+  asOf: string;
+  cancerId?: string;
+  entityIds?: readonly string[];
+  cards: readonly { id: string; title: string; quotes: readonly { text: string; source: { label: string; url: string } }[]; supportingClaim?: string }[];
+  compiled?: { model: string; gapCard?: string };
+};
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
 import { compositionParts } from "./argument-schema";
 import { resultEstimateNumbers, statementNumbers, type ArgumentGraph, type Claim, type Defeater, type EvidenceLine, type ModelInput } from "./argument";
 import type { DecisionModel, DecisionOption } from "./decision";
-import type { CompiledCardBinding } from "./decision-compiler";
 import type { GradeEntry, GradeTier } from "./reasoner";
 import { describeSituation } from "./situation";
 import { buildStatementRegistry, extractIssuer, hashStatement, regulatoryKey, WITHDRAWAL_ROWS, WITHDRAWAL_TABLE, type StatementRecord, type StatementRegistry } from "./statements";
@@ -194,7 +200,7 @@ export type LineageTrace = { target: LineageTarget; root: LineageNode; summary: 
 
 export type LineageContext = {
   models: readonly DecisionModel[];
-  tools: readonly DecisionTool[];
+  tools: readonly LineageTool[];
   papersByPmid: ReadonlyMap<string, LineagePaperRecord>;
   trialsById: ReadonlyMap<string, LineageTrialRecord>;
   regulatory: readonly RegulatoryRecord[];
@@ -203,7 +209,7 @@ export type LineageContext = {
 
 export type LineageContextInput = {
   models?: readonly DecisionModel[];
-  tools?: readonly DecisionTool[];
+  tools?: readonly LineageTool[];
   corpus?: LineageCorpus;
   regulatory?: readonly RegulatoryRecord[];
   registry?: StatementRegistry;
@@ -629,8 +635,7 @@ class Tracer {
     const card = tool?.cards.find(c => c.id === cardId);
     const compiled = !!tool?.compiled;
     const gapCard = compiled && tool!.compiled!.gapCard === cardId;
-    // An aid compiled from several models (G4) names each card's home model on its binding; the primary otherwise.
-    const home = tool?.compiled ? (tool.compiled.cards?.[cardId] as CompiledCardBinding | undefined)?.model ?? tool.compiled.model : undefined;
+    const home = tool?.compiled?.model;
     const n = this.node("output", depth, {
       kind: "tool-card", toolId, cardId, title: card?.title ?? "", compiled, ...(home ? { model: home } : {}), gapCard,
     }, `${toolId}#${cardId}`);
@@ -645,17 +650,9 @@ class Tracer {
         n.children.push(this.node("output", depth + 1, { kind: "decision-model", modelId: model.id, title: model.title, situation: describeSituation(model.situation) }, model.id));
         return n;
       }
-      // A tool compiled with card specs says where each card comes from: the options it shows (a facet shows its whole
-      // option), or none for a companion; and the claims it rests on as a card. Without specs a card is the option of its id.
-      const binding = tool.compiled.cards?.[cardId] as CompiledCardBinding | undefined;
-      if (tool.compiled.cards && !binding) { this.issue(n, "missing-card", `${toolId} binds no card ${cardId}`); return n; }
-      const shows = binding ? ("option" in binding ? binding.options ?? [binding.option] : []) : [cardId];
-      for (const id of shows) {
-        const option = model.options.find(o => o.id === id);
-        if (!option) { this.issue(n, "missing-option", `${model.id} has no option ${id}`); continue; }
-        n.children.push(this.option(model, option, depth + 1));
-      }
-      for (const c of binding?.claims ?? []) n.children.push(this.claim(c, "card", depth + 1));
+      const option = model.options.find(o => o.id === cardId);
+      if (!option) { this.issue(n, "missing-option", `${model.id} has no option ${cardId}`); return n; }
+      n.children.push(this.option(model, option, depth + 1));
     } else {
       for (const u of this.g.consumers) if (u.tool === toolId && u.card === cardId) for (const c of u.claims) n.children.push(this.claim(c, "card", depth + 1));
     }
@@ -866,7 +863,7 @@ const pct = (a: number, b: number) => (b ? Math.round((1000 * a) / b) / 10 : 100
  * the lineage's completeness and every hop that does not resolve. `keepPerTarget` keeps every summary (large).
  */
 export function auditLineage(
-  g: ArgumentGraph, models: readonly DecisionModel[], tools: readonly DecisionTool[], corpus: LineageCorpus,
+  g: ArgumentGraph, models: readonly DecisionModel[], tools: readonly LineageTool[], corpus: LineageCorpus,
   opts: { regulatory?: readonly RegulatoryRecord[]; registry?: StatementRegistry; keepPerTarget?: boolean; context?: LineageContext } = {},
 ): LineageAudit {
   // A prebuilt context already holds the corpus; `corpus` is then not read again.

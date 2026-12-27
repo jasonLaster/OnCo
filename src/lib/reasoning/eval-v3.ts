@@ -2,11 +2,9 @@ import type { PaperResult } from "@/lib/paper-result";
 // Namespace imports on purpose, as in eval.ts: a probe that calls an API the engine does not have yet fails as that
 // probe, with the name of what is missing, instead of failing the whole run at load time. That is how the v3 baseline
 // was measured on the unchanged engine.
-import { AUDITED_DECISION_TOOLS, DECISION_TOOLS } from "@/lib/decision-tools";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import * as Data from "@/data/reasoning";
 import * as St from "./statements";
-import * as Td from "./tool-differential";
 import { COHORT_ONLY_SLICES, cohortOnlyProblems, priorHistoryProblems } from "./eval-assertions";
 import * as A from "./argument";
 import * as D from "./decision";
@@ -715,34 +713,32 @@ export function runV3Probes(ctx: ProbeContext): void {
   // ===================================================================================================================
   // 11. statement-record-roundtrip (Probe 9)
   // ===================================================================================================================
-  probe("freshness", "statement-record-roundtrip", "Every slice and tool quote hashes into a canonical StatementRecord; mutating one character marks exactly its dependents stale", L => {
-    const reg = St.buildStatementRegistry(g, DECISION_TOOLS);
+  probe("freshness", "statement-record-roundtrip", "Every slice quote hashes into a canonical StatementRecord; mutating one character marks exactly its dependents stale", L => {
+    const reg = St.buildStatementRegistry(g, []);
     L.check(reg.records.length > 0 && reg.quoteCounts.total >= reg.records.length, `${reg.quoteCounts.total} quotes -> ${reg.records.length} statements`);
-    // Pick a statement shared by both a claim and a tool card.
     const shared = reg.records.find(s => {
       const link = reg.links.get(s.id);
-      return link && link.citedByClaims.length > 0 && link.citedByToolCards.length > 0;
+      return link && link.citedByClaims.length > 0;
     });
-    L.check(Boolean(shared), "no statement shared by both a claim and a tool card");
+    L.check(Boolean(shared), "no statement cited by a claim");
     if (shared) {
       const link = reg.links.get(shared.id)!;
       const diff = St.diffStatementSnapshots(reg, { [shared.id]: `${shared.text}!` });
       L.check(diff.changed.length === 1 && diff.changed[0].id === shared.id, `expected 1 changed statement, got ${diff.changed.length}`);
       L.check(link.citedByClaims.every(c => diff.staleClaims.includes(c)), "missing direct citing claim in staleClaims");
-      L.check(link.citedByToolCards.every(c => diff.staleCards.includes(c)), "missing direct citing tool card in staleCards");
       L.check(link.citedByInputs.every(i => diff.staleInputs.includes(i)), "missing direct citing input in staleInputs");
       // Whitespace-only edit leaves nothing stale.
       const ws = St.diffStatementSnapshots(reg, { [shared.id]: `  ${shared.text.replace(/ /g, "  ")}  ` });
       L.check(ws.changed.length === 0 && ws.staleClaims.length === 0 && ws.staleCards.length === 0, "whitespace-only edit marked records stale");
     }
-    L.note(`${reg.quoteCounts.total} quotes -> ${reg.records.length} statements; ${reg.diagnostics.unlinkedToolQuotes.length} unlinked tool quotes`);
+    L.note(`${reg.quoteCounts.total} quotes -> ${reg.records.length} statements`);
   });
 
   // ===================================================================================================================
   // 12. regulatory-chain-replay (Probe 10)
   // ===================================================================================================================
   probe("freshness", "regulatory-chain-replay", "Typed NICE/FDA/EMA regulatory records resolve cleanly, have acyclic supersession, and replay date windows accurately", L => {
-    const reg = St.buildStatementRegistry(g, DECISION_TOOLS);
+    const reg = St.buildStatementRegistry(g, []);
     const audit = St.auditRegulatoryRecords(REGULATORY_RECORDS, reg);
     L.check(REGULATORY_RECORDS.length >= 20, `only ${REGULATORY_RECORDS.length} regulatory records`);
     L.check(audit.problems.length === 0, `regulatory audit problems: ${audit.problems.slice(0, 3).join("; ")}`);
@@ -757,31 +753,5 @@ export function runV3Probes(ctx: ProbeContext): void {
     const empty = St.replayRegulatoryAsOf(REGULATORY_RECORDS, "2026-12-11", "2026-12-11");
     L.check(empty.transitions.length === 0, `empty window returned ${empty.transitions.length} transitions`);
     L.note(`${REGULATORY_RECORDS.length} regulatory records; ${recent.transitions.length} transition(s) since 2026-09-24`);
-  });
-
-  // ===================================================================================================================
-  // 13. decide-vs-model-differential (Probe 11)
-  // ===================================================================================================================
-  probe("decisions", "decide-vs-model-differential", "Every answer combination of all 9 decision tools maps to a valid Situation and diffs decide() against evaluateDecision()", L => {
-    const report = Td.diffAllDecisionTools(g);
-    // Every hand-written aid's id as served, so an aid replaced by its compiled version is still diffed.
-    L.check(report.unadapted.length === 0 && report.tools.length === AUDITED_DECISION_TOOLS.length && report.tools.length >= 9, `covered ${report.tools.length}/${AUDITED_DECISION_TOOLS.length} hand-written tools (${report.unadapted.length} unadapted)`);
-    L.check(report.vectors >= 1000, `only ${report.vectors} answer vectors enumerated`);
-    // The original witnesses are regressions now. Keep exercising the detector with a deliberately
-    // broken copy: a symptom-driven operation and an unconditional discharge must never coexist.
-    const byTool = new Map(report.tools.map(t => [t.toolId, t]));
-    for (const id of ["gallbladder-polyp", "bcc-low-risk-treatment", "incidental-gallbladder-cancer", "breast-surgery-choice", "pancreatic-first-treatment"]) {
-      const result = byTool.get(id);
-      L.check(!!result && !result.mismatches.some(m => m.kind === "shown-ineligible" || m.kind === "contradictory-cards"), `${id}: incompatible routing`);
-    }
-    L.check(byTool.get("breast-surgery-choice")?.byKind["omitted-eligible"] === 0, "breast surgery option omitted");
-    L.check(byTool.get("bcc-low-risk-treatment")?.byKind["omitted-eligible"] === 0, "high-risk BCC option omitted");
-    const polyp = AUDITED_DECISION_TOOLS.find(t => t.id === "gallbladder-polyp")!;
-    const broken = Td.diffToolAgainst({
-      graph: g, models: decisionModels, adapter: Td.TOOL_ADAPTERS[polyp.id]!,
-      tool: { ...polyp, decide: a => a.symptoms === "yes" ? ["symptoms", "no-follow-up"] : polyp.decide(a) },
-    });
-    L.check(broken.byKind["contradictory-cards"] > 0 && broken.byKind["shown-ineligible"] > 0, "injected discharge beside surgery escaped detection");
-    L.note(`${report.tools.length} tools, ${report.vectors} vectors, ${report.mismatches} distinct mismatches (${report.vectorsWithMismatch} vectors with mismatch)`);
   });
 }

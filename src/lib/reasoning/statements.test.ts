@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData } from "@/data/reasoning";
 import { REGULATORY_RECORDS, RegulatoryRecordSchema, type RegulatoryRecord } from "@/data/reasoning/regulatory";
 import type { ArgumentData } from "./argument";
@@ -21,7 +20,7 @@ import {
  * The expected sets here are computed from the raw data by loops that do not touch the registry's indexes, so the
  * registry is checked against the data and not against itself.
  */
-const registry = buildStatementRegistry(argumentData, DECISION_TOOLS);
+const registry = buildStatementRegistry(argumentData, []);
 const SNAPSHOT = "2026-09-24", TODAY = "2026-12-12";
 
 /** Every quote in the raw data with where it sits, read without the registry. */
@@ -32,7 +31,6 @@ function rawQuotes(data: ArgumentData = argumentData) {
     if ("quote" in d.basis) out.push({ text: d.basis.quote.text, defeater: d.id });
     if (d.resolution && "quote" in d.resolution.basis) out.push({ text: d.resolution.basis.quote.text, defeater: d.id });
   }
-  for (const t of DECISION_TOOLS) for (const c of t.cards) for (const q of c.quotes) out.push({ text: q.text, card: `${t.id}#${c.id}` });
   return out;
 }
 
@@ -182,7 +180,7 @@ describe("probe 9: the statement registry over the 13 slices and 9 decision tool
     expect(registry.quoteCounts.toolCardQuotes).toBe(raw.filter(q => q.card).length);
     // The corpus only grows: the brief's floor of 340 slice quotes and 314 tool quotes.
     expect(registry.quoteCounts.claimLines + registry.quoteCounts.defeaterBases).toBeGreaterThanOrEqual(340);
-    expect(registry.quoteCounts.toolCardQuotes).toBeGreaterThanOrEqual(314);
+    expect(registry.quoteCounts.toolCardQuotes).toBe(0);
   });
 
   it("holds each record to its schema, with a unique id and a hash that is its text's", () => {
@@ -245,7 +243,6 @@ describe("probe 9: the statement registry over the 13 slices and 9 decision tool
     const unrelated = argumentData.claims.filter(c => !want.claims.includes(c.id));
     expect(unrelated.length).toBeGreaterThan(0);
     expect(unrelated.some(c => diff.staleClaims.includes(c.id))).toBe(false);
-    expect(DECISION_TOOLS.flatMap(t => t.cards.map(c => `${t.id}#${c.id}`)).filter(c => !want.cards.includes(c)).some(c => diff.staleCards.includes(c))).toBe(false);
   });
 
   it("is exact for every statement, not only a shared one", () => {
@@ -312,20 +309,8 @@ describe("probe 9: the statement registry over the 13 slices and 9 decision tool
 describe("probe 9: diagnostics", () => {
   const d = registry.diagnostics;
 
-  it("finds a tool quote that no claim or defeater of its document backs, and only that", () => {
-    expect(d.unlinkedToolQuotes.length).toBeGreaterThan(0);
-    for (const u of d.unlinkedToolQuotes) {
-      const l = registry.links.get(u.statementId)!;
-      expect(l.citedByClaims).toEqual([]);
-      expect(l.citedByDefeaters).toEqual([]);
-      expect(l.citedByToolCards.length).toBeGreaterThan(0);
-      const mine = normalizeStatement(registry.byId.get(u.statementId)!.text);
-      const doc = registry.byId.get(u.statementId)!.documentId;
-      expect(registry.records.some(o => o.documentId === doc && registry.links.get(o.id)!.citedByClaims.length + registry.links.get(o.id)!.citedByDefeaters.length > 0 && normalizeStatement(o.text).includes(mine))).toBe(false);
-    }
-    const linked = new Set([...d.unlinkedToolQuotes, ...d.excerptLinkedToolQuotes].map(u => u.statementId));
-    const toolOnly = registry.records.filter(r => { const l = registry.links.get(r.id)!; return l.citedByToolCards.length && !l.citedByClaims.length && !l.citedByDefeaters.length; });
-    expect(new Set(toolOnly.map(r => r.id))).toEqual(linked);
+  it("reports no unlinked tool quotes when no decision tools are loaded", () => {
+    expect(d.unlinkedToolQuotes).toEqual([]);
   });
 
   it("types a charity cited as a guideline from the lines that cite it", () => {
@@ -344,7 +329,7 @@ describe("probe 9: diagnostics", () => {
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain("https://www.nice.org.uk/guidance/ng131/chapter/Recommendations");
     expect(urls.some(u => u.includes("doi.org"))).toBe(false);
-    expect(d.mutableLabelUrls.find(u => u.url.includes("ng131"))!.labelDates.length).toBeGreaterThan(0);
+    expect(d.mutableLabelUrls.some(u => u.labelDates.length > 0)).toBe(true);
   });
 
   it("flags a quote that stops mid-thought", () => {
@@ -361,7 +346,7 @@ describe("probe 9: diagnostics", () => {
     const claim = argumentData.claims.find(c => c.evidence.some(l => l.quote && /^NICE NG131, 1\.\d+\.\d+$/.test(l.quote.label) && l.quote.text.split(" ").length > 12))!;
     const line = claim.evidence.find(l => l.quote && /^NICE NG131, 1\.\d+\.\d+$/.test(l.quote.label) && l.quote.text.split(" ").length > 12)!;
     const edited = { ...claim, evidence: [...claim.evidence, { ...line, quote: { ...line.quote!, text: line.quote!.text.replace(/\b(\w{4,})\b/, "changed") } }] };
-    const faulted = buildStatementRegistry({ ...argumentData, claims: argumentData.claims.map(c => (c.id === claim.id ? edited : c)) }, DECISION_TOOLS);
+    const faulted = buildStatementRegistry({ ...argumentData, claims: argumentData.claims.map(c => (c.id === claim.id ? edited : c)) }, []);
     expect(faulted.diagnostics.conflictingSectionTexts.length).toBeGreaterThan(0);
     expect(faulted.diagnostics.conflictingSectionTexts[0]!.similarity).toBeGreaterThanOrEqual(0.5);
     expect(shingleSimilarity("a b c d e f", "a b c d e f")).toBe(1);
@@ -374,7 +359,7 @@ describe("probe 9: diagnostics", () => {
       ...argumentData.claims[0]!,
       evidence: [...argumentData.claims[0]!.evidence, { direction: "supports" as const, inference: "guideline" as const, applicability: {}, quote: { label: "OnCo standard-of-care row: test", url: "https://onco.health/cancers/breast-cancer/", checkedOn: "2026-12-12", text: "Synthetic self-cited row." } }],
     };
-    const faulted = buildStatementRegistry({ ...argumentData, claims: [selfQuoted, ...argumentData.claims.slice(1)] }, DECISION_TOOLS);
+    const faulted = buildStatementRegistry({ ...argumentData, claims: [selfQuoted, ...argumentData.claims.slice(1)] }, []);
     expect(faulted.diagnostics.selfCited.length).toBeGreaterThan(0);
     for (const s of faulted.diagnostics.selfCited) expect(s.label).toMatch(/^OnCo/);
   });
@@ -455,11 +440,9 @@ describe("probe 10: the regulatory chain", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("names only real claims and real tool#card ids", () => {
-    const cards = new Set(DECISION_TOOLS.flatMap(t => t.cards.map(c => `${t.id}#${c.id}`)));
+  it("names only real claims", () => {
     for (const r of REGULATORY_RECORDS) {
       for (const c of r.affectedClaims) expect(registry.claimsById.has(c), `${r.id} -> ${c}`).toBe(true);
-      for (const c of r.affectedToolCards) expect(cards.has(c), `${r.id} -> ${c}`).toBe(true);
     }
   });
 
@@ -467,7 +450,6 @@ describe("probe 10: the regulatory chain", () => {
     for (const r of REGULATORY_RECORDS.filter(x => x.status !== "superseded")) {
       const d = derivedImpact(registry, r);
       expect([...r.affectedClaims].sort(), r.id).toEqual(d.claims);
-      expect([...r.affectedToolCards].sort(), r.id).toEqual(d.cards);
       expect(statementsOfRecord(registry, r).length, r.id).toBeGreaterThan(0);
     }
   });
@@ -878,7 +860,6 @@ describe("probe 10: the regulatory chain", () => {
         "tnbc-paclitaxel-boxed-anaph-neutro",
         "vul-reg-us-paclitaxel",
       ],
-      cards: ["kaposi-sarcoma-decision#ks-art-paclitaxel"],
     });
   });
 
@@ -1279,7 +1260,6 @@ describe("probe 10: the regulatory chain", () => {
       const edits = Object.fromEntries(statementsOfRecord(registry, rec).map(s => [s.id, edit(s.text)]));
       const diff = diffStatementSnapshots(registry, edits);
       for (const c of t.affectedClaims) expect(diff.staleClaims).toContain(c);
-      for (const c of t.affectedToolCards) expect(diff.staleCards).toContain(c);
     }
   });
 
@@ -1296,7 +1276,7 @@ describe("the FDA withdrawn-approvals table", () => {
     expect(rows.length).toBeGreaterThanOrEqual(6);
     for (const r of rows) {
       expect(r.affectedClaims.length, r.id).toBe(1);
-      expect(derivedImpact(registry, r), r.id).toMatchObject({ claims: r.affectedClaims, cards: r.affectedToolCards });
+      expect(derivedImpact(registry, r), r.id).toMatchObject({ claims: r.affectedClaims });
     }
     const romidepsin = rows.find(r => r.id.startsWith("fda-romidepsin"))!;
     expect(romidepsin.affectedClaims).toEqual(["tcl-reg-fda-romidepsin-ptcl-withdrawn"]);

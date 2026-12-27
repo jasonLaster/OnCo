@@ -5,7 +5,7 @@
  * See docs/evals/TRANSFER.md for source locations and design limits.
  */
 import { bank, ref } from "./evidence";
-import { num, pick } from "./decisions";
+import { num, pick } from "./scenario-grader";
 
 const unknown = (label: string, decimals = 2) => ({ label, decimals });
 const perThousand = (n: number) => 1000 * n / 36028;

@@ -4,7 +4,6 @@ import { REGULATORY_RECORDS, type RegulatoryRecord } from "@/data/reasoning/regu
 import { regionalApprovals, type RegionalEntry } from "@/data/regional-approvals";
 import { matchReasoningForQuestion } from "@/lib/ask-reasoning";
 import { graph } from "@/lib/graph";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { ArgumentGraph, type ArgumentData, type CitedResult, type Claim, type EvidenceLine } from "./argument";
 import { buildReasoningAskIndex, type ReasoningCorpus } from "./ask-reasoning-build";
 import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type OptionEvaluation } from "./decision";
@@ -642,7 +641,7 @@ function withSpan(g: ArgumentGraph, resultId: string, text: string) {
   const results = new Map(g.results);
   results.set(resultId, { ...cited, result: { ...cited.result, source: { ...cited.result.source, text } } } as CitedResult);
   const eg = new ArgumentGraph(d, results, { cancerParents: g.cancerParents });
-  return { eg, ectx: buildLineageContext(eg, { models: decisionModels, tools: DECISION_TOOLS, corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS }) };
+  return { eg, ectx: buildLineageContext(eg, { models: decisionModels, tools: [], corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS }) };
 }
 
 function runProof(g: ArgumentGraph, opts: V7Options, add: (c: V7Check) => void): void {

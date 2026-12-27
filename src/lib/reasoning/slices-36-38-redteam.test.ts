@@ -3,13 +3,11 @@ import { describe, expect, it } from "vitest";
 import { paperResults } from "@/data/paper-results";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";
 import { PaperResultSchema, unsourcedNumbers } from "@/lib/paper-result";
 import { runFreshnessRatchet } from "../../../scripts/reasoning/check-freshness-ratchet";
 import { allowedNumbers, statementNumbers } from "./argument";
 import { auditContradictions } from "./contradictions";
-import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
 import { evaluateDecision } from "./decision";
 import { auditLineage } from "./lineage";
 import { lineageCorpus } from "./lineage-export";
@@ -80,19 +78,8 @@ describe("Treatment evidence for metastatic colorectal cancer, AML, MDS and SCLC
     for (const id of ["commands", "medalist"]) expect(g.claims.get("mds-" + id + "-transfusions")?.situation.cancer).toBe("mds-lower-risk");
   });
 
-  it("offers quotable historical evidence on both limited-stage cards and retains uncertainty about MRI", () => {
-    // Exercise the real card compiler without registering a new tool or changing its questions.
-    const compiled = compileDecisionModelToTool(g, sclc, {
-      cancerId: "sclc", entityIds: ["sclc"], title: sclc.title, short: "SCLC", lede: sclc.title, icon: "compass",
-      guideline: { label: "Aupérin", url: "https://pubmed.ncbi.nlm.nih.gov/10441603/" },
-      questions: [{ id: "prior", icon: "clock", label: "Prior induction", options: [
-        { value: "given", label: "Given", drugs: ["atezolizumab", "carboplatin", "etoposide"] }, { value: "none", label: "None" },
-      ] }],
-      unasked: distinguishingDimensions(sclc).map(dimension => ({ dimension, label: dimension, reason: "Only the evidence on each card is under test." })),
-      toolQuestions: [], notes: [], links: [], asOf: "2026-12-11",
-    });
+  it("offers quotable historical evidence on both limited-stage options and retains uncertainty about MRI", () => {
     for (const id of ["sclc-limited-pci-with-mri", "sclc-limited-mri"]) {
-      expect(compiled.cards.find(card => card.id === id)?.quotes[0].source.url).toContain("10441603");
       const o = option(id);
       expect([...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim)).toContain("sclc-auperin-os");
       expect(o.uncertainties).toContain("sclc-limited-pci-survival-gap");
@@ -155,7 +142,7 @@ describe("Treatment evidence for metastatic colorectal cancer, AML, MDS and SCLC
     const variant = "Slices 36–38 regression test";
     const review = measureCheck("audit-contradictions", variant, () => auditContradictions(g, decisionModels, REGULATORY_RECORDS, corpus));
     expect(review.findings.filter(f => f.category === "dual-side-claim")).toEqual([]);
-    const audit = measureCheck("trace-lineage", variant, () => auditLineage(g, decisionModels, DECISION_TOOLS, lineageCorpus(), { regulatory: REGULATORY_RECORDS }));
+    const audit = measureCheck("trace-lineage", variant, () => auditLineage(g, decisionModels, [], lineageCorpus(), { regulatory: REGULATORY_RECORDS }));
     expect(audit.broken).toEqual([]);
     expect(measureCheck("check-freshness-ratchet", variant, () => runFreshnessRatchet(g, corpus))).toMatchObject({ stale: 0, mixed: 0 });
   });

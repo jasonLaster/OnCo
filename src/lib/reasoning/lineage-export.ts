@@ -1,7 +1,6 @@
 import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { EXPORT_LICENCE } from "@/lib/csv";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { graph as corpusGraph } from "@/lib/graph";
 import type { ArgumentGraph } from "./argument";
 import {
@@ -38,7 +37,7 @@ export function lineageCorpus(): LineageCorpus {
 let ctxCache: LineageContext | undefined;
 /** The lineage context over the whole corpus: every decision model and tool, the paper and trial records, the regulatory chain. */
 export function corpusLineageContext(g: ArgumentGraph = argumentGraph()): LineageContext {
-  return (ctxCache ??= buildLineageContext(g, { models: decisionModels, tools: DECISION_TOOLS, corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS }));
+  return (ctxCache ??= buildLineageContext(g, { models: decisionModels, tools: [], corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS }));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

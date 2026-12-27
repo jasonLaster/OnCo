@@ -163,11 +163,6 @@ export const RUNTIME_INPUT_DECLARATIONS: readonly RuntimeInputDeclaration[] = [
     rationale: "Reads src/data/spikes/*-papers.ts listing and src/lib/evidence-papers.ts.",
   },
   {
-    module: "src/lib/reasoning/decision-compiler.test.ts",
-    globs: ["src/lib/decision-tool-core.ts"],
-    rationale: "Reads src/lib/decision-tool-core.ts source to verify import boundary.",
-  },
-  {
     module: "src/data/ucsf-breast-trials.test.ts",
     globs: ["docs/audits/ucsf-breast-*.csv"],
     rationale: "Reads docs/audits/ucsf-breast-<AUDIT_DATE>.csv audit table.",

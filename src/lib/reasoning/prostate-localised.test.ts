@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { prostateLocalisedTool as tool } from "@/data/decision-tools/prostate-localised";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { evaluateDecision } from "./decision";
 import type { Situation } from "./situation";
@@ -31,21 +30,5 @@ describe("initial management of localised prostate cancer", () => {
       expect(graph.impactOfResult(latest).cards).toContain("prostate-localised#protect-survival");
     }
     expect(graph.standing("prostate-protect-deaths").independentCohorts).toBe(1);
-  });
-
-  it("links every card and inventories its numeric values independently of the claim text", () => {
-    for (const card of tool.cards) {
-      const consumer = graph.consumers.find(c => c.tool === tool.id && c.card === card.id)!;
-      const inputs = graph.inputs.filter(i => i.use === `${tool.id}#${card.id}`);
-      expect(consumer, card.id).toBeDefined();
-      for (const input of inputs) if (input.claim) expect(consumer.claims).toContain(input.claim);
-      // Skip citation locators, including recommendation 1.3.14, but retain stages, grades and question times.
-      const text = [card.title, card.meaning, ...(card.questions ?? []), ...card.quotes.flatMap(q => [q.text, q.grade])]
-        .join(" ").replace(/\b(?:NG131|(?:box|table) \d+|recommendation \d+\.\d+\.\d+)\b/gi, "")
-        .replace(/(\d),(?=\d{3}\b)/g, "$1");
-      const values = new Set(inputs.flatMap(i => i.values));
-      const missing = (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number).filter(n => !values.has(n));
-      expect(missing, card.id).toEqual([]);
-    }
   });
 });

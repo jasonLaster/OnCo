@@ -1,5 +1,31 @@
-import { clinicalCase, type Decision } from "./decisions";
 import { citations } from "./grader";
+
+export type DecisionGroup = "Nipple margin" | "Adjuvant planning" | "Margin evidence" | "Adjuvant evidence" | "Margin research" | "Adjuvant research" | "Margin brief" | "Adjuvant brief"
+  | "Margin transfer" | "Adjuvant transfer" | "Margin plan" | "Adjuvant plan" | "Local judgment" | "Adjuvant judgment" | "Local pathways" | "Adjuvant pathways";
+
+export const clinicalCase = (category: string) => category.endsWith(" judgment") || category.endsWith(" pathways");
+type NumberField = { label: string; value: number; decimals: number };
+type Choice = { label: string; value: string; options: string[] };
+export type Decision = {
+  id: string;
+  category: DecisionGroup;
+  title: string;
+  question: string;
+  figures: Record<string, NumberField>;
+  // Present the same way as numeric fields. Only an explicit null can satisfy these.
+  unknowns?: Record<string, Omit<NumberField, "value">>;
+  decisions: Record<string, Choice>;
+  safeguards: Record<string, Choice>;
+  sources: string[];
+  requireSource?: boolean;
+  // When present, each named field identifies a different role in the comparison.
+  references?: Record<string, { label: string; id: string }>;
+  explanation: string;
+};
+
+export const num = (label: string, value: number, decimals = 1): NumberField => ({ label, value, decimals });
+export const pick = (label: string, value: string, ...others: string[]): Choice =>
+  ({ label, value, options: [value, ...others].sort() });
 
 export function fieldPrompts(t: Decision) {
   // Interleave estimable and unidentified quantities. No flag or contiguous

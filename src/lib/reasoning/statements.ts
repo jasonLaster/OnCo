@@ -1,7 +1,11 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { ArgumentData, ArgumentGraph, Claim, Defeater, ModelInput } from "./argument";
-import type { DecisionTool } from "@/lib/decision-tools";
+export type ToolLike = {
+  id: string;
+  asOf: string;
+  cards: readonly { id: string; quotes: readonly { text: string; source: { label: string; url: string } }[] }[];
+};
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
 
 /**
@@ -261,7 +265,7 @@ type RawQuote = {
 };
 
 /** Every quote in the argument graph and the decision tools, in a fixed order: claims, defeaters, tools. */
-export function collectQuotes(graph: GraphLike | ArgumentGraph, tools: readonly DecisionTool[]): RawQuote[] {
+export function collectQuotes(graph: GraphLike | ArgumentGraph, tools: readonly ToolLike[] = []): RawQuote[] {
   const out: RawQuote[] = [];
   for (const c of claimsOf(graph)) {
     for (const l of c.evidence) if (l.quote) out.push({ where: "claim", owner: c.id, ...l.quote, inference: l.inference });
@@ -308,7 +312,7 @@ export function truncationReasons(text: string): string[] {
  * Build the registry. A statement is its normalised text: the same words quoted under two labels, or read from a DOI
  * and its PMC copy, are one statement with two labels or a mirror.
  */
-export function buildStatementRegistry(graph: GraphLike | ArgumentGraph, tools: readonly DecisionTool[]): StatementRegistry {
+export function buildStatementRegistry(graph: GraphLike | ArgumentGraph, tools: readonly ToolLike[] = []): StatementRegistry {
   const quotes = collectQuotes(graph, tools);
   // A statement's id, URL, section and checked date come from its quotes. Read in the order the data lists them, the
   // first quote of a statement decided, so reading the claims in another order moved ids. Read in this order, which no
@@ -765,7 +769,9 @@ export function auditRegulatoryRecords(records: readonly RegulatoryRecord[], reg
     if (r.status === "superseded" && !successors.has(r.id)) problems.push(`${r.id}: superseded, but no record supersedes it`);
     if (r.effectiveDate && dateSpan(r.effectiveDate).first > r.checkedOn) problems.push(`${r.id}: effective ${r.effectiveDate}, after it was read (${r.checkedOn})`);
     for (const c of r.affectedClaims) if (!registry.claimsById.has(c)) problems.push(`${r.id}: affected claim ${c} does not exist`);
-    for (const c of r.affectedToolCards) if (!registry.toolCardIds.has(c)) problems.push(`${r.id}: affected card ${c} does not exist`);
+    if (registry.toolCardIds.size) {
+      for (const c of r.affectedToolCards) if (!registry.toolCardIds.has(c)) problems.push(`${r.id}: affected card ${c} does not exist`);
+    }
   }
   const heads = records.filter(r => r.status !== "superseded");
   for (const r of records) {
@@ -779,7 +785,7 @@ export function auditRegulatoryRecords(records: readonly RegulatoryRecord[], reg
     const same = (a: readonly string[], b: readonly string[]) => a.length === b.length && [...a].sort().every((x, i) => x === [...b].sort()[i]);
     if (!d.claims.length && !d.cards.length) problems.push(`${r.id}: no statement in the registry quotes ${r.url}`);
     if (!same(r.affectedClaims, d.claims)) problems.push(`${r.id}: affectedClaims differ from the registry (missing ${d.claims.filter(c => !r.affectedClaims.includes(c)).join(", ") || "none"}; extra ${r.affectedClaims.filter(c => !d.claims.includes(c)).join(", ") || "none"})`);
-    if (!same(r.affectedToolCards, d.cards)) problems.push(`${r.id}: affectedToolCards differ from the registry (missing ${d.cards.filter(c => !r.affectedToolCards.includes(c)).join(", ") || "none"}; extra ${r.affectedToolCards.filter(c => !d.cards.includes(c)).join(", ") || "none"})`);
+    if (registry.toolCardIds.size && !same(r.affectedToolCards, d.cards)) problems.push(`${r.id}: affectedToolCards differ from the registry (missing ${d.cards.filter(c => !r.affectedToolCards.includes(c)).join(", ") || "none"}; extra ${r.affectedToolCards.filter(c => !d.cards.includes(c)).join(", ") || "none"})`);
     if (d.checkedOn && r.checkedOn !== d.checkedOn) problems.push(`${r.id}: checkedOn ${r.checkedOn}, but its latest quote was read ${d.checkedOn}`);
   }
   const owned = new Set(heads.flatMap(r => statementsOfRecord(registry, r).map(st => st.id)));

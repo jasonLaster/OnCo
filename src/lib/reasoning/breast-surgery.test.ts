@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { breastSurgeryChoiceTool } from "@/data/decision-tools/breast-surgery-choice";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { breastSurgery } from "@/data/reasoning/breast-surgery";
 import { evaluateDecision } from "./decision";
@@ -12,8 +11,7 @@ const options = (s: Omit<Situation, "cancer">) =>
   evaluateDecision(graph, model, { cancer: "breast-cancer", ...s }).filter(o => o.applies).map(o => o.id);
 
 describe("breast surgery choice", () => {
-  it("maps every card once and keeps every numerical claim on its own card", () => {
-    expect(breastSurgery.consumers.map(c => c.card).sort()).toEqual(breastSurgeryChoiceTool.cards.map(c => c.id).sort());
+  it("keeps every numerical claim on its own consumer card", () => {
     for (const input of breastSurgery.inputs.filter(i => i.claim)) {
       const consumer = breastSurgery.consumers.find(c => input.use === `${c.tool}#${c.card}`);
       expect(consumer?.claims).toContain(input.claim);

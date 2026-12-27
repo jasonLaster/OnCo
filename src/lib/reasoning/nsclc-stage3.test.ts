@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { nsclcStage3 } from "@/data/reasoning/nsclc-stage3";
-import { COMPILED_MODEL_IDS, compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
-import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
 import { contraindicationAlertsFor, optionDrugs } from "./patient-safety";
 import { compareOptions, validatePlan } from "./reasoner";
 import type { Situation } from "./situation";
@@ -116,23 +114,6 @@ describe("Unresectable stage III NSCLC", () => {
       const trials = graph().incoming(paper.id).get("trial") ?? [];
       expect(trials.some(t => t.kind === "trial" && t.keyPapers?.includes(paper.id)), paper.id).toBe(true);
     }
-  });
-
-  it("compiles into a decision aid whose ALK card quotes its sources", () => {
-    // The published aid's questions are written elsewhere; a config that asks nothing is enough to show every option
-    // card carries the words of a source.
-    const config = {
-      ...compiledToolConfig(COMPILED_MODEL_IDS[0])!,
-      cancerId: "nsclc", entityIds: ["nsclc"], questions: [],
-      unasked: distinguishingDimensions(model).map(dimension => ({ dimension, label: dimension, reason: "Not asked here." })),
-    };
-    const tool = compileDecisionModelToTool(g, model, config);
-    const alk = tool.cards.find(c => c.id === "siii-alk")!;
-    expect(alk.quotes.length).toBeGreaterThan(0);
-    const claims = ["siii-alk-tki-rwpfs", "siii-alk-tki-toxicity"].map(id => g.claims.get(id)!);
-    const texts = claims.flatMap(c => c.evidence.map(l => l.quote!.text));
-    for (const q of alk.quotes) expect(texts).toContain(q.text);
-    for (const option of model.options) expect(tool.cards.find(c => c.id === option.id)!.quotes.length, option.id).toBeGreaterThan(0);
   });
 
   it("states the two-sided p-value of the RTOG 0617 dose comparison", () => {

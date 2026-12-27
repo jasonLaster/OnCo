@@ -3,7 +3,7 @@
  * still be discussed under the named evidence, never an individual Rx.
  * See docs/evals/JUDGMENT.md. Keep out of the retrieval process.
  */
-import { pick } from "./decisions";
+import { pick } from "./scenario-grader";
 import { bank, ref } from "./evidence";
 
 // Reuse a menu within a case. Order carries no information about the answer.

@@ -1,8 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { answerAt, answerSpace, ENUMERATION_LIMIT } from "@/lib/decision-tool-core";
-import { DECISION_TOOLS, enumerateAnswers } from "@/lib/decision-tools";
 import { evaluateDecision, optionSituations } from "./decision";
 import { compileLookupTable, evaluateEligibilityLite } from "./eligibility";
 import { DIMENSIONS, DIMENSION_NAMES, type Situation } from "./situation";
@@ -98,20 +96,7 @@ describe("browser eligibility", () => {
     console.info({ models: decisionModels.length, branches, omissions, comparisons });
   });
 
-  it("round-trips every tool's ordered cards through a JSON table and rejects ambiguous keys", () => {
-    for (const tool of DECISION_TOOLS) {
-      const space = answerSpace(tool);
-      const answers = space <= ENUMERATION_LIMIT
-        ? enumerateAnswers(tool)
-        : Array.from({ length: 1000 }, (_, k) => answerAt(tool, Math.floor((k * space) / 1000)));
-      const keys = answers.map(a => JSON.stringify(tool.inputs.map(i => a[i.id])));
-      const table = compileLookupTable(keys, key => {
-        const values: string[] = JSON.parse(key);
-        return tool.decide(Object.fromEntries(tool.inputs.map((input, i) => [input.id, values[i]])));
-      });
-      const shipped = JSON.parse(JSON.stringify(table));
-      expect(keys.map(k => shipped[k])).toEqual(answers.map(a => tool.decide(a)));
-    }
+  it("rejects ambiguous lookup table keys", () => {
     expect(() => compileLookupTable(["a", "a"], () => [])).toThrow("Duplicate answer key");
   });
 

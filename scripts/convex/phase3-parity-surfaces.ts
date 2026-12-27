@@ -39,7 +39,6 @@ import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { askHarness } from "@/lib/ask-harness";
 import { answerQuestion } from "@/lib/ask-pipeline";
 import { matchReasoningForQuestion, type ReasoningAskIndex, type ReasoningCard } from "@/lib/ask-reasoning";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";
 import type { PaperResult } from "@/lib/paper-result";
 import { buildReasoningApi, reasoningApiFiles } from "@/lib/reasoning/api-export";
@@ -423,7 +422,7 @@ async function payloads() {
     c => { const api = buildReasoningApi(c.g, { proofs: true }); return { counts: api.index.counts, tiers: api.index.tiers, proof: api.index.proof }; });
 
   // /api/v1/reasoning/lineage/: every decision's and every slice's claims traced to their sources.
-  const lineage = (c: Copy) => buildLineageContext(c.g, { models: c.models, tools: DECISION_TOOLS, corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS });
+  const lineage = (c: Copy) => buildLineageContext(c.g, { models: c.models, tools: [], corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS });
   await surface("payloads", "lineage files", c => {
     const ctx = lineage(c);
     return [

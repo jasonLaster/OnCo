@@ -17,7 +17,6 @@
 import { recordEval } from "../evals/capture";
 import { argumentData } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
-import { DECISION_TOOLS } from "@/lib/decision-tools";
 import {
   auditRegulatoryRecords, buildStatementRegistry, hashStatement, replayRegulatoryAsOf, StatementRecordSchema,
   type StatementDiagnostics,
@@ -29,7 +28,7 @@ const current = arg("--current", "2026-12-11")!;
 const list = arg("--list");
 const strict = process.argv.includes("--strict");
 
-const registry = buildStatementRegistry(argumentData, DECISION_TOOLS);
+const registry = buildStatementRegistry(argumentData, []);
 const hard: string[] = [];
 
 // ---- the registry itself
@@ -57,7 +56,6 @@ row("claim evidence lines", q.claimLines);
 row("defeater bases", q.defeaterBases);
 row("defeater resolutions", q.defeaterResolutions);
 row("slice quotes (claims + defeaters)", q.claimLines + q.defeaterBases + q.defeaterResolutions);
-row("decision-tool card quotes", `${q.toolCardQuotes} across ${DECISION_TOOLS.length} tools, ${DECISION_TOOLS.reduce((n, t) => n + t.cards.length, 0)} cards`);
 row("all quotes", q.total);
 row("distinct statements (by content)", `${registry.records.length}  (${q.total - registry.records.length} repeats folded)`);
 row("statements with a mirror URL", [...registry.links.values()].filter(l => l.mirrors.length).length);

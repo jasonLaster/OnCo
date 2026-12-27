@@ -430,7 +430,7 @@ describe("public input projections", () => {
     const { clinicalPrompt, clinicalSource } = await import("../../packages/convex-explorer/src/clinicalPrompt");
     const { judgment } = await import("../eval-agent-ablation/judgment");
     const { pathways } = await import("../eval-agent-ablation/pathways");
-    const { decisionPrompt } = await import("../eval-agent-ablation/decision-grader");
+    const { decisionPrompt } = await import("../eval-agent-ablation/scenario-grader");
     const rows = inputs(definition(byId.get("agent-ablation")!));
     for (const t of [...judgment, ...pathways]) {
       const row = rows.find(r => r.id === t.id)!;
@@ -468,7 +468,7 @@ describe("public input projections", () => {
     expect(models.filter(m => m.group === "One question")).toHaveLength(48);
     expect(models.filter(m => m.group === "One question reserve")).toHaveLength(16);
     const { reversals } = await import("../eval-agent-ablation/reversal");
-    expect(models).toHaveLength(141 + 64 + reversals.length);
+    expect(models).toHaveLength(123 + 64 + reversals.length);
     for (const chart of reversals) {
       for (const update of chart.replies) expect(JSON.stringify(models)).not.toContain(update);
     }
@@ -511,11 +511,6 @@ describe("public input projections", () => {
       const cases = models.filter(row => row.group === group);
       expect(cases).toHaveLength(8);
       expect(cases.every(t => t.rubric?.length && t.records?.length && t.topic && t.title.length <= 400)).toBe(true);
-    }
-    for (const group of ["Nipple margin", "Adjuvant planning"]) {
-      const scenarios = models.filter(row => row.group === group);
-      expect(scenarios).toHaveLength(9);
-      expect(scenarios.every(t => t.rubric?.length && t.topic && t.title.length <= 400)).toBe(true);
     }
     expect(JSON.stringify(models)).not.toContain("explanation");
     expect(JSON.stringify(lists.get("agent-ablation"))).not.toContain("groundTruth");

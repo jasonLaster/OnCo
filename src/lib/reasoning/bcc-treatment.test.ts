@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { bccLowRiskTreatmentTool as tool } from "@/data/decision-tools/bcc-low-risk-treatment";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { evaluateDecision } from "./decision";
 import type { Situation } from "./situation";
@@ -7,7 +6,7 @@ import type { Situation } from "./situation";
 const g = argumentGraph();
 const model = decisionModels.find(m => m.id === "bcc-treatment-decision")!;
 const eligible = (s: Omit<Situation, "cancer">) =>
-  evaluateDecision(g, model, { cancer: tool.cancerId, ...s }).filter(o => o.applies).map(o => o.id);
+  evaluateDecision(g, model, { cancer: "basal-cell-carcinoma", ...s }).filter(o => o.applies).map(o => o.id);
 
 describe("local BCC treatment", () => {
   it("requires assessed risk before offering alternatives and keeps nodular and superficial evidence apart", () => {
@@ -30,20 +29,5 @@ describe("local BCC treatment", () => {
     expect(g.standing("bcc-mohs-primary").independentCohorts).toBe(1);
     expect(g.shareCohort("bcc-mohs-primary-10y", "bcc-mohs-recurrent-10y")).toBe(false);
     expect(g.impactOfResult("bcc-sins-rr-5y").trials).toContain("sins-trial");
-  });
-
-  it("maps every card and accounts for all figures in its text, including confidence bounds and p-values", () => {
-    for (const card of tool.cards) {
-      const consumer = g.consumers.find(c => c.tool === tool.id && c.card === card.id)!;
-      const inputs = g.inputs.filter(i => i.use === tool.id + "#" + card.id);
-      expect(consumer, card.id).toBeDefined();
-      expect(inputs.length, card.id).toBeGreaterThan(0);
-      for (const i of inputs) if (i.claim) expect(consumer.claims, i.id).toContain(i.claim);
-      const values = new Set(inputs.flatMap(i => i.values));
-      const text = [card.title, card.meaning, ...card.quotes.map(q => q.text), ...(card.questions ?? [])].join(" ");
-      for (const m of text.replace(/\b5-fluorouracil/gi, "fluorouracil").matchAll(/\d+(?:\.\d+)?/g)) {
-        expect(values, card.id).toContain(Number(m[0]));
-      }
-    }
   });
 });

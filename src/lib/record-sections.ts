@@ -4,7 +4,6 @@ import { KIND_META, KINDS, routeFor, type Kind } from "@/lib/kinds";
 import { decisionsFor } from "@/lib/decisions";
 import { ukPathwayFor } from "@/lib/uk-pathway";
 import { compareSetFor } from "@/lib/cancer-compare";
-import { toolsFor } from "@/lib/decision-tools";
 import { geographyFor } from "@/lib/cancer-geography";
 import { regimensFor } from "@/lib/regimens";
 import { questionsFor } from "@/lib/questions";
@@ -158,11 +157,11 @@ export const SECTIONS: readonly SectionDef[] = [
     id: "treating-it", title: "Treatment", glyph: "pill",
     purpose: "The standard of care by setting, the medicines, surgery and radiotherapy named in it, and the regimens behind them.",
     fields: ["standardOfCare"],
-    patches: ["spikes/<cancer>-treatment.ts", "lib/regimens.ts", "lib/sequencing.ts", "lib/guidelines.ts", "lib/decisions.ts", "lib/uk-pathway.ts", "lib/decision-tools.ts"],
+    patches: ["spikes/<cancer>-treatment.ts", "lib/regimens.ts", "lib/sequencing.ts", "lib/guidelines.ts", "lib/decisions.ts", "lib/uk-pathway.ts"],
     anchors: ["care"],
     pages: [],
     counts: (c) => { const r = regimensFor(c.id).length; const d = decisionsFor(c.id); return [{ n: c.standardOfCare.length, label: pluralise(c.standardOfCare.length, "setting") }, { n: r, label: pluralise(r, "regimen") }, { n: d?.forks ?? 0, label: pluralise(d?.forks ?? 0, "decision with options", "decisions with options") }].filter((x) => x.n); },
-    estimate: (c) => ({ rows: c.standardOfCare.length + regimensFor(c.id).length, kb: 8 + c.standardOfCare.length * 1.8 + (ukPathwayFor(c.id) ? 3 : 0) + (decisionsFor(c.id) ? 2 : 0) + (toolsFor(c.id).length ? 2 : 0) }),
+    estimate: (c) => ({ rows: c.standardOfCare.length + regimensFor(c.id).length, kb: 8 + c.standardOfCare.length * 1.8 + (ukPathwayFor(c.id) ? 3 : 0) + (decisionsFor(c.id) ? 2 : 0) }),
   },
   {
     id: "evidence", title: "Trials and papers", glyph: "flask",
@@ -198,11 +197,11 @@ export const SECTIONS: readonly SectionDef[] = [
     id: "living-with-it", title: "Decisions and support", glyph: "heart",
     purpose: "The decisions you may face, the aids that walk through them, the warnings on record, the first sixty days and the questions to ask.",
     fields: ["standardOfCare (warnings)"],
-    patches: ["spikes/<cancer>-living.ts", "lib/decisions.ts", "lib/decision-tools.ts", "lib/red-cards.ts", "lib/first-60-days.ts", "lib/questions.ts", "data/journeys.ts"],
+    patches: ["spikes/<cancer>-living.ts", "lib/decisions.ts", "lib/red-cards.ts", "lib/first-60-days.ts", "lib/questions.ts", "data/journeys.ts"],
     anchors: ["decisions", "tools", "red-cards", "journeys", "questions"],
     pages: [{ slug: "decisions", title: "Decisions", when: (c) => !!decisionsFor(c.id) }],
-    counts: (c, g) => { const q = questionsFor(c).items.length; const r = redCardsForCancer(g, c).length; const t = toolsFor(c.id).length; return [{ n: q, label: pluralise(q, "question") }, { n: r, label: pluralise(r, "red card") }, { n: t, label: pluralise(t, "decision aid") }].filter((x) => x.n); },
-    estimate: (c, g) => { const rows = questionsFor(c).items.length + redCardsForCancer(g, c).length + journeysForCancer(c.id).length + toolsFor(c.id).length; return { rows, kb: 10 + rows * 0.6 + (decisionsFor(c.id) ? 3 : 0) }; },
+    counts: (c, g) => { const q = questionsFor(c).items.length; const r = redCardsForCancer(g, c).length; return [{ n: q, label: pluralise(q, "question") }, { n: r, label: pluralise(r, "red card") }].filter((x) => x.n); },
+    estimate: (c, g) => { const rows = questionsFor(c).items.length + redCardsForCancer(g, c).length + journeysForCancer(c.id).length; return { rows, kb: 10 + rows * 0.6 + (decisionsFor(c.id) ? 3 : 0) }; },
   },
   {
     id: "coming", title: "Pipeline and open problems", glyph: "rocket", alwaysPage: true,

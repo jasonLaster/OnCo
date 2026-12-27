@@ -1,7 +1,7 @@
 import { graph } from "./graph";
 import { routeFor } from "./kinds";
 import type { Cancer } from "./schema";
-import type { ToolIcon } from "./decision-tools";
+export type ToolIcon = "ruler" | "trend" | "shape" | "age" | "liver" | "globe" | "pain" | "layers" | "margin" | "vessel" | "bag" | "scalpel" | "watch" | "stop" | "talk" | "refer" | "info" | "scan" | "clock" | "flag" | "compass" | "polyp" | "question";
 import { biliaryCompareSet } from "@/data/cancer-compare/biliary";
 
 /**

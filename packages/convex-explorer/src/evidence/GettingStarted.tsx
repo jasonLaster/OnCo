@@ -10,7 +10,7 @@ export const AGENT_PROMPT = `Use the public OnCo oncology evidence graph to help
 
 1. Read the skill at ${SKILL_URL} and follow it.
 2. Connect to the OnCo MCP server at ${MCP_URL}. It needs no key. If you cannot add MCP servers, call the same tools as JSON-RPC over HTTP POST to that URL, as the skill shows.
-3. Search and open claims, objections, paper results and decision models before you answer. Save your own inference and decision comparison with create_claim and create_decision, and give me the session id.
+3. Search and open claims, objections, trials and paper results before you answer. Save your own inference and decision comparison with create_claim and create_decision, and give me the session id.
 4. Use only public or synthetic details. Never send my name, dates of birth, record numbers or other identifiers to OnCo.
 5. Answer in plain language. Cite the underlying papers, say what the evidence does not cover, and finish with the one question I should ask my care team.
 

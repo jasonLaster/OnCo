@@ -176,7 +176,6 @@ export function OpsShell({
             <a href="/entities">Entities</a>
             <span className="ops-nav-sep" aria-hidden="true">·</span>
             <a href="/claims">Claims</a>
-            <a href="/decisions">Decisions</a>
             <span className="ops-nav-sep" aria-hidden="true">·</span>
             <a href="/graph">Graph</a>
             <a href="/evals">Evals</a>

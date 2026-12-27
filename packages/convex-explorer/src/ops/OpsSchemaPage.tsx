@@ -15,8 +15,7 @@ import {
 
 function evidenceExplorerHref(kind: string): { href: string; label: string } {
   if (kind === "claim" || kind === "paper-result") return { href: "/claims", label: "Claims" };
-  if (kind === "decision-model") return { href: "/decisions", label: "Decisions" };
-  if (kind === "slice" || kind === "binding" || kind === "cohort" || kind === "model-input" || kind === "consumer")
+  if (kind === "decision-model" || kind === "slice" || kind === "binding" || kind === "cohort" || kind === "model-input" || kind === "consumer")
     return { href: "/graph", label: "Graph" };
   if (kind === "defeater") return { href: "/claims?focus=contested", label: "Contested" };
   return { href: "/claims", label: "Claims" };

@@ -65,7 +65,7 @@ page's Getting started section carries a copyable prompt, and `/evals/examples` 
 answers over synthetic patient charts with every tool call.
 
 Reads call the Explorer's public queries (`search_claims`, `get_claim`, `search_entities`, `get_entity`,
-`get_paper_results`, `search_decisions`, `get_decision`). Writes, `create_claim` and `create_decision`, save drafts in the
+`get_paper_results`, `get_clinical_dossier`, `check_trial_fit_and_safety`, `verify_argument`). Writes, `create_claim` and `create_decision`, save drafts in the
 `agentDrafts` table under an unguessable session id that the first write returns; `get_session` and `get_claim` read
 them back. Drafts must cite existing claims or the session's earlier drafts, cap at 60 per session, are
 never synced, reviewed or promoted, and can be read by anyone who holds the session id, so agents send public or

@@ -235,14 +235,19 @@ export function SkillMcpDoc() {
               <td>Extracted numeric results for a paper with verbatim source passages. Set <code>onlyConflicts: true</code> to list rows where two places in the paper disagree.</td>
             </tr>
             <tr>
-              <td><code>search_decisions</code></td>
-              <td><code>query*</code>, <code>limit</code></td>
-              <td>Compiled decision models and option cards matching your keywords.</td>
+              <td><code>get_clinical_dossier</code></td>
+              <td><code>trial</code>, <code>pmid</code>, <code>patient_factors</code>, <code>subgroup</code></td>
+              <td>One trial or paper in a single call: reports newest first, patient-relevant numbers, conflicts, objections and entry rules.</td>
             </tr>
             <tr>
-              <td><code>get_decision</code></td>
-              <td><code>id*</code>, <code>offset</code>, <code>find</code></td>
-              <td>A compiled decision model: situation, evidence tiers, head-to-head comparisons, what cannot be compared and questions to raise.</td>
+              <td><code>check_trial_fit_and_safety</code></td>
+              <td><code>drugs</code>, <code>trials</code>, <code>patient</code></td>
+              <td>Boxed warnings, US label safety steps triggered by the chart, and trial entry rules met or excluded.</td>
+            </tr>
+            <tr>
+              <td><code>verify_argument</code></td>
+              <td><code>draft*</code>, <code>patient</code></td>
+              <td>Checks a finished draft for skipped chart facts, missed safety steps, unverified PMIDs/NCTs and superseded trials.</td>
             </tr>
             <tr>
               <td><code>create_claim</code></td>

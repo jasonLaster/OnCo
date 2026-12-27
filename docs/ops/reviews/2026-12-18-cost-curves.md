@@ -2728,3 +2728,23 @@ search fallbacks. The last completed CI runs on main failed.
 - Hosted ops feedback: `136` total (`126 done`, `4 open`, `5 in_progress`, `1 rejected`), `0` new/updated since 8:55 PM PT; queue `0` pending (`5,704` delivered). Local `main` (`db67a81c6f`) is now `175` commits behind `fork/main` (`4defd27e99`), `0` ahead (`+7` commits `755f4959bc..4defd27e99` since 8:55 PM PT); flagged drift, CI `#52095598610` failure, and this delta to the continual improvement manager.
 
 
+
+## Delta, Sun 27 Dec 8:55 AM PT
+
+| Curve, last full hour (7 AM PT) | Value | Median, previous 24 hours (9 active) | 2:55 AM PT run (1 AM PT) |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 0.000 | 0.019 | 0.116 |
+| Failed jobs $ | 0.000 | 0.010 | 0.078 |
+| CPU used % | — | 108.0 | 62.3 |
+| Jobs over memory request % | — | 0.0 | 0.0 |
+| Mean job wall seconds | — | 41.5 | 83.2 |
+| Modal $ per job | — | 0.0039 | 0.0065 |
+| Failed share of Modal $ (%) | — | 56.2 | 67.2 |
+| Full-suite runs | 0 | 0 | 0 |
+
+- Hourly check (`--hours 24 --check`, **exit 0**): 0 of 9 metrics regressed (4th consecutive idle hour, `4:00–7:00 AM PT` all `$0` / `0` jobs; the 1 AM PT 5-curve rise cleared; tokens per verified result insufficient with 0 active hours in last 24). Only 3 Modal runs occurred since 2:55 AM PT (`3:00–3:16 AM PT`, all `t3/content-cut` CI fixes, `$0.0185` total, `$0.0104` failed across 8 jobs). Sun 27 Dec PT total is `$0.246` traced (`$0.187` failed across 12 runs / 32 jobs / 15 failed) against the `$8` hold / `$10` cap.
+- Daily view (`--daily --check`, **exit 0**): all 12 active daily curves remain `ok` (`billed $3.06/d` vs `$5.01/d`, `traced $2.77/d` vs `$4.63/d`, `billed/traced 1.10` vs `1.11`, `failed-job share 29.83%` vs `33.0%`, `known-failure share 13.63%` vs `14.7%`, `CPU 94.4%` vs `82.5%`, `mem 56.0%` vs `59.5%`, `>90% mem 2.5%` vs `8.6%`, `typecheck p90 101.6 s` vs `134.6 s`). Largest Modal opportunity remains stopping failed-job waste (`$6.48/wk` upper bound, `30.2%` of dollars), followed by speeding up the five slowest test files (`3.3 job hours/wk`).
+- Convex spend (`scripts/convex-spend.ts --check`, **exit 0**): estimated database I/O fell to `369 GB`, `$64` on demand of `$120` limit (down from `382 GB` / `$67` at 2:55 AM PT). Sun 27 Dec PT payload downloads are `1.6 GB` (`explorer-sync 0.5 GB`, `publish 0.4 GB`, `ci 0.4 GB`, `local 0.3 GB`).
+- CI (`jasonLaster/OnCo`): Phase 1 decision-models removal CI failure (`#52095598610`) was fixed by the continual improvement manager (`559ad47913`, `92f5efa22a`). `CI` (`#52103673157`), `Deploy Convex` (`#52103673199`), and `Secret scan` (`#52103673100`) are all green on `fork/main` tip `063cd857ca`; `Argument certificate` (`#52100504237`, `certified: true`) is green on `92f5efa22a`; `Search health` is green (last 3 scheduled runs).
+- Live site (`https://onco.jlast.io/` and `https://onco.jlast.io/ops`): HTTP 200, build `92f5efa22a` (ancestor of `fork/main` `063cd857ca`, 0 `packages/convex-explorer/` changes behind), hosted Convex overview ok (`tip.published` Edition 109, stats synced Sun 27 Dec 1:14 AM PT), `searchClaims` (`171.0 KB`) and `searchEntities` (`14.4 KB`) ok, AI search `0` of `5` fallbacks (`1.86–4.56 s`, `google/gemini-2.5-flash`; HPV no wrong endpoint; ctDNA `ctdna-detection`).
+- Hosted ops feedback: `136` total (`126 done`, `4 open`, `5 in_progress`, `1 rejected`), `0` new/updated since 2:55 AM PT; queue `0` pending (`5,709` delivered). Local `main` (`db67a81c6f`) is now `178` commits behind `fork/main` (`063cd857ca`), `0` ahead (`+3` commits `4defd27e99..063cd857ca` since 2:55 AM PT); flagged drift and this delta to the continual improvement manager.

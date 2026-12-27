@@ -18,15 +18,16 @@ function observations(id: string) {
 }
 
 describe("Eval v9 clinical frontier", () => {
-  it("grades 15 distinct nonempty probes, with no partial credit", () => {
-    expect(report.tracks.map(t => [t.track, t.total])).toEqual([["A", 4], ["B", 5], ["C", 3], ["D", 3]]);
-    expect(new Set(report.probes.map(p => p.id)).size).toBe(15);
+  // Retired: v9-classic-tools-compiled-live (decision tools removed in Phase 1; Track D 3 -> 2, total 15 -> 14).
+  it("grades 14 distinct nonempty probes, with no partial credit", () => {
+    expect(report.tracks.map(t => [t.track, t.total])).toEqual([["A", 4], ["B", 5], ["C", 3], ["D", 2]]);
+    expect(new Set(report.probes.map(p => p.id)).size).toBe(14);
     for (const p of report.probes) {
       expect(p.observations.length, p.id).toBeGreaterThan(0);
       expect(p.pass, p.id).toBe(p.observations.every(o => o.pass));
     }
     expect(report.passed).toBe(report.probes.filter(p => p.pass).length);
-    expect(report.compositePct).toBe(100 * report.passed / 15);
+    expect(report.compositePct).toBe(100 * report.passed / 14);
   });
 
   it("rejects undeclared failures and stale declarations", () => {
@@ -47,8 +48,9 @@ describe("Eval v9 clinical frontier", () => {
       "COMFORT-I", "COMFORT-II", "INTRIGUE", "KEYNOTE-048", "KEYNOTE-024", "CROWN", "ADAURA", "LAURA",
     ]);
     const wording = observations("no-survival-wording-on-surrogates");
-    expect(wording.some(o => o.name.includes("/"))).toBe(true);
-    expect(wording.some(o => !o.name.includes("/"))).toBe(true);
+    // Compiled tool-card wording rows (`toolId/cardId`) retired with decision tools; model-option rows remain.
+    expect(wording.length).toBeGreaterThan(0);
+    expect(wording.every(o => !o.name.includes("/"))).toBe(true);
   });
 
   it("distinguishes an assertion from a qualified or negated survival statement", () => {
@@ -88,7 +90,7 @@ describe("Eval v9 clinical frontier", () => {
     expect(observations("post-tki-acquired-resistance")).toHaveLength(4);
   });
 
-  it("walks every model and drug option and checks the served classic routes", () => {
+  it("walks every model and drug option", () => {
     expect(namedSlices.length).toBeGreaterThanOrEqual(50);
     expect(decisionModels.length).toBeGreaterThanOrEqual(55);
     for (const id of ["no-internal-ids-on-board", "undeclared-chemo-backbones-zero"]) {
@@ -96,8 +98,5 @@ describe("Eval v9 clinical frontier", () => {
     }
     expect(observations("repro-browser-server-parity").map(o => o.name)).toEqual(
       decisionModels.flatMap(m => m.options.filter(o => safetyRegimens(o).flat().length).map(o => o.id)));
-    const classic = observations("classic-tools-compiled-live");
-    expect(classic).toHaveLength(9);
-    expect(classic).toContainEqual({ name: "gallbladder-polyp", pass: true });
   });
 });

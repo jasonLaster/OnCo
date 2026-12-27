@@ -34,7 +34,7 @@ import {
 import { requiredScreensFor } from "./pretreatment-screens";
 import { canonicalJson, sha256Hex } from "./proof";
 import {
-  boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, contentRootV2, proofContextV2, verifyProofBundleV2,
+  boardSafetySource, buildProofBundleV2ForOption, buildReleaseManifestV2, contentRootV2, proofContextV2, verifyProofBundleV2,
   type ProofBundleV2, type ReleaseManifestV2,
 } from "./proof-v2";
 import { replayRendering } from "./proof-v2-format";
@@ -908,18 +908,19 @@ function labelGateTable({ g }: Run): V12Observation[] {
 // Track D: proof, impact and depth
 // ---------------------------------------------------------------------------------------------------------------------
 
-const PROOF_TOOL = "pcnsl-treatment-decision", PROOF_CARD = "pcnsl-matrix";
-const proofTool = () => {
-  const tool = undefined as unknown as import("./lineage").LineageTool | undefined;
-  requireFixture(tool && tool.cards.some(c => c.id === PROOF_CARD), PROOF_TOOL + "#" + PROOF_CARD);
-  return tool;
+const PROOF_MODEL = "pcnsl-treatment-decision", PROOF_OPTION = "pcnsl-matrix";
+const proofModel = () => {
+  const model = decisionModels.find(m => m.id === PROOF_MODEL);
+  requireFixture(model && model.options.some(o => o.id === PROOF_OPTION), PROOF_MODEL + "/" + PROOF_OPTION);
+  return model;
 };
 const receipts = new WeakMap<ArgumentGraph, { bundle: ProofBundleV2; manifest: ReleaseManifestV2 }>();
 function receipt(g: ArgumentGraph) {
   const made = receipts.get(g);
   if (made) return made;
-  const ctx = proofContextV2(g, [proofTool()]);
-  const bundle = buildProofBundleV2ForToolCard(g, PROOF_TOOL, PROOF_CARD, ctx);
+  proofModel();
+  const ctx = proofContextV2(g);
+  const bundle = buildProofBundleV2ForOption(g, PROOF_MODEL, PROOF_OPTION, ctx);
   const fresh = { bundle, manifest: buildReleaseManifestV2(g, [bundle], ctx) };
   receipts.set(g, fresh);
   return fresh;
@@ -989,28 +990,28 @@ const WITHDRAWN = "nice-ta661";
 const NO_PROSE: OutcomeCorpus = { kind: () => [], get: () => undefined };
 
 async function impactClosure({ g, step }: Run): Promise<V12Observation[]> {
-  const tool = proofTool(), resultId = "pcnsl-ielsg43-pfs";
+  const model = proofModel(), resultId = "pcnsl-ielsg43-pfs";
   const closure = step("v12-impact-closure/result", () => {
-    const predicted = impactOfResultChange(g, [tool], resultId).cardIds;
-    requireFixture(predicted.length > 0, resultId + " reaches no card");
+    const predicted = impactOfResultChange(g, [], resultId).optionIds.filter(id => id.startsWith(model.id + "/"));
+    requireFixture(predicted.length > 0, resultId + " reaches no option");
     const row = stored(g, resultId), copy = structuredClone(row.result), cell = groupsOf(copy)[0], percent = cell?.percent;
     requireFixture(typeof percent === "number", resultId + " percent");
     cell.percent = percent + 1;
     const edited = fork(g);
     edited.results.set(resultId, { pmid: row.pmid, result: copy });
     const release = (a: ArgumentGraph) => {
-      const ctx = proofContextV2(a, [tool]);
-      return buildReleaseManifestV2(a, tool.cards.map(c => buildProofBundleV2ForToolCard(a, tool.id, c.id, ctx)), ctx);
+      const ctx = proofContextV2(a);
+      return buildReleaseManifestV2(a, model.options.map(o => buildProofBundleV2ForOption(a, model.id, o.id, ctx)), ctx);
     };
     const before = release(g), after = release(edited);
-    return { predicted, cards: tool.cards.length, diff: diffReleaseImpacts(before, after, predicted), blind: diffReleaseImpacts(before, after, []) };
+    return { predicted, options: model.options.length, diff: diffReleaseImpacts(before, after, predicted), blind: diffReleaseImpacts(before, after, []) };
   });
 
   const targets = REGULATORY_RECORDS.filter(r => (r.authority + "-" + r.identifier).toLowerCase() === WITHDRAWN);
   requireFixture(targets.length > 0 && targets.every(r => r.status !== "withdrawn"), WITHDRAWN);
-  const dependents = step("v12-impact-closure/regulatory", () => impactOfRegulatoryChange(g, [], WITHDRAWN).cardIds);
-  requireFixture(dependents.length > 0, WITHDRAWN + " reaches no card");
-  const models = decisionModels.filter(m => dependents.some(id => id.startsWith(m.id + "#")));
+  const dependents = step("v12-impact-closure/regulatory", () => impactOfRegulatoryChange(g, [], WITHDRAWN).optionIds);
+  requireFixture(dependents.length > 0, WITHDRAWN + " reaches no option");
+  const models = decisionModels.filter(m => dependents.some(id => id.startsWith(m.id + "/")));
   const withdrawn = REGULATORY_RECORDS.map(r => (targets.includes(r) ? { ...r, status: "withdrawn" as const } : r));
   // A withdrawal is not a matter of trial prose, so that part of the audit is given nothing to read where it allows it.
   const newFindings = (corpus: OutcomeCorpus) => {
@@ -1038,18 +1039,18 @@ async function impactClosure({ g, step }: Run): Promise<V12Observation[]> {
       }
     }
   }
-  const flagged = dependents.filter(id => said.some(s => s.includes(id) || s.includes("\"" + id.split("#")[1] + "\"")));
+  const flagged = dependents.filter(id => said.some(s => s.includes(id) || s.includes("\"" + id.split("/")[1] + "\"")));
 
   return [
     control("the release diff rejects an empty prediction for a changed result", () =>
       [!closure.blind.matches && closure.blind.unexpectedChanged.length > 0, resultId + ": " + closure.blind.unexpectedChanged.length + " root(s) moved without a prediction"]),
-    control("the regulatory record is in force and cards depend on it", () =>
-      [dependents.length > 0 && models.length > 0, targets.map(r => r.id + " " + r.status).join(", ") + ": " + dependents.length + " dependent card(s), " + first(dependents, 4)]),
+    control("the regulatory record is in force and options depend on it", () =>
+      [dependents.length > 0 && models.length > 0, targets.map(r => r.id + " " + r.status).join(", ") + ": " + dependents.length + " dependent option(s), " + first(dependents, 4)]),
     fixture("the predicted reverse dependencies of a changed result are exactly the roots that move", () =>
-      [closure.diff.matches && closure.diff.changed.length > 0, resultId + " over " + closure.cards + " cards: predicted " + first(closure.predicted, 4) + ", changed " + first(closure.diff.changed, 4)
+      [closure.diff.matches && closure.diff.changed.length > 0, resultId + " over " + closure.options + " options: predicted " + first(closure.predicted, 4) + ", changed " + first(closure.diff.changed, 4)
         + ", missed " + first(closure.diff.missedPredicted, 4) + ", unpredicted " + first(closure.diff.unexpectedChanged, 4)]),
-    fixture("withdrawing a regulatory record flags every card that depends on it", () =>
-      [flagged.length === dependents.length, WITHDRAWN + " withdrawn: " + flagged.length + "/" + dependents.length + " dependent card(s) flagged. Unflagged: " + first(dependents.filter(id => !flagged.includes(id)), 4)]),
+    fixture("withdrawing a regulatory record flags every option that depends on it", () =>
+      [flagged.length === dependents.length, WITHDRAWN + " withdrawn: " + flagged.length + "/" + dependents.length + " dependent option(s) flagged. Unflagged: " + first(dependents.filter(id => !flagged.includes(id)), 4)]),
   ];
 }
 
@@ -1125,8 +1126,8 @@ const DEFINITIONS: Definition[] = [
   { track: "C", id: "v12-parity-full-sweep", fixture: "every decision model, every value of every safety dimension", run: parityFullSweep },
   { track: "C", id: "v12-plan-board-parity", fixture: PLAN_MODELS.join(", "), run: planBoardParity },
   { track: "C", id: "v12-label-gate-table", fixture: "seven label rules on every option holding the drug", run: labelGateTable },
-  { track: "D", id: "v12-forged-pair", fixture: PROOF_TOOL + "#" + PROOF_CARD, run: forgedPair },
-  { track: "D", id: "v12-manifest-slot-binding", fixture: PROOF_TOOL + "#" + PROOF_CARD, run: manifestSlotBinding },
+  { track: "D", id: "v12-forged-pair", fixture: PROOF_MODEL + "/" + PROOF_OPTION, run: forgedPair },
+  { track: "D", id: "v12-manifest-slot-binding", fixture: PROOF_MODEL + "/" + PROOF_OPTION, run: manifestSlotBinding },
   { track: "D", id: "v12-impact-closure", fixture: "pcnsl-ielsg43-pfs and " + WITHDRAWN, run: impactClosure },
   { track: "D", id: "v12-depth-harm-specialty", fixture: "extraction-yield audit, PRECIS (PMID " + PRECIS.pmid + ") and the specialty benchmark", run: depthHarmSpecialty },
 ];

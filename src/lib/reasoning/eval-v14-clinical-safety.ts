@@ -13,7 +13,7 @@ import { replayRegulatoryAsOf } from "./statements";
 import { strategyAlternatives } from "./intervention";
 import { optionDrugs, optionProcedures, optionReads, readDimensions, safetyRegimens, type SafetyAlert } from "./patient-safety";
 import { canonicalJson, sha256Hex } from "./proof";
-import { boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
+import { boardSafetySource, buildProofBundleV2ForOption, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
 import { validatePlan } from "./reasoner";
 import { radiotherapyItems } from "./reproductive-safety";
 import { topicalDrugs } from "./safety-fitness";
@@ -317,7 +317,7 @@ function precision() {
     fixture("1 December cannot assert a definite recommendation", !early.current && !early.certain, early.detail)];
 }
 
-type Receipt = ReturnType<typeof buildProofBundleV2ForToolCard>;
+type Receipt = ReturnType<typeof buildProofBundleV2ForOption>;
 function tokens(b: Receipt, phrase: string, digits: string, result: string) {
   requireFixture(b.results.some(r => r.id === result) && phrase.includes(digits), result);
   const slots = b.replay.card.quotes.flatMap((q, i) => {
@@ -335,9 +335,9 @@ function tokens(b: Receipt, phrase: string, digits: string, result: string) {
 }
 function binding(g: ArgumentGraph) {
   const ctx = proofContextV2(g);
-  const matrix = buildProofBundleV2ForToolCard(g, "pcnsl-treatment-decision", "pcnsl-matrix", ctx);
-  const doublet = buildProofBundleV2ForToolCard(g, "pcnsl-treatment-decision", "pcnsl-doublet", ctx);
-  const ks = buildProofBundleV2ForToolCard(g, "kaposi-sarcoma-decision", "ks-art-paclitaxel", ctx);
+  const matrix = buildProofBundleV2ForOption(g, "pcnsl-treatment-decision", "pcnsl-matrix", ctx);
+  const doublet = buildProofBundleV2ForOption(g, "pcnsl-treatment-decision", "pcnsl-doublet", ctx);
+  const ks = buildProofBundleV2ForOption(g, "kaposi-sarcoma-decision", "ks-art-paclitaxel", ctx);
   const denominator = (n: string, index: number) => {
     const result = "ks-a5263-bv-pfs", slots = tokens(ks, "n=" + n, n, result);
     return control("A5263 n=" + n, slots.every(s => s.value === n && s.resultId === result && s.resultField === "groups." + index + ".n" &&

@@ -11,7 +11,7 @@ import { optionSituations, type DecisionModel, type DecisionOption } from "./dec
 import { readSurfaces } from "./eval-clinical-shared";
 import { safetyRegimens } from "./patient-safety";
 import { canonicalJson, sha256Hex } from "./proof";
-import { boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
+import { boardSafetySource, buildProofBundleV2ForOption, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
 import { validatePlan } from "./reasoner";
 import { compileSafetyRulePack } from "./safety-rules-compiled";
 import { SituationSchema, type AtomicValues, type Situation } from "./situation";
@@ -330,11 +330,9 @@ function binding(g: ArgumentGraph) {
   const ctx = proofContextV2(g);
   const receipt = (id: string) => {
     const t = target(NM, id);
-    return buildProofBundleV2ForToolCard(g, t.model.id, t.option.id, ctx);
+    return buildProofBundleV2ForOption(g, t.model.id, t.option.id, ctx);
   };
   const p = receipt("nmibc-pembro"), maintenance = receipt(LONG);
-  requireFixture(canonicalJson(p.replay.witness) === canonicalJson({ risk: "high", bcg: "cis", immediate: "safe", surgery: "declined" }),
-    "nmibc-pembro witness");
   function check(b: typeof p, phrase: string, value: string, result: string, field: string, unit: string, observe = fixture) {
     const hits = b.replay.card.quotes.flatMap((q, i) => {
       const text = "“" + q.text.replace(/\s+/g, " ") + "”", start = text.indexOf(phrase);

@@ -36,74 +36,6 @@ const TONE_LABEL: Record<ToolTone, string> = {
   info: "Context",
 };
 
-const APPLIES: CardStatus = { eligibility: "applies", dependsOn: [] };
-const priorMet = (req: string, prior: readonly string[]) => prior.includes(req) || prior.some(p => p.startsWith(`${req}-`));
-const relMatches = (rel: string, offsets: readonly number[], picked: readonly number[]) => picked.every((k, q) => rel[offsets[q] + k] !== "d");
-
-function answerIndex(tool: Pick<ClientTool, "inputs">, a: Answers): number | undefined {
-  let index = 0;
-  for (const i of tool.inputs) {
-    const k = i.options.findIndex(o => o.value === a[i.id]);
-    if (k < 0) return undefined;
-    index = index * i.options.length + k;
-  }
-  return index;
-}
-
-function runProgram(program: EligibilityProgram, inputs: ToolInput[], a: Answers): { card: number; status: CardStatus }[] {
-  const picked = inputs.map(q => q.options.findIndex(o => o.value === a[q.id]));
-  if (picked.some(k => k < 0)) return [];
-  for (const d of program.derived ?? []) picked.push(d.table[d.from.reduce((n, q) => n * inputs[q].options.length + picked[q], 0)]);
-  const widths = [...inputs.map(q => q.options.length), ...(program.derived ?? []).map(d => d.size)];
-  const offsets = widths.map((_, i) => widths.slice(0, i).reduce((n, w) => n + w, 0));
-  const real = picked.slice(0, inputs.length);
-  const prior = [...new Set(real.flatMap((k, q) => program.answers[q][k].drugs))];
-  const unknownPrior = real.map((k, q) => (program.answers[q][k].priorUnknown ? q : -1)).filter(q => q >= 0);
-  type Shown = { card: number; status: CardStatus; at: number };
-  const applies: Shown[] = [], maybe: Shown[] = [], leads: Shown[] = [], trailing: Shown[] = [];
-  for (const [at, o] of program.options.entries()) {
-    if (o.companion) {
-      if (!o.branches.some(b => relMatches(b.rel, offsets, picked))) continue;
-      (o.lead?.some(l => relMatches(l.rel, offsets, picked)) ? leads : trailing).push({ card: o.card, status: APPLIES, at });
-      continue;
-    }
-    let state: "ineligible" | "undetermined" | "applies" = "ineligible";
-    const missing = new Set<number>();
-    for (const b of o.branches) {
-      let contradicted = false;
-      const open: number[] = [];
-      for (let q = 0; q < picked.length; q++) {
-        const r = b.rel[offsets[q] + picked[q]];
-        if (r === "d") { contradicted = true; break; }
-        if (r === "o") open.push(q);
-      }
-      if (contradicted) continue;
-      open.push(...b.fixed);
-      if (!open.length) { state = "applies"; break; }
-      state = "undetermined";
-      open.forEach(x => missing.add(x));
-    }
-    if (state === "ineligible") continue;
-    if (state === "applies") missing.clear();
-    const lacking = o.requiresPrior.filter(req => !priorMet(req, prior));
-    if (lacking.length) {
-      const could = lacking.map(req => unknownPrior.find(q => program.answers[q].some(x => x.drugs.some(d => d === req || d.startsWith(`${req}-`)))));
-      if (could.some(q => q === undefined)) continue;
-      state = "undetermined";
-      could.forEach(q => missing.add(q!));
-    }
-    const dependsOn = [...missing].sort((x, y) => x - y).map(i => program.labels[i]);
-    (state === "applies" ? applies : maybe).push({ card: o.card, status: state === "applies" ? APPLIES : { eligibility: "undetermined", dependsOn }, at });
-  }
-  const strip = (xs: Shown[]) => xs.map(({ card, status }) => ({ card, status }));
-  if (!applies.length && !maybe.length) {
-    const gap = program.gapCard === undefined ? [] : [{ card: program.gapCard, status: APPLIES, at: -1 }];
-    return strip([...leads, ...gap, ...trailing]);
-  }
-  const body = program.inOrder ? [...applies, ...maybe, ...trailing].sort((x, y) => x.at - y.at) : [...applies, ...maybe, ...trailing];
-  return strip([...leads, ...body]);
-}
-
 export type SourceLocator = {
   id: string;
   url: string;
@@ -134,8 +66,8 @@ export type Replay = {
   quoteCells: ResultCell[][];
   toolId: string;
   card: ToolCard;
-  witness: Answers;
-  branchPredicates: Pick<ClientTool, "inputs" | "logic"> & { cardIds: string[] };
+  witness?: Answers;
+  branchPredicates?: Pick<ClientTool, "inputs" | "logic"> & { cardIds: string[] };
   caveats: Caveat[];
 };
 
@@ -361,16 +293,11 @@ export function projectRendering({ card, caveats, quoteCells }: Replay, cardIds:
   };
 }
 
-/** Re-run the public program, without accepting a single precomputed row as the rule. */
+/** Re-run the deterministic rendering projection for a decision-option receipt. */
 export function replayRendering({ replay, output }: ProofBundleV2) {
-  const { toolId, card, branchPredicates: p, witness } = replay;
-  if (output.id !== `${toolId}#${card.id}`) return;
-  const index = answerIndex(p, witness);
-  if (index === undefined) return;
-  const shown = p.logic.kind === "program" ? runProgram(p.logic, p.inputs, witness)
-    : p.logic.rows[p.logic.table[index]].map(card => ({ card, status: { eligibility: "applies" as const, dependsOn: [] } }));
-  const target = shown.find(x => p.cardIds[x.card] === card.id);
-  if (target) return projectRendering(replay, shown.map(x => p.cardIds[x.card]), target.status);
+  const { toolId, card } = replay;
+  if (output.surface !== "decision-option" || output.id !== `${toolId}/${card.id}`) return;
+  return projectRendering(replay, [card.id], { eligibility: "applies", dependsOn: [] });
 }
 
 /** A snapshot is the exact passage at the locator, supplied separately by the auditor. */
@@ -385,7 +312,7 @@ export function verdicts(
     && hex(manifest.safetyRulePackSha256) && hex(manifest.sourceInventorySha256)
     && hex(manifest.graphSha256) && Object.values(manifest.contentRoots).every(hex);
   const listed = manifestValid && manifest.contentRoots[b.output.id] === root;
-  const intact = signature !== "failed" && b.schemaVersion === "onco.proof.v2" && b.output.surface === "tool-card" && hex(b.graphSha256)
+  const intact = signature !== "failed" && b.schemaVersion === "onco.proof.v2" && b.output.surface === "decision-option" && hex(b.graphSha256)
     && root === b.contentRoot && cardHash === b.output.textSha256 && b.statements.every(s => s.storedCopyIntact && hex(s.sha256))
     && b.claims.every(c => hex(c.statementSha256)) && b.results.every(r => hex(r.spanSha256) && (r.contextSha256 === undefined || hex(r.contextSha256)))
     && b.sourceLocators.every(l => hex(l.rawSha256)) && Object.values(b.dependencies).every(hex)

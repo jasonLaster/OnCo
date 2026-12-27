@@ -57,7 +57,8 @@ describe("Eval v10 clinical rigor frontier", () => {
     const [, covered, total] = /(\d+) \/ (\d+)/.exec(coverage.name)!;
     expect(Number(total)).toBeGreaterThan(0);
     expect(coverage.pass).toBe(2 * Number(covered) >= Number(total));
-    expect(rows("residual-gaps-strict")).toHaveLength(3);
+    // Retired: "v9 classic tools live" sub-score row (decision tools removed in Phase 1; 3 -> 2).
+    expect(rows("residual-gaps-strict")).toHaveLength(2);
     const pages = rows("page-weight-ratchet");
     expect(pages.filter(o => o.name.startsWith("/"))).toHaveLength(15);
     expect(pages.filter(o => o.name.includes(" section "))).toHaveLength(3);

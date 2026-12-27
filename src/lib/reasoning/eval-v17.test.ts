@@ -206,7 +206,8 @@ describe("Eval v17 clinical safety, longitudinal rechallenge, named comedication
 
   it("binds all three FLAURA HR and CI slots beside the P value while leaving the 95% level unbound", () => {
     const [p, level, ...bound] = report.probes[14].observations.map(o => JSON.parse(o.detail));
-    const resultId = "flaura-pfs-hr-primary", field = "quotes.0.text";
+    const resultId = "flaura-pfs-hr-primary", field = p.slot.field;
+    expect(field).toMatch(/^quotes\.\d+\.text$/);
     expect(p.slot).toEqual({ field, offset: 238, value: "0.001", resultId, resultField: "hypothesisTest.pValue",
       group: null, unit: "probability", timePoint: null });
     expect(level).toEqual({ field, offset: 192, value: "95%" });

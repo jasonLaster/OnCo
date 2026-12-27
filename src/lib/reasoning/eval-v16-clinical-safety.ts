@@ -10,7 +10,7 @@ import { optionSituations, type DecisionModel, type DecisionOption } from "./dec
 import { readSurfaces } from "./eval-clinical-shared";
 import { safetyRegimens } from "./patient-safety";
 import { canonicalJson, sha256Hex } from "./proof";
-import { boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
+import { boardSafetySource, buildProofBundleV2ForOption, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
 import { validatePlan } from "./reasoner";
 import { compileSafetyRulePack, decodeSafetyPack, encodeSafetyPack } from "./safety-rules-compiled";
 import { SituationSchema, type AtomicValues, type Situation } from "./situation";
@@ -261,15 +261,15 @@ function enrolment(g: ArgumentGraph) {
   ];
 }
 function binding(g: ArgumentGraph) {
-  const b = buildProofBundleV2ForToolCard(g, "pancreatic-first-treatment", "borderline-chemo-first");
-  const resultId = "panc-espac5-os-1y", field = "quotes.3.text", timePoint = "1 years";
-  requireFixture(canonicalJson(b.replay.witness) === canonicalJson({ stage: "borderline", jaundice: "yes", fitness: "fit" }),
-    "borderline-chemo-first witness");
-  requireFixture(b.results.some(r => r.id === resultId) && b.replay.card.quotes[3], resultId);
-  const text = "“" + b.replay.card.quotes[3].text.replace(/\s+/g, " ") + "”";
+  const b = buildProofBundleV2ForOption(g, "pancreatic-first-decision", "panc-borderline-first");
+  const resultId = "panc-espac5-os-1y", timePoint = "1 years";
+  const qi = b.replay.card.quotes.findIndex(q => q.source.label === resultId);
+  requireFixture(b.results.some(r => r.id === resultId) && qi >= 0, resultId);
+  const field = "quotes." + qi + ".text";
+  const text = "“" + b.replay.card.quotes[qi].text.replace(/\s+/g, " ") + "”";
   const check = (group: number, percent: number, observe = fixture) => {
     const value = percent + "%", resultField = "groups." + group + ".percent", offset = text.indexOf(value);
-    requireFixture(offset >= 0 && offset === text.lastIndexOf(value) && b.replay.quoteCells[3].some(c =>
+    requireFixture(offset >= 0 && offset === text.lastIndexOf(value) && b.replay.quoteCells[qi].some(c =>
       c.resultId === resultId && c.resultField === resultField && c.number === percent && c.unit === "%" && c.timePoint === timePoint),
       resultId + "/" + resultField);
     const slots = b.rendering.slotBindings.filter(s => s.field === field && s.offset === offset);

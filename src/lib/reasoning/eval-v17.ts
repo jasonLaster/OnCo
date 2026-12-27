@@ -12,7 +12,7 @@ import { at, rechallengeProbe, replay } from "./eval-clinical-shared";
 import { strategyAlternatives } from "./intervention";
 import { optionDrugs, optionProcedures, optionReads, readDimensions, safetyRegimens } from "./patient-safety";
 import { canonicalJson, sha256Hex } from "./proof";
-import { boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
+import { boardSafetySource, buildProofBundleV2ForOption, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
 import { validatePlan } from "./reasoner";
 import { radiotherapyItems } from "./reproductive-safety";
 import { topicalDrugs } from "./safety-fitness";
@@ -240,13 +240,12 @@ function enrolment(g: ArgumentGraph) {
   ];
 }
 function binding(g: ArgumentGraph) {
-  const b = buildProofBundleV2ForToolCard(g, "metastatic-nsclc-1l-decision", "opt-mnsclc-osimertinib");
-  const resultId = "flaura-pfs-hr-primary", field = "quotes.0.text";
-  requireFixture(canonicalJson(b.replay.witness) === canonicalJson({
-    setting: "first", driver: "egfr", pdl1: "high", histology: "non-squamous",
-  }), "opt-mnsclc-osimertinib witness");
-  requireFixture(b.results.some(r => r.id === resultId) && b.replay.card.quotes[0], resultId);
-  const text = "“" + b.replay.card.quotes[0].text.replace(/\s+/g, " ") + "”";
+  const b = buildProofBundleV2ForOption(g, "metastatic-nsclc-1l-decision", "opt-mnsclc-osimertinib");
+  const resultId = "flaura-pfs-hr-primary";
+  const qi = b.replay.card.quotes.findIndex(q => q.source.label === resultId);
+  requireFixture(b.results.some(r => r.id === resultId) && qi >= 0, resultId);
+  const field = "quotes." + qi + ".text";
+  const text = "“" + b.replay.card.quotes[qi].text.replace(/\s+/g, " ") + "”";
   const slotAt = (offset: number, value: string) => {
     const slots = b.rendering.slotBindings.filter(s => s.field === field && s.offset === offset);
     requireFixture(text.startsWith(value, offset) && slots.length === 1 && slots[0].value === value, field + " " + value);
@@ -254,7 +253,7 @@ function binding(g: ArgumentGraph) {
   };
   const bind = (offset: number, value: string, resultField: string, unit: string, observe = fixture) => {
     const slot = slotAt(offset, value);
-    const cells = b.replay.quoteCells[0].filter(c => c.resultId === resultId && c.resultField === resultField &&
+    const cells = b.replay.quoteCells[qi].filter(c => c.resultId === resultId && c.resultField === resultField &&
       c.number === Number(value) && c.unit === unit);
     requireFixture(cells.length === 1, resultId + "/" + resultField);
     const cell = cells[0];

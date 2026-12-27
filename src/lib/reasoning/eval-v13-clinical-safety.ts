@@ -13,7 +13,7 @@ import { interventionDrugs, strategyAlternatives } from "./intervention";
 import { type SafetyAlert, optionDrugs, optionProcedures, optionReads, readDimensions, safetyRegimens } from "./patient-safety";
 import { sha256Hex } from "./proof";
 import {
-  boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, contentRootV2, proofContextV2, signReleaseManifestV2, verifyProofBundleV2,
+  boardSafetySource, buildProofBundleV2ForOption, buildReleaseManifestV2, contentRootV2, proofContextV2, signReleaseManifestV2, verifyProofBundleV2,
 } from "./proof-v2";
 import { replayRendering } from "./proof-v2-format";
 import { validatePlan } from "./reasoner";
@@ -323,10 +323,10 @@ function discordantGtn(g: ArgumentGraph) {
 
 // D. The signer owns a fresh key. No signature or key bytes enter the report.
 async function signTime(g: ArgumentGraph) {
-  const tool = undefined as unknown as import("./lineage").LineageTool | undefined;
-  requireFixture(tool, "stage III NSCLC");
-  const ctx = proofContextV2(g, [tool]);
-  const honest = buildProofBundleV2ForToolCard(g, tool.id, "siii-alk", ctx);
+  const model = decisionModels.find(m => m.id === "nsclc-stage3-decision");
+  requireFixture(model && model.options.some(o => o.id === "siii-alk"), "stage III NSCLC");
+  const ctx = proofContextV2(g);
+  const honest = buildProofBundleV2ForOption(g, model.id, "siii-alk", ctx);
   const keys = await crypto.subtle.generateKey("Ed25519", false, ["sign", "verify"]);
   const publicKey = await crypto.subtle.exportKey("jwk", keys.publicKey);
   const sign = (release: ReturnType<typeof buildReleaseManifestV2>) => signReleaseManifestV2(release, keys.privateKey, "eval-v13");
@@ -364,16 +364,14 @@ const ROW = "fda-ibrutinib-2023-05-18";
 function rowLineage(g: ArgumentGraph) {
   const claim = "iml-fda-ibrutinib-withdrawal-date";
   const neighbours = [
-    { tool: "sclc-treatment-decision", card: "sclc-lurbinectedin-relapse-evidence", claim: "sclc-us-relapse-withdrawn" },
-    { tool: "t-cell-lymphoma-decision", card: "tcl-romidepsin", claim: "tcl-reg-fda-romidepsin-ptcl-withdrawn" },
+    { model: "sclc-treatment-decision", option: "sclc-lurbinectedin-relapse-evidence", claim: "sclc-us-relapse-withdrawn" },
+    { model: "t-cell-lymphoma-decision", option: "tcl-romidepsin", claim: "tcl-reg-fda-romidepsin-ptcl-withdrawn" },
   ];
-  const tools: import("./lineage").LineageTool[] = [];
-  const ctx = proofContextV2(g, tools), row = ctx.regulatory.find(r => r.id === ROW);
-  requireFixture(row && row.url.endsWith("/withdrawn-cancer-accelerated-approvals") && g.claims.has(claim) && tools.length === 2, ROW);
+  const ctx = proofContextV2(g), row = ctx.regulatory.find(r => r.id === ROW);
+  requireFixture(row && row.url.endsWith("/withdrawn-cancer-accelerated-approvals") && g.claims.has(claim), ROW);
   const edited = { ...ctx, regulatory: ctx.regulatory.map(r => r.id === ROW ? { ...r, summary: r.summary + " [synthetic row edit]" } : r) };
-  // The impact graph traverses all claims regardless of output scope. Restrict the
-  // receipt builds to the two unrelated tools whose dependencies are challenged.
-  const impact = impactOfRegulatoryChange(g, tools, ROW);
+  // The impact graph traverses all claims and decision options.
+  const impact = impactOfRegulatoryChange(g, [], ROW);
   const affected = JSON.stringify({ rows: impact.regulatoryIds, claims: impact.claimIds });
   const matchesIndication = (id: string) => {
     const c = g.claims.get(id);
@@ -385,14 +383,14 @@ function rowLineage(g: ArgumentGraph) {
     fixture("every affected claim concerns the same indication", impact.claimIds.every(matchesIndication), affected),
   ];
   for (const n of neighbours) {
-    const id = n.tool + "#" + n.card;
+    const id = n.model + "/" + n.option;
     requireFixture(g.claims.has(n.claim) && ctx.regulatory.some(r => r.id !== ROW && r.url === row.url && r.affectedClaims.includes(n.claim)), id);
-    const original = buildProofBundleV2ForToolCard(g, n.tool, n.card, ctx);
-    const changed = buildProofBundleV2ForToolCard(g, n.tool, n.card, edited);
+    const original = buildProofBundleV2ForOption(g, n.model, n.option, ctx);
+    const changed = buildProofBundleV2ForOption(g, n.model, n.option, edited);
     const dependency = "regulatory:" + ROW;
-    const detail = JSON.stringify({ claimReached: impact.claimIds.includes(n.claim), cardReached: impact.cardIds.includes(id),
+    const detail = JSON.stringify({ claimReached: impact.claimIds.includes(n.claim), optionReached: impact.optionIds.includes(id),
       dependsOnRow: Object.hasOwn(original.dependencies, dependency), changedRoot: changed.contentRoot !== original.contentRoot });
-    rows.push(fixture(n.claim + " and card outside the impact set", !impact.claimIds.includes(n.claim) && !impact.cardIds.includes(id), detail),
+    rows.push(fixture(n.claim + " and option outside the impact set", !impact.claimIds.includes(n.claim) && !impact.optionIds.includes(id), detail),
       fixture(id + " has independent receipt lineage", !Object.hasOwn(original.dependencies, dependency) &&
         !Object.hasOwn(changed.dependencies, dependency) && changed.contentRoot === original.contentRoot, detail));
   }
@@ -413,7 +411,7 @@ const DEFINITIONS: Definition[] = [
   { track: "C", id: "v13-c01-plan-board-organ-parity", fixture: DOC, run: organParity },
   { track: "C", id: "v13-c02-cumulative-doxorubicin-four-way-parity", fixture: "dlbcl-r-chop", run: cumulativeParity },
   { track: "C", id: "v13-c03-gtn-stage-iv-low-risk-discordance", fixture: "gtn-weekly-mtx", run: discordantGtn },
-  { track: "D", id: "v13-d01-proof-v2-sign-time-reconstruction", fixture: "nsclc-stage3-decision#siii-alk", run: signTime },
+  { track: "D", id: "v13-d01-proof-v2-sign-time-reconstruction", fixture: "nsclc-stage3-decision/siii-alk", run: signTime },
   { track: "D", id: "v13-d02-regulatory-row-scoped-lineage", fixture: ROW, run: rowLineage },
 ];
 

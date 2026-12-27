@@ -649,8 +649,9 @@ function runProof(g: ArgumentGraph, opts: V7Options, add: (c: V7Check) => void):
   const ctx = corpusLineageContext(g);
   const targets = proofTargets(g, ctx);
 
-  // C1-C4. Each surface: the bundle verifies, rebuilds to the same root, and a single changed character is caught.
-  const surfaces: [string, ProofTarget[]][] = [["claim", targets.claims], ["decision-option", targets.options], ["model-input", targets.inputs], ["tool-card", targets.toolCards]];
+  // C1-C3. Each live surface: the bundle verifies, rebuilds to the same root, and a single changed character is caught.
+  // Retired: proof-tool-card (decision tools removed in Phase 1).
+  const surfaces: [string, ProofTarget[]][] = [["claim", targets.claims], ["decision-option", targets.options], ["model-input", targets.inputs]];
   for (const [surface, list] of surfaces) {
     const scenario = `proof-${surface}`;
     // The richest of the first outputs: one with a result span to tamper with, when the surface has one.

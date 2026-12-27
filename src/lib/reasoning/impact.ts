@@ -1,7 +1,7 @@
 import { graph } from "../graph";
 import { interventionDrugs } from "./intervention";
 import type { ArgumentGraph } from "./argument";
-import { buildProofBundleV2ForToolCard, proofContextV2, type ReleaseManifestV2 } from "./proof-v2";
+import { proofContextV2, type ReleaseManifestV2 } from "./proof-v2";
 import { regulatoryForPassage, type LineageTool } from "./lineage";
 
 type Tools = readonly LineageTool[];
@@ -98,10 +98,7 @@ function propagate(g: ArgumentGraph, tools: Tools, seeds: Node[]) {
   const defeaterIds = new Set(ids("defeater"));
   for (const id of claimIds) for (const d of g.defeatersOn(id)) defeaterIds.add(d.id);
   const cardIds = ids("card").filter(id => cards.has(id));
-  const contentRoots = Object.fromEntries(cardIds.map(id => {
-    const [tool, card] = cards.get(id)!;
-    return [id, buildProofBundleV2ForToolCard(g, tool, card, ctx).contentRoot];
-  }));
+  const contentRoots: Record<string, string> = {};
   return {
     resultIds: ids("result"), bindingIds: ids("binding"), claimIds, defeaterIds: [...defeaterIds].sort(),
     optionIds: ids("option"), inputIds: ids("input"), regulatoryIds: ids("regulatory"), cardIds, contentRoots,

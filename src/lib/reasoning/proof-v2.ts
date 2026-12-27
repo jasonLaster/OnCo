@@ -158,16 +158,15 @@ function resultCells(resultId: string, r: CitedResult["result"]): ResultCell[] {
   return cells;
 }
 
-/** Only compiler-generated witnesses (or the first matching finite table row) can enter a receipt. */
-export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, cardId: string, ctx = proofContextV2(g)): ProofBundleV2 {
-  const target = { kind: "tool-card" as const, toolId, cardId };
-  const tool = ctx.tools.find(t => t.id === toolId);
-  if (!tool) throw new Error(`Decision tool ${toolId} is not available (decision tools removed)`);
-  const { output, claims, results, statements, sources, builtFrom } = buildProofBundle(g, target, ctx);
-  const card = tool.cards.find(c => c.id === cardId);
-  if (!card) throw new Error(`No card ${cardId} on ${toolId}`);
+/** Build a ProofBundle v2 receipt for a decision-model option, binding verbatim result quotes and caveats. */
+export function buildProofBundleV2ForOption(g: ArgumentGraph, modelId: string, optionId: string, ctx = proofContextV2(g)): ProofBundleV2 {
+  const target = { kind: "decision-option" as const, modelId, optionId };
+  const model = ctx.models.find(m => m.id === modelId);
+  const option = model?.options.find(o => o.id === optionId);
+  if (!model || !option) throw new Error(`No decision option ${modelId}/${optionId}`);
+  const { output: baseOutput, claims, results, statements, sources, builtFrom } = buildProofBundle(g, target, ctx);
   const trace = traceLineage(g, target, { context: ctx });
-  if (trace.summary.broken.length) throw new Error(`Broken lineage for ${output.id}: ${trace.summary.broken[0].detail}`);
+  if (trace.summary.broken.length) throw new Error(`Broken lineage for ${baseOutput.id}: ${trace.summary.broken[0].detail}`);
   const dependencies: Record<string, string> = {};
   const caveats = new Map<string, Replay["caveats"][number]>();
   const sourceLocators: SourceLocator[] = [];
@@ -212,24 +211,30 @@ export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, 
     while (id && !chain.has(id)) {
       chain.add(id);
       const cited: CitedResult | undefined = g.results.get(id);
-      if (!cited) throw new Error(`Missing result ${id} in ${output.id}`);
+      if (!cited) throw new Error(`Missing result ${id} in ${baseOutput.id}`);
       const row = cited.result;
       const cohort = "cohort" in row && row.cohort ? g.cohorts.get(row.cohort) : undefined;
       dependencies[`${id === r.id ? "result" : "history"}:${id}`] = digest([cited, g.bindings.get(id), cohort]);
       id = "supersedes" in row ? row.supersedes : undefined;
     }
   }
+  const quotes = results.map(({ id, pmid }) => {
+    const { result } = g.results.get(id)!;
+    return { text: result.source.text, source: { label: id, url: result.source.url ?? pubmedUrl(pmid) } };
+  });
+  const card = { id: option.id, title: option.label, tone: "info" as const, quotes, meaning: "" };
+  const output = { ...baseOutput, textSha256: digest(card) };
   const replay: Replay = {
-    quoteCells: card.quotes.map(q => results.flatMap(({ id, pmid }) => {
+    quoteCells: quotes.map(q => results.flatMap(({ id, pmid }) => {
       const { result } = g.results.get(id)!;
       const text = result.source.text.replace(/\s+/g, " ");
       const quote = q.text.replace(/\s+/g, " ");
       return (result.source.url ?? pubmedUrl(pmid)) === q.source.url && (text.includes(quote) || quote.includes(text))
         ? resultCells(id, result) : [];
     })),
-    toolId, card: { id: card.id, title: card.title, tone: "info", quotes: [...card.quotes], meaning: "" },
-    witness: {}, caveats: [...caveats.values()],
-    branchPredicates: { inputs: [], logic: { kind: "table", rows: [[0]], table: [0] }, cardIds: tool.cards.map(c => c.id) },
+    toolId: modelId,
+    card,
+    caveats: [...caveats.values()],
   };
   const { text, ordered } = projectRendering(replay, [card.id], { eligibility: "applies", dependsOn: [] });
   const body = {
@@ -307,8 +312,8 @@ export function buildReleaseManifestV2(g: ArgumentGraph, bundles: readonly Proof
     // A self-consistent Merkle tree can still omit an objection. Resolve only
     // the output address from the submission and rebuild all leaves independently.
     const target = proofTargetOf(b.output);
-    if (target.kind !== "tool-card") throw new Error(`Expected a tool-card receipt for ${b.output.id}`);
-    const rebuilt = buildProofBundleV2ForToolCard(g, target.toolId, target.cardId, ctx);
+    if (target.kind !== "decision-option") throw new Error(`Expected a decision-option receipt for ${b.output.id}`);
+    const rebuilt = buildProofBundleV2ForOption(g, target.modelId, target.optionId, ctx);
     if (rebuilt.contentRoot !== b.contentRoot) throw new Error(`Receipt differs from graph reconstruction for ${b.output.id}`);
     contentRoots[b.output.id] = rebuilt.contentRoot;
   }

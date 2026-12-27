@@ -50,7 +50,8 @@ describe("Eval v7", () => {
 
   it("proof track: every surface verified and tampered, the ledger whole", () => {
     const proof = report.checks.filter(c => c.track === "proof");
-    for (const s of ["proof-claim", "proof-decision-option", "proof-model-input", "proof-tool-card", "span-normalisation", "span-ledger", "wrong-regimen-atlantis", "negative-controls"]) {
+    // Retired: proof-tool-card (decision tools removed in Phase 1).
+    for (const s of ["proof-claim", "proof-decision-option", "proof-model-input", "span-normalisation", "span-ledger", "wrong-regimen-atlantis", "negative-controls"]) {
       expect(proof.some(c => c.scenario === s && c.pass), s).toBe(true);
     }
     const norm = report.checks.find(c => c.scenario === "span-normalisation")!;

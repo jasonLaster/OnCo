@@ -12,7 +12,7 @@ import { at, rechallengeProbe, replay } from "./eval-clinical-shared";
 import { strategyAlternatives } from "./intervention";
 import { optionDrugs, optionProcedures, optionReads, readDimensions, safetyRegimens } from "./patient-safety";
 import { canonicalJson, sha256Hex } from "./proof";
-import { boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
+import { boardSafetySource, buildProofBundleV2ForOption, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
 import { validatePlan } from "./reasoner";
 import { radiotherapyItems } from "./reproductive-safety";
 import { topicalDrugs } from "./safety-fitness";
@@ -226,14 +226,13 @@ function enrolment(g: ArgumentGraph) {
   ];
 }
 function binding(g: ArgumentGraph) {
-  const b = buildProofBundleV2ForToolCard(g, "rectal-neoadjuvant-decision", "rectal-opra-induction");
-  const resultId = "opra-dfs-5y", field = "quotes.0.text";
-  requireFixture(canonicalJson(b.replay.witness) === canonicalJson({
-    point: "before", stage: "ii", mmr: "deficient", response: "complete", stage3: "none",
-  }), "rectal-opra-induction witness");
-  requireFixture(b.results.some(r => r.id === resultId) &&
-    b.replay.card.quotes[0]?.source.url === "https://pubmed.ncbi.nlm.nih.gov/37883738/", resultId);
-  const text = "“" + b.replay.card.quotes[0].text.replace(/\s+/g, " ") + "”";
+  const b = buildProofBundleV2ForOption(g, "rectal-neoadjuvant-decision", "rectal-opra-induction");
+  const resultId = "opra-dfs-5y";
+  const qi = b.replay.card.quotes.findIndex(q => q.source.label === resultId);
+  requireFixture(b.results.some(r => r.id === resultId) && qi >= 0 &&
+    b.replay.card.quotes[qi]?.source.url === "https://pubmed.ncbi.nlm.nih.gov/37883738/", resultId);
+  const field = "quotes." + qi + ".text";
+  const text = "“" + b.replay.card.quotes[qi].text.replace(/\s+/g, " ") + "”";
   const slotAt = (offset: number, value: string) => {
     const slots = b.rendering.slotBindings.filter(s => s.field === field && s.offset === offset);
     requireFixture(text.startsWith(value, offset) && slots.length === 1 && slots[0].value === value, field + " " + value);
@@ -244,7 +243,7 @@ function binding(g: ArgumentGraph) {
     p.unit === "probability" && p.group === null && p.timePoint === "5 years", "OPRA P value");
   const bind = (offset: number, value: string, resultField: string, observe = fixture) => {
     const slot = slotAt(offset, value);
-    const cells = b.replay.quoteCells[0].filter(c => c.resultId === resultId && c.resultField === resultField &&
+    const cells = b.replay.quoteCells[qi].filter(c => c.resultId === resultId && c.resultField === resultField &&
       c.number === parseFloat(value) && c.unit === "%" && c.timePoint === "5 years");
     requireFixture(cells.length === 1, resultId + "/" + resultField);
     const cell = cells[0];

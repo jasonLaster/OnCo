@@ -146,7 +146,7 @@ describe("Eval v16 clinical safety, longitudinal care, regimen expansion and pro
     const p = report.probes.find(p => p.id === "v16-d03-espac5-four-arm-percentage-binding")!;
     for (const [i, [value, group]] of ([["39%", 0], ["60%", 3], ["78%", 1], ["84%", 2]] as const).entries()) {
       const { field, offset, slots } = JSON.parse(p.observations[i].detail);
-      expect(field).toBe("quotes.3.text");
+      expect(field).toMatch(/^quotes\.\d+\.text$/);
       expect(slots).toHaveLength(1);
       expect(slots[0]).toMatchObject({
         field, offset, value, resultId: "panc-espac5-os-1y", resultField: "groups." + group + ".percent", unit: "%", timePoint: "1 years",

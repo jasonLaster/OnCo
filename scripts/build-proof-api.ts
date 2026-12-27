@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 import { verifyProofBundleLite } from "../src/lib/reasoning/proof-verifier-lite";
 import type { ArgumentGraph } from "../src/lib/reasoning/argument";
 import {
-  buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2, signReleaseManifestV2, verifyProofBundleV2,
+  buildProofBundleV2ForOption, buildReleaseManifestV2, proofContextV2, signReleaseManifestV2, verifyProofBundleV2,
   type ProofBundleV2, type ReleaseManifestV2, type TrustedPublicKey,
 } from "../src/lib/reasoning/proof-v2";
 import { argumentGraph } from "../src/data/reasoning";
@@ -113,10 +113,10 @@ export type ProofApiV2 = {
   bundles: ProofBundleV2[];
 };
 
-/** Only the public witnesses produced by the compiler enter this projection. */
+/** Build ProofBundle v2 receipts for every decision-model option. */
 export function buildProofApiV2(g: ArgumentGraph, ctx = proofContextV2(g)): ProofApiV2 {
-  const bundles = ctx.tools.flatMap(tool =>
-    tool.cards.map(card => buildProofBundleV2ForToolCard(g, tool.id, card.id, ctx)));
+  const bundles = ctx.models.flatMap(model =>
+    model.options.map(option => buildProofBundleV2ForOption(g, model.id, option.id, ctx)));
   bundles.sort((a, b) => a.output.id < b.output.id ? -1 : a.output.id > b.output.id ? 1 : 0);
   const release = buildReleaseManifestV2(g, bundles, ctx);
   const cards = bundles.map(({ output, contentRoot }) => ({

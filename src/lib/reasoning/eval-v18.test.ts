@@ -177,7 +177,8 @@ describe("Eval v18 clinical safety, longitudinal rechallenge, named comedication
   it("pins the OPRA quote offsets and both arms of the five-year DFS result", () => {
     const slots = report.probes[14].observations.map(o => JSON.parse(o.detail));
     const groups = ["Induction chemotherapy then chemoradiation", "Chemoradiation then consolidation chemotherapy"];
-    const field = "quotes.0.text";
+    const field = slots[0].slot.field;
+    expect(field).toMatch(/^quotes\.\d+\.text$/);
     expect(slots.slice(2, 4)).toEqual([32, 59].map(offset => ({ field, offset, value: "95%" })));
     for (const [index, offset, value, arm, suffix] of [
       [0, 27, "71%", 0, "percent"], [1, 54, "69%", 1, "percent"],

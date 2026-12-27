@@ -4,21 +4,20 @@ OnCo Explorer (`packages/convex-explorer/`) is a standalone, read-only React and
 
 ## Where Explorer fits
 
-Convex is the source of truth for content, by the owner's decision of 16 December 2026. Git holds the
-software and `convex-edition.lock.json`, which pins the edition a build reads. The switchover is not finished:
-the public site builds from the content modules under `src/data/` unless `ONCO_CONTENT_SOURCE=convex-edition`
-is set. [Cutover status](convex/CUTOVER.md) lists what has landed and what still waits.
+Convex (`expert-gazelle-103`) is the live source of truth for content, by the owner's decision of 16 December 2026.
+Phases 1 to 3 of the cutover are complete ([Cutover status](convex/CUTOVER.md)): Git holds the software and two
+content pins (`convex-edition.lock.json` and `convex-site.lock.json`).
 
-1. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`). Content pages make
-   no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
-   edition. Without it the build reads the content modules under `src/data/`, and until the default changes
-   that is how the live site is built.
-2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app. It reads only public
-   Convex queries and two public actions (an article reader and a query parser), and it ships no corpus.
-3. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
-   `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
+- **The Explorer** (`packages/convex-explorer/`, served at `onco.jlast.io`) is the live web application, built
+  with React and Vite. It reads public Convex queries, two read-only actions (`articles:getArticle` and the eval
+  trace inspector) and one write-only reader feedback mutation (`explorer:submitFeedback`), plus small static JSON
+  assets under `public/data/`.
+- **Legacy surfaces removed:** The static Next.js site (`src/app/`, `src/components/`, `next.config.ts`) was
+  removed from this fork on 24 December 2026 (`onco.cc` remains upstream's). Interactive decision aids and
+  `/decisions` were removed on 27 December 2026; decision models and options remain in the argument graph for
+  the reasoning kernel, proof bundles, Lean certificates and evaluations.
 
-Explorer has zero `src/data` imports, holds no static corpus snapshot, carries no credentials and does not depend on the Next.js static export (`packages/convex-explorer/src/isolation.test.ts`). This guide carries no corpus counts; for the dated scale table see [System architecture](ARCHITECTURE.md), and for the Convex read model and sync details see [Convex Explorer architecture](convex/EXPLORER.md) and [Convex operations](convex/OPERATIONS.md).
+Explorer has zero `src/data` imports, holds no static corpus snapshot and carries no credentials (`packages/convex-explorer/src/isolation.test.ts`). This guide carries no corpus counts; for the dated scale table see [System architecture](ARCHITECTURE.md), and for the Convex read model and sync details see [Convex Explorer architecture](convex/EXPLORER.md) and [Convex operations](convex/OPERATIONS.md).
 
 ## Quick start (Bun)
 
@@ -48,7 +47,7 @@ bun run build
 
 ## Navigation, shortcuts and shareable URLs
 
-The top bar links eleven tabs: **Overview** (`/`), **Catalog** (`/catalog`), **Claims** (`/claims`), **Ask** (`/ask`), **Slices** (`/slices`), **Research** (`/research`), **Conflicts** (`/conflicts`), **Ingest** (`/ingest`), **Editions** (`/editions`), **Ops** (`/ops`) and **Evals** (`/evals`). Clicking any entity opens **Entity** (`/entity/<id>`), highlighting **Catalog** as active.
+The primary reader interface (`packages/convex-explorer/src/evidence/EvidenceApp.tsx`) routes across **Home** (`/`), **Claims** (`/claims`), **Graph** (`/graph` and `/graph/<slice-id>`), **Entities** (`/entities`, `/entities/<kind>` and `/entities/id/<id>`), **Trials** (`/trials`), **Docs** (`/docs` and `/docs/<slug>`) and **Blog** (`/blog`). Operational and workbench routes (`packages/convex-explorer/src/router.ts`) serve **Catalog** (`/catalog`), **Entity** (`/entity/<id>`), **Slices** (`/slices`), **Conflicts** (`/conflicts`), **Ingest** (`/ingest`), **Ops & Admin** (`/ops`, `/admin`), **Evals** (`/evals`) and **Review** (`/review/`). Old `/ask` links redirect to Getting started (`/#getting-started`), and `/decisions` was removed on 27 December 2026.
 
 - **Keyboard shortcut:** Press `/` anywhere outside an input, textarea, select or open modal dialog to focus the active search box (or jump to `/catalog` if the current view has no search box).
 - **Header actions:** Click the magnifying glass (**Search catalog**) to jump straight to `/catalog` and focus search, or click the sun/moon toggle (**Use light mode** / **Use dark mode**) to switch themes.
@@ -147,12 +146,12 @@ gives the function and limit behind each.
 
 | Page | What it shows | Reads |
 | --- | --- | --- |
-| **Claims** (`/claims`) | Every claim in the argument graph, filtered by cancer, setting, drug, endpoint, claim kind and more. A search box turns a typed question into those filters. | `explorer:searchClaims`, `aiSearch:parseClaimQuery` |
-| **Research** (`/research`) | The one reviewed public research release. | `researchBoard:current` |
+| **Claims** (`/claims`) | Every claim in the argument graph, filtered by cancer, setting, drug, endpoint, claim kind and more. | `explorer:searchClaims` |
+| **Trials** (`/trials`) | Trial eligibility specifications and structured entry criteria. | `explorer:getTrialSpec` |
 | **Ingest** (`/ingest`) | The queue of papers awaiting ingestion, with counts by status and source. | `ingestQueue:summary`, `ingestQueue:list` |
-| **Ops** (`/ops`) | Operations measurements and open feedback. | `ops:dashboard` |
-| **Evals** (`/evals`) | Evaluation suites, their inputs, runs and case results. | Six `evals:*` queries |
-| **Design** (`/design`) | A style reference. It has no tab and reads no data. | None |
+| **Ops** (`/ops`) | Operations measurements, Convex spend, schema inventory and open feedback. | `ops:dashboard`, `explorer:overview` |
+| **Evals** (`/evals`) | Evaluation suites, their inputs, runs, case results and trace inspection. | Six `evals:*` queries, eval trace inspector action |
+| **Docs & Blog** (`/docs`, `/blog`) | Technical documentation, schema reference, hosted agent skills and project notes. | Static build modules (`docsData.ts`, `skill.md`) |
 
 An article opened from an entity loads in a reading pane through `articles:getArticle`.
 
@@ -170,5 +169,6 @@ All limits below are enforced in `packages/convex-mirror/convex/explorer.js`:
 | Entity trial preview (no PMID selected) | `explorer:getEntity` | Up to 40 rows from each of up to 4 linked PMIDs (from up to 6 linked paper edges) |
 | Reasoning slice workbench | `explorer:getSlice` | Up to 150 rows per kind (unfiltered default: 20 decision models, 30 per other kind) |
 | Source conflicts & evidence search | `explorer:searchEvidence` | Up to 80 matches (default query arg 30, clamped 1 to 80) |
-| Claims and Ask | `explorer:searchClaims` | Up to 80 claims (default query arg 50, clamped 1 to 80) |
+| Claims | `explorer:searchClaims` | Up to 80 claims (default query arg 50, clamped 1 to 80) |
+| Trial specification lookup | `explorer:getTrialSpec` | One structured trial eligibility spec by `trialId` or `nctId` |
 | Revision History drawer | `explorer:getRevisionHistory` | Live head plus up to 25 most recent immutable revisions |

@@ -1,22 +1,24 @@
 # How the Explorer reads Convex
 
-Convex is the source of truth for content, by the owner's decision of 16 December 2026. Git holds the
-software and `convex-edition.lock.json`, which pins the edition a build reads. The switchover is not finished:
-the public site builds from the content modules under `src/data/` unless `ONCO_CONTENT_SOURCE=convex-edition`
-is set. [Cutover status](CUTOVER.md) lists what has landed and what still waits.
+Convex (`expert-gazelle-103`) is the live source of truth for content, by the owner's decision of 16 December 2026.
+Phases 1 to 3 of the cutover are complete ([Cutover status](CUTOVER.md)): Git holds the software and two content
+pins (`convex-edition.lock.json` and `convex-site.lock.json`). The legacy static Next.js site was removed from
+this fork on 24 December 2026 (`onco.cc` remains upstream's), and interactive decision aids (`/decisions`) were
+removed on 27 December 2026.
 
-The [Explorer](../../packages/convex-explorer/README.md) is a separate Vite app. Its React client subscribes
-to public Convex queries and calls two public actions. It ships no corpus, static snapshot or credentials.
-The public site serves its content pages as a static Next.js export.
+The [Explorer](../../packages/convex-explorer/README.md) (`onco.jlast.io`) is a standalone React and Vite app.
+Its client subscribes to public Convex queries, calls two read-only actions (`articles:getArticle` and the eval
+trace inspector) and one write-only reader feedback mutation (`explorer:submitFeedback`), and ships no corpus
+or credentials.
 
 ## Views and query limits
 
-The [router](../../packages/convex-explorer/src/router.ts) defines fourteen pages. Eleven are tabs in the
-header. Entity opens from the catalogue, Admin routes into the Operations hub, and Design is a style reference with no data.
-
-[DataView](../../packages/convex-explorer/src/main.tsx) subscribes to `explorer:overview` on every page
-except Research, Evals and Design, and shares the result with the views below (including the Admin & Ops
-schema, data quality and coverage pages). The revision drawer can open on any catalogue/evidence page.
+The Explorer serves two route sets: the reader interface in
+[evidence/model.ts](../../packages/convex-explorer/src/evidence/model.ts) (`/`, `/claims`, `/graph`,
+`/entities`, `/trials`, `/docs`, `/blog`) and the operational/workbench routes in
+[router.ts](../../packages/convex-explorer/src/router.ts) (`/catalog`, `/entity/<id>`, `/slices`,
+`/conflicts`, `/ingest`, `/ops`, `/admin`, `/evals`, plus `/review/`). Old `/ask` links redirect to
+`/#getting-started`, and `/decisions` was removed on 27 December 2026.
 
 The limits come from the [server queries](../../packages/convex-mirror/convex/explorer.js).
 Where a query accepts `limit`, the minimum is 1.
@@ -29,40 +31,39 @@ Where a query accepts `limit`, the minimum is 1.
 | Entity, selected paper | `explorer:getPaperResults` | `heads`, `bodies`, `explorerEntities` | 300 results per PMID, default 150. The query applies the conflict filter after taking the heads. |
 | Entity, article pane | `articles:getArticle` (action) | `explorerArticles` through an internal cache | One article by PMID or PMCID. The action requests Europe PMC only, and treats a source URL as an identifier, never as an address to fetch. |
 | Claims `/claims` | `explorer:searchClaims` | `explorerClaims` | 80 claims, default 50, with an offset. Filters cover cancer, subtype, setting, stage, drug, target, endpoint, claim kind, slice, conflict and whether a decision model cites the claim. |
-| Claims, search box | `aiSearch:parseClaimQuery` (action) | none | Turns a typed question into claim filters. See [the query parser](#the-query-parser). |
+| Trials `/trials` | `explorer:getTrialSpec` | `explorerTrialSpecs` | One structured trial eligibility specification by `trialId` or `nctId`. |
+| Reader feedback modal | `explorer:submitFeedback` (mutation) | `readerFeedback` | Write-only reader feedback submission with validation and rate limiting. |
 | Slices `/slices/ID` | `explorer:getSlice` | `heads`, `bodies` | 150 rows for a selected kind, default 60. Without a kind the query caps decision models at 20 and each other section at 30, or the requested limit if lower. |
 | Research `/research` | `researchBoard:current` | `researchReleases` | The one reviewed public release, or nothing. |
 | Conflicts `/conflicts` | `explorer:searchEvidence` | `explorerEvidenceIndex`, `bodies` | 80 matches, default 30. Each match uses the body at the indexed revision. |
 | Ingest `/ingest` | `ingestQueue:summary`, `ingestQueue:list` | `ingestQueueMeta`, `ingestQueue` | Precomputed counts, and a paged list of queued papers. |
 | Editions `/editions` | `explorer:overview` | `explorerStats`, `dataEditions`, `sequences` | Up to 50 latest immutable editions in descending sequence order. |
 | Ops & Admin `/ops`, `/ops/compute`, `/ops/tokens`, `/ops/feedback`, `/ops/ingest`, `/ops/schema`, `/ops/quality`, `/ops/coverage`, `/admin/*` | `ops:dashboard`, `ingestQueue:summary`, `ingestQueue:list`, `explorer:overview` | Operations aggregates, ingest queue, corpus stats | Dedicated Admin & Ops pages for Modal compute, token usage, filtered feedback, ingest pipeline, schema inventory, data quality and coverage. |
-| Evals `/evals` | `evals:catalog`, `evals:history`, `evals:detail`, `evals:cases`, `evals:checks`, `evals:inputs` | The `eval*` tables | Up to 128 suites. Runs, cases and file checks are paged. Two suites that hold out their cases return none. |
+| Evals `/evals` | `evals:catalog`, `evals:history`, `evals:detail`, `evals:cases`, `evals:checks`, `evals:inputs`, plus eval trace inspector action | The `eval*` tables | Up to 128 suites. Runs, cases and file checks are paged. Two suites that hold out their cases return none. |
 | Revision drawer | `explorer:getRevisionHistory` | `heads`, `revisions`, `bodies` | The current head, its body if present and the newest 25 revision summaries for the exact kind and key. |
 
-That is twenty public functions: eight `explorer:*` queries, ten other queries and two actions.
+The core client API in [api.ts](../../packages/convex-explorer/src/api.ts) exposes nine `explorer:*` queries,
+one read-only article action (`articles:getArticle`) and one write-only feedback mutation
+(`explorer:submitFeedback`), alongside the dedicated `ops:*`, `ingestQueue:*` and `evals:*` functions.
 The Evals page can read a second deployment when `VITE_EVAL_CONVEX_URL` is set. Otherwise it uses the
 same one.
 
 A head points to the current revision of a record. Loading its body skips retired heads, heads without
-a revision and missing bodies. A short page can therefore reflect a limit or a filter. The
-[Entity view](../../packages/convex-explorer/src/Entity.tsx) uses the separate paper query when a PMID
-is selected, including when a paper opens. Its text filter searches the loaded rows.
+a revision and missing bodies. A short page can therefore reflect a limit or a filter. The entity dossier
+([EntityDossier.tsx](../../packages/convex-explorer/src/evidence/EntityDossier.tsx)) uses the separate paper
+query when a PMID is selected, including when a paper opens. Its text filter searches the loaded rows.
 
 Catalog search puts exact entity IDs first. It also checks up to 3 matches for a PMID of 6 to 9 digits or
 an NCT identifier with 6 to 10 digits. It removes repeats before trimming the list. A DOI is searchable
 text. When browsing with the full text filter on, the server reads up to twice the requested count before
-filtering. [Catalog](../../packages/convex-explorer/src/Catalog.tsx) checks the filter again and can
-sort the returned matches. [Conflicts](../../packages/convex-explorer/src/Evidence.tsx) starts with
-conflicts only. With that filter off and no text or kind, it browses paper results.
+filtering.
 
-### The query parser
+### The query parser (server-side)
 
-[aiSearch.js](../../packages/convex-mirror/convex/aiSearch.js) turns a typed question into the
-structured filters the Claims list already understands. A language model, reached through a gateway,
-only proposes values. Every value it returns is checked against the live facet list, and anything that
-is not a real slug is dropped. Without a gateway key, or when the gateway errors or times out, a
-deterministic parser produces the same shape. The model receives the typed phrase and the allowed
-filter values. It writes no answer. The Ask page passes `words: true`, which skips the model altogether.
+[aiSearch.js](../../packages/convex-mirror/convex/aiSearch.js) remains on the Convex deployment for
+server-side callers and search-health checks, turning a typed phrase into structured claim filters checked
+against the live facet list (with a deterministic fallback when no gateway key is configured). The Explorer
+client no longer calls `aiSearch:parseClaimQuery` via `useAction`.
 
 ## What the totals count
 
@@ -124,19 +125,17 @@ need not retrace each keystroke. The paper selector and filters within an entity
 
 [The isolation test](../../packages/convex-explorer/src/isolation.test.ts) checks the client source directly.
 
-- The [API references](../../packages/convex-explorer/src/api.ts) must be exactly the eight
-  `explorer:*` queries above plus `getArticle`, which must resolve to `articles:getArticle`. The set of
-  `useQuery(api.name, ...)` subscriptions must match the eight.
-- Each other page may subscribe only to its own named functions: Ops to `ops:dashboard`, Research to
-  `researchBoard:current`, Evals to the six `evals:*` queries and Ingest to the two `ingestQueue:*` queries.
-- `useAction` is allowed in two files only: the article pane, for `getArticle`, and the claim search
-  box, for the query parser.
+- The [API references](../../packages/convex-explorer/src/api.ts) must be exactly the nine `explorer:*`
+  queries above plus `getArticle` (`articles:getArticle`) and `submitFeedback` (`explorer:submitFeedback`).
+- Each operational view may subscribe only to its own named functions (`ops:dashboard`, `evals:*`,
+  `ingestQueue:*`).
+- `useAction` is allowed only in the article pane (`evidence/ArticleView.tsx`, for `api.getArticle`) and
+  the eval trace views (`evidence/EvalTraceDock.tsx`, `EvalRunPage.tsx`, `review/main.tsx`, for
+  `evalInspectRunResultsRef`).
 - It walks `src/` recursively. Files must be TypeScript, TSX or CSS. CSS cannot use `@import` or `url()`.
   Imports, re-exports, `import()` and `require()` need literal paths. Relative paths must stay inside
-  this source directory. Other imports must be on the test's allowlist. It rejects `src/data`,
-  `src/lib/graph` and JSON imports.
-- Outside tests it rejects calls named `fetch`, `query`, `action`, `mutation`, `useMutation`,
-  `glob` or `readFileSync`, including methods with those names.
+  this source directory (with one explicit exception: `evidence/docsSkill.tsx` imports `../../public/skill.md?raw`).
+  Other imports must be on the test's allowlist. It rejects `src/data`, `src/lib/graph` and JSON imports.
 
 There is no static data fallback. If the connection drops, the client warns that displayed data may be
 stale and retries. A connection with no stats yet shows “Waiting for the first sync”.

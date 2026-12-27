@@ -1,5 +1,7 @@
 # Comparing models on decisions after breast surgery
 
+> Note: The synthetic decision-set generator (`scripts/eval-agent-ablation/decisions.ts`) and its grader (`decision-grader.ts`) were retired from this checkout on 27 December 2026. Archived runs remain viewable in Explorer under `/evals?suite=agent-ablation&set=decisions`.
+
 These 18 synthetic questions test whether an assistant can reason through alternatives when the inputs change.
 They are arithmetic and evidence exercises. Their assumptions have no clinical calibration. No evaluation score
 estimates a person's prognosis or establishes that a treatment is appropriate.
@@ -72,9 +74,9 @@ fraction raised to the hazard ratio. Any transfer of that ratio between settings
 
 Use the same four information conditions as the original evaluation. Each invocation gets only the synthetic
 question, requested fields and available choices. The model has no file access through the benchmark tools.
-The variables and formulas in the [case definitions](../../scripts/eval-agent-ablation/decisions.ts) generate
-the numeric key. The [grader](../../scripts/eval-agent-ablation/decision-grader.ts) checks each named number
-to half a unit of the requested precision and checks counts exactly. Signs and units matter.
+The variables and formulas in the retired case definitions (`scripts/eval-agent-ablation/decisions.ts`) generated
+the numeric key. The retired grader (`scripts/eval-agent-ablation/decision-grader.ts`) checked each named number
+to half a unit of the requested precision and checked counts exactly. Signs and units matter.
 
 Each task requires all its numbers, branch choices and evidence limits, a single structured answer and a brief
 explanation. Five tasks require a matching publication or registry identifier. The other thirteen use only

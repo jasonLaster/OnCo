@@ -5,8 +5,9 @@ does this evidence apply to this person, how certain is this claim, which option
 which of them has any trial compared. It is deterministic. The same graph and the same situation give
 the same answer, with the steps written down. It calls no language model and puts no number on belief.
 
-Every surface reads the same kernel: the static reasoning API, the evidence sections of record pages,
-[Ask](ASK.md), the [compiled decision aids](COMPILER.md) and the evaluations.
+Every surface reads the same kernel: the static reasoning API (`scripts/build-reasoning-api.ts`),
+the deterministic Ask retrieval layer (`src/lib/ask*.ts`), the Lean argument certificate export,
+and the evaluations.
 
 ## What "kernel" names
 
@@ -33,9 +34,8 @@ flowchart TD
   PS[Safety gates] --> B
   R --> P[Projection kernel: one view per claim and per model]
   T --> R
-  P --> API[Reasoning API, record pages, Ask]
-  P --> C[Decision compiler]
-  G --> L[Lineage and proofs]
+  P --> API[Reasoning API, Ask, evaluations]
+  G --> L[Lineage, proof bundles and Lean certificate]
 ```
 
 | Module | Role |
@@ -48,8 +48,9 @@ flowchart TD
 | [transferability.ts](../src/lib/reasoning/transferability.ts) | Typed assumptions, what each bridges, what fails if one is false, and composed estimates. |
 | [tumor-board.ts](../src/lib/reasoning/tumor-board.ts) | What may be said about one patient's options: strata, pending tests, unmet prerequisites, impossible situations. |
 | [patient-safety.ts](../src/lib/reasoning/patient-safety.ts) | Safety gates on stated patient facts, and the list of facts no option reads. |
+| [safety-rules-compiled.ts](../src/lib/reasoning/safety-rules-compiled.ts) | Declarative JSON-ready safety rule pack compiled from the reviewed safety tables. |
 | [projection.ts](../src/lib/reasoning/projection.ts) | The claim projection kernel: one cached view per claim and per model for every surface. |
-| [lineage.ts](../src/lib/reasoning/lineage.ts), [proof.ts](../src/lib/reasoning/proof.ts) | The path from an output to its sources, and hashes over that path. |
+| [lineage.ts](../src/lib/reasoning/lineage.ts), [proof.ts](../src/lib/reasoning/proof.ts), [proof-v2.ts](../src/lib/reasoning/proof-v2.ts) | The path from an output to its sources, hashes over that path, and signed release manifests for decision options. |
 | [as-of.ts](../src/lib/reasoning/as-of.ts) | The graph as it stood in an earlier year, for replay and backtests. |
 
 ## What it computes
@@ -154,7 +155,32 @@ A gate fires only when every value the person states on its dimension is one it 
 drug labels and clinical definitions, quoted in the code. A gate never changes what the evidence says
 about an option. It changes only whether the board may offer it to this person.
 
-The rules are also compiled to data. See [compiled safety rules](COMPILER.md#compiled-safety-rules).
+The rules are also compiled to data. See [compiled safety rules](#compiled-safety-rules).
+
+### Compiled safety rules
+
+[safety-rules-compiled.ts](../src/lib/reasoning/safety-rules-compiled.ts) compiles the reviewed safety
+tables once, as declarative data, so evaluators cannot drift from the coded gates in
+[patient-safety.ts](../src/lib/reasoning/patient-safety.ts).
+
+- `compileSafetyRulePack` turns the drug lists, organ thresholds, interaction index and pregnancy label
+  readings into a deterministic, JSON-ready pack of declarative rules.
+- `evaluateCompiledRules` evaluates one option for one patient against a rule set. It is pure and
+  imports nothing from the graph at run time.
+- `sliceSafetyPack` keeps only the rules a set of drugs can trip. `encodeSafetyPack` gives a compact
+  wire form.
+- `auditSafetyMirrorCoverage` runs every rule family against every decision model with positive cases,
+  negative controls, absent facts, boundary values and conflicting inputs, and reports any disagreement
+  between two evaluators.
+
+The compiled pack is used in two places: the [evaluations](evals/README.md) compare it against the
+tumour board's coded gates, and [proof-v2.ts](../src/lib/reasoning/proof-v2.ts) pins the pack's
+SHA-256 in each signed release manifest. The board itself still runs the coded gates in
+[patient-safety.ts](../src/lib/reasoning/patient-safety.ts).
+
+A rule can only conclude what the board's conventions allow. A measured value acts only when it was
+measured: an absent or blank value is silence, never reassurance. A threshold is applied exactly as
+the label words it. A drug applied to the skin is read on its own label.
 
 ### Transfer and composition
 
@@ -187,9 +213,8 @@ defeaters on the claim, the open defeaters on the claim and everything it rests 
 and trials, and the earlier data cuts it cites. `projectModelOverview` does the same for a decision
 model at its own situation. `modelOpenQuestions` ranks what would move it.
 
-[api-export.ts](../src/lib/reasoning/api-export.ts), [entity-views.ts](../src/lib/reasoning/entity-views.ts)
-and the [decision compiler](COMPILER.md) import it. Results are cached per graph. A probe that edits a
-copy of the graph gets its own cache.
+[api-export.ts](../src/lib/reasoning/api-export.ts) and [entity-views.ts](../src/lib/reasoning/entity-views.ts)
+import it. Results are cached per graph. A probe that edits a copy of the graph gets its own cache.
 
 ## Invariants
 

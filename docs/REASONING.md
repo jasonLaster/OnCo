@@ -6,8 +6,7 @@ the claim and the reasoning that connects them separately. That lets a program f
 a different population or a later report that replaces an earlier estimate.
 
 This page describes the records. [The reasoning kernel](KERNEL.md) describes the program that reads
-them, and [the decision compiler](COMPILER.md) describes how decision aids are built from them.
-[System architecture](ARCHITECTURE.md) places all three in the whole system.
+them, and [System architecture](ARCHITECTURE.md) places both in the whole system.
 
 ## The parts
 
@@ -28,7 +27,6 @@ flowchart TD
   O -->|uncertainty| AB[Absence claim: dated searches]
   DM[Decision model] --> O
   MI[Model input: one number in use] -->|basis| CL
-  CN[Consumer: tool card] -->|rests on| CL
 ```
 
 A **slice** groups the claims, evidence and decision models for one subject, such as residual
@@ -70,14 +68,16 @@ The [Convex store](convex/STORAGE.md#what-identifies-a-record) imports these sam
 - A **challenge** on a claim records a search of the literature for evidence against it: the negation
   searched for, the dated searches, and the papers read and set aside with the gap each leaves.
   [The refutation audit](REFUTATION.md) is the reference.
-- A **model input** names one number that a card prints or a planning model needs. Its basis is a
+- A **model input** names one number that a model or analysis uses. Its basis is a
   claim, an explicit judgement (`judgment`) or `unsourced`. A **composition** on an input builds a
   figure from a landmark rate and hazard ratios under named assumptions.
-- A **decision model** lists options for one situation. Each option gives the situations in
+- A **decision model** lists options for one situation (`decision-schema.ts`). Each option gives the situations in
   `appliesTo`, arguments for and against it that cite claims, and uncertainties backed by absence
-  claims. `requiresPrior` and `conflictsWith` describe sequencing constraints.
-- A **consumer** links a card of a hand-written decision tool to its claims. A card of a
-  [compiled aid](COMPILER.md) reaches its claims through the option it shows.
+  claims. `requiresPrior` and `conflictsWith` describe sequencing constraints. Interactive decision aids
+  and the decision compiler were removed from this fork; decision models and options remain in the
+  graph for the reasoning kernel, proof bundles, Lean certificates and evaluations.
+- A **consumer** record remains in `argument-schema.ts` and the published edition lock for historical
+  traceability, though the interactive tool cards it originally linked are no longer served.
 - [Argument patterns](../src/lib/reasoning/patterns.ts) supply shared defaults for a trial's evidence
   lines and checks for missing parts of an argument.
 
@@ -119,26 +119,28 @@ how closely a situation fits the study population. It leaves option eligibility 
 
 ### Lineage
 
-To check a figure on a card, start with the card's tool and card ids. Follow the claim to its
-premises, doubts and supporting or disputing lines. For a result, compare the estimate with the
-verbatim source span, cohort, paper and trial. For a quotation, inspect the statement, its issuer
-and the hash of its normalised text. An absence claim leads to the searches that looked for evidence.
+To check a figure, start with the claim, decision option (`<modelId>:<optionId>`) or model input id.
+Follow the claim to its premises, doubts and supporting or disputing lines. For a result, compare the
+estimate with the verbatim source span, cohort, paper and trial. For a quotation, inspect the statement,
+its issuer and the hash of its normalised text. An absence claim leads to the searches that looked for evidence.
 
-[lineage.ts](../src/lib/reasoning/lineage.ts) builds this tree for a card, option, input, claim or
+[lineage.ts](../src/lib/reasoning/lineage.ts) builds this tree for a claim, option, input or
 figure. Repeated claims become references and cycles are reported. The audit distinguishes a path
 that reaches a source from a number found verbatim in it. A derived value still needs an explanation.
-[lineage-export.ts](../src/lib/reasoning/lineage-export.ts) prepares compact files for the static site.
+[lineage-export.ts](../src/lib/reasoning/lineage-export.ts) prepares compact files for the static API.
 [proof.ts](../src/lib/reasoning/proof.ts) reduces the same walk to hashes of every statement and span
 under an output and folds them into one root, so a third party can check an output without trusting OnCo.
+[proof-v2.ts](../src/lib/reasoning/proof-v2.ts) builds Ed25519-signed release manifests and per-option
+proof bundles (`buildProofBundleV2ForOption`) pinning the graph, safety rule pack and projection.
 A proof covers OnCo's stored copy of a span. It does not show that the source still prints it.
 
 ## The gates
 
-[gates.test.ts](../src/lib/reasoning/gates.test.ts) holds 89 tests. The registry also fails at load
+[gates.test.ts](../src/lib/reasoning/gates.test.ts) holds 93 tests. The registry also fails at load
 when a record does not parse. Together they enforce the following rules, among others.
 
 - Every claim, defeater, binding and cohort has a distinct id. Cited results resolve and have
-  bindings. Cohort links, corpus references and card ids resolve.
+  bindings. Cohort links and corpus references resolve.
 - Claims rest on evidence, premises, a stated assumption or a search. Premises contain no cycles.
 - No claim relies entirely on superseded estimates.
 - Numbers in a claim come from a cited result, quotation, premise or search.
@@ -162,6 +164,8 @@ the date it was set, for example the two translation claims still stated as an u
 
 Measured on Modal at `056486323` on 18 December 2026 with the
 [graph count](ARCHITECTURE.md#count-the-graph), except where another command is named.
+This table is a dated snapshot; current edition totals live in [convex-edition.lock.json](../convex-edition.lock.json)
+(Edition 109: 40,026 claims, 121,105 paper results, 38,504 defeaters, 77 decision models, 74 slices).
 
 | Measure | Count |
 | --- | ---: |
@@ -211,7 +215,8 @@ from a result.
 
 | Question | Command |
 | --- | --- |
-| Where did a card's claims come from? | `npx tsx scripts/reasoning/trace-lineage.ts --card <toolId>:<cardId>` |
+| Where did a decision option's claims come from? | `npx tsx scripts/reasoning/trace-lineage.ts --option <modelId>:<optionId>` |
+| Where did a claim's evidence come from? | `npx tsx scripts/reasoning/trace-lineage.ts --claim <claimId>` |
 | Where did this number come from? | `npx tsx scripts/reasoning/trace-lineage.ts --figure <claimId>:<number>` |
 | Which paths have broken links? | `npx tsx scripts/reasoning/trace-lineage.ts --audit` |
 | What would change if a result changed? | `npx tsx scripts/reasoning/report.ts --impact <result-id>` |

@@ -19,8 +19,7 @@
 
 See [cancer pages](../CANCER-PAGES.md), [family roll-ups](../CANCER-FAMILIES.md),
 [source access](../DATA-SOURCES.md) and [tables](../TABLES.md). For visual changes check
-`npm run audit:mobile` and `npm run audit:weight`. The [page weight check](../../scripts/page-weight.ts)
-counts the hydration payload as well as the markup against `src/data/page-weight.json`.
+`npm run audit:mobile`.
 
 ## Merging
 

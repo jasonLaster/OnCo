@@ -17,7 +17,6 @@ The root [package scripts](../package.json) define the wider gates.
 | `npm run lint` | `eslint` checks the source. |
 | `npm test` | `vitest run` runs the configured suite. Agents name the files instead: `npx vitest run <files>`. See [Targeted tests only](#targeted-tests-only). |
 | `npm run freshness:check` | `tsx scripts/freshness.ts --check` writes the review report and checks the critical overdue limit. `npm run freshness` only produces the report. |
-| `npm run build:api` | Generates the static JSON API, reasoning/lineage exports, Ask indexes, RDF triples and reports under `public/api/v1/`. (The old static Next.js site and `npm run build` were removed on 24 December 2026.) |
 | `bun test packages/convex-mirror/src/` | Runs the Bun test suite for the Convex mirror, ops, evidence, shadow-sync, explorer-sync and edition-cutover CLIs (`bun run test` inside `packages/convex-mirror/`). |
 | `bun run test` (in `packages/convex-explorer/`) | Runs the standalone Convex Explorer Vitest suite (`packages/convex-explorer/package.json`). |
 
@@ -83,20 +82,17 @@ anything. The runner does not run the separate CI build or freshness command.
 
 `src/lib/reasoning/gates.test.ts` loads the full corpus and reasoning graph (~6-8 GB RSS) and is guarded
 by [vitest-local-guard](../scripts/vitest-local-guard.ts) to run on Modal rather than on a laptop.
-(The five legacy Next.js whole-page render tests — `nested-anchors`, `mechanics`, `record-fold`, `record-top`
-and `EntityDetail` — were removed with the old static site on 24 December 2026.)
+(The five legacy Next.js whole-page render tests (`nested-anchors`, `mechanics`, `record-fold`, `record-top`
+and `EntityDetail`) were removed with the old static site on 24 December 2026.)
 
 ## What a release does
 
-[Releases](PRODUCT-APPROVAL.md#static-site) run validation, type checking, lint and the release
+[Releases](PRODUCT-APPROVAL.md#continuous-deployment) run validation, type checking, lint and the targeted
 suite on the candidate tree. Product and data changes use the same checks. Inspect the rendered
 page and the live build ID after deployment.
 
-For changes to this workflow, run the focused tests without invoking a real deployment.
+For changes to the release and deploy checks, run the focused tests without invoking a real deployment.
 
 ```sh
-npx vitest run --maxWorkers=1 scripts/ship.test.ts scripts/change-class.test.ts scripts/gates-parity.test.ts scripts/recheck/workflow.test.ts scripts/write-build-id.test.ts src/app/admin/page.test.ts
+npx vitest run --maxWorkers=1 scripts/change-class.test.ts scripts/deploy-convex.test.ts scripts/recheck/workflow.test.ts
 ```
-
-The ship tests create a disposable Git origin. They exercise real commits, hooks, the classifier and
-pushes with stand-ins for build commands, GitHub, Vercel and HTTP. They do not publish externally.

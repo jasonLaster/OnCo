@@ -2,6 +2,13 @@
 
 Master index of OnCo's product, technical, editorial and historical documentation.
 
+- **Reviewing the methods? Start here:**
+  1. [System architecture](ARCHITECTURE.md) for the map of records, build paths, Convex editions and scale commands.
+  2. [The argument graph](REASONING.md) for the typed records (paper results, cohorts, bindings, claims, assumptions, defeaters, decision options) and gates.
+  3. [The reasoning kernel](KERNEL.md) for deterministic gap checking, doubts, GRADE certainty ledgers, three-valued eligibility, option comparison, safety gates and compiled safety rules.
+  4. [The refutation audit](REFUTATION.md) for how the corpus challenges claims, the four-tier rubric and recorded literature searches.
+  5. [Ingestion](INGESTION.md) for full-text extraction pools, verbatim span verification and yield scoring.
+  6. [Evaluation suites](evals/README.md) for the deterministic probe suites, rising floors and public archive.
 - **New to OnCo?** Start with [README](../README.md), [Product overview](PRODUCT.md) and [System architecture](ARCHITECTURE.md).
 - **Making a change?** Read [Contributing](../CONTRIBUTING.md), [House style](HOUSE-STYLE.md) and [Releases](PRODUCT-APPROVAL.md).
 - **Working as an agent?** Read [AGENTS.md](../AGENTS.md), [Records and merges](ops/AGENT-WORKFLOWS.md) and [Testing and gates](TESTING.md).
@@ -11,13 +18,12 @@ Master index of OnCo's product, technical, editorial and historical documentatio
 
 | Document | Covers |
 | --- | --- |
-| [Product overview](PRODUCT.md) | Who OnCo serves, the two surfaces, Ask OnCo and decision-aid guarantees, governance and licences |
+| [Product overview](PRODUCT.md) | Who OnCo serves, the Explorer, public MCP and API access, governance and licences |
 | [Explorer guide](EXPLORER-GUIDE.md) | Reader guide to the pages and Revision History drawer of the standalone Convex Explorer |
 | [Releases](PRODUCT-APPROVAL.md) | Automated checks, data-only jobs, optional proposals and live verification |
-| [Operations dashboard](ops/README.md) | What `/admin/ops/` shows, where each panel's figures come from and what the privacy filter removes |
+| [Operations dashboard](ops/README.md) | What `/ops` shows, where each panel's figures come from and what the privacy filter removes |
 | [Decisions](DECISIONS.md) | Taken and open owner decisions, with dates and links to their in-repo sources |
-| [Access: web, API, CLI and MCP](ACCESS.md) | Static API layout under `/api/v1/`, `onco-cc` CLI and `onco-mcp` server |
-| [WebMCP](webmcp.md) | Five read-only browser WebMCP tools and testing instructions |
+| [Access: web, API and MCP](ACCESS.md) | Hosted `/mcp` endpoint (11 tools), `/skill.md`, reasoning/lineage/proof export scripts and local session graph server |
 | [Press kit](press-kit.md) | Reusable copy blocks, live metadata count command, attribution and licence summary |
 | [Launch copy](launch-copy.md) | Ready-to-post launch copy and factual guardrails |
 | [Distribution plan](DISTRIBUTION.md) | Channel-by-channel reach plan and assets |
@@ -33,23 +39,21 @@ Repository entry points: [README](../README.md), [Contributing](../CONTRIBUTING.
 | Document | Covers |
 | --- | --- |
 | [System architecture](ARCHITECTURE.md) | Start here. Map of the parts, build paths, browser data sources and the measured scale table with its commands |
-| [The argument graph](REASONING.md) | The records: results, cohorts, bindings, claims, typed assumptions, defeaters, decision models and gates |
-| [The reasoning kernel](KERNEL.md) | The program that reads the graph: gaps, doubts, certainty grades, eligibility, option comparison, safety gates and projection |
+| [The argument graph](REASONING.md) | The records: results, cohorts, bindings, claims, typed assumptions, defeaters, decision models, options and gates |
+| [The reasoning kernel](KERNEL.md) | The program that reads the graph: gaps, doubts, certainty grades, eligibility, option comparison, safety gates, compiled safety rules and projection |
 | [The refutation audit](REFUTATION.md) | What the corpus holds against each claim, the four-tier rubric, what a contradiction does to a grade and a verdict, and how a search for refuters is recorded |
-| [The decision compiler](COMPILER.md) | How decision aids are compiled from decision models, what fails a compile, what the browser receives, and compiled safety rules |
 | [Ingestion](INGESTION.md) | Pools, the ledger, verification against the source text, the archive and the yield audit |
 | [Convex overview](convex/README.md) | What reads Convex and what the experiments established |
 | [Cutover to Convex](convex/CUTOVER.md) | Current editing procedure, measured results, outstanding work and owner decisions |
 | [Convex storage](convex/STORAGE.md) | Tables, indexes, editions, changesets and scopes |
 | [Convex operations](convex/OPERATIONS.md) | Deployments, tokens and Bun commands for sync, editions and verification |
-| [Convex Explorer architecture](convex/EXPLORER.md) | Explorer read model, its twenty public queries and actions, limits and isolation test |
+| [Convex Explorer architecture](convex/EXPLORER.md) | Explorer read model, its public queries, actions and mutation, limits and isolation test |
 
-### Ask, evaluations and testing
+### Evaluations and testing
 
 | Document | Covers |
 | --- | --- |
-| [Ask OnCo](ASK.md) | The model-written answer on the Explorer (rules, limits, kill switch), the deterministic question-answering pipeline, synthesis modules and source-conflict disclosure |
-| [Evaluation suites](evals/README.md) | Registry of eval suites, fixtures, floors, ratchets and `/admin/ops/` scoreboard mapping |
+| [Evaluation suites](evals/README.md) | Registry of eval suites, fixtures, floors, ratchets and `/ops` and `/evals` mapping |
 | [Opus and graph guidance](evals/EVIDENCE.md) | [Use the skill](ACCESS.md#research-with-the-argument-graph), compare [clinical judgment](evals/JUDGMENT.md) and inspect [decisions under changed assumptions](evals/PLANS.md) |
 | [Eval coverage map](evals/EVAL-COVERAGE-MAP.md) | Eval gap audit, coverage status and dated suite baselines |
 | [Testing and gates](TESTING.md) | Validation gates, GitHub Actions CI, Modal runner and load-sensitive render tests |
@@ -74,9 +78,6 @@ Repository entry points: [README](../README.md), [Contributing](../CONTRIBUTING.
 | --- | --- |
 | `packages/convex-mirror` | [Convex mirror README](../packages/convex-mirror/README.md) |
 | `packages/convex-explorer` | [Convex Explorer README](../packages/convex-explorer/README.md) |
-| `packages/onco-cli` | [CLI README](../packages/onco-cli/README.md) |
-| `packages/onco-mcp` | [MCP package README](../packages/onco-mcp/README.md) |
-| `mcp` | [In-checkout MCP server README](../mcp/README.md) |
 
 ## Editorial & Standards
 
@@ -107,6 +108,7 @@ These files are kept intact for traceability and code-comment links. Check the d
 | Date | Document | Summary |
 | --- | --- | --- |
 | 4 September 2026 | [OnCo initial design spec](superpowers/specs/2026-09-04-onco-design.md) | Original design specification |
+| 17 September 2026 (retired) | [WebMCP](webmcp.md) | Browser WebMCP tools for the legacy static Next.js site (removed on 24 December 2026) |
 | 21 September 2026 (superseded) | [Health data compliance](HEALTH-DATA-COMPLIANCE.md) | Account compliance analysis superseded by the signed-out site decision |
 | 11 December 2026 | [Argument graph strategy review](REASONING-STRATEGY-REVIEW.md) | Five-run evaluation of structural reasoning strategies |
 | 11 December 2026 | [Reimagining OnCo around the argument graph](REIMAGINING-ONCO.md) | Migration contract for argument-graph integration |

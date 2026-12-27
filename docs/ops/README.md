@@ -1,39 +1,32 @@
 # Operations dashboard and telemetry
 
-The operations dashboard at `/admin/ops/` (`src/app/admin/ops/page.tsx`, titled "What building OnCo costs") tracks what building OnCo spends on Modal compute and model tokens, what that buys in verified results, how evaluation suites score, and the improvements filed by agents against the process. For CLI commands to submit findings, sync telemetry and regenerate the snapshot, see [continual improvement](CONTINUAL-IMPROVEMENT.md).
+The operations dashboard at `/ops` (`packages/convex-explorer/src/Ops.tsx`, plus `/ops/*` and `/admin/*` sub-routes in the standalone Explorer) tracks what building OnCo spends on Modal compute and model tokens, Convex database I/O spend, what that buys in verified results, how evaluation suites score, and the improvements filed by agents against the process. For CLI commands to submit findings, sync telemetry and regenerate the snapshot, see [continual improvement](CONTINUAL-IMPROVEMENT.md).
 
-## Where `/admin/ops/` sits in the architecture
+## Where `/ops` sits in the architecture
 
-Convex is the source of truth for content, by the owner's decision of 16 December 2026. Git holds the
-software and `convex-edition.lock.json`, which pins the edition a build reads. The switchover is not finished:
-the public site builds from the content modules under `src/data/` unless `ONCO_CONTENT_SOURCE=convex-edition`
-is set. [Cutover status](../convex/CUTOVER.md) lists what has landed and what still waits.
+Convex (`expert-gazelle-103`) is the live source of truth for content, by the owner's decision of 16 December 2026.
+Phases 1 to 3 of the cutover are complete ([Cutover status](../convex/CUTOVER.md)): Git holds the software and two
+content pins (`convex-edition.lock.json` and `convex-site.lock.json`).
 
-1. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`). Content pages make
-   no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
-   edition. Without it the build reads the content modules under `src/data/`, and until the default changes
-   that is how the live site is built.
-2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only the public
-   `explorer:*` Convex queries. It ships no corpus.
-3. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
-   `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
+- **The Explorer** (`packages/convex-explorer/`, served at `onco.jlast.io`) is the live React and Vite web app.
+  Its `/ops` and `/admin` views subscribe to public Convex queries (`ops:dashboard`, `ingestQueue:summary`,
+  `ingestQueue:list`, `explorer:overview`) and carry no credentials or corpus bundle.
+- **Legacy static `/admin/ops/` removed:** The old Next.js static site (`src/app/admin/ops/page.tsx`,
+  `src/components/OpsDashboard.tsx`) was removed from this fork on 24 December 2026. The committed snapshot
+  generator (`scripts/ops-snapshot.ts` -> `public/ops-dashboard.json`) and its schema/privacy checks
+  (`src/lib/ops-dashboard.ts`, `src/lib/ops-dashboard.test.ts`) remain in the repository.
 
-Because the static export has no server authentication, `/admin/ops/` is a public reading surface like `/admin/` ([release guide](../PRODUCT-APPROVAL.md)). Every figure it receives is aggregate or redacted by construction, and `src/app/admin/ops/page.tsx` passes no data into the client bundle so the page's hydration payload stays minimal.
+Every figure `ops:dashboard` returns is aggregate or redacted by construction.
 
-## Live-or-snapshot loading rule
+## Snapshot and live data sources
 
-`src/components/OpsDashboard.tsx` and `src/lib/ops-dashboard.ts` (`loadOps`) resolve data in the browser in this order:
-
-1. **Live query when configured.** If `NEXT_PUBLIC_OPS_CONVEX_URL` is set at build time, the browser sends `POST <NEXT_PUBLIC_OPS_CONVEX_URL>/api/query` with `{ path: "ops:dashboard", args: { days: 14 }, format: "json" }` (8,000 ms timeout, `cache: "no-store"`), and re-polls every 60 seconds while the tab is visible (`!document.hidden`).
-2. **Snapshot supplement for learning panels.** The live `ops:dashboard` query in `packages/convex-mirror/convex/ops.js` returns Modal spend, token spend, yield and public feedback, not the three repository-computed learning sections (`effortBreakdown`, `sinkTrends`, `evalScoreboard`). When any of those three keys is null or absent on the live response, `loadOps` fetches `/ops-dashboard.json` (served from `public/ops-dashboard.json`) and fills only those missing sections (skipping fixtures where `fixture: true`), without overwriting live spend, feedback or an explicitly empty live section. The source note on the page prints both timestamps.
-3. **Snapshot fallback.** When `NEXT_PUBLIC_OPS_CONVEX_URL` is unset or the live request fails, `loadOps` reads `/ops-dashboard.json` and displays a "Snapshot" notice showing `generatedAt` and the reason.
-4. **Explicit failure.** If neither live nor snapshot data loads with a valid shape (`isDashboard`), the page prints an error rather than showing a guess or stale cache.
+The live `ops:dashboard` query in `packages/convex-mirror/convex/ops.js` returns Modal spend, token spend, yield and public feedback. The three repository-computed learning sections (`effortBreakdown`, `sinkTrends`, `evalScoreboard`) are produced by `npm run ops:snapshot` (`scripts/ops-snapshot.ts`).
 
 ## Panels, data sources and refresh paths
 
-The seven sections rendered by `OpsDashboardView` (`src/components/OpsDashboard.tsx`) map to the following sources and refresh commands (defined in root `package.json` under `ops:*`):
+The seven sections in `ops:dashboard` and the Explorer `/ops` hub map to the following sources and refresh commands (defined in root `package.json` under `ops:*`):
 
-| Panel on `/admin/ops/` | JSON fields | Underlying source | Refresh path |
+| Panel on `/ops` | JSON fields | Underlying source | Refresh path |
 | --- | --- | --- | --- |
 | Modal compute | `budget.modalDailyUsd` ($10/day constant in `convex/ops.js`), `modal.days` | Convex `opsDaily` rollup built from `opsModalRuns`, `opsModalJobs` (`~/.onco-modal/traces/*/meta.json` and `summary.json`) and `opsModalBilling` (`modal billing report` for app `onco-gates`) | `npm run ops:sync` (or `bun run packages/convex-mirror/src/ops.ts sync-modal` and `sync-billing`), `bun run packages/convex-mirror/src/ops.ts drain`, then `npm run ops:snapshot` for the static fallback |
 | Where the compute went | `modal.byKind`, `modal.byBranchClass` | Convex `opsDaily` rollup of `opsModalJobs`, classified by job kind allow-list (`opsPrivacy.json`) and branch class (`coordinator`, `worker`, `other`) | `bun run packages/convex-mirror/src/ops.ts sync-modal` or `npm run ops:sync` (+ `npm run ops:snapshot`) |

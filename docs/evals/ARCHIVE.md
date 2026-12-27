@@ -179,9 +179,9 @@ GitHub timestamps are when output was logged. A workflow using native capture su
 receipts. For the short interval between the uploader and the lineage integration, recovery of
 the export and its two test files requires Git to confirm the original exporter at the job’s commit.
 
-The static export checks all links, including options and tool cards. Every claim can reach at
-least one source while other links remain broken. A printed lineage summary preserves the two
-counts separately. New reports also store the audit and the failing locations. The slices 36–38
+The static export checks all links, including decision options (and tool cards before their 27 December 2026
+removal). Every claim can reach at least one source while other links remain broken. A printed lineage summary
+preserves the two counts separately. New reports also store the audit and the failing locations. The slices 36 to 38
 regression test records each full audit only when the test reaches it. The file’s overall outcome
 appears once under evidence lineage.
 

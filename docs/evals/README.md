@@ -36,8 +36,8 @@ flowchart LR
 - **Held-out sets.** Two suites keep their cases out of the public archive so they cannot be tuned to.
 
 The suites fall into five families: extraction against gold cases, consistency of the corpus with
-itself, [Ask](../ASK.md) question sets, reasoning and safety probes over the decision models, and
-provenance checks such as the lineage audit.
+itself, deterministic Ask retrieval (`src/lib/ask*.ts`) question sets, reasoning and safety probes
+over the decision models, and provenance checks such as the lineage audit.
 
 ## Registry
 
@@ -85,7 +85,7 @@ Only questions with an applicable check contribute to the last two counts.
 | Trajectories v6 | `npx tsx scripts/reasoning/eval-v6.ts --strict` | `eval-v6-trajectories.ts` | `scripts/reasoning/eval-v6.ts:4-7,32` and `eval-v6.test.ts:155-163` | Zero unexpected failures. Soft checks and declared gaps still affect the score. Tests also require house tone and no stale declarations. | No | Histories outside the scripted sequences. |
 | Preferences, jurisdiction and proof v7 | `npx tsx scripts/reasoning/eval-v7.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-v7.test.ts` | `eval-v7.ts` and `src/data/recheck/source-snapshots.json` | `eval-v7.test.ts:21-46,61-74` | No unexpected failures or stale gaps. At least 6 preference scenarios, 8 jurisdiction scenarios reading a record and 8 proof checks. At least 2 gated scenarios and 4 checks that missing facts keep an option undetermined. | No | Rules outside the sampled jurisdictions. |
 | Clinical blind spots v8 | `npx tsx scripts/reasoning/eval-v8.ts --strict` | `eval-v8-clinical-blindspots.ts` | `scripts/reasoning/eval-v8.ts:22` and `eval-v8-clinical-blindspots.test.ts:15-30` | 16 of 16 in strict mode. | No | Unmodelled clinical circumstances. |
-| Clinical frontier v9 | `npx tsx scripts/reasoning/eval-v9.ts --strict` | `eval-v9-clinical-frontier.ts` | `scripts/reasoning/eval-v9.ts:23` and `eval-v9-clinical-frontier.test.ts:17-32,86-96` | 15 of 15 in strict mode, no stale gaps. Tests require at least 50 slices and 55 models and check the 9 aids that began as hand-written, each now served compiled. | No | Other treatment sequences and evidence gaps. |
+| Clinical frontier v9 | `npx tsx scripts/reasoning/eval-v9.ts --strict` | `eval-v9-clinical-frontier.ts` | `scripts/reasoning/eval-v9.ts:23` and `eval-v9-clinical-frontier.test.ts:17-32,86-96` | 14 of 14 in strict mode, no stale gaps (`v9-classic-tools-compiled-live` retired on 27 December 2026 when interactive decision aids were removed). Tests require at least 50 slices and 55 models. | No | Other treatment sequences and evidence gaps. |
 | Clinical rigour v10 | `npx tsx scripts/reasoning/eval-v10.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-v10.test.ts` | `eval-v10-clinical-rigor.ts`, live routes and `src/data/page-weight.json` | `eval-v10.test.ts:19-39,51-60` and fixture lines 246 to 276 and 437 to 464 | No unexpected failures or stale gaps. Of 15 probes, 2 declare gaps, so 13 must pass. Verified enrolment criteria for at least half the phase 3 and 2/3 trials behind decision options. Under 15 seconds after loading. | No | Unmeasured routes and missing assay details. |
 | Source fidelity v11 | `npx tsx scripts/reasoning/eval-v11.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-v11.test.ts` | `eval-v11-source-fidelity.ts` | `eval-v11.test.ts:17-23,38-52` | 12 of 12 probes and controls, zero false alarms, under 15 seconds. | No | Errors unlike the injected mutations. |
 | End state v12 | `npx tsx scripts/reasoning/eval-v12.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-v12.test.ts` | `eval-v12-end-state.ts` | `eval-v12.test.ts:70-78,96-112` | 15 of 15 probes and controls, all observations pass, at least 89 observations, under 20 seconds. See [yield floors](#checks-within-the-reasoning-suites). | No | Behaviour outside the pinned examples. |
@@ -97,10 +97,10 @@ Only questions with an applicable check contribute to the last two counts.
 | Specialties | `npx tsx scripts/reasoning/eval-multicancer-specialty.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-multicancer-specialty.test.ts` | `eval-multicancer-specialty.ts` | `eval-multicancer-specialty.test.ts:10-16,103-111,124-147` | All 128 cases in 8 groups of 16. At least 53 specialties and 70 models. All alerts agree across more than 213 comparisons. At least 4 unmet drug, 6 screen and 16 challenge checks. Zero critical misses. | No | How often those situations occur in practice. |
 | Vignettes | `npx tsx scripts/reasoning/eval-vignettes.ts --strict`<br>`npx vitest run src/lib/reasoning/eval-vignettes.test.ts` | `eval-vignettes.ts` | `eval-vignettes.test.ts:6-31,40-44` | No failed checks. Cover every model, at least 30 models and 29 slices. At least 10 missing, 10 boundary, 8 comparison, 8 sequencing and 6 journey cases. | No | Real patient outcomes. |
 | Ask benchmark and natural questions | `npx vitest run src/lib/ask.test.ts` | `src/data/benchmark.ts` and `src/data/ask-eval.ts` | `src/lib/ask.test.ts:521-550,746,759-790` | Rubric then recall. Benchmark 0.76 and 0.90, natural 0.88 and 0.85, second natural 0.90 and 0.90, extractive 0.66 and 0.4293. | No | A missing caveat can escape a retrieval check. Curated pairs help the full pipeline. |
-| Lineage | `npx tsx scripts/reasoning/trace-lineage.ts --audit` | `src/data/reasoning/index.ts`, `src/lib/decision-tools.ts` and the corpus | `scripts/reasoning/trace-lineage.ts:62-85` | Zero broken hops. | No | Whether the source supports the interpretation. |
+| Lineage | `npx tsx scripts/reasoning/trace-lineage.ts --audit` | `src/data/reasoning/index.ts` and the corpus | `scripts/reasoning/trace-lineage.ts:62-85` | Zero broken hops. | No | Whether the source supports the interpretation. |
 | Trial prose freshness | `npx tsx scripts/reasoning/check-freshness-ratchet.ts` | `src/data/reasoning/index.ts` and trial records in `src/lib/graph.ts` | `scripts/reasoning/check-freshness-ratchet.ts:53-66,81-92,137-145` | Zero stale or mixed rows for root headlines in `result`. Use `--strict-all-fields` to gate the expanded audit. | No | Missing prose can pass. The default excludes subcohort headlines. |
 | Review deadlines | `npm run freshness:check` | `src/lib/review-due.ts`, `src/data/calendar.ts` and the corpus | `scripts/freshness.ts:28-35,45-70` and `.github/workflows/ci.yml:38-40` | At most 25 critical overdue items by default and in CI, including calendar events over 30 days old. | No | An in-date record can still be wrong. |
-| Page weight | `npx tsx scripts/page-weight.ts --check` | [Route ceilings](../../src/data/page-weight.json) and deployed metadata | `scripts/page-weight.ts:43-63,121-133` | HTTP 200 and total bytes at most `round(1.005 × total × currentCount / basisCount)` per route. Use `round(1.005 × total)` for fixed or absent counts. | No | Other routes, later requests and rendering time. |
+| Page weight (retired) | Retired with the legacy static Next.js site on 24 December 2026 | [Route ceilings](../../src/data/page-weight.json) (historical) | Retired (`scripts/page-weight.ts` removed) | Formerly checked static Next.js route bytes against `src/data/page-weight.json`. | No | Superseded by Explorer bundle and SSR checks. |
 | Full-text spans | `npx tsx scripts/reasoning/verify-fulltext-spans.ts --strict` | Full-text rows in `src/data/*paper-results*.json` and refetched articles | `scripts/reasoning/verify-fulltext-spans.ts:269-280,375-380,424` | Nonempty selection, every requested paper present and every span matched. | No | Reversed arms or missing endpoints despite a matching quotation. |
 
 ## Consistency limits
@@ -111,7 +111,7 @@ These are independent minima in [the consistency scorer](../../scripts/reasoning
 - Trial comparisons require `linkedTrials` 597, `outcomes` 1,321, `withFullText` 565, `compared` 451 and `fields` 1,483.
 - Access and notices require `fullTextPapers` 1,518, `conflictPmids` 515, `conflictRows` 2,251, `paperPmids` 515
   and `askPmids` 268. A paper counts towards `paperPmids` when every conflict is attached. A single eligible
-  [Ask notice](../ASK.md#when-a-paper-gives-two-values) suffices for `askPmids`.
+  Ask source-conflict notice suffices for `askPmids`.
 - Paper checks require `prosePapers` 1,518, `proseConflictPmids` 514, `proseConflictRows` 2,250,
   `bodyConflictRows` 2,220, `comparableConflicts` 115 and `participantChecks` 5.
 
@@ -125,7 +125,8 @@ The composite includes the v4 checks. The following tests in `src/lib/reasoning/
   but does not block. `build-eval` itself exits 0 when a check fails, so that its report is still uploaded.
   `eval-v4-surfaces-stress.ts:577-591,852-854` allows no defeaters and at most 12 input labels
   with an unsourced figure.
-- `eval-v4-tool-safety.test.ts:107-112` requires zero mismatches across 9 tools and 1,086 inputs.
+- `eval-v4-tool-safety.test.ts` was retired on 27 December 2026 when the decision compiler and interactive
+  decision aids were removed (compiled safety rules remain tested against the tumour board's coded gates).
 
 The v12 extraction check rounds to one decimal place. `eval-v12-end-state.ts:1031-1036,1050-1067`
 sets minima of 68.3 for the corpus and 76.4 for papers cited by claims. Checklist minima are 74.6 for
@@ -153,5 +154,5 @@ Keep raw reports away from developers. Share aggregate counts only.
 If the cases inform a change, use fresh questions for an independent assessment.
 
 Lineage and freshness were **not measured here**. The commands above produce separate totals. Lineage
-reports claims, decision options, claim-backed inputs and tool cards separately. Trial prose counts
+reports claims, decision options and claim-backed inputs separately. Trial prose counts
 alignment rows. Review deadlines count overdue records and calendar events.

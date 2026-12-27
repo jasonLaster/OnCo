@@ -12,7 +12,7 @@ or change repository protections to finish a task.
 
 | Class | Examples | Requested release | Data-only job |
 | --- | --- | --- | --- |
-| Product | Routes, components, rankings, translated labels, decision routing, compiled aids, build configuration | Run the release checks | Reject |
+| Product | Routes, components, rankings, translated labels, decision models, build configuration | Run the release checks | Reject |
 | Data | Cited records, fetcher output, generated public files | Run the release checks | Allow only within the job's path list |
 | Neither | Tests, docs, tooling | Include in the checks | Follow the job's path list |
 

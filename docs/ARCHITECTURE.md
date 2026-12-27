@@ -23,26 +23,25 @@ flowchart LR
     G[Argument graph: bindings, cohorts, claims, defeaters, decision models]
   end
   subgraph Engine
-    K[Reasoning kernel: gaps, doubts, grades, eligibility, comparison]
-    C[Decision compiler]
+    K[Reasoning kernel: gaps, doubts, grades, eligibility, comparison, safety]
   end
   subgraph Surfaces
-    S[Static site and API]
-    A[Decision aids]
+    S[Static API: public/api/v1/]
     CX[Convex store and editions]
-    EX[Explorer]
+    EX[Explorer: onco.jlast.io]
+    MCP[Public /mcp endpoint]
   end
   P --> X
   L --> X --> V --> R
   X --> G
   R --> G
-  G --> K --> C --> A
-  K --> S
+  G --> K --> S
   E --> S
   E --> CX
   R --> CX
   G --> CX
   CX --> EX
+  CX --> MCP
 ```
 
 | Part | What it is | Document |
@@ -50,13 +49,13 @@ flowchart LR
 | Catalogue | Typed records for cancers, drugs, trials, papers and 17 other kinds, with links checked in both directions. | This page, [From a record to a page](#from-a-record-to-a-page) |
 | Paper results | One row per reported estimate, with the verbatim source span it was read from. | [Ingestion](INGESTION.md) |
 | Argument graph | Bindings, cohorts, claims, evidence lines, typed assumptions, defeaters, model inputs and decision models. | [The argument graph](REASONING.md) |
-| Reasoning kernel | The program that reads the graph: applicability gaps, doubts, certainty grades, eligibility, option comparison and safety gates. | [The reasoning kernel](KERNEL.md) |
-| Decision compiler | Turns a decision model into an interactive decision aid whose cards quote their sources. | [The decision compiler](COMPILER.md) |
+| Reasoning kernel | The program that reads the graph: applicability gaps, doubts, certainty grades, eligibility, option comparison, safety gates and compiled safety rules. | [The reasoning kernel](KERNEL.md) |
+| Refutation audit | Grades what the rest of the corpus holds against each comparative claim, and records literature searches for refuters. | [The refutation audit](REFUTATION.md) |
 | Ingestion | Pools of papers assigned through a ledger, extracted, verified against the source text and merged. | [Ingestion](INGESTION.md) |
 | Convex store | Revisions, changesets and immutable editions of the same records, plus the Explorer read model. | [Convex overview](convex/README.md) |
-| Explorer | A separate client that reads the Convex store through public queries. | [How the Explorer reads Convex](convex/EXPLORER.md) |
-| Evaluations | Probe suites with floors that only rise, and an archive of every run. | [Evaluation registry](evals/README.md) |
-| Ask | Deterministic question answering over the catalogue and the graph in the CLI and MCP. On the Explorer, a labelled model-written research prototype. | [Ask OnCo](ASK.md) |
+| Explorer | Standalone React and Vite web app (`onco.jlast.io`) that reads Convex through public queries, actions and a write-only feedback mutation. | [How the Explorer reads Convex](convex/EXPLORER.md) |
+| Evaluations | Deterministic probe suites with floors that only rise, and a public archive of runs. | [Evaluation registry](evals/README.md) |
+| Access and MCP | Keyless public `/mcp` endpoint (11 tools) and hosted `/skill.md`, reasoning/lineage/proof export scripts, and deterministic retrieval (`src/lib/ask*.ts`). | [Access to OnCo](ACCESS.md) |
 
 ## As built
 
@@ -70,31 +69,34 @@ flowchart LR
    and records each export as an immutable edition (`dataEditions`) with SHA-256 manifest and content hashes.
    The ledger still defaults to the file `docs/ingestion/ledger.jsonl` (`ONCO_LEDGER_SOURCE=file`).
 2. **Git holds the software and two content pins.** Code, Zod schemas, tests, the interface, documentation,
-   `convex-edition.lock.json` (Edition 37) and `convex-site.lock.json` (the 9 site tables), which pin the
+   `convex-edition.lock.json` (currently Edition 109, 277,326 rows) and `convex-site.lock.json` (the 9 site tables), which pin the
    exact inputs a build reads.
 3. **The Explorer** (`packages/convex-explorer/`) is the live web application, built with Vite and React.
-   It reads only public Convex queries and two public actions (an article reader and a query parser), and it
-   ships no corpus. A hosted deployment serves it at `onco.jlast.io`. See [what is live](#what-is-live).
+   It reads public Convex queries, two public read-only actions (`articles:getArticle` and the eval trace inspector),
+   a write-only reader feedback mutation (`explorer:submitFeedback`) and small static JSON assets under `public/data/`,
+   and it ships no corpus. A hosted deployment serves it at `onco.jlast.io`. See [what is live](#what-is-live).
    (The legacy static Next.js site in `src/app/`, `src/components/`, `next.config.ts` and root `vercel.json`
-   was removed from this fork on 24 December 2026 by owner decision; `onco.cc` remains upstream's.)
-4. **Local materialization & static API:** `convex:materialize` fetches the pinned edition and site tables
+   was removed from this fork on 24 December 2026 by owner decision; `onco.cc` remains upstream's.
+   The decision compiler and interactive decision aids were removed on 27 December 2026; decision models
+   and options remain in the graph for the kernel, proof bundles, Lean certificates and evaluations.)
+4. **Local materialization and reasoning exports:** `convex:materialize` fetches the pinned edition and site tables
    through credential-free `publicExport` queries into `.convex-edition/`, and the synchronous loaders
-   (`src/lib/convex-edition.ts`, `src/lib/convex-site.ts`) verify every SHA-256 hash offline. `npm run build:api`
-   generates the JSON/RDF/Ask corpus bundles under `public/api/v1/` for dataset releases and tooling.
+   (`src/lib/convex-edition.ts`, `src/lib/convex-site.ts`) verify every SHA-256 hash offline. The export scripts
+   (`scripts/build-reasoning-api.ts`, `scripts/build-lineage-api.ts`, `scripts/build-proof-api.ts`)
+   generate graded reasoning, lineage and proof JSON bundles under `public/api/v1/` when run.
 5. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/` and
-   the Explorer in `packages/convex-explorer/` run on Bun and TypeScript; the materializers also run on
-   Node via `tsx` so CI and Vercel builds require no extra runtime.
+   the Explorer in `packages/convex-explorer/` run on Bun and TypeScript; the materializers and revision
+   writers also run on Node via `tsx` so CI and Vercel builds require no extra runtime.
 
-**Phases 1–3 of the cutover are complete.** See [Cutover status](convex/CUTOVER.md) for pinned lock details
+**Phases 1 to 3 of the cutover are complete.** See [Cutover status](convex/CUTOVER.md) for pinned lock details
 and remaining operational follow-ups.
 
 ### From a record to a page
 
 [The corpus entry point](../src/data/index.ts) and [graph loader](../src/lib/graph.ts) read the verified
-materialized Convex edition by default. With the edition
-flag set, [the loader](../src/lib/convex-edition.ts) checks the local files against the
-[pin](../convex-edition.lock.json) and supplies the entities, paper results and argument graph inputs.
-The loader makes no network request. A missing or invalid cache stops the build.
+materialized Convex edition by default. [The loader](../src/lib/convex-edition.ts) checks the local files
+against the [pin](../convex-edition.lock.json) and supplies the entities, paper results and argument graph
+inputs. The loader makes no network request. A missing or invalid cache stops the build.
 
 The [entity schema](../src/lib/schema.ts) re-exports `KINDS`, `KIND_META` and `REL_FIELDS` from
 [kinds.ts](../src/lib/kinds.ts). They define the record types, how to name them and which fields
@@ -105,11 +107,10 @@ The [argument graph](REASONING.md) connects reported results to claims and decis
 A single paper entity can have many result rows. A claim can draw on several results.
 These graphs answer different questions, so their counts stay separate.
 
-The [API build scripts](../package.json) (`npm run build:api`) run
-[build-api.ts](../scripts/build-api.ts) to write the catalogue, per-record files, schema and metadata
-under `public/api/v1/`, [build-reasoning-api.ts](../scripts/build-reasoning-api.ts) to write the graded
-claims and decision models, [build-lineage-api.ts](../scripts/build-lineage-api.ts) for provenance files,
-and [build-ask.ts](../scripts/build-ask.ts) for the [Ask](ASK.md) index.
+The reasoning export scripts write static JSON under `public/api/v1/`:
+[build-reasoning-api.ts](../scripts/build-reasoning-api.ts) writes graded claims and decision models,
+[build-lineage-api.ts](../scripts/build-lineage-api.ts) writes provenance lineage files, and
+[build-proof-api.ts](../scripts/build-proof-api.ts) writes proof bundles.
 
 The fork deploys continuously from `main` ([Deployment](ops/DEPLOY.md)): Vercel builds the Explorer and
 a workflow deploys the Convex functions. [The classifier](../scripts/change-class.ts) reports product and
@@ -120,29 +121,23 @@ Publishing an edition in Convex does not change the pin in Git.
 
 ### What a browser reads
 
-On the static site, browsers read exported pages and static API files with either build input.
-Decision aids run in the browser from a compiled [eligibility program](COMPILER.md#what-the-browser-receives),
-so they never load the graph.
-
 The [Explorer](../packages/convex-explorer/README.md) subscribes to public Convex queries for the
-catalogue, claims, slices, conflicts, editions, the ingest queue, the research board, the evaluation
-archive and operations. The [query guide](convex/EXPLORER.md) lists each one with its limits.
-
-[OpsDashboard](../src/components/OpsDashboard.tsx) passes `NEXT_PUBLIC_OPS_CONVEX_URL` to
-[loadOps](../src/lib/ops-dashboard.ts). If configured, the browser tries `ops:dashboard`.
-If the setting is absent or the query fails, it reads `public/ops-dashboard.json`.
-A live response can also use the dated snapshot for missing effort, trend or evaluation sections.
-If both sources fail, the [dashboard](ops/README.md) reports the failure.
+catalogue, claims, slices, conflicts, editions, the ingest queue, the evaluation archive and
+operations (`/ops`). It calls `articles:getArticle` to open an article pane, `explorer:submitFeedback`
+from the reader feedback modal, and reads small static JSON indexes under `public/data/` for trial
+specs and backfill previews. It ships no corpus and never loads the argument graph in the browser.
+The [query guide](convex/EXPLORER.md) lists each query with its limits.
 
 ### What is live
 
-Checked on 18 December 2026 at about 12:00 PM PT with the commands under [Read the sync](#read-the-sync).
+Dated snapshot checked on 18 December 2026 at about 12:00 PM PT with the commands under [Read the sync](#read-the-sync)
+(before the 24 December 2026 removal of the legacy static Next.js site and the 27 December 2026 removal of
+interactive decision aids; current editions live in [convex-edition.lock.json](../convex-edition.lock.json)):
 
 - `https://onco.jlast.io/build-id.txt` returned `f947af7b3`, an ancestor of the commit measured below.
   No file under `packages/convex-explorer/` changed between the two.
 - The deployment that page reads reported published edition 23, synced from commit `6d316a602` at
   11:01 AM PT the same day. The [second column](#measured-scale) of the table gives its totals.
-- The static export was not checked from this fork. Its build still reads `src/data/` by default.
 
 ## Measured scale
 
@@ -206,8 +201,8 @@ total. The remaining measures describe the same records and should stay out of b
   (PMIDs) for those rows. **Open defeaters** count records with `status` equal to `open`.
 
 The concept documents carry the counts for their own part, measured at the same commit:
-[graph](REASONING.md#measured-at-the-tip), [kernel](KERNEL.md#measured-at-the-tip),
-[compiler](COMPILER.md#measured-at-the-tip) and [ingestion](INGESTION.md#measured-at-the-tip).
+[graph](REASONING.md#measured-at-the-tip), [kernel](KERNEL.md#measured-at-the-tip)
+and [ingestion](INGESTION.md#measured-at-the-tip).
 
 ### Validate entities
 
@@ -273,8 +268,8 @@ console.log(JSON.stringify({entities, evidence, totalEntities:g.entities.length,
 <details>
 <summary>Reproduce the counts in the concept documents on Modal from the repository root</summary>
 
-This prints the argument graph by kind and status, the certainty tier of every claim, the compiled
-decision aids and the compiled safety rules. It writes nothing.
+This prints the argument graph by kind and status, the certainty tier of every claim
+and the compiled safety rules. It writes nothing.
 
 ```sh
 node --import tsx --input-type=module -e '
@@ -286,8 +281,6 @@ const {paperResults} = require("./src/data/paper-results")
 const {projectClaim, projectModelOverview} = require("./src/lib/reasoning/projection")
 const {DIMENSION_NAMES} = require("./src/lib/reasoning/situation")
 const {ENDPOINTS} = require("./src/lib/reasoning/argument-schema")
-const tools = require("./src/lib/decision-tools")
-const {COMPILED_MODEL_IDS, compiledToolConfig} = require("./src/lib/compiled-decision-tools")
 const {boardSafetySource} = require("./src/lib/reasoning/proof-v2")
 const {compileSafetyRulePack} = require("./src/lib/reasoning/safety-rules-compiled")
 const {SAFETY_GATES} = require("./src/lib/reasoning/patient-safety")
@@ -296,7 +289,6 @@ const tally = (xs, key) => xs.reduce((c, x) => (c[key(x)] = (c[key(x)] ?? 0) + 1
 const g = argumentGraph(), claims = argumentData.claims, lines = claims.flatMap(c => c.evidence)
 const results = Object.values(paperResults).flat(), typed = claims.flatMap(c => c.assumptions ?? [])
 const projected = claims.map(c => projectClaim(g, c.id)), overviews = decisionModels.map(m => projectModelOverview(g, m))
-const configs = COMPILED_MODEL_IDS.map(id => compiledToolConfig(id)), compiled = tools.DECISION_TOOLS.filter(t => tools.isCompiledTool(t))
 const pack = compileSafetyRulePack(boardSafetySource(g))
 console.log(JSON.stringify({
   results: {rows: results.length, papers: Object.keys(paperResults).length, citable: citableResults().size,
@@ -316,12 +308,7 @@ console.log(JSON.stringify({
     openDoubtClaims: projected.filter(p => p.openDoubts).length, pairs: tally(overviews.flatMap(o => o.pairs), p => p.relation),
     staleNotes: g.staleNotes().length, assumptionIssues: g.assumptionAudit().length, uncitedNullStrata: g.citeClosure().length,
     safetyGates: SAFETY_GATES.length, impossibleSituations: SITUATION_EXCLUSIONS.length},
-  compiler: {configs: configs.length, shadow: configs.filter(c => c.status === "shadow").length, severalModels: configs.filter(c => c.models?.length).length,
-    cardSpecs: configs.filter(c => c.cards?.length).length, handWritten: tools.HAND_WRITTEN_DECISION_TOOLS.length, stillServedAsWritten: tools.CLASSIC_DECISION_TOOLS.length,
-    served: tools.DECISION_TOOLS.length, cards: compiled.reduce((n, t) => n + t.cards.length, 0), quotes: compiled.reduce((n, t) => n + t.cards.reduce((k, c) => k + c.quotes.length, 0), 0),
-    questions: compiled.reduce((n, t) => n + t.inputs.length, 0), largestAnswerSpace: Math.max(...compiled.map(t => t.compiled.space)),
-    aboveTwentyThousand: compiled.filter(t => t.compiled.space > 20000).length, coverageCards: compiled.filter(t => t.compiled.gapCard).length,
-    incomparablePairs: compiled.reduce((n, t) => n + t.compiled.incomparable.length, 0), safetyRules: pack.rules.length, safetyFamilies: tally(pack.rules, r => r.family), safetySeverities: tally(pack.rules, r => r.severity)},
+  safetyPack: {safetyRules: pack.rules.length, safetyFamilies: tally(pack.rules, r => r.family), safetySeverities: tally(pack.rules, r => r.severity)},
   ingestion: {registeredPools: ingestionPools.length}}, null, 1))
 '
 ```
@@ -334,4 +321,4 @@ The [architecture white paper](IDEAL-ARCHITECTURE-WHITEPAPER.md) describes how a
 each conclusion to its evidence and see what changes when a source changes.
 The [working-backwards announcement](VISION-PRESS-RELEASE.md) describes that intended experience.
 The [experiments](convex/README.md#what-the-experiments-established) tested export and recovery.
-[Cutover status](convex/CUTOVER.md) tracks the remaining work before the edition becomes the default.
+[Cutover status](convex/CUTOVER.md) records the completed cutover and remaining operational follow-ups.

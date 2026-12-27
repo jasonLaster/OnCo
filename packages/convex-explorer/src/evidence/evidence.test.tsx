@@ -1930,7 +1930,6 @@ describe("Schema constant catalogues", () => {
   const kinds = parse("src/lib/kinds.ts");
   const paper = parse("src/lib/paper-result.ts");
   const argument = parse("src/lib/reasoning/argument-schema.ts");
-  const tool = parse("src/lib/decision-tool-core.ts");
   const inferences = parse("src/lib/reasoning/inferences.ts");
   const named = (file: ts.SourceFile, name: string) => strings(declared(file, name));
 
@@ -1944,8 +1943,6 @@ describe("Schema constant catalogues", () => {
       "inferences": () => named(inferences, "INFERENCES"),
       "defeater-kinds": () => strings(property(defeater, "kind")[0]!),
       "defeater-statuses": () => strings(property(defeater, "status")[0]!),
-      "tool-tones": () => named(tool, "ToolTone"),
-      "tool-actions": () => named(tool, "ToolAction"),
     };
     const files: Record<string, ts.SourceFile> = {
       "src/lib/kinds.ts": kinds,

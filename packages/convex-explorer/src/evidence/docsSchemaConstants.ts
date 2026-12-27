@@ -1,4 +1,4 @@
-// Hand-copied from src/lib/kinds.ts, src/lib/paper-result.ts, src/lib/decision-tool-core.ts and src/lib/reasoning/
+// Hand-copied from src/lib/kinds.ts, src/lib/paper-result.ts and src/lib/reasoning/
 // (argument-schema.ts, inferences.ts, situation/); evidence.test.tsx checks the copy against those sources.
 // The Explorer is isolated from corpus imports, so it cannot import them.
 
@@ -392,19 +392,5 @@ export const REASONING_ENUMS: readonly SchemaEnumGroup[] = [
     source: "src/lib/reasoning/argument-schema.ts",
     description: "Why a paper read during a refutation search was set aside.",
     values: ["scoped","indirect","insufficient"],
-  },
-  {
-    id: "tool-tones",
-    title: "Decision card tones (ToolTone)",
-    source: "src/lib/decision-tool-core.ts",
-    description: "Visual tone categories on compiled decision-aid cards.",
-    values: ["surgery", "watch", "stop", "discuss", "refer", "info"],
-  },
-  {
-    id: "tool-actions",
-    title: "Decision card actions (ToolAction)",
-    source: "src/lib/decision-tool-core.ts",
-    description: "Clinical intent categories on decision-aid cards.",
-    values: ["discharge", "omit-treatment", "operate", "surveil", "systemic", "radiotherapy", "refer", "discuss", "context", "topical", "supportive"],
   },
 ];

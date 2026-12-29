@@ -410,33 +410,38 @@ export async function renderEvidenceSsr(opts: {
         }
       }
     } else {
-      const listArgs = searchArgsFromState(state);
-      const [overview, listData] = await Promise.all([
-        query<OverviewData>("explorer:overview", {}),
-        query<{ items: ClaimRow[]; totalMatched: number }>("explorer:searchClaims", listArgs),
-      ]);
-      record("overview", {}, overview);
-      if (listData !== undefined) {
-        record("searchClaims", listArgs, listData);
-        fetchedPrimary = true;
-      }
-
-      const items = listData?.items ?? [];
-      let selected: ClaimRow | undefined = state.claim
-        ? items.find(r => r.key === state.claim)
-        : state.claimId
-          ? items.find(r => r.claimId === state.claimId)
-          : undefined;
-
-      if ((state.claim || state.claimId) && listData && !selected) {
+      let selected: ClaimRow | undefined;
+      if (state.claim || state.claimId) {
+        // Skip the broad explorer:searchClaims list scan during SSR on single-claim deep links
+        // (/claims?claim=... or /claims?claimId=...): each uncached broad list scan reads ~1.5 MB
+        // of Convex DB I/O. Use the O(1) claimKey/claimId lookup for SSR metadata and hydration;
+        // human browsers receive the full claims list on hydration via useQuery(api.searchClaims).
         const directArgs = {
           claimKey: state.claim || undefined,
           claimId: !state.claim && state.claimId ? state.claimId : undefined,
           limit: 1,
         };
-        const directData = await query<{ items: ClaimRow[] }>("explorer:searchClaims", directArgs);
-        record("searchClaims", directArgs, directData);
+        const [overview, directData] = await Promise.all([
+          query<OverviewData>("explorer:overview", {}),
+          query<{ items: ClaimRow[] }>("explorer:searchClaims", directArgs),
+        ]);
+        record("overview", {}, overview);
+        if (directData !== undefined) {
+          record("searchClaims", directArgs, directData);
+          fetchedPrimary = true;
+        }
         selected = directData?.items?.[0];
+      } else {
+        const listArgs = searchArgsFromState(state);
+        const [overview, listData] = await Promise.all([
+          query<OverviewData>("explorer:overview", {}),
+          query<{ items: ClaimRow[]; totalMatched: number }>("explorer:searchClaims", listArgs),
+        ]);
+        record("overview", {}, overview);
+        if (listData !== undefined) {
+          record("searchClaims", listArgs, listData);
+          fetchedPrimary = true;
+        }
       }
 
       if (selected) {
@@ -473,8 +478,8 @@ export async function renderEvidenceSsr(opts: {
     const hasSearchOrCursor = Boolean(url.searchParams.get("q") || url.searchParams.get("cursor"));
     const cacheControl =
       status === 404 || hasSearchOrCursor
-        ? "public, max-age=0, s-maxage=30, stale-while-revalidate=120"
-        : "public, max-age=0, s-maxage=120, stale-while-revalidate=3600";
+        ? "public, max-age=0, s-maxage=120, stale-while-revalidate=600"
+        : "public, max-age=0, s-maxage=900, stale-while-revalidate=86400";
 
     return {
       status,

@@ -110,5 +110,13 @@ keeping edge `deny` (`403`) on `GPTBot` and `ExaSearchBot` user agents, Exa's
 `166.88.58.0/24`, `45.81.149.0/24`) on `onco-explorer`, while keeping managed Bot Protection in `log` mode so plain
 non-browser clients (`/`, `/skill.md`, `/trials`, `/entities/*`, `/mcp`) receive HTTP 200 without interstitial
 challenges. Post-v12 traffic dropped LogicWeb to zero with ~3,000+ abusive requests denied and no new datacenter proxy
-ASNs rotating in. To check who is crawling:
+ASNs rotating in. On 29 December at 2:55 PM PT, `ClaudeBot/1.0` (~229 HTTP 200 / 20m), `meta-externalagent/1.1`
+(~221 HTTP 200 / 20m), and spoofed Chrome residential proxies (~603 HTTP 200 / 20m on `/graph` and `/claims`)
+pushed the estimated pace to `0.493 GB/h` against `0.483 GB/h` (`429.4 GB` / `$75.88` on demand of `$120`).
+Explorer SSR now answers `ClaudeBot` and `meta-externalagent` with `429` before reading Convex (leaving
+`Claude-User` allowed), `robots.txt` disallows both, `/claims?claim=*` SSR skips the broad `searchClaims` list
+scan in favor of an O(1) `claimKey`/`claimId` lookup, SSR edge caching was raised to `s-maxage=900,
+stale-while-revalidate=86400` (`120`/`600` for search/cursor), and a Vercel WAF draft was staged to deny
+`ClaudeBot`/`meta-externalagent` at the edge and rate-limit `/graph` + `/claims` GETs to `3/60s` by JA4
+(awaiting owner approval to publish). To check who is crawling:
 `vercel --scope jlasters-projects logs requests --project onco-explorer --since 20m --limit 2000 --json`.

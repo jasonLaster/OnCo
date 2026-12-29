@@ -167,6 +167,8 @@ describe("SSR handler & renderer", () => {
       "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)",
       "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
       "perplexitybot/1.0",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
     ]) {
       const res = { statusCode: 0, setHeader: () => {}, end: () => {} };
       await handler({ url: "/api/ssr?__ssr_path=/claims", headers: { "user-agent": ua } } as never, res as never);
@@ -174,13 +176,14 @@ describe("SSR handler & renderer", () => {
     }
   });
 
-  it("allows Perplexity-User and normal browser user agents through with HTTP 200", async () => {
+  it("allows Perplexity-User, Claude-User, and normal browser user agents through with HTTP 200", async () => {
     const g = globalThis as Record<string, unknown>;
     const prevHtml = g.__ONCO_EVIDENCE_HTML__;
     g.__ONCO_EVIDENCE_HTML__ = TEMPLATE;
     try {
       for (const ua of [
         "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)",
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
       ]) {
         let body = "";
@@ -257,7 +260,7 @@ describe("SSR handler & renderer", () => {
 
     expect(res.status).toBe(200);
     expect(res.ssrHit).toBe(true);
-    expect(res.cacheControl).toContain("s-maxage=120");
+    expect(res.cacheControl).toContain("s-maxage=900");
     expect(res.html).toContain("<title>KEYNOTE-522 · Trial · OnCo</title>");
     expect(res.html).toContain('rel="canonical" href="https://onco.jlast.io/entities/trials/keynote-522"');
     expect(res.html).toContain("EFS HR 0.63; OS HR 0.66.");
@@ -814,6 +817,38 @@ describe("SSR handler & renderer", () => {
     expect(res.ssrHit).toBe(true);
     expect(res.html).toContain(SAMPLE_CLAIM.statement.slice(0, 40));
     expect(called).toContain("explorer:getSlice");
+    expect(searchCalls).toEqual([{ claimKey: SAMPLE_CLAIM.key, limit: 1 }]);
+  });
+
+  it("renders /claims?claim=* with only O(1) claimKey lookup and no broad searchClaims list scan during SSR", async () => {
+    const searchCalls: Array<Record<string, unknown>> = [];
+    const queryFn = async (path: string, args: Record<string, unknown>) => {
+      if (path === "explorer:overview") return SAMPLE_OVERVIEW as never;
+      if (path === "explorer:searchClaims") {
+        searchCalls.push(args);
+        return {
+          items: [SAMPLE_CLAIM],
+          totalMatched: 1,
+          offset: 0,
+          hasMore: false,
+          truncated: false,
+        } as never;
+      }
+      return undefined;
+    };
+
+    const res = await renderEvidenceSsr({
+      requestUrl: `https://onco.jlast.io/claims?claim=${encodeURIComponent(SAMPLE_CLAIM.key)}`,
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.ssrHit).toBe(true);
+    expect(res.cacheControl).toContain("s-maxage=900");
+    expect(res.html).toContain(SAMPLE_CLAIM.statement.slice(0, 40));
+    expect(res.html).toContain(`rel="canonical" href="https://onco.jlast.io/claims?claim=${encodeURIComponent(SAMPLE_CLAIM.key)}"`);
     expect(searchCalls).toEqual([{ claimKey: SAMPLE_CLAIM.key, limit: 1 }]);
   });
 

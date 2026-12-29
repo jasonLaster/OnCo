@@ -17,11 +17,12 @@ export function reconstructOriginalPath(rawUrl: string): string {
 
 /**
  * Crawlers answered before any Convex read. GPTBot (22 Dec, ~115/min), ExaSearchBot (23 Dec, ~1,689/hr),
- * and PerplexityBot (24 Dec, ~180/min; Perplexity-User intentionally allowed) walking entity pages
- * put database I/O past the spending limit's pace (docs/ops/CONVEX-SPEND.md).
+ * PerplexityBot (24 Dec, ~180/min; Perplexity-User intentionally allowed), and ClaudeBot + meta-externalagent
+ * (29 Dec, ~450 req/20m; Claude-User intentionally allowed) walking SSR pages put database I/O past the
+ * spending limit's pace (docs/ops/CONVEX-SPEND.md).
  * Also in public/robots.txt.
  */
-const PAUSED_CRAWLERS = /GPTBot|ExaSearchBot|PerplexityBot/i;
+const PAUSED_CRAWLERS = /GPTBot|ExaSearchBot|PerplexityBot|ClaudeBot|meta-externalagent/i;
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   if (PAUSED_CRAWLERS.test(String(req.headers["user-agent"] ?? ""))) {

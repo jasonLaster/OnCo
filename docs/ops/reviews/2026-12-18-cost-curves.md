@@ -2768,3 +2768,22 @@ search fallbacks. The last completed CI runs on main failed.
 - CI (`jasonLaster/OnCo`): `CI`, `Deploy Convex`, and `Secret scan` are all green on `fork/main` tip `a67928ad76` (and on `0531206093`, `92f90076e5`); `Search health` is green (last 4 scheduled runs).
 - Live site (`https://onco.jlast.io/` and `https://onco.jlast.io/ops`): HTTP 200, build `a67928ad76` (equals `fork/main`, 0 `packages/convex-explorer/` changes behind), hosted Convex overview ok (`tip.published` Edition 109, stats synced Sun 27 Dec 1:14 AM PT), `searchClaims` (`167.0 KB`) and `searchEntities` (`14.1 KB`) ok, AI search `0` of `5` fallbacks (`2.01–4.07 s`, `google/gemini-2.5-flash`; HPV no wrong endpoint; ctDNA `ctdna-detection`).
 - Hosted ops feedback: `136` total (`126 done`, `4 open`, `5 in_progress`, `1 rejected`), `0` new/updated since 8:55 AM PT; queue `0` pending (`5,709` delivered). Local `main` (`db67a81c6f`) is now `183` commits behind `fork/main` (`a67928ad76`), `0` ahead (`+5` commits `af7ac632c5..a67928ad76` since 8:55 AM PT); flagged drift and this delta to the continual improvement manager.
+
+
+## Delta, Tue 29 Dec 2:55 PM PT
+
+| Curve, last full hour (1 PM PT) | Value | Median, previous 24 hours (0 active) | 8:53 AM PT run (7 AM PT) |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 0.000 | — | 0.000 |
+| Failed jobs $ | 0.000 | — | 0.000 |
+| CPU used % | — | — | — |
+| Jobs over memory request % | — | — | — |
+| Mean job wall seconds | — | — | — |
+| Modal $ per job | — | — | — |
+| Failed share of Modal $ (%) | — | — | — |
+| Full-suite runs | 0 | 0 | 0 |
+
+- **Convex spend ALERT (`scripts/convex-spend.ts --check`, exit 1):** estimated billing-period database I/O rose to `429.4 GB`, `$75.88` on demand of `$120` limit (up from `423 GB` / `$75` at 8:53 AM PT), at **`0.493 GB/h` against `0.483 GB/h`** safe pace (projected `$120.93`). The collector filed `fb-c6bed1096b2598ded8c70ab3` (`open`, `high`) at 8:56 AM PT. Payload downloads on Mon 28 and Tue 29 Dec PT are `0.0 GB`; all I/O is live SSR traffic on `onco.jlast.io` (`explorer:searchClaims` `41.7 MB` / `104` calls, `explorer:getEntity` `22.8 MB` / `356` calls, `explorer:getPaperResults` `20.9 MB` / `270` calls at 2:00 PM PT). In the last 20 minutes of Vercel logs (`1,581` requests: `1,359` HTTP `200`, `221` HTTP `429`; `/graph` `1,227`, `/claims` `250`, `/entities` `91`, all `/api/ssr` cache misses), `ClaudeBot/1.0` got `229` HTTP `200` (`allow`), `meta-externalagent/1.1` got `221` HTTP `200` (`allow`) / `149` `429`, and `603` `wafAction: "log"` requests (spoofed Chrome/residential proxies from BR/AR/CO/BD/PY/PK/MX/VE/SA) passed through. Dispatched to the continual improvement manager for Vercel WAF / SSR crawler mitigation (`ClaudeBot`, `meta-externalagent`, `/graph` + `/claims` bot flood) and noted the last manual Convex dashboard reading is 7 days old (`344.7 GB`, Tue 22 Dec 11:03 AM PT).
+- Hourly Modal check (`--hours 24 --check`, **exit 0**): 58th consecutive idle hour (`Sun 4 AM–Tue 1 PM PT`, `$0` / `0` jobs, `0` active hours in last 24, `0/9` regressed; `0` full-suite runs). Daily Modal check (`--daily --check --no-billing`, **exit 0**): all active curves `ok` (`traced $0.29/d` vs `$3.23/d`, `failed-job share 45.85%` vs `39.35%`, `known-failure share 18.95%` vs `15.95%`). Largest Modal opportunity remains failed jobs (`$0.92/wk` upper bound, `43.5%` of dollars), dwarfed by the active Convex I/O crawler spend (`~$2.4/day` at `0.493 GB/h` and risk of crossing the `$120` disable cap).
+- Live site (`https://onco.jlast.io/` and `https://onco.jlast.io/ops`): HTTP `200`, build `a67928ad76` (ancestor of `fork/main` `dfdff277dd`, `0` `packages/convex-explorer/` changes behind), hosted Convex `overview` ok (`tip.published` Edition 109), `searchClaims` (`166.7 KB`) and `searchEntities` (`14.1 KB`) ok, AI search `0` of `5` fallbacks (`2.40–4.24 s`, `ai-gateway`, `google/gemini-2.5-flash`; HPV no wrong endpoint; ctDNA `adjuvant` / `clinical`).
+- Hosted ops feedback: `137` total (`126 done`, `5 open`, `5 in_progress`, `1 rejected`), `+1` since 8:53 AM PT (`fb-c6bed1096b2598ded8c70ab3`); queue `0` pending (`5,713` delivered). Fork CI: `Trial readout watch` (`#52467323394`) and `Search health` (`#52452341684`) green on `dfdff277dd`. Local `main` (`db67a81c6f`) remains `184` commits behind `fork/main` (`dfdff277dd`), `0` ahead (unchanged since 8:53 AM PT).

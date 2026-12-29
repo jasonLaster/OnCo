@@ -698,7 +698,7 @@ describe("SSR handler & renderer", () => {
     expect(calls).toBe(0);
   });
 
-  it("renders /graph?node=result:* without calling explorer:searchClaims during SSR", async () => {
+  it("renders /graph?node=result:* with only getRevisionHistory and no getEntity/getPaperResults/searchClaims during SSR", async () => {
     const called: string[] = [];
     const queryFn = async (path: string) => {
       called.push(path);
@@ -718,19 +718,6 @@ describe("SSR handler & renderer", () => {
           revisions: [],
         } as never;
       }
-      if (path === "explorer:getEntity") {
-        return {
-          ...SAMPLE_TRIAL,
-          entity: {
-            ...SAMPLE_TRIAL.entity,
-            kind: "paper",
-            entityId: "35139274",
-            pmid: "35139274",
-            name: "KEYNOTE-522 EFS Paper",
-          },
-        } as never;
-      }
-      if (path === "explorer:getPaperResults") return { rows: [], total: 0 } as never;
       return undefined;
     };
 
@@ -745,12 +732,12 @@ describe("SSR handler & renderer", () => {
     expect(res.ssrHit).toBe(true);
     expect(res.html).toContain("EFS · Graph · OnCo");
     expect(called).toContain("explorer:getRevisionHistory");
-    expect(called).toContain("explorer:getEntity");
-    expect(called).toContain("explorer:getPaperResults");
+    expect(called).not.toContain("explorer:getEntity");
+    expect(called).not.toContain("explorer:getPaperResults");
     expect(called).not.toContain("explorer:searchClaims");
   });
 
-  it("renders /graph?node=entity:* without calling explorer:searchClaims during SSR", async () => {
+  it("renders /graph?node=entity:* without calling getPaperResults or searchClaims during SSR", async () => {
     const called: string[] = [];
     const queryFn = async (path: string) => {
       called.push(path);
@@ -767,7 +754,6 @@ describe("SSR handler & renderer", () => {
           },
         } as never;
       }
-      if (path === "explorer:getPaperResults") return { rows: [], total: 0 } as never;
       return undefined;
     };
 
@@ -782,7 +768,7 @@ describe("SSR handler & renderer", () => {
     expect(res.ssrHit).toBe(true);
     expect(res.html).toContain("KEYNOTE-522 EFS Paper · Graph · OnCo");
     expect(called).toContain("explorer:getEntity");
-    expect(called).toContain("explorer:getPaperResults");
+    expect(called).not.toContain("explorer:getPaperResults");
     expect(called).not.toContain("explorer:searchClaims");
   });
 

@@ -369,14 +369,10 @@ export async function renderEvidenceSsr(opts: {
           if (entity !== undefined) fetchedPrimary = true;
           if (entity) {
             const e = entity.entity;
-            // Skip explorer:searchClaims during SSR for entity graph nodes: each uncached call reads ~1.1-1.6 MB
-            // of Convex DB I/O and drives crawler burn on /graph?node=entity:*. Human readers still receive
-            // all citing claims immediately on hydration via AtlasGraph's live useQuery(api.searchClaims).
-            if (e.kind === "paper" && e.pmid) {
-              const prArgs = { pmid: e.pmid, onlyConflicts: false, limit: 200 };
-              const prRes = await query("explorer:getPaperResults", prArgs);
-              record("getPaperResults", prArgs, prRes);
-            }
+            // Skip explorer:searchClaims and explorer:getPaperResults during SSR for entity graph nodes:
+            // uncached crawler walks across /graph?node=entity:* drive heavy Convex DB I/O while SEO
+            // metadata and the primary entity card only need explorer:getEntity. Human readers receive
+            // citing claims and paper results immediately on hydration via AtlasGraph's live useQuery.
             meta = {
               title: `${e.name} · Graph · OnCo`,
               description: e.tldr || `Explore references and backlinks for ${e.name} in the OnCo Graph.`,
@@ -388,20 +384,11 @@ export async function renderEvidenceSsr(opts: {
           const rev = await query<HistoryData>("explorer:getRevisionHistory", revArgs);
           record("getRevisionHistory", revArgs, rev);
           if (rev !== undefined) fetchedPrimary = true;
-          const pmid = text(rev?.body?.pmid) || parsed.id.split("/")[0] || "";
-          if (pmid) {
-            const paperArgs = { entityId: pmid };
-            const prArgs = { pmid, onlyConflicts: false, limit: 150 };
-            // Skip explorer:searchClaims during SSR for paper-result nodes: each uncached call reads ~1.1 MB
-            // of Convex DB I/O and drives >95% of crawler burn on /graph?node=result:*. Human readers still
-            // receive all citing claims immediately on hydration via AtlasGraph's live useQuery(api.searchClaims).
-            const [pRes, prRes] = await Promise.all([
-              query("explorer:getEntity", paperArgs),
-              query("explorer:getPaperResults", prArgs),
-            ]);
-            record("getEntity", paperArgs, pRes);
-            record("getPaperResults", prArgs, prRes);
-          }
+          // Skip explorer:getEntity, explorer:getPaperResults, and explorer:searchClaims during SSR
+          // for paper-result graph nodes: spoofed-Chrome crawlers walking /graph?node=result:* drove
+          // ~73% of remaining Convex DB I/O (getEntity + getPaperResults ~130 KB/req vs ~2 KB for
+          // getRevisionHistory). SEO metadata and the primary result node render from rev alone;
+          // human readers receive parent paper, sibling results, and citing claims on hydration.
           meta = {
             title: `${text(rev?.body?.endpoint) || "Paper result"} · Graph · OnCo`,
             description: text(rev?.body?.population) || "Inspect paper result evidence links in the OnCo Graph.",

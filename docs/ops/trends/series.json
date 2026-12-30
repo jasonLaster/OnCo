@@ -960,11 +960,11 @@
     "billedMemoryUsd": 11.14,
     "gpuUsd": 0,
     "gpuSeconds": null,
-    "unfinishedJobs": 81,
-    "unfinishedFloorUsd": 0.83,
-    "unfinishedCeilingUsd": 1.64,
+    "unfinishedJobs": 79,
+    "unfinishedFloorUsd": 0.82,
+    "unfinishedCeilingUsd": 1.55,
     "baseBuildUsd": 0.374,
-    "accountedUsd": 21.98,
+    "accountedUsd": 21.97,
     "billedOverAccounted": 1.11,
     "failedJobs": 226,
     "failedUsd": 6.14,
@@ -1123,11 +1123,11 @@
     "billedMemoryUsd": 6.99,
     "gpuUsd": 0,
     "gpuSeconds": null,
-    "unfinishedJobs": 8,
-    "unfinishedFloorUsd": 0.05,
-    "unfinishedCeilingUsd": 0.05,
+    "unfinishedJobs": 0,
+    "unfinishedFloorUsd": 0,
+    "unfinishedCeilingUsd": 0,
     "baseBuildUsd": 0.048,
-    "accountedUsd": 13.89,
+    "accountedUsd": 13.85,
     "billedOverAccounted": 1.11,
     "failedJobs": 217,
     "failedUsd": 1.69,
@@ -2082,6 +2082,191 @@
      }
     ]
    },
+   "tokens": null,
+   "tokensByModel": []
+  },
+  {
+   "day": "2026-12-27",
+   "modal": {
+    "jobs": 64,
+    "estUsd": 0.43,
+    "billedUsd": 0.62,
+    "billedCpuUsd": 0.4,
+    "billedMemoryUsd": 0.21,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 7,
+    "unfinishedFloorUsd": 0.03,
+    "unfinishedCeilingUsd": 0.08,
+    "baseBuildUsd": 0,
+    "accountedUsd": 0.46,
+    "billedOverAccounted": 1.35,
+    "failedJobs": 27,
+    "failedUsd": 0.3,
+    "failedSharePct": 70.1,
+    "knownFailureJobs": 13,
+    "knownFailureUsd": 0.116,
+    "knownFailureSharePct": 27.2,
+    "refusedReruns": 0,
+    "requestedCoreS": 5447,
+    "usedCoreS": 4375,
+    "cpuUtilPct": 80.3,
+    "requestedGibS": 20252,
+    "rssGibS": 9802,
+    "memUtilPct": 48.4,
+    "memOver90Pct": 4.7
+   },
+   "runs": 20,
+   "emptyTraceDirs": 0,
+   "wall": {
+    "eval": {
+     "jobs": 1,
+     "p50S": 3.4,
+     "p90S": 3.4,
+     "hours": 0
+    },
+    "lint": {
+     "jobs": 10,
+     "p50S": 28.8,
+     "p90S": 41.8,
+     "hours": 0.09
+    },
+    "other": {
+     "jobs": 10,
+     "p50S": 39.3,
+     "p90S": 70.2,
+     "hours": 0.11
+    },
+    "typecheck": {
+     "jobs": 10,
+     "p50S": 55.8,
+     "p90S": 79.1,
+     "hours": 0.16
+    },
+    "validate": {
+     "jobs": 10,
+     "p50S": 14.3,
+     "p90S": 24.4,
+     "hours": 0.05
+    },
+    "vitest": {
+     "jobs": 23,
+     "p50S": 29.2,
+     "p90S": 547.6,
+     "hours": 0.9
+    }
+   },
+   "tests": {
+    "files": 181,
+    "slowest": [
+     {
+      "file": "src/lib/reasoning/gates.test.ts",
+      "runs": 9,
+      "medianS": 20.9,
+      "totalS": 150.2
+     },
+     {
+      "file": "src/lib/reasoning/safety-rules-compiled.test.ts",
+      "runs": 2,
+      "medianS": 17.2,
+      "totalS": 34.4
+     },
+     {
+      "file": "src/lib/reasoning/slices-36-38-redteam.test.ts",
+      "runs": 5,
+      "medianS": 16.1,
+      "totalS": 56.1
+     },
+     {
+      "file": "src/lib/reasoning/trial-caveats.test.ts",
+      "runs": 2,
+      "medianS": 11,
+      "totalS": 21.9
+     },
+     {
+      "file": "src/data/animated.test.ts",
+      "runs": 3,
+      "medianS": 9.8,
+      "totalS": 28.4
+     }
+    ]
+   },
+   "tokens": null,
+   "tokensByModel": []
+  },
+  {
+   "day": "2026-12-28",
+   "modal": {
+    "jobs": 0,
+    "estUsd": 0,
+    "billedUsd": 0,
+    "billedCpuUsd": 0,
+    "billedMemoryUsd": 0,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 0,
+    "unfinishedFloorUsd": 0,
+    "unfinishedCeilingUsd": 0,
+    "baseBuildUsd": 0,
+    "accountedUsd": 0,
+    "billedOverAccounted": null,
+    "failedJobs": 0,
+    "failedUsd": 0,
+    "failedSharePct": null,
+    "knownFailureJobs": null,
+    "knownFailureUsd": null,
+    "knownFailureSharePct": null,
+    "refusedReruns": 0,
+    "requestedCoreS": 0,
+    "usedCoreS": 0,
+    "cpuUtilPct": null,
+    "requestedGibS": 0,
+    "rssGibS": 0,
+    "memUtilPct": null,
+    "memOver90Pct": null
+   },
+   "runs": 0,
+   "emptyTraceDirs": 0,
+   "wall": {},
+   "tests": null,
+   "tokens": null,
+   "tokensByModel": []
+  },
+  {
+   "day": "2026-12-29",
+   "modal": {
+    "jobs": 0,
+    "estUsd": 0,
+    "billedUsd": 0,
+    "billedCpuUsd": 0,
+    "billedMemoryUsd": 0,
+    "gpuUsd": 0,
+    "gpuSeconds": null,
+    "unfinishedJobs": 0,
+    "unfinishedFloorUsd": 0,
+    "unfinishedCeilingUsd": 0,
+    "baseBuildUsd": 0,
+    "accountedUsd": 0,
+    "billedOverAccounted": null,
+    "failedJobs": 0,
+    "failedUsd": 0,
+    "failedSharePct": null,
+    "knownFailureJobs": null,
+    "knownFailureUsd": null,
+    "knownFailureSharePct": null,
+    "refusedReruns": 0,
+    "requestedCoreS": 0,
+    "usedCoreS": 0,
+    "cpuUtilPct": null,
+    "requestedGibS": 0,
+    "rssGibS": 0,
+    "memUtilPct": null,
+    "memOver90Pct": null
+   },
+   "runs": 0,
+   "emptyTraceDirs": 0,
+   "wall": {},
+   "tests": null,
    "tokens": null,
    "tokensByModel": []
   }
@@ -8531,8 +8716,7 @@
   "2026-12-16, 13 trace directories with no meta, so runs that died before starting a sandbox",
   "2026-12-17, 23 jobs in interrupted runs, priced at request from creation to the last traced event, at least 1.1 and at most 1.65 dollars",
   "2026-12-17, billed 9.03 dollars, 34% above the 6.73 the traces explain",
-  "2026-12-18, 81 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.83 and at most 1.64 dollars",
-  "2026-12-19, 8 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.05 and at most 0.05 dollars",
+  "2026-12-18, 79 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.82 and at most 1.55 dollars",
   "2026-12-20, 6 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.02 and at most 0.28 dollars",
   "2026-12-21, 10 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.06 and at most 0.25 dollars",
   "2026-12-21, 6 trace directories with no meta, so runs that died before starting a sandbox",
@@ -8543,6 +8727,7 @@
   "2026-12-24, 1 trace directories with no meta, so runs that died before starting a sandbox",
   "2026-12-25, 7 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.02 and at most 0.08 dollars",
   "2026-12-25, 2 trace directories with no meta, so runs that died before starting a sandbox",
+  "2026-12-27, 7 jobs in interrupted runs, priced at request from creation to the last traced event, at least 0.03 and at most 0.08 dollars",
   "Pools 433 to 441 have ledger runs rebuilt after the fact, so their tokens count but they claim no verified results",
   "Pools 464 to 465, 633, 646, 672, 735, 738 to 739, 742 to 744 have Modal traces but no ledger run event, so no tokens or verified results"
  ],
@@ -11230,6 +11415,186 @@
     }
    ],
    "regressions": [],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 448.4
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 269.4
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 227.2
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 163.1
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 144.9
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 93.6
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",
+     "seconds": 85.4
+    },
+    {
+     "file": "src/lib/reasoning/zz-audit01b.test.ts",
+     "seconds": 72.9
+    },
+    {
+     "file": "src/lib/ask-reasoning.test.ts",
+     "seconds": 70.9
+    },
+    {
+     "file": "scripts/migrate-paper-results-v3.test.ts",
+     "seconds": 69.5
+    }
+   ]
+  },
+  {
+   "atMs": 1798628069770,
+   "commit": "afa713b0a",
+   "since": "2026-12-11",
+   "through": "2026-12-29",
+   "windowDays": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "billing": false,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 0.7,
+     "sharePct": 65.2
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 0.07,
+     "sharePct": 6.5
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 0.19,
+     "sharePct": 6.2
+    },
+    {
+     "title": "Lower the lint memory request",
+     "basis": "dollars",
+     "perWeek": 0.01,
+     "sharePct": 0.9
+    },
+    {
+     "title": "Lower the typecheck memory request",
+     "basis": "dollars",
+     "perWeek": 0.01,
+     "sharePct": 0.8
+    }
+   ],
+   "regressions": [
+    "Failed-job share of dollars",
+    "Known-failure share of checked dollars"
+   ],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 448.4
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 269.4
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 227.2
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 163.1
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 144.9
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 93.6
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-tumor-board.test.ts",
+     "seconds": 85.4
+    },
+    {
+     "file": "src/lib/reasoning/zz-audit01b.test.ts",
+     "seconds": 72.9
+    },
+    {
+     "file": "src/lib/ask-reasoning.test.ts",
+     "seconds": 70.9
+    },
+    {
+     "file": "scripts/migrate-paper-results-v3.test.ts",
+     "seconds": 69.5
+    }
+   ]
+  },
+  {
+   "atMs": 1798628082134,
+   "commit": "afa713b0a",
+   "since": "2026-12-11",
+   "through": "2026-12-29",
+   "windowDays": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "billing": true,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 0.7,
+     "sharePct": 48.3
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 0.19,
+     "sharePct": 6.2
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 0.07,
+     "sharePct": 4.8
+    },
+    {
+     "title": "Lower the lint memory request",
+     "basis": "dollars",
+     "perWeek": 0.01,
+     "sharePct": 0.7
+    },
+    {
+     "title": "Lower the typecheck memory request",
+     "basis": "dollars",
+     "perWeek": 0.01,
+     "sharePct": 0.6
+    }
+   ],
+   "regressions": [
+    "Failed-job share of dollars",
+    "Known-failure share of checked dollars"
+   ],
    "slowestTestsNow": [
     {
      "file": "src/app/nested-anchors.test.ts",

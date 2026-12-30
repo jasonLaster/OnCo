@@ -2825,3 +2825,22 @@ search fallbacks. The last completed CI runs on main failed.
 - Hourly Modal check (`--hours 24 --check`, **exit 0**): 70th consecutive idle hour (`Sun 4 AM–Wed 1 AM PT`, `$0` / `0` jobs, `0` active hours in last 24, `0/9` regressed; `0` full-suite runs; Wed 30 Dec PT total `$0.00` vs `$8` hold / `$10` cap). Daily Modal check (`--daily --check`, exit 1) shows the same trailing-window aging artifact (`failed-job share 70.1%` vs `34.9%`, `known-failure share 27.2%` vs `15.5%`; `0` new Modal runs since `Sun 27 Dec 3:16 AM PT`). Largest remaining Modal opportunity is failed-job waste (`$0.70/wk` upper bound, `48.3%` of dollars), while on the live-cost side the staged Vercel WAF draft (awaiting owner approval) remains the main lever if crawler traffic shifts.
 - Live site (`https://onco.jlast.io/` and `https://onco.jlast.io/ops`): HTTP `200`, build `a99503a950` (ancestor of `fork/main` `dbfccb9cb5`, `0` `packages/convex-explorer/` changes behind), hosted Convex `overview` ok (`tip.published` Edition 109), `searchClaims` (`167.0 KB`) and `searchEntities` (`14.1 KB`) ok, AI search `0` of `5` fallbacks (`2.21–5.12 s`, `google/gemini-2.5-flash`; HPV no wrong endpoint; ctDNA `adjuvant` / `minimal residual disease`).
 - Hosted ops feedback: `137` total (`127 done`, `4 open`, `5 in_progress`, `1 rejected`), `0` new/updated since 8:55 PM PT; queue `0` pending (`5,717` delivered). Fork CI: `CI` (`#52682523289`), `Deploy Convex` (`#52682523254`), `Secret scan` (`#52682523292`), and `Trial readout watch` (`#52697686561`) all green on `dbfccb9cb5`. Local `main` (`db67a81c6f`) is `188` commits behind `fork/main` (`dbfccb9cb5`), `0` ahead (`+1` commit `dbfccb9cb5`, the 8:55 PM PT review delta).
+
+
+## Delta, Wed 30 Dec 8:55 AM PT
+
+| Curve, last full hour (7 AM PT) | Value | Median, previous 24 hours (0 active) | 2:55 AM PT run (1 AM PT) |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 0.000 | — | 0.000 |
+| Failed jobs $ | 0.000 | — | 0.000 |
+| CPU used % | — | — | — |
+| Jobs over memory request % | — | — | — |
+| Mean job wall seconds | — | — | — |
+| Modal $ per job | — | — | — |
+| Failed share of Modal $ (%) | — | — | — |
+| Full-suite runs | 0 | 0 | 0 |
+
+- **Convex spend (`scripts/convex-spend.ts --check`, exit 0):** rolling 24h DB I/O dropped another **23%** from `0.194 GB/h` (projected `$83.40`) to **`0.150 GB/h`** (against `0.631 GB/h` safe pace, projected **`$77.76`**, `373.1 GB` / `$64.62` on demand of `$120`). Latest 25.8-min live sample (`7:50–8:16 AM PT`, `1,014` executions) is **`0.080 GB/h`** (`34.44 MB`); payload downloads `0.0 GB` on Mon 28–Wed 30 Dec PT.
+- Hourly Modal check (`--hours 24 --check`, **exit 0**): 76th consecutive idle hour (`Sun 4 AM–Wed 7 AM PT`, `$0` / `0` jobs, `0` active hours in last 24, `0/9` regressed; `0` full-suite runs; Wed 30 Dec PT total `$0.00` vs `$8` hold / `$10` cap). Daily Modal check (`--daily --check`, exit 1) shows the same trailing-window aging artifact (`failed-job share 70.1%` vs `34.9%`, `known-failure share 27.2%` vs `15.5%`; `0` new Modal runs since `Sun 27 Dec 3:16 AM PT`). Largest remaining Modal opportunity is failed-job waste (`$0.70/wk` upper bound, `48.3%` of dollars), while on the live-cost side the staged Vercel WAF draft (awaiting owner approval) remains the main lever if crawler traffic shifts.
+- Live site (`https://onco.jlast.io/` and `https://onco.jlast.io/ops`): HTTP `200`, build `a99503a950` (ancestor of `fork/main` `181ebb779e`, `0` `packages/convex-explorer/` changes behind), hosted Convex `overview` ok (`tip.published` Edition 109), `searchClaims` (`171.0 KB`) and `searchEntities` (`14.4 KB`) ok, AI search `0` of `5` fallbacks (`2.20–7.19 s`, `google/gemini-2.5-flash`; HPV no wrong endpoint; ctDNA `adjuvant` / `minimal residual disease`).
+- Hosted ops feedback: `137` total (`127 done`, `4 open`, `5 in_progress`, `1 rejected`), `0` new/updated since 2:55 AM PT; queue `0` pending (`5,717` delivered). Fork CI: `CI` (`#52735226963`), `Deploy Convex` (`#52735226923`), and `Secret scan` (`#52735227108`) all green on `181ebb779e`. Local `main` (`db67a81c6f`) is `189` commits behind `fork/main` (`181ebb779e`), `0` ahead (`+1` commit `181ebb779e`, the 2:55 AM PT review delta).
